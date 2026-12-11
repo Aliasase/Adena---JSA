@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 376" width="298" height="376" role="img" aria-label="Sentriq shield">
+  <title>Sentriq</title>
+  <g transform="translate(-878 -110)" fill="none" stroke="#41889A" stroke-width="22">
+    <path stroke-linejoin="miter" d="M1027,135 L900,191 L900,302 C900,372 950,422 1027,464 C1104,422 1154,372 1154,302 L1154,191 Z"/>
+    <path stroke-linejoin="miter" stroke-linecap="round" d="M1085,232 L997,232 C970,232 954,245 954,266 L954,282 C954,304 970,319 997,319 L1064,319 C1090,319 1102,334 1102,350 L1102,359 L983,359"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="Sentriq Safety Intelligence">
+  <title>Sentriq Safety Intelligence</title>
+  <rect width="1200" height="760" fill="#000000"/>
+  <g transform="translate(468 40) scale(0.7)">
+    <g transform="translate(-878 -110)" fill="none" stroke="#41889A" stroke-width="22">
+    <path stroke-linejoin="miter" d="M1027,135 L900,191 L900,302 C900,372 950,422 1027,464 C1104,422 1154,372 1154,302 L1154,191 Z"/>
+    <path stroke-linejoin="miter" stroke-linecap="round" d="M1085,232 L997,232 C970,232 954,245 954,266 L954,282 C954,304 970,319 997,319 L1064,319 C1090,319 1102,334 1102,350 L1102,359 L983,359"/>
+  </g>
+  </g>
+  <text x="600" y="460" text-anchor="middle" fill="#FFFFFF" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="14">SENTRIQ</text>
+  <text x="600" y="560" text-anchor="middle" fill="#FFFFFF" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="400" font-size="48" letter-spacing="26">SAFETY INTELLIGENCE</text>
+  <text x="600" y="660" text-anchor="middle" fill="#41889A" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="400" font-size="52">Intelligence That Protects.</text>
+</svg>
