@@ -15,7 +15,7 @@ async function draw(p, sel){
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if(m.type() === 'error' && !/404/.test(m.text())) errs.push(m.text()); });
   await p.goto(URL); await p.waitForTimeout(1200);
-  ok('app loads', (await p.title()) === 'Adena JSA / PTP');
+  ok('app loads', (await p.title()) === 'Sentriq JSA / PTP');
   const ver = await p.evaluate(() => APP_VERSION + '-' + APP_BUILD); ok('version', true, ver);
   const sw = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!r; }); ok('service worker registered', sw);
   /* Job info: fill text inputs so signatures are possible */
@@ -60,7 +60,7 @@ async function draw(p, sel){
   /* offline operation */
   await p.waitForTimeout(500);
   await ctx.setOffline(true);
-  let offlineOk = false; try { await p.reload(); await p.waitForTimeout(800); offlineOk = (await p.title()) === 'Adena JSA / PTP'; } catch(e){ offlineOk = false; }
+  let offlineOk = false; try { await p.reload(); await p.waitForTimeout(800); offlineOk = (await p.title()) === 'Sentriq JSA / PTP'; } catch(e){ offlineOk = false; }
   ok('offline reload (service worker cache)', offlineOk);
   await ctx.setOffline(false);
   /* supervisor signature and lock */

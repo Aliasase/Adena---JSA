@@ -1,0 +1,42 @@
+# Branding — Sentriq product brand + customer company placeholder
+
+**Build:** v1.4.1-p2 (December 11, 2026) · **Scope:** branding and UI only. No hazard/control library data, suggestion engine logic, signature, acknowledgment or document-integrity behavior was changed.
+
+## Two brands, two places
+
+| Brand | What it is | Where it appears | Changeable? |
+|---|---|---|---|
+| **Sentriq** (product owner) | The product's own brand | App icon, launch screen, About screen, faint shield behind the form, "Powered by SENTRIQ" footer on each PDF page | Fixed (`PRODUCT_BRAND` in `adena-jsa.html`) |
+| **Company** (customer) | The company using the app | App header (top-left) and PDF header | Per deployment (`COMPANY_BRAND_DEFAULT`) and per device (About & Company) |
+
+The two never overlap: the company owns the header, Sentriq owns the icon, launch, About and the PDF footer.
+
+## Design rules
+
+- **Ghost background:** shield only, no words, 5% opacity (`.brand-ghost`). It never takes taps (`pointer-events:none`) and is never printed or included in the PDF.
+- **PDF:** no watermark across the body of the signed JSA. A watermark can read as "draft" to a GC, carrier or OSHA, and blurs on copies. Sentriq appears only as the small footer mark.
+- **Launch screen:** full logo on black, about 1.3 s, once per app session; tap skips it.
+
+## Swapping the company for a customer deployment
+
+Edit `COMPANY_BRAND_DEFAULT` in `adena-jsa.html`:
+
+```js
+var COMPANY_BRAND_DEFAULT = {
+  name: 'ADENA CORPORATION',  // header + PDF header text
+  markColor: '#C8102E',       // square behind the letter mark when no logo is set
+  logo: ''                    // optional image URL or data URL; empty = letter mark
+};
+```
+
+With no logo, the mark is the first letter of the company name on `markColor`. Then bump `CACHE_NAME` (sw.js) and `APP_BUILD` together, as for any deploy.
+
+On a single device: **ⓘ → About & Company** (or tap the version number in the footer). Set the company name and upload a logo (scaled to 240 px PNG). It is saved in `localStorage` under `jsa_company_brand`, separate from the JSA (`adena_jsa_current`), so New JSA and the daily reset leave it alone. **Reset to Default** returns to `COMPANY_BRAND_DEFAULT`.
+
+## Assets (`branding/`)
+
+- `sentriq-shield.svg` — shield-only mark, teal `#41889A`, transparent. Traced from the owner's logo PNG.
+- `sentriq-app-icon.svg` — shield on near-black square; source of `icons/icon-192.png`, `icons/icon-512.png`, `icons/apple-touch-icon.png` (180).
+- `sentriq-lockup.svg` — full logo (shield, SENTRIQ, SAFETY INTELLIGENCE, tagline) on black.
+
+Icons are marked `any maskable`; the shield sits inside the Android safe zone.
