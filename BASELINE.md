@@ -69,5 +69,5 @@ unless a revision package specifically directs otherwise:
 | `production-baseline-v1.2.0` | `958c7ca` | Revision A-2 — Suggestion Intelligence v1.2.0 (PO-006) | Tag exists locally; push to remote **deferred, non-blocking** per PO direction, November 25, 2026. Cloud environment tag push returned HTTP 403. Commit reference retained here as the permanent record. |
 | *(untagged)* | `8318ddb` | v1.3.0-p1 — Acknowledgment Workflow (PO-007, AD-008 §1) | Previous production baseline. This is the rollback point for v1.4.0-p1. |
 | *(untagged)* | `76ac7c7` | v1.4.0-p1 — interim Phase A-4 production baseline (PO-008) | Previous production baseline. This is the rollback point for v1.4.1-p1 (PO-009). |
-| `production-baseline-v1.4.1-p1` | `6557a04` | v1.4.1-p1 — Phase A-4 production release, Package 003 (PO-009) | Previous production baseline. This is the rollback point for v1.4.1-p2 (branding). |
+| branch `rollback/v1.4.1-p1` (tag pushes are refused from the engineering session; create tag `production-baseline-v1.4.1-p1` from this branch if wanted) | `6557a04` | v1.4.1-p1 — Phase A-4 production release, Package 003 (PO-009) | Previous production baseline. This is the rollback point for v1.4.1-p2 (branding). |
 | *(untagged)* | *(main commit — see `git log main`)* | v1.4.1-p2 — Sentriq branding + company placeholder | Active production baseline. |
