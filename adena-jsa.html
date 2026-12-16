@@ -215,6 +215,14 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
 .sq-powered img{height:13px;width:auto;display:block;}
 .sq-powered b{color:#41889A;font-weight:700;letter-spacing:0.8px;}
 @media print{.sq-powered{display:none !important;}}
+/* Sentriq product mark in the header, beside the company logo (p3): divider, teal shield, SENTRIQ over the app line. */
+.sq-head-div{width:1px;height:32px;background:#3a3a3a;flex:none;}
+.sq-head-shield{width:24px;height:30px;flex:none;}
+.sq-head-shield svg{width:100%;height:100%;display:block;}
+.sq-head-name{display:none;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:2.5px;line-height:1.15;white-space:nowrap;}
+.co-wordmark .sq-head-name{display:block;}
+/* Phones: keep both logos, drop the text lines so the buttons fit. */
+@media (max-width:640px){.topbar-left .brand-text{display:none;}.logo-mark.wordmark{height:36px;max-width:120px;padding:4px 6px;}.logo-mark.wordmark img{max-width:108px;}}
 /* Ghost shield: shield only, no words, ~5% opacity, never intercepts taps, never printed */
 .brand-ghost{position:fixed;left:50%;top:50%;width:min(62vmin,460px);height:min(78vmin,580px);transform:translate(-50%,-44%);opacity:0.05;pointer-events:none;z-index:30;}
 .brand-ghost svg{width:100%;height:100%;display:block;}
@@ -289,8 +297,11 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
 <div class="topbar">
   <div class="topbar-left">
     <div class="logo-mark" id="coLogoMark">A</div>
+    <div class="sq-head-div" aria-hidden="true"></div>
+    <div class="sq-head-shield" id="sqHeadShield" aria-hidden="true"></div>
     <div class="brand-text">
       <div class="brand-name" id="coBrandName">ADENA CORPORATION</div>
+      <div class="sq-head-name">SENTRIQ</div>
       <div class="brand-sub">Job Safety Analysis / Pre-Task Plan</div>
     </div>
   </div>
@@ -1336,6 +1347,8 @@ function applyCompanyBrand(){
 function applyPoweredTag(){
   var i = document.getElementById('sqPoweredImg');
   if(i && !i.getAttribute('src')) i.src = SENTRIQ_SHIELD_PNG;
+  var h = document.getElementById('sqHeadShield');
+  if(h && !h.firstChild) h.innerHTML = sentriqShieldSvg();
 }
 function companyPrintMarkHtml(b){
   if(b.logo) return '<span class="ph-mark has-logo' + (b.wordmark ? ' wordmark' : '') + '"><img src="' + escapeHtml(b.logo) + '" alt=""></span>';
