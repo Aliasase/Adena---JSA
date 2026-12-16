@@ -1,12 +1,12 @@
 # Branding — Sentriq product brand + customer company placeholder
 
-**Build:** v1.4.1-p2 (December 11, 2026) · **Scope:** branding and UI only. No hazard/control library data, suggestion engine logic, signature, acknowledgment or document-integrity behavior was changed.
+**Build:** v1.4.1-p3 (December 16, 2026; p2 was December 11) · **Scope:** branding and UI only. No hazard/control library data, suggestion engine logic, signature, acknowledgment or document-integrity behavior was changed.
 
 ## Two brands, two places
 
 | Brand | What it is | Where it appears | Changeable? |
 |---|---|---|---|
-| **Sentriq** (product owner) | The product's own brand | App icon, launch screen, About screen, faint shield behind the form, "Powered by SENTRIQ" footer on each PDF page | Fixed (`PRODUCT_BRAND` in `adena-jsa.html`) |
+| **Sentriq** (product owner) | The product's own brand | App icon, launch screen, About screen, faint shield behind the form, "Powered by SENTRIQ" tag at the bottom right of every screen (p3), "Powered by SENTRIQ" footer on each PDF page | Fixed (`PRODUCT_BRAND` in `adena-jsa.html`) |
 | **Company** (customer) | The company using the app | App header (top-left) and PDF header | Per deployment (`COMPANY_BRAND_DEFAULT`) and per device (About & Company) |
 
 The two never overlap: the company owns the header, Sentriq owns the icon, launch, About and the PDF footer.
@@ -25,15 +25,18 @@ Edit `COMPANY_BRAND_DEFAULT` in `adena-jsa.html`:
 var COMPANY_BRAND_DEFAULT = {
   name: 'ADENA CORPORATION',  // header + PDF header text
   markColor: '#C8102E',       // square behind the letter mark when no logo is set
-  logo: ''                    // optional image URL or data URL; empty = letter mark
+  logo: COMPANY_LOGO_ADENA,   // image URL or data URL; empty = letter mark
+  wordmark: true              // logo already carries the company name
 };
 ```
 
-With no logo, the mark is the first letter of the company name on `markColor`. Then bump `CACHE_NAME` (sw.js) and `APP_BUILD` together, as for any deploy.
+With no logo, the mark is the first letter of the company name on `markColor`. With `wordmark: true`, the logo stands alone (on a white plate in the black header) and the name text is hidden in the header and PDF header; the name is still used elsewhere. Since p3 the Adena default is the full Adena Corporation logo, embedded as `COMPANY_LOGO_ADENA` (source: `branding/adena-corporation-logo.png`, trimmed from the owner's file) so it works offline and in the PDF. Then bump `CACHE_NAME` (sw.js) and `APP_BUILD` together, as for any deploy.
 
-On a single device: **ⓘ → About & Company** (or tap the version number in the footer). Set the company name and upload a logo (scaled to 240 px PNG). It is saved in `localStorage` under `jsa_company_brand`, separate from the JSA (`adena_jsa_current`), so New JSA and the daily reset leave it alone. **Reset to Default** returns to `COMPANY_BRAND_DEFAULT`.
+On a single device: **ⓘ → About & Company** (or tap the version number in the footer). Set the company name and upload a logo (scaled to 240 px PNG; a logo at least 1.8 times wider than tall is treated as a wordmark). It is saved in `localStorage` under `jsa_company_brand`, separate from the JSA (`adena_jsa_current`), so New JSA and the daily reset leave it alone. **Reset to Default** returns to `COMPANY_BRAND_DEFAULT`. A device record only overrides the default logo if a logo was uploaded or removed there (`logoSet`); p2 records that saved only a name keep the default logo.
 
 ## Assets (`branding/`)
+
+- `adena-corporation-logo.png` — Adena Corporation full logo (company default since p3), 390x142, transparent.
 
 - `sentriq-shield.svg` — shield-only mark, teal `#41889A`, transparent. Traced from the owner's logo PNG.
 - `sentriq-app-icon.svg` — shield on near-black square; source of `icons/icon-192.png`, `icons/icon-512.png`, `icons/apple-touch-icon.png` (180).

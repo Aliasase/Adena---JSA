@@ -202,6 +202,19 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
 .logo-mark img{max-width:100%;max-height:100%;display:block;object-fit:contain;}
 .ph-mark.has-logo{background:transparent;width:auto;min-width:26px;max-width:120px;height:30px;padding:0;}
 .ph-mark img{max-height:30px;max-width:120px;display:block;object-fit:contain;}
+/* Company wordmark (build p3): a wide logo that already carries the company name stands in for
+   the letter mark AND the name text. White plate so the dark lettering reads on the black header. */
+.logo-mark.wordmark{width:auto;height:40px;max-width:160px;padding:4px 8px;border-radius:6px;background:#fff;}
+.logo-mark.wordmark img{height:100%;width:auto;max-width:144px;}
+.co-wordmark .brand-name{display:none;}
+.co-wordmark .brand-sub{font-size:10px;}
+.ph-mark.has-logo.wordmark{height:38px;max-width:170px;}
+.ph-mark.wordmark img{max-height:38px;max-width:170px;}
+/* "Powered by Sentriq" tag: bottom-right of every screen, just above the audit footer. Never takes taps, never printed. */
+.sq-powered{position:fixed;right:12px;bottom:calc(var(--footer-h,52px) + 8px);z-index:37;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.94);border:1px solid var(--gray3);border-radius:999px;padding:4px 10px 4px 7px;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;color:var(--gray7);pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+.sq-powered img{height:13px;width:auto;display:block;}
+.sq-powered b{color:#41889A;font-weight:700;letter-spacing:0.8px;}
+@media print{.sq-powered{display:none !important;}}
 /* Ghost shield: shield only, no words, ~5% opacity, never intercepts taps, never printed */
 .brand-ghost{position:fixed;left:50%;top:50%;width:min(62vmin,460px);height:min(78vmin,580px);transform:translate(-50%,-44%);opacity:0.05;pointer-events:none;z-index:30;}
 .brand-ghost svg{width:100%;height:100%;display:block;}
@@ -328,6 +341,8 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
     <div class="stat"><span id="stRisk" class="risk-std">STD</span><label>Risk Level</label></div>
   </div>
 </footer>
+<!-- Branding p3: "Powered by Sentriq" tag, bottom-right of every screen (image filled in by applyPoweredTag) -->
+<div class="sq-powered" id="sqPowered" aria-hidden="true"><img id="sqPoweredImg" alt="">Powered by <b>SENTRIQ</b></div>
 
 <!-- NEW JSA CONFIRM MODAL -->
 <div id="newJsaModal" class="modal-overlay" style="display:none">
@@ -1213,7 +1228,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'p2';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'p3';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without
@@ -1236,10 +1251,15 @@ var PRODUCT_BRAND = {
   tagline: 'Intelligence That Protects.',
   color: '#41889A'
 };
+/* Adena Corporation full logo (red ADENA over grey CORPORATION), from the owner's file
+   adena-corporation-full-logo-full-color-rgb-6in-w-72ppi.png, transparent edges trimmed (390x142).
+   Source copy: branding/adena-corporation-logo.png. Embedded so it works offline and in the PDF. */
+var COMPANY_LOGO_ADENA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYYAAACOCAYAAAA1pK88AAAToklEQVR42u2dPXLbytKGX6ucX9wYgekVAC4ugGDGzNQKTIWMJK1A1ApERQhFrUBUpkzgAlQGV2CcgPHFt4LzBRyeQ9MAiZ8eYDB8nypVnfKRwGH3zLzd89P4FLpeAOAdpC7D6WYd0QyEkK5zQRMQQgihMBBCCKEwEEIIoTAQQgihMBBCCKEwEEIIoTAQQgihMBBCCKEwEEIIoTAQQgihMBBCCKEwEEIIoTAQQgjpCp9pglwS9QMADgBf4qGh6/UATAz9zjGAdPff0806Na2BoetNAPRs73zTzXpmiE2W0806btjHEmMkKlvtOMOO+39v5HigMMgTqYn/r70JMdP5wqXJewDuumCg0PX27bRWgy1uuVk/AARn0D9nhtjEA3DZ8HeXGiNRzb51lzEedgFjrMZEbMCYoDDUiP4jACtbHamR4GBw7Gz5Ot2slzSP9YxD1+tNN+uEpvhHtHr742IvgFpVyVQoDM2yVI5aslOLD4wJgIkSiWcA83NKs8+QOwBXNMPJACoAcKeEYgngVc0/nRsbtm0+R6oD/3e6WV9ON+s5RaGRlP9X6HozmsNaJqHrOTRDuUwLwBOA/4Wu96L2L5gxNMgual1QBFrDUZHSDwBXfMWpldyg3L4H+V0kxqHrPQBYAHg0fa7qcsYQq0no63SznlEUjMkg3tUAIHZxzaxBJIC6URn2uzrUQmEQIgIwnG7W36ab9YJ9zczoUnV8TiR2TWpjmkGMQAVRRgpEl4QhUYIw5FJFpzo+xcEe7mgCrQLhUxiKk+LfJSMKQrfwKQ5W0evaJmrHBOJn6HpPJowX04VhDuArl4w6Lw4vNIM1/KAJtDLBdg/ihsLwJwm2y0a3PB9vRzTE46xW+TKgGbTiAHhQy0s9CsO/WcI3LhtZx51Ja6ikni9pgmZEGNvlpcazB5OEIWWWYD1PNIE1WUOPZmg0e3hpcu/BlAtusRIFCkIxImzLfUjh4d8Ksjo7nx+63sSAPaN7diGRrIFlMppjrMbPZRO13kwQhsV0s2YHK8eqTFnmMqhIMADwHXrOrd9he/uzNXTZ7syYhK53z4uljdLD9pTfre7gqu2lpCuKgllMN+tkulkvppv1JYCv2BYDE+3cPPJojzjQBI3jAHjSve/QljCkShQW9LPxInGJbT3+VDhrIN2HZTLa4yF0PW17dm0IQ4rtfgJFoTsCsQQwFBSHHo88WhO9MmtoMWPTJQ5NC8NOFOImP5QnKETEIVbiIAUvSlmSNdAE9olDk8LQqCiErtcLXe8hdL3/MaoRFYdboceNaVEr4J7R7wzR/OEKcXFoShgaE4XQ9YLQ9d4B/MK2xK3DvioqDnNsb6bXXobgchKzBgvHR6QO1PwX22PRaRfFoSlh0H72dk8Q3nEeL4tvE6l7AN9pSivwKfJ/CESqjkV/bVAgxMShCWHQ+kYvtWT0QkFotNMvhLIGn9a0Bp40M0MgJhJLe7qFYa7z9JEqzPYTXK9ug2eBZ1DIzcoCdz9VAjmWySgmEN8q2rcMT3UzOJ3CsJxu1rc6Hhy6nh+63k8VpTjsdq2wFPIlxcGMiWu2+0H1UhfMGk7bOZlu1kPI3w065KWOUOsShgSa6qioG38/uQzRegePweUkayevisI/YdZQ2MZLbJeXdGUPjhKHSoGzLmG4lC6IF7qeozZW+KJ5c4iEOjAxj8eKf8cTSsXFIVXZg66ijn7VLE6HMNxKn0BSUcg7eB/BNNYCzxjQjEZOWlFF4Z+wTEZpW8+gb2npJnS9cdvCEKlz7pKi4INLR6YiEQBwEjGX54r+vKHpSovDErJlZ/Yp/R5pSWFIIbyvoEThnZOHsSRC6S4xc7JaVPQxy51Us3esxCEWfrSDki/JkhSGR8na7BSFTnTkhFawnirr3yyTYZ44jMucAJQShljy5ScUhfPKGnhk1WiWqLa8waOr1cUhhZ5lpcJZg5QwiN1XoCicnzAQ4yepKieUWFrdPHHoqUvBJ5F4tedSquSF2iB5oigQnYSu97chg/9TR0w2r5gB3EH/LV+bxSEOXW+I7eEbKa5D15ufuk4gkTFI3m5+ATcju4ZERMNAwPzodVHhTwO1AkBqiANkD/U4KHAXrK4wLKQ2IFWKw9Sze0jcZeDkYT5VL2Hxwlt9cVhA9h0PJ2+oX7TUWQ5FIQA3qwgxeXJKwDIZbdr/CrInle50CYNItrC3r0AIMZuqZTIY9MkguaR0VLDrCINUfY87AIwoCDE/ao0qRq1jlskQsX8M2bpKE2lhiISyhQC8Pk+I7VmDw3EuJg4zyC0pXUsLw6NQw1gplZBuTUwLVLu7wk1oOaROgjp5N9SrCEOiCj7VzRYm4GkUQs4ma2CZDDFxjiB3SulaShiWQg3ihhQh3WQBlsloG6m9Bj9rE7qKMNR+16+KHHr0rRV8EXhGTDN2KmJNUb1MxpgWFPFBojNrKCsMsdBLeBg52IOEwKc0YyezBpFJiLSeNYzrCsMrswVCSI2INWBxPeOyht5h6ZKyRfSWAo3gSzyILZEW7Vjtdbs/wOJ6UjxD5pXHAfaWdMsIQ1J3GUltcjBasAsJf8ZNNljy3SHnHrGGrhdV6AOT0PXu+aInER9EoeslqL8K8x3bKroAyi0lSSg81xdJVudOaYWzy764zyiHxL2yYP92ehlhWAl8+Jg+tAeh4mgUhY5HrGCZjLZZCj3HbzxjUJsbPfrQKiT8GdOMZxmxOmCZDClxToTGUVBWGFKB9UBmC/bhM2MgdcpkMGsQ41ngGYOywhBLfiixBk/gGWua8WwnJocBoxiRZKBXVBgk9hcC+s46JHwa04xWMAfLZLSZtcUC2bez2zdsJGPghRb7UB2oJ/CohNa0YmJKUe2yVY/F9YzKGkoJQ10lojAwWzgW6RA7qHpskpdeZVhLjeuLgoO3rhJ59Jl1SAzmiGa0KmtIwDIZXc8Y/gMUu/mcCnzYPeRe7lOFhH1GDsEb7Cta08qsYVLh795D17NhbPzd8a/gFxWG2qk+lwusQ2rDkBmDfVlDXLFMBjGIC5qAVMgWJgKPSgWWKImZsEhhdwmKCkNCW5E9pN7TTVGwN2uIOG/YnzH8RTMRlS1MIHch6ZUWZdZAuisMhOxE4Unocakqo0DszRoWzBooDISiUAaKwnnwTBN0crz3PtMM5EgHcbA9gXQj/OhHWvcsmGP7DhaHpugUPWYMJDNiCF1vBuCXBlFY8M1d54Eqk7GkJboHM4Zu8kXDTVEfwBdsj6v5GtvOTcnzoup7oUl7pBSGbjLp6GAz4j2/XbidOt2sP1mSNSSh6y0oDp3yWcylJNIUCfZeNk7OCm5CdwwKA2mKK7XmTM4vAo3AC43WCQPfvEbqcs/yF2cPT6IxYyDkHxbTzXpGM5x91rAEL7x1gbioMPRoK1Kjk93SDGSXOdIExpMCxY6r1haG0PUeoPcI5CmeWYKhcZbgvgL5PWtYqLnAofhp4Qvqn/5KigoDQtfr1Txm+H9otz47XwjTLPPpZs1MgWTxCLn3eZgofrO2Pjt0vRuBx/wFFN9jqJs1xBwPZ5OGXlIUyLGgATJvhSR/IvEKvLiMMAQSH0asZgHgq9pkJCQvok7BMhm68AWekZQRhi81O0MCnkiwlSWAb9PNmvsJpCjchBZGvVmxtjDsXsNcVBgklCii+6whVUsCX6eb9SXf6U0qBIrMGmQJBJ7xzzguWivJD13PqRkRvoL1UrpMhO0m/pJCQAR4hNzbAInMReSorDDsFGkp8aFtGE2Vka7KF8G2pB3InlZ7EURimBBQlCywyXSzjlRxvZ6mj0jOrG85AvPKP6c3P6nyze8F/qj2EcTQ9V4sjhKGLPtACLGBMiUxAoHPY5VFQgixSBh8tfNdJ31cgmeYCSHEGmGQyhpYZZEQQiwShu8Cn7mg2QkhxB5hGIeu59T5QHWGmeJACCGWCAMgc6qINx8JIcQiYbiu+6HMGgghxC5h8EPX8wU++xY8oUQIIVYIg1TWkIInlAghxBphqL0JrcRhBpY4IIQQK4TBAXAj1Aa+1IUQQiwQBgC4FsoaIvCUEiGEWCEMYlkDl5QIIcQcPqsJeVjx71PBtgwh80KgtqCwEUIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQUpVPVf+wPxj1sL2p7B/8rxhA9LF6S5v8Iia0pz8YBQV/NflYvSXn1p4KvosAxOfouyPt9LEtR/NbH9dlI+WbnsCj0o/VW9yl757RPw4/P1WfHzU0Rnpl7dkfjJyMcXWyD3+u0MAJtu9j8E/8XgTg8WP1ttRsMJPa816i3buJ7xXAQlPnNq09ZX13t+e7e80D0GhbHbTzcHJcALjS9HmTnR9qEqF66Z0dDwAOBXyonq1rMr7D9nXGzpHfS5UPHjUGDX/4oT8YDQuMCT+jb98DmB37o4sSRvL7g9FPAE8oVtMoAPDSH4zelWqJR0412tODGQSqs//qD0bjc2lPRd+96+pLXfGdEtKs7z8xyC5W0B+MZgB+qQn5lG0dbAuK/uwPRjcNNvNFZVHiXBQdyEp1/IoDSHRAqwFSpz0/dRm0Io5y8sT29gj47tcZ++5Y5H4DItVHnypmSQ6AB/X3TfW9Jx1BwUUBI/k56euOVKVyEYDkSDoTSEWbKtLMa0+y1570iEHfDYyyHgzKZnbtkRR0+q667QIcX+u/BpEShWMiH6v+GR/5nUl/MHpoqMk+gBfphxbZY8gbyDGA28M1LjX499cCUwBXEmv7ajLIM0Kk2hMf/M1YtaeXFemh/rrnUT5Wb59yJsjrjA7oqH+/baE9u7XUrBR5Rt+17rtTEazTH4wmH6u3hbANZnn+7w9GfxexWYdEYZwjCim276ef7+8nqUBgkuObm/5g9NrExjSAoD8YPXys3sT63kWBtD8rbV98rN6+ZX3pj9Vb/LF6G6oBkgIYCm743uRETYuP1dswa5deffa3HIUPSpxGkRxs8cfq7QrZb64bt9SeSwDzjP/9nb7L9F2WrQJNE1Yv49nLjKzqDqRW1pcjCsOP1dvs8JDBx+otUcI5zMlwm/THjeRy5qmlpKz0dDcwTg2gOYCvdY+oHfAjK9o81R7l0CGyl7raTMGzortei+15zElVdfluWdN3Pyy1VZEJ5lGJw299x5BDDF3NFrLG3uWpOUwFyPc5wYvf4Nd4kvq8ixOpf9aHFE5XJI/xqS+c5birEm25byrKK9imxKTBoas9R3x3W9N3Y9t9p8bhJCM4y5uMuNdQje85QWdUsD/Mc4KXpvuoyP7bsYwhSxTShtbMUDCSjksO0GXGvzltnXIx7HSNzvb4Gn3Xs9x3N3nZirJf1HKUagtZ/ei55DOyfn+gsc1ZgbcjIQ4XJX8/btFxWZ29VNSmIs84x5ht8GCKjVVHyjpmF2kadLGQ73oG+U5H0HSdMRksT0xGzBpamF80+f8Yj8hejvZz+mdhPnfcmVXS+bThCTfIcdy1UJTS1fakFvruVfjzJxlBy283rT9Wb4v+YHR30J5JfzC6N22p0nCcjrb7FtnlZCb9wWhdNdD83CHjpQVV/hRBw+1+L/G7SU4E0FZ7YqHjj/RdNfI2nbPE+/B3JxA4ZnxGxKh/eKDx7PVj9Zb2B6Mhtre0nYysdl7luRdlB3OLF7CylC8os5aWt/ba4r7Job0vmy4+eKI9Vxp959N3J7OVrLH2pEqD/POD7I3Ta5bJqL36UPao9qBg3xcXB+Tf6bkRFQZ1RCvLWJM2vHZkAijzxe/acFwBFpA/2luHpWR7cnzn0Helv+8uazr88XPsOwEpyiprrisqrnuX3Q5ZNzQ/xoKB3MnN52VWhy1ysUgVSpOu47HIiYz8Au2ZIPvo2LNmn0UHP5mdsuVMIVFtu1eTnI7MxVbfvUrbKudCWxW4CV0uGMoS16cC/nKQfas/zXmuLnFYoOLSUVlheET2ktLLsSqC6rLIu1JQybo29znOez92sUdVSnzKcdxCs7OG+z/IPrvfWI2kj9Xbp4yfr6p9M40bltK+S1rwXdZ3eNLgO6kbsz2DCjMajer3Wf1p3B+MXvLmMOX7vKKQj00HfKosRlT3OZ9PGas/GN3jz6NPjprMrpUirtUk62O7LrdvJF8N/mFdI+215y6jPS/9wSjG9mRIrP7NU5Fm3sC9asFx8/5g9P0gItxFJkObB56w725b8N2sPxgNdPou50IbCj4/yLDvD+g/0GALt8qGh31ujO1+5m6ui9W8NkD+BbZYlctog0tUr2B8Whj2JjIvp7P2UGyd2FcGXwoNzi857fFLGONe90uEjnAF4Cd+P0UQ9AejG3WD0lZxkPLdlcW+yxpPiyKb7EpcrzPaFhiySW96/0z7g9FuUnUyApii2VcKfS9OKvo9rnC8KnatpaTdB+UVDStsJMmBXLM9u4ll1qLjEuQvKfmWDz4J3y1a9l3WktKdkO+y9gWei04IOcEX9xqK+zdGfm2uIsQAvrV9kKTuZvRFiQ+6RfnX6EXKSAsNX9yo9lRo/yJnED+dweDruu/mGb5z6vou50Jb2XcKZ91zGBv2no8uiMM3FQCkJQLge1V1OjHkeyxRsQz855IfFAGIVGQ0xnaNrYd/1+RiZaBXbCtnJpq/uFHtyYkkTy1LrDMmCF8o4rg3ePDRd8XaEZW0a9wfjG4zBKZXIwo2pX89489jpYmm/pkCmPUHo/lB/wwOfJNge6pQd8ASFfy3P4IY9Y5yp8zf/T/oLE+qBSaftAAAAABJRU5ErkJggg==';
 var COMPANY_BRAND_DEFAULT = {
-  name: 'ADENA CORPORATION',  /* header + PDF header text */
+  name: 'ADENA CORPORATION',  /* PDF/file text; header text when no wordmark logo */
   markColor: '#C8102E',       /* square behind the letter mark when no logo is set */
-  logo: ''                    /* optional image URL or data URL; empty = letter mark */
+  logo: COMPANY_LOGO_ADENA,   /* image URL or data URL; empty = letter mark */
+  wordmark: true              /* logo already shows the company name: header and PDF show the logo without the name text */
 };
 var COMPANY_BRAND_KEY = 'jsa_company_brand';
 var SENTRIQ_SHIELD_PNG = 'data:image/png;base64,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';
@@ -1259,20 +1279,27 @@ function sentriqLockupHtml(){
 }
 
 function getCompanyBrand(){
-  var b = { name: COMPANY_BRAND_DEFAULT.name, markColor: COMPANY_BRAND_DEFAULT.markColor, logo: COMPANY_BRAND_DEFAULT.logo };
+  var b = { name: COMPANY_BRAND_DEFAULT.name, markColor: COMPANY_BRAND_DEFAULT.markColor,
+            logo: COMPANY_BRAND_DEFAULT.logo, wordmark: !!COMPANY_BRAND_DEFAULT.wordmark, logoSet: false };
   try{
     var raw = localStorage.getItem(COMPANY_BRAND_KEY);
     if(raw){
       var o = JSON.parse(raw);
       if(o && typeof o.name === 'string' && o.name.trim()) b.name = o.name.trim();
-      if(o && typeof o.logo === 'string') b.logo = o.logo;
+      /* A device logo counts only if one was uploaded, or the logo was removed on purpose (logoSet).
+         p2 saved logo:'' with every name edit; that must not hide the default logo. */
+      if(o && typeof o.logo === 'string' && (o.logo || o.logoSet)){
+        b.logo = o.logo; b.wordmark = !!o.wordmark; b.logoSet = true;
+      }
     }
   }catch(e){}
   return b;
 }
 function saveCompanyBrand(b){
   try{
-    localStorage.setItem(COMPANY_BRAND_KEY, JSON.stringify({ name: b.name, logo: b.logo }));
+    var rec = { name: b.name };
+    if(b.logoSet){ rec.logo = b.logo; rec.wordmark = !!b.wordmark; rec.logoSet = true; }
+    localStorage.setItem(COMPANY_BRAND_KEY, JSON.stringify(rec));
     return true;
   }catch(e){
     console.error('Company brand save failed:', e);
@@ -1287,10 +1314,13 @@ function companyInitial(name){
 /* Fills a logo-mark element: company logo image if set, otherwise the letter mark. */
 function paintCompanyMark(el, b){
   if(!el) return;
+  var wm = !!(b.logo && b.wordmark);
+  el.classList.toggle('wordmark', wm);
+  if(el.parentNode && el.parentNode.classList) el.parentNode.classList.toggle('co-wordmark', wm);
   if(b.logo){
     el.classList.add('has-logo');
     el.style.background = '';
-    el.innerHTML = '<img src="' + escapeHtml(b.logo) + '" alt="">';
+    el.innerHTML = '<img src="' + escapeHtml(b.logo) + '" alt="' + (wm ? escapeHtml(b.name) : '') + '">';
   } else {
     el.classList.remove('has-logo');
     el.style.background = b.markColor;
@@ -1301,9 +1331,14 @@ function applyCompanyBrand(){
   var b = getCompanyBrand();
   paintCompanyMark(document.getElementById('coLogoMark'), b);
   var n = document.getElementById('coBrandName'); if(n) n.textContent = b.name;
+  applyPoweredTag();
+}
+function applyPoweredTag(){
+  var i = document.getElementById('sqPoweredImg');
+  if(i && !i.getAttribute('src')) i.src = SENTRIQ_SHIELD_PNG;
 }
 function companyPrintMarkHtml(b){
-  if(b.logo) return '<span class="ph-mark has-logo"><img src="' + escapeHtml(b.logo) + '" alt=""></span>';
+  if(b.logo) return '<span class="ph-mark has-logo' + (b.wordmark ? ' wordmark' : '') + '"><img src="' + escapeHtml(b.logo) + '" alt=""></span>';
   return '<span class="ph-mark" style="background:' + escapeHtml(b.markColor) + '">' + escapeHtml(companyInitial(b.name)) + '</span>';
 }
 
@@ -1344,6 +1379,8 @@ function onCompanyLogoFile(input){
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       var b = getCompanyBrand();
       b.logo = c.toDataURL('image/png');
+      b.wordmark = (w / h) >= 1.8;  /* wide logo = it carries the name, so the name text is hidden */
+      b.logoSet = true;
       if(saveCompanyBrand(b)){ applyCompanyBrand(); refreshAboutCompany(); }
     };
     img.onerror = function(){ alert('That file could not be read as an image.'); };
@@ -1352,7 +1389,7 @@ function onCompanyLogoFile(input){
   reader.readAsDataURL(f);
 }
 function removeCompanyLogo(){
-  var b = getCompanyBrand(); b.logo = '';
+  var b = getCompanyBrand(); b.logo = ''; b.wordmark = false; b.logoSet = true;
   if(saveCompanyBrand(b)){ applyCompanyBrand(); refreshAboutCompany(); }
 }
 function resetCompanyBrand(){
@@ -1584,7 +1621,8 @@ function updateFooter(){
 function syncFooterPadding(){
   var footer = document.querySelector('.audit-footer');
   if(!footer) return;
-  document.body.style.paddingBottom = (footer.offsetHeight + 12) + 'px';
+  document.documentElement.style.setProperty('--footer-h', footer.offsetHeight + 'px');
+  document.body.style.paddingBottom = (footer.offsetHeight + 40) + 'px'; /* +28 clears the Powered by Sentriq tag */
 }
 
 /* ============================================================
@@ -3758,7 +3796,7 @@ function printHeader(){
   var co = getCompanyBrand();
   var html =
     '<div class="ph-header">' +
-      '<div class="ph-logo">' + companyPrintMarkHtml(co) + '<div><div class="ph-name">' + escapeHtml(co.name) + '</div><div class="ph-sub">Job Safety Analysis / Pre-Task Plan</div></div></div>' +
+      '<div class="ph-logo">' + companyPrintMarkHtml(co) + '<div>' + (co.logo && co.wordmark ? '' : '<div class="ph-name">' + escapeHtml(co.name) + '</div>') + '<div class="ph-sub">Job Safety Analysis / Pre-Task Plan</div></div></div>' +
       '<div class="ph-meta">' +
         '<div>JSA ID: '+escapeHtml(state.id)+'</div>' +
         '<div>Created: '+fmtDT(state.created)+'</div>' +
