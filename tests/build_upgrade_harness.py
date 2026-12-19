@@ -70,7 +70,16 @@ def worker(sw, page, tag):
     i = t.index("var CACHE_NAME = '") + len("var CACHE_NAME = '")
     j = t.index("'", i)
     t = t[:i] + 'jsa-upgtest-' + tag + t[j:]
-    t = once(t, "'./adena-jsa.html',", "'./%s',\n  './index.html'," % page, 'precache page ' + tag)
+    t = once(t, "'./adena-jsa.html',", "'./%s'," % page, 'precache page ' + tag)
+    # The launcher is never served from a cache while the network is up, so a rebuilt candidate's new page name is
+    # always reached; offline, the last copy is used.
+    t = once(t, "  // Only handle same-origin requests\n  var url = new URL(event.request.url);\n  if (url.origin !== location.origin) return;\n",
+             "  // Only handle same-origin requests\n  var url = new URL(event.request.url);\n  if (url.origin !== location.origin) return;\n"
+             "  if (/\\/(index\\.html)?$/.test(url.pathname)) {\n"
+             "    event.respondWith(fetch(event.request, {cache: 'no-store'}).then(function(r) {\n"
+             "      var c = r.clone(); caches.open(CACHE_NAME).then(function(cache) { cache.put(event.request, c); }); return r;\n"
+             "    }).catch(function() { return caches.match(event.request); }));\n"
+             "    return;\n  }\n", 'launcher network-first ' + tag)
     t = t.replace("'./icons/", "'../icons/")
     if "var CACHE_PREFIX = 'adena-jsa-" in t or "var CACHE_NAME = 'adena-jsa-" in t:
         sys.exit('build_upgrade_harness: live cache prefix still present in sw ' + tag)

@@ -368,6 +368,8 @@ function legacyJsa(date){
   check('A3U1-37 candidate page, worker, cache and launcher all carry the candidate id', !!cw && cw.indexOf(id) !== -1 &&
     fs.readFileSync(path.join(out, cw), 'utf8').indexOf("'jsa-upgtest-p12-" + id + "'") !== -1 && idx.indexOf('./' + cp_) !== -1 &&
     fs.readFileSync(path.join(out, cp_), 'utf8').indexOf("register('./" + cw + "')") !== -1);
+  check('A3U1-38 test workers fetch the launcher from the network first', !!cw && ['sw-p11.js', cw].every(f => { const w = fs.readFileSync(path.join(out, f), 'utf8'); return /index\\\.html\)\?\$\/\.test\(url\.pathname\)/.test(w) && /fetch\(event\.request, \{cache: 'no-store'\}\)/.test(w) && w.indexOf("'./index.html'") === -1; }));
+  check('A3U1-39 test workers parse', !!cw && ['sw-p11.js', cw].every(f => { try{ new Function(fs.readFileSync(path.join(out, f), 'utf8')); return true; }catch(e){ return false; } }));
   fs.rmSync(out, {recursive: true, force: true});
 })();
 /* unsigned JSA: no baseline */
