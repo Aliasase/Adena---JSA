@@ -142,6 +142,8 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
 .drawer-list{max-height:200px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .drawer-item{padding:12px 10px;font-size:12.5px;color:var(--gray9);border-bottom:1px solid rgba(10,132,255,0.12);cursor:pointer;line-height:1.35;min-height:44px;display:flex;align-items:center;}
 .drawer-item:active{background:rgba(10,132,255,0.12);}
+.drawer-cond-wrap{display:flex;flex-direction:column;}
+.drawer-cond{display:block;margin-top:3px;font-size:11px;font-weight:bold;color:#9a5b00;}
 .drawer-item.added{background:rgba(52,199,89,0.12);color:#1c7a34;font-weight:bold;cursor:default;}
 .drawer-empty{padding:12px 10px;font-size:12.5px;color:var(--gray5);font-style:italic;}
 .drawer-show-more{padding:12px 10px;font-size:12px;color:var(--blue);font-weight:bold;cursor:pointer;text-align:center;border-top:1px solid rgba(10,132,255,0.2);min-height:44px;display:flex;align-items:center;justify-content:center;}
@@ -3283,7 +3285,7 @@ var SIL_RX = {
   /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
   pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|\\bnitrogen\\b|\\bpsi\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
   /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
-  roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|built[- ]?up roof\\w*|\\bbur\\b|\\bmop(s|ped|ping)?\\b|molten|\\bmelt\\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\\bflame\\b|propane burner|\\bburner\\b"),
+  roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|\\bmop(s|ped|ping)?\\b|molten|\\bmelt\\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\\bflame\\b|propane burner|\\bburner\\b"),
   roofBitumen: silRx("\\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\\b"),
   roofModBit: silRx("modified bitumen|\\bmod[- ]?bit\\b"),
   roofCold: silRx("self[- ]?adher\\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick"),
@@ -3442,8 +3444,16 @@ function silConcepts(text){
       allNoKettle = roofOps.some(function(op){ return /zznokettle/.test(op.t) && !roofProd.test(op.t); });
   /* method certainty is per operation too: a hot-mopped or torch-applied operation does not state the method of a
      separate cap-sheet operation (Codex review of 0f5d1cc) */
+  /* a hot method applied to asphalt, tar, pitch or bitumen elsewhere in the task ("…, mop asphalt", "… with hot mop
+     asphalt") is the method of a built-up or bituminous operation; it does not settle a modified bitumen cap sheet */
+  var hotAsphaltOp = roofOps.some(function(op){ return R.roofHot.test(op.t) && R.roofBitumen.test(op.t) && !R.roofModBit.test(op.t); });
   var unspecOps = roofOps.filter(function(op){
-    return op.roofing && !R.roofHot.test(op.t) && (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t)) && !R.roofCold.test(op.t) &&
+    /* an existing or old roof named as the substrate is not being applied */
+    var ot = op.t.replace(/\b(existing|old|underlying|current)( [a-z-]+){0,2} (built[- ]?up roof\w*|bur|modified bitumen|mod[- ]?bit|asphalt|tar|pitch|bitumen)\b/g, ' ');
+    if(hotAsphaltOp && !R.roofModBit.test(ot)) return false;
+    op = {t: ot, roofing: op.roofing};
+    return op.roofing && !R.roofHot.test(op.t) && !/\b(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t) &&
+      (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t) || /built[- ]?up roof\w*|\bbur\b/.test(op.t)) && !R.roofCold.test(op.t) &&
       !/shingl\w*|emulsion|primer|mastic|coating/.test(op.t);
   });
   function opNoTorch(op){ return allNoTorch || /zznotorch/.test(op.t); }
@@ -3451,6 +3461,9 @@ function silConcepts(text){
   c.roofHotUnspec = unspecOps.some(function(op){ return !(opNoTorch(op) && opNoKettle(op)); });
   /* an unspecified operation where a torch has not been ruled out */
   c.roofUnspecTorch = unspecOps.some(function(op){ return !opNoTorch(op); });
+  /* silMethodConditionalHazards() re-runs the engine with the unstated method treated as absent, to learn which
+     suggestions exist only because the method is unstated; the app labels those as needing confirmation */
+  if(SIL_ASSUME_METHOD_ABSENT){ c.roofHotUnspec = false; c.roofUnspecTorch = false; }
 
   c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && !c.roofTorch);
   c.cutAbrasive = h('cutAbrasive');
@@ -3668,8 +3681,9 @@ function silConceptsP3(c, t){
   var pipeObj = new RegExp('\\b' + PIPE + '\\b|\\b(headers?|lines?|valves?|pumps?|nozzles?|vessels?|tanks?|manifolds?|systems?|units?|it|them|its)\\b');
   var pipeClauses = silClauses(t).filter(function(cl){
     /* the object a step works on comes before its first preposition: "drain contents into truck" works on the contents,
-       the truck is only where they go */
-    var head = cl.split(/\b(?:into|onto|to|from|in|at|on|near|with|using|by|for|under|over|inside|beside|behind|toward|towards|via|through|across|around)\b/)[0];
+       the truck is only where they go; a source named with "from" is what is being worked on ("drain water from the
+       parts washer" drains the washer), so it stays in the object (Architect review of c49ea49, finding 1) */
+    var head = cl.split(/\b(?:into|onto|to|in|at|on|near|with|using|by|for|under|over|inside|beside|behind|toward|towards|via|through|across|around)\b/)[0];
     return pipeObj.test(cl) || !SIL_RX.nonPipeObject.test(head);
   }).join(' ; ');
   var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charged|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(pipeClauses);
@@ -3756,7 +3770,7 @@ var SIL_RULES = {
   'H-HW-004': function(c){ if(!(c.hotWork || c.hotWorkPossible)) return null; if(c.flammable) return 'E'; return (c.confined || c.container) ? 'C' : null; },
   'H-HW-005': function(c){ return ((c.hotWork || c.hotWorkPossible) && c.combDust) ? 'E' : null; },
   'H-HW-006': function(c){ if(c.weld || c.cutThermal || c.gouge || c.grindMetal || c.braze) return 'E'; return (c.grindUnknown || c.hotWorkPossible) ? 'C' : null; },
-  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return (c.roofUnspecTorch || (c.roofHeatSource && /\bkettles?\b|\bburners?\b|\bflames?\b|-?fired\b/.test(c.text) && !c.noTorch)) ? 'C' : null; },
+  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return c.roofUnspecTorch ? 'C' : null; },
   'H-HW-008': function(c){ if(c.weld || c.cutThermal || c.braze || c.heatGeneric || c.gouge) return 'E'; return c.grindMetal ? 'C' : null; },
   'H-HW-009': function(c){ return (c.arcProcess || c.oxyfuel && (c.cutThermal || c.braze || c.heatFlame)) ? 'E' : null; },
   'H-HW-010': function(c){ if(!c.arcProcess) return null; return c.othersNear ? 'E' : 'C'; },
@@ -3968,13 +3982,13 @@ var SIL_LEGACY_DROP = {
   '31|Stored pressure release injury': function(c){ return c.newSpoolOnly && !c.pressureTest; },
   '31|Struck-by from pressurized line failure': function(c){ return c.newSpoolOnly && !c.pressureTest; },
   /* P3-U19: torch and kettle hazards need torch-applied, hot-mopped, built-up or kettle work in the task */
-  '35|Thermal burns from torch and hot kettle': function(c){ return !c.roofHot && !c.roofHotUnspec; },
-  '35|Fume inhalation from asphalt and torch': function(c){ return !c.roofHot && !c.roofHotUnspec; },
-  '35|Fire from torch application near combustibles': function(c){ return !c.roofHot && !c.roofHotUnspec; }
+  '35|Thermal burns from torch and hot kettle': function(c){ return !c.roofHot && !c.roofUnspecTorch; },
+  '35|Fume inhalation from asphalt and torch': function(c){ return !c.roofHot && !c.roofUnspecTorch; },
+  '35|Fire from torch application near combustibles': function(c){ return !c.roofHot && !c.roofUnspecTorch; }
 };
 var SIL_LEGACY_CONFIRM = {
-  '35|Thermal burns from torch and hot kettle': function(c){ return c.roofHotUnspec && !c.roofHot; },
-  '35|Fume inhalation from asphalt and torch': function(c){ return c.roofHotUnspec && !c.roofHot; }
+  '35|Thermal burns from torch and hot kettle': function(c){ return c.roofUnspecTorch && !c.roofHot; },
+  '35|Fume inhalation from asphalt and torch': function(c){ return c.roofUnspecTorch && !c.roofHot; }
 };
 /* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
    non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
@@ -4006,9 +4020,10 @@ function silClauses(t){
    that are about steel, pipe or other trades with no roofing words */
 function silRoofHeatText(t){
   var x = t.replace(/\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|cut\w* with (a |the )?torch/g, ' ')
+           .replace(/\btorch[- ]?(braz|solder|sweat)\w*|(braz|solder|sweat)\w*( [a-z0-9-]+){0,4} with (a |an |the )?torch\w*/g, ' ')
            .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(,|or|\/|nor)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)|\s*and\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, ' ');
   return silClauses(x).filter(function(cl){
-    return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?)\b/.test(cl);
+    return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
   }).join(' ; ');
 }
 /* split roofing text into operations (P3-U19): a new operation starts at a part with its own work action or its own
@@ -4304,6 +4319,18 @@ var SIL_VARIANT = {};
 SIL_DATA.hazards.forEach(function(h){ if(h.tc) SIL_VARIANT[silNorm(h.tc)] = h; });
 
 /* ---------- hazard suggestions ---------- */
+/* Hazards suggested only because a roofing method is unstated (P3-U19; Architect review of c49ea49, finding 2; PO
+   decision of December 19, 2026: when task wording is unclear, keep the hazards). They stay in the drawer with a
+   confirmation note so the foreman adds them only if that method is used. */
+var SIL_ASSUME_METHOD_ABSENT = false;
+var SIL_METHOD_CONFIRM_NOTE = 'Confirm first: only if a torch or kettle is used';
+function silMethodConditionalHazards(text){
+  if(!(text || '').trim()) return [];
+  var all = silHazards(text), base;
+  SIL_ASSUME_METHOD_ABSENT = true;
+  try{ base = silHazards(text); } finally { SIL_ASSUME_METHOD_ABSENT = false; }
+  return all.filter(function(h){ return base.indexOf(h) === -1; });
+}
 function silHazards(text){
   var c = silConcepts(text);
   var t = c.text;
@@ -4488,6 +4515,7 @@ function getSuggestions(kind, text, context){
 
 /* Track how many suggestions are currently visible per drawer (A-2 Show More) */
 var drawerShownCount = {};
+var lastConditional = {}; /* per drawer: suggestions that need the foreman to confirm the method first */
 
 function closeAllDrawers(){
   if(!openDrawer) return;
@@ -4514,6 +4542,7 @@ function toggleDrawer(stepId, type){
   var sourceText = type === 'hazard' ? step.desc : step.hazard;
   var suggestions = getSuggestions(type, sourceText, {task: step.desc});
   lastSuggestions[stepId+':'+type] = suggestions;
+  lastConditional[stepId+':'+type] = type === 'hazard' ? silMethodConditionalHazards(sourceText) : [];
   drawerShownCount[stepId+':'+type] = A2_PAGE_SIZE; /* reset to first page */
   openDrawer = {stepId: stepId, type: type};
   renderDrawerContent(stepId, type, step, suggestions);
@@ -4545,10 +4574,11 @@ function renderDrawerContent(stepId, type, step, suggestions){
   } else {
     listHtml = visible.map(function(s, idx){
       var added = currentVal.indexOf(s.toLowerCase()) !== -1;
+      var cond = (lastConditional[key] || []).indexOf(s) !== -1;
       /* Always include data attributes so added items are tappable for removal */
       return '<div class="drawer-item'+(added?' added':'')+'" '+
         'data-stepid="'+stepId+'" data-type="'+type+'" data-idx="'+idx+'"'+
-        '>'+(added?'&#10003; ':'')+escapeHtml(s)+'</div>';
+        '>'+(added?'&#10003; ':'')+(cond ? '<span class="drawer-cond-wrap">'+escapeHtml(s)+'<span class="drawer-cond">'+escapeHtml(SIL_METHOD_CONFIRM_NOTE)+'</span></span>' : escapeHtml(s))+'</div>';
     }).join('');
     if(remaining > 0){
       var nextBatch = Math.min(remaining, A2_PAGE_SIZE);

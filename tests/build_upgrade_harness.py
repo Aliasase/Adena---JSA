@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Builds the isolated p11 -> candidate upgrade test (docs/RELEASE-p12.md, gate 3).
+
+    python3 tests/build_upgrade_harness.py [--p11-ref origin/rollback/v1.4.1-p11] [--out upgrade-test]
+
+Writes a self-contained test folder on the same origin as the live app, so iPad and phone Safari behave exactly as
+they will for crews, but with nothing shared with the live app:
+  - p11.html     production p11, read from the given git ref (never edited in place)
+  - p12.html     the candidate, read from the working tree's adena-jsa.html
+  - sw-p11.js / sw-p12.js   each build's own service worker, cache prefix 'jsa-upgtest-' (the live worker's cleanup
+                 only deletes 'adena-jsa-' caches, and these never touch them); registering sw-p12.js at the same
+                 scope replaces sw-p11.js, which is the upgrade being tested
+  - index.html   launcher: "Before (p11)" and "After (candidate)", remembers the phase; add this page to the Home
+                 Screen so the installed-app storage is tested too
+  - manifest.json  start_url index.html, scope ./ , name "JSA Upgrade Test"
+Storage keys get the prefix 'upgtest_' so the test never reads or writes a live JSA, company logo or brand color.
+A red bar on every page says TEST, NOT FOR FIELD USE. Each edit must match exactly once, so a change in either
+build stops the script instead of producing a broken copy. Publishing the folder is a separate step that needs
+the Product Owner's yes; this script only writes files.
+"""
+import argparse, os, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BAR = ('<div style="position:sticky;top:0;z-index:99999;background:#b00020;color:#fff;font:bold 13px/1.3 '
+       '-apple-system,sans-serif;text-align:center;padding:6px">UPGRADE TEST %s, NOT FOR FIELD USE</div>')
+
+
+def git_show(ref, path):
+    try:
+        return subprocess.check_output(['git', '-C', ROOT, 'show', '%s:%s' % (ref, path)]).decode('utf-8')
+    except subprocess.CalledProcessError:
+        sys.exit('build_upgrade_harness: cannot read %s from %s' % (path, ref))
+
+
+def once(text, old, new, what):
+    n = text.count(old)
+    if n != 1:
+        sys.exit('build_upgrade_harness: %s matched %d times (expected 1)' % (what, n))
+    return text.replace(old, new)
+
+
+def app(html, tag, sw):
+    t = html
+    t = once(t, "var STORAGE_KEY = 'adena_jsa_current';", "var STORAGE_KEY = 'upgtest_jsa_current';", 'STORAGE_KEY')
+    t = once(t, "var COMPANY_BRAND_KEY = 'jsa_company_brand';", "var COMPANY_BRAND_KEY = 'upgtest_company_brand';",
+             'COMPANY_BRAND_KEY')
+    if "var ACCENT_KEY = 'jsa_brand_accent';" in t:
+        t = once(t, "var ACCENT_KEY = 'jsa_brand_accent';", "var ACCENT_KEY = 'upgtest_brand_accent';", 'ACCENT_KEY')
+    t = t.replace("'jsa_splash_seen'", "'upgtest_splash_seen'")
+    t = once(t, "navigator.serviceWorker.register('./sw.js')", "navigator.serviceWorker.register('./%s')" % sw,
+             'sw register')
+    t = once(t, '<link rel="manifest" href="./manifest.json">', '<link rel="manifest" href="./manifest.json">',
+             'manifest link')
+    t = t.replace('href="./icons/', 'href="../icons/')
+    body = t.index('<body')
+    body_end = t.index('>', body) + 1
+    t = t[:body_end] + BAR % tag + t[body_end:]
+    if any(k in t for k in ("'adena_jsa_current'", "'jsa_company_brand'", "'jsa_brand_accent'")):
+        sys.exit('build_upgrade_harness: a live storage key is still present in ' + tag)
+    return t
+
+
+def worker(sw, page, tag):
+    t = sw
+    t = once(t, "var CACHE_PREFIX = 'adena-jsa-';", "var CACHE_PREFIX = 'jsa-upgtest-';", 'CACHE_PREFIX ' + tag)
+    i = t.index("var CACHE_NAME = '") + len("var CACHE_NAME = '")
+    j = t.index("'", i)
+    t = t[:i] + 'jsa-upgtest-' + tag + t[j:]
+    t = once(t, "'./adena-jsa.html',", "'./%s',\n  './index.html'," % page, 'precache page ' + tag)
+    t = t.replace("'./icons/", "'../icons/")
+    if "var CACHE_PREFIX = 'adena-jsa-" in t or "var CACHE_NAME = 'adena-jsa-" in t:
+        sys.exit('build_upgrade_harness: live cache prefix still present in sw ' + tag)
+    return t
+
+
+LAUNCHER = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>JSA Upgrade Test</title>
+<style>body{font:16px/1.4 -apple-system,sans-serif;margin:0;padding:24px;background:#f4f5f7}
+a{display:block;margin:14px 0;padding:18px;border-radius:12px;background:#fff;color:#111;text-decoration:none;
+font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.15)}.on{outline:3px solid #0a84ff}
+.bar{background:#b00020;color:#fff;font-weight:bold;padding:8px;border-radius:8px;text-align:center}</style></head>
+<body><div class="bar">UPGRADE TEST, NOT FOR FIELD USE</div>
+<p>Step 1: open <b>Before</b>, make and sign the test JSA. Step 2: come back here and open <b>After</b>.</p>
+<a id="b" href="./p11.html" onclick="setPhase('p11')">Before: production p11</a>
+<a id="a" href="./p12.html" onclick="setPhase('p12')">After: candidate __CAND__</a>
+<script>
+function setPhase(p){ try{ localStorage.setItem('upgtest_phase', p); }catch(e){} }
+var p = ''; try{ p = localStorage.getItem('upgtest_phase') || ''; }catch(e){}
+if(p === 'p11') document.getElementById('b').className = 'on';
+if(p === 'p12') document.getElementById('a').className = 'on';
+</script></body></html>
+"""
+
+MANIFEST = """{
+  "name": "JSA Upgrade Test",
+  "short_name": "JSA Upg Test",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b00020",
+  "icons": [
+    {"src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--p11-ref', default='origin/rollback/v1.4.1-p11')
+    ap.add_argument('--out', default='upgrade-test')
+    a = ap.parse_args()
+    p11_html = git_show(a.p11_ref, 'adena-jsa.html')
+    p11_sw = git_show(a.p11_ref, 'sw.js')
+    cand_html = open(os.path.join(ROOT, 'adena-jsa.html'), encoding='utf-8').read()
+    cand_sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
+    cand = cand_html.split("var APP_BUILD   = '", 1)[1].split("'", 1)[0]
+    if "'p11'" not in p11_html.split('var APP_BUILD', 1)[1][:40]:
+        sys.exit('build_upgrade_harness: %s is not build p11' % a.p11_ref)
+    out = os.path.join(ROOT, a.out)
+    os.makedirs(out, exist_ok=True)
+    files = {
+        'p11.html': app(p11_html, 'p11', 'sw-p11.js'),
+        'p12.html': app(cand_html, cand, 'sw-p12.js'),
+        'sw-p11.js': worker(p11_sw, 'p11.html', 'p11'),
+        'sw-p12.js': worker(cand_sw, 'p12.html', cand),
+        'index.html': LAUNCHER.replace('__CAND__', cand),
+        'manifest.json': MANIFEST,
+    }
+    for name, text in files.items():
+        with open(os.path.join(out, name), 'w', encoding='utf-8') as f:
+            f.write(text)
+    print('wrote %s: %s (candidate build %s)' % (a.out, ', '.join(sorted(files)), cand))
+
+
+if __name__ == '__main__':
+    main()

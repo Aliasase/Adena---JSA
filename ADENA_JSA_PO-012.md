@@ -12,3 +12,8 @@ PO-012 — Advance the next-cycle corrections separately from Package 004
 **Relationship to earlier dispositions.** The Architect's A3-U1 disposition (PO-010 closure) scheduled the correction "for the next authorized development cycle" and said "Await SIL-PKG-004". This decision starts that cycle for these four items only, ahead of Package 004.
 
 **Not authorized by this record:** merging, deploying, or releasing to crews.
+
+## Addendum, December 19, 2026: unclear task wording
+
+Product Owner decision, in his words when asked whether the app should keep hazards when task wording is unclear: "Yes, keep hazards". Applied in PR #4: where a roofing method is not stated, the method-specific hazards stay in the drawer, marked "Confirm first: only if a torch or kettle is used" (proposed wording, for Architect review); stated methods and stated exclusions are followed as written. This is a scope decision, not release authorization.
+

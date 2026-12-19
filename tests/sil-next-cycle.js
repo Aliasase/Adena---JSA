@@ -198,7 +198,7 @@ T('A59-30 method stated after the product still counts', 'Install modified bitum
 T('A59-33 unspecified mod bit near flammables keeps the explosion hazard', 'Install modified bitumen roofing near gasoline storage', {hz: TORCH_HZ, ids: ['H-HW-004', 'H-HW-007'], noIds: ['H-HW-006', 'H-HW-038']});
 T('A59-34 asphalt paving is not roofing', 'Install asphalt driveway', {noHz: TORCH_HZ, noIds: ['H-HW-007', 'H-HW-001', 'H-HW-036']});
 T('A59-35 roof repair with asphalt stays roofing', 'Roof repair with asphalt', {hz: TORCH_HZ});
-T('A59-36 fired kettle near flammables is hot work', 'Install modified bitumen roofing using propane-fired kettle near gasoline storage', {ids: ['H-HW-001', 'H-HW-004', 'H-HW-007'], hz: ['Thermal burns from torch and hot kettle']});
+T('A59-36 fired kettle near flammables is hot work', 'Install modified bitumen roofing using propane-fired kettle near gasoline storage', {ids: ['H-HW-001', 'H-HW-004'], noIds: ['H-HW-007'], hz: ['Thermal burns from torch and hot kettle']});
 T('A59-37 hot mop is hot work', 'Mop hot asphalt on roof', {ids: ['H-HW-001']});
 T('A59-38 tearing off a built-up roof is not hot work', 'Tear off old built-up roof', {noIds: ['H-HW-001', 'H-HW-003', 'H-HW-007']});
 T('A59-39 negated torch, then a separate torch operation', 'Install self-adhered roofing without torch and torch apply cap sheet', {hz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-001']});
@@ -337,6 +337,66 @@ check('A3U1-30 unsigned JSA: no baseline', boot(Object.assign(legacyJsa(today), 
   const C = boot(legacyJsa('2026-11-24'));
   check('A3U1-31 prior-day legacy JSA rejected on load', C.state.id === 'JSA-TEST' && C.state.supervisor === null && C.state.crew.length === 0);
   check('A3U1-32 prior-day JSA gets no baseline', C.state.snapshots.length === 0);
+})();
+
+/* ---------- Architect review of c49ea49 (PO decision Dec 19, 2026: when wording is unclear, keep the hazards) ---------- */
+/* finding 1: a drain whose source is a non-piping object is about that object */
+T('C49-1 drain water from the parts washer', 'Fabricate new pipe spool in shop; drain water from the parts washer', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('C49-2 drain coolant from portable saw', 'Fabricate new pipe spool in shop; drain coolant from portable saw', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('C49-3 drain contents from the spool stays positive', 'Lift new pipe spool, drain contents from it into truck', {hz: PROC_HZ});
+T('C49-4 drain the line from the header stays positive', 'Fabricate new pipe spool in shop and drain the existing line from the header', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+/* finding 2: what the foreman sees. Unstated method: hazards kept, each method-specific one carries the confirm note */
+const COND = t => E.silMethodConditionalHazards(t);
+(function(){
+  const t = 'Install modified bitumen roofing', r = run(t), cd = COND(t);
+  ['Burns from direct torch flame'].concat(TORCH_HZ).forEach(h => {
+    check('C49-5 unstated method keeps "' + h + '"', has(r.hz, h), t);
+    check('C49-5 unstated method marks "' + h + '" to confirm', has(cd, h), t);
+  });
+  check('C49-5 definite roofing hazards carry no confirm note', has(r.hz, 'Fall exposure at leading edge and roof perimeter') && !has(cd, 'Fall exposure at leading edge'), t);
+  check('C49-5 hot-work fire kept and marked to confirm', has(r.hz, 'Fire from hot work sparks') && has(cd, 'Fire from hot work sparks'), t);
+})();
+(function(){
+  const t = 'Install modified bitumen roofing; no torch', r = run(t), cd = COND(t);
+  TORCH_HZ.concat(['Fire from torch application near combustibles', 'Burns from direct torch flame']).forEach(h => check('C49-6 no torch: no line naming a torch "' + h + '"', !has(r.hz, h), t));
+  check('C49-6 no torch: kettle still possible, hot-work fire kept and marked to confirm', has(r.hz, 'Fire from hot work sparks') && has(cd, 'Fire from hot work sparks'), t);
+})();
+T('C49-7 torch for brazing copper is not a roofing torch', 'Install TPO roofing and torch braze copper on roof', {noHz: TORCH_HZ, ids: ['H-HW-007']});
+check('C49-7 brazing torch flame is definite, no confirm note', COND('Install TPO roofing and torch braze copper on roof').length === 0);
+T('C49-8 demolishing a built-up roof is not a hot method', 'Install TPO roofing and demolish built-up roof', {noHz: TORCH_HZ, noIds: ['H-HW-007', 'H-HW-001']});
+(function(){
+  const t = 'Install built-up roof', r = run(t), cd = COND(t);
+  check('C49-9 built-up roof with no method: torch/kettle kept and marked to confirm', TORCH_HZ.every(h => has(r.hz, h) && has(cd, h)), t);
+})();
+(function(){
+  ['Install torch-applied modified bitumen roofing', 'Mop hot asphalt on roof', 'Install self-adhered base sheet and torch-applied cap sheet'].forEach(t => {
+    const r = run(t), cd = COND(t);
+    check('C49-10 named hot method: hazards shown with no confirm note (' + t + ')', has(r.hz, 'Thermal burns from torch and hot kettle') && !has(cd, 'Thermal burns from torch and hot kettle'), t);
+  });
+  check('C49-11 cold roofing: nothing to confirm', COND('Install self-adhered modified bitumen roofing').length === 0 && COND('Install TPO membrane on roof').length === 0);
+  check('C49-12 hot-air seam welding: contact burn shown, nothing to confirm', run('Heat weld TPO seams with hot air welder').ids.includes('H-HW-008') && COND('Heat weld TPO seams with hot air welder').length === 0);
+})();
+T('C49-15 built-up roof with the mop step stated separately', 'Install built-up roof, mop asphalt', {hz: ['Thermal burns from torch and hot kettle'], noIds: ['H-HW-007']});
+check('C49-15 nothing to confirm when the mop step is stated', COND('Install built-up roof, mop asphalt').length === 0);
+T('C49-16 existing built-up roof under new TPO is not applied', 'Re-roof with TPO over existing built-up roof', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('C49-17 tear-off is not an application method', 'Tear off modified bitumen roofing', {noHz: TORCH_HZ, noIds: ['H-HW-007', 'H-HW-001']});
+/* the drawer itself: the confirm note is drawn under each method-specific suggestion only */
+(function(){
+  const src = ['SIL_METHOD_CONFIRM_NOTE', 'lastConditional'].every(k => html.indexOf(k) !== -1);
+  check('C49-13 drawer code present', src);
+  const a = html.indexOf('function renderDrawerContent('), b = html.indexOf('\nfunction handleDrawerClick(');
+  const el = {innerHTML: '', classList: {add(){}}, querySelector(){ return null; }};
+  const D = {document: {getElementById: () => el}, escapeHtml: s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'),
+    A2_PAGE_SIZE: 50, drawerShownCount: {}, lastConditional: {}, SIL_METHOD_CONFIRM_NOTE: E.SIL_METHOD_CONFIRM_NOTE};
+  vm.createContext(D); vm.runInContext(html.slice(a, b), D);
+  const t = 'Install modified bitumen roofing', hz = run(t).hz;
+  D.lastConditional['1:hazard'] = COND(t);
+  D.renderDrawerContent(1, 'hazard', {hazard: ''}, hz);
+  const items = el.innerHTML.split('<div class="drawer-item').slice(1);
+  const noteOn = h => items.some(x => x.indexOf(D.escapeHtml(h)) !== -1 && x.indexOf(E.SIL_METHOD_CONFIRM_NOTE) !== -1);
+  check('C49-14 drawer shows the confirm note on the torch flame line', noteOn('Burns from direct torch flame'));
+  check('C49-14 drawer shows no confirm note on the fall line', !noteOn('Fall exposure at leading edge and roof perimeter'));
+  check('C49-14 confirm note count matches the conditional set', items.filter(x => x.indexOf(E.SIL_METHOD_CONFIRM_NOTE) !== -1).length === COND(t).length);
 })();
 
 console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');

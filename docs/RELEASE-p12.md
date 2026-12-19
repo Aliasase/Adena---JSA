@@ -6,11 +6,30 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
 
 1. Architect `VERDICT: APPROVE` on the PR's exact head SHA.
 2. Product Owner authorization of that same SHA, recorded in the PR.
-3. **Device evidence on a supported device (iPad and phone, Safari)**, recorded in the PR:
-   - Upgrade: with p11 installed from the home screen, open the app after p12 is served; confirm the footer shows `v1.4.1-p12` after reload and the active JSA is intact.
-   - A3-U1: open a same-day JSA that carries a signature without a signing snapshot (simulated legacy record); confirm the "Signed before Revision A-3 … baseline … not verified" note on Supervisor and Crew tabs; make a material edit; confirm each legacy signer shows Re-ack required and acknowledges individually; confirm an administrative edit does not.
-   - PDF: Save as PDF and confirm the legacy note, the re-acknowledgment entries and the unchanged original signatures and timestamps.
-   - Prior-day rejection: a JSA dated yesterday is not restored.
+3. **Device evidence before merge, on the exact candidate SHA (iPad and phone, Safari), recorded in the PR.** Merging
+   to `main` publishes the app, so the upgrade is never tested by publishing to crews first. It is tested in an
+   isolated copy on the same origin:
+   - **Build:** `python3 tests/build_upgrade_harness.py` writes `upgrade-test/` from `rollback/v1.4.1-p11` (before) and
+     the candidate's `adena-jsa.html` and `sw.js` (after). The copy uses its own storage keys (`upgtest_`), its own
+     service workers and cache prefix (`jsa-upgtest-`, which the live worker's cleanup never touches) and a red TEST bar
+     on every page. It shares nothing with the live app's saved JSAs, logo or brand color.
+   - **Publish:** the `upgrade-test/` folder only, in a separate test PR that changes no live file, with the Product
+     Owner's yes. It is served at `https://aliasase.github.io/Adena---JSA/upgrade-test/` and removed after release.
+   - **Check (iPad and phone; add the launcher to the Home Screen on one device so installed-app storage is tested):**
+     1. Open **Before (p11)**. Fill in a JSA, have the supervisor and one crew member sign it.
+     2. Back on the launcher, open **After (candidate)**. Confirm the footer shows the candidate build and the JSA,
+        signatures and timestamps are unchanged.
+     3. Confirm Supervisor and Crew show "Signed before Revision A-3 … baseline … not verified" for those signers.
+     4. Change a task step (material edit). Confirm each earlier signer shows Re-ack required and re-acknowledges on
+        their own; change only the job phone (administrative edit) and confirm no re-acknowledgment is asked.
+     5. Suggestions: "Fabricate new pipe spool in shop" shows no line-break or process-fluid lines; "Install modified
+        bitumen roofing" shows torch and kettle lines marked "Confirm first: only if a torch or kettle is used";
+        "Install torch-applied modified bitumen roofing" shows them with no note; "Install TPO membrane on roof"
+        shows none; "Bolt pre-cut parts" shows no cutting-tool controls.
+     6. Save as PDF. Confirm the pre-A-3 note, the re-acknowledgment entries and the original signatures and times.
+     7. Set the device date to the next day (or wait a day) and confirm yesterday's JSA is not restored.
+   - Record device, iOS version, candidate SHA and pass or fail for each step in the PR. A new commit voids the
+     evidence, as it voids approvals.
 4. Rollback refs verified (section 2).
 
 ## 2. Rollback refs (verified December 19, 2026)
