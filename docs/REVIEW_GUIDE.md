@@ -1,0 +1,45 @@
+# Pull request review guide (Architect)
+
+Use this for every PR. Keep the review short: findings first, then the verdict.
+
+## 1. Lane check
+- Does the PR's lane match GOVERNANCE.md §3? If any file touches a Lane 2 item, the PR is
+  Lane 2, whatever it says.
+- Merging to `main` changes the live app if it touches `adena-jsa.html`, `sw.js`,
+  `manifest.json` or `icons/`.
+
+## 2. Safety content (when hazards, controls, policies or suggestions change)
+- Is each hazard and control accurate, specific and practical for a foreman in the field?
+- Is anything removed, weakened or no longer suggested where it used to apply?
+- Do the relationships hold (activity, object, condition, context)? Are there false positives
+  (wrong hazards for a task) or misses?
+- Crew-facing wording: plain language, no regulation citations, no padding to fill a count.
+- Internal references stay in the registries for validation.
+- Are regression scenarios added for each fix, including mixed activities?
+
+## 3. Function and data
+- Do saved JSAs, signatures and the daily reset behave as before?
+- Is anything new sent off the device, or a network call added? (The app is offline.)
+- PDF and print output unchanged unless the PR says so.
+- Tests pass (`node tests/sil-regression.js`, `node tests/sil-pkg003.js`); no test removed or
+  loosened.
+
+## 4. Release hygiene (live releases)
+- `APP_BUILD` and `sw.js` `CACHE_NAME` bumped together.
+- Rollback branch named. BASELINE.md row added.
+
+## 5. Public repo
+- No emails, phone numbers, ID numbers, keys, passwords or private site details.
+
+## Comment format
+
+```
+Architect review:
+Lane: 1 or 2 (reason)
+Findings:
+1. ...
+2. ...
+VERDICT: APPROVE | CHANGES | ESCALATE
+```
+
+For `ESCALATE`, end with the one question Andrew needs to answer.
