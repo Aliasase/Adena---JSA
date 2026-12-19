@@ -4029,9 +4029,10 @@ function silRoofHeatText(t){
            .replace(/\btorch[- ]?(braz|solder|sweat)\w*|(braz|solder|sweat|cut)\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\w*/g, ' ')
            .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, ' ');
   return silClauses(x).filter(function(cl){
-    /* a step whose own action is cutting, brazing, soldering, sweating, gouging or grinding is that trade's work, and
-       any torch in it is that trade's torch, whatever the object or the torch is called (Codex review of c40d731) */
-    if(/^(please )?(go |to )?(cut|cuts|cutting|braz\w*|solder\w*|sweat\w*|goug\w*|grind\w*)\b/.test(cl) &&
+    /* a step whose purpose is cutting, brazing, soldering, sweating, gouging or grinding is that trade's work, and any
+       torch in it is that trade's torch, whatever the object, the torch's name or the word order ("cut scrap with a
+       propane torch", "use a propane torch to cut scrap") (Codex reviews of c40d731 and c0f7730) */
+    if(/\b(cut|cuts|cutting|braz\w*|solder\w*|sweat\w*|goug\w*|grind\w*)\b/.test(cl) &&
        !/\b(roofing|membranes?|tpo|epdm|pvc|modified bitumen|mod[- ]?bit|cap sheets?|base sheets?|flashings?|shingl\w*)\b/.test(cl)) return false;
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
   }).join(' ; ');
