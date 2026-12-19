@@ -162,6 +162,8 @@ T('C49-28 cutting roofing membrane keeps roofing context', 'Install modified bit
 T('C49-29 torch cutting of metal flashing stays cutting', 'Install TPO roofing and use propane torch to cut metal flashing', {noHz: TORCH_HZ, hz: ['Burns from sparks, molten metal and slag', 'Inhalation of welding or cutting fume']});
 T('C49-30 air charge on a new spool keeps stored-pressure hazards', 'Charge new pipe spool with air', {hz: PRESS_HZ});
 T('C49-31 charge with nitrogen keeps stored-pressure hazards', 'Charge the new pipe spool with nitrogen to 50 psi', {hz: ['Stored pressure release injury']});
+T('C49-32 roofing torch stays when a knife does the cutting', 'Install torch-applied modified bitumen roofing using knife to cut sheets', {hz: TORCH_HZ, ids: ['H-HW-007'], noHz: ['Inhalation of welding or cutting fume']});
+T('C49-34 new shingles still have no torch method', 'Install asphalt shingles on roof', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('A59-11 bevel keeps cutting controls', 'Fabricate pipe spool and bevel the pipe ends', {ctl: ['Keep hands out of line of cut']});
 T('A59-12 band saw keeps cutting controls', 'Fabricate steel frame and cut the braces with a band saw', {ctl: ['Keep hands out of line of cut']});
 T('A59-12b knife keeps cutting controls', 'Bolt pre-cut parts and cut the banding with a utility knife', {ctl: ['Keep hands out of line of cut']});
@@ -427,6 +429,10 @@ T('C49-17 tear-off is not an application method', 'Tear off modified bitumen roo
   check('C49-18 a hot mop on one roof does not settle a built-up roof elsewhere', r.ids.includes('H-HW-007') && has(cd, 'Burns from direct torch flame'), t);
 })();
 T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up roof with hot mop asphalt', {noIds: ['H-HW-007'], hz: ['Thermal burns from torch and hot kettle']});
+(function(){
+  const t = 'Install modified bitumen roofing over old shingles', r = run(t), cd = COND(t);
+  check('C49-33 old shingles under new modified bitumen do not settle its method', TORCH_HZ.every(h => has(r.hz, h) && has(cd, h)) && r.ids.includes('H-HW-007'), t);
+})();
 /* the drawer itself: the confirm note is drawn under each method-specific suggestion only */
 (function(){
   const src = ['SIL_METHOD_CONFIRM_NOTE', 'lastConditional'].every(k => html.indexOf(k) !== -1);

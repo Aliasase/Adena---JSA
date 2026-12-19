@@ -3454,7 +3454,11 @@ function silConcepts(text){
   }
   var unspecOps = roofOps.filter(function(op, i){
     /* an existing or old roof named as the substrate is not being applied */
-    var ot = op.t.replace(/\b(existing|old|underlying|current)( [a-z-]+){0,2} (built[- ]?up roof\w*|bur|modified bitumen|mod[- ]?bit|asphalt|tar|pitch|bitumen)\b/g, ' ');
+    /* only the product being applied decides: an existing roof or substrate named "over old shingles", "on top of the
+       existing TPO" or "existing built-up roof" says nothing about the new product's method (Codex review of 6318780) */
+    var SUB = '(shingl\\w*|roof\\w*|deck\\w*|tpo|epdm|pvc|membranes?|built[- ]?up roof\\w*|bur|modified bitumen|mod[- ]?bit|asphalt|tar|pitch|bitumen|coating|felt)';
+    var ot = op.t.replace(new RegExp('\\b(existing|old|underlying|current)( [a-z-]+){0,2} ' + SUB + '\\b', 'g'), ' ')
+      .replace(new RegExp('\\b(over|on top of|onto|atop)( the| an?)?( [a-z-]+){0,2} ' + SUB + '\\b', 'g'), ' ');
     if(hotAsphaltStep(roofOps[i + 1]) && !R.roofModBit.test(ot)) return false;
     op = {t: ot, roofing: op.roofing};
     return op.roofing && !R.roofHot.test(op.t) && !/\b(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t) &&
@@ -3470,9 +3474,8 @@ function silConcepts(text){
      suggestions exist only because the method is unstated; the app labels those as needing confirmation */
   if(SIL_ASSUME_METHOD_ABSENT){ c.roofHotUnspec = false; c.roofUnspecTorch = false; }
 
-  /* a torch named in the same step as cutting is a cutting torch even in a roofing task (Codex review of 09cedc1) */
-  c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && (!c.roofTorch || silClauses(t).some(function(cl){
-    return /\btorch\w*/.test(cl) && /\b(cut|cuts|cutting)\b/.test(cl); })));
+  /* a torch tied to cutting by the wording is a cutting torch even in a roofing task (Codex reviews of 09cedc1, 6318780) */
+  c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && (!c.roofTorch || SIL_TORCH_TIED_CUT.test(t)));
   c.cutAbrasive = h('cutAbrasive');
   c.grind = h('grind');
   c.grinderFixed = h('grinderFixed');
@@ -4026,16 +4029,16 @@ function silClauses(t){
 }
 /* the roofing operation's text for heat-source cues (P3-U19): drop torch-cutting phrases, explicit non-use, and clauses
    that are about steel, pipe or other trades with no roofing words */
+/* a torch tied to cutting, brazing, soldering, sweating or gouging by the wording itself is that trade's torch, whatever
+   it is called or where it stands in the sentence ("cut scrap with a propane torch", "use a propane torch to cut
+   scrap", "torch braze copper"); a torch not tied that way stays with the roofing work, even when another tool does
+   the cutting ("torch-applied roofing, using a knife to cut the sheets") (Codex reviews of c40d731 to 6318780) */
+var SIL_TORCH_TIED_CUT = /\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|\bcut\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\w*|\btorch\w* to cut\w*/;
+var SIL_TORCH_TIED = new RegExp(SIL_TORCH_TIED_CUT.source + '|\\btorch[- ]?(braz|solder|sweat|goug)\\w*|\\b(braz|solder|sweat|goug)\\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\\w*|\\btorch\\w* to (braz|solder|sweat|goug)\\w*', 'g');
 function silRoofHeatText(t){
-  var x = t.replace(/\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|cut\w* with (a |the )?torch/g, ' ')
-           .replace(/\btorch[- ]?(braz|solder|sweat)\w*|(braz|solder|sweat|cut)\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\w*/g, ' ')
+  var x = t.replace(SIL_TORCH_TIED, ' ')
            .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, ' ');
   return silClauses(x).filter(function(cl){
-    /* a step whose purpose is cutting, brazing, soldering, sweating, gouging or grinding is that trade's work, and any
-       torch in it is that trade's torch, whatever the object, the torch's name or the word order ("cut scrap with a
-       propane torch", "use a propane torch to cut scrap", "cut metal flashing with a torch") (Codex reviews of c40d731,
-       c0f7730 and 09cedc1) */
-    if(/\b(cut|cuts|cutting|braz\w*|solder\w*|sweat\w*|goug\w*|grind\w*)\b/.test(cl)) return false;
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
   }).join(' ; ');
 }
