@@ -1,8 +1,8 @@
 # Cloudflare Worker settings for serving the JSA app at jsa.sentriqsi.com (Dec 19, 2026).
-# Set up the same way as the job map: Cloudflare Workers Builds deploys this repo from main.
-# The Worker in the Cloudflare dashboard must be named sentriq-jsa to match. Deploy command:
-# npx wrangler@4.176.0 deploy (the version these settings were checked with). See CLOUDFLARE.md for
-# the staged setup (merge, first deploy, automatic builds) and the stop rules.
+# Production deploys are by hand only, from a clean checkout at the exact authorized commit:
+#   bash scripts/cf-deploy-pinned.sh <AUTHORIZED_FULL_SHA>
+# (refuses any other commit; uses wrangler 4.176.0). Merging to main publishes nothing here.
+# Git-connected builds are off unless separately authorized; see CLOUDFLARE.md Steps A to C.
 # Hosting only: the app files are served exactly as they are on GitHub Pages; nothing in the app
 # changes. GitHub Pages keeps running alongside. See CLOUDFLARE.md.
 name = "sentriq-jsa"

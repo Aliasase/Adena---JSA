@@ -1,7 +1,7 @@
 # Serving the JSA app at jsa.sentriqsi.com (Cloudflare)
 
 Added Dec 19, 2026 at Andrew's request, set up the same way as the job map (map.sentriqsi.com):
-a Cloudflare Worker named `sentriq-jsa` built by Cloudflare Workers Builds from this repo. This lets
+a Cloudflare Worker named `sentriq-jsa`, deployed by hand from one authorized commit. This lets
 the repo go private later without taking the app down. GitHub Pages keeps serving the same files at
 the old address through the whole change, until Andrew decides otherwise.
 
@@ -21,46 +21,49 @@ Docs, records, tests, `lab/` and `branding/` are never uploaded.
   scope is the whole site.
 - No Cloudflare Access sign-in in front of it (the job map has one). The files are the same ones
   GitHub Pages already serves publicly. Add Access later in the dashboard if wanted.
-- Checked with Wrangler **4.176.0** (dry-run upload list and local serving). The deploy command
-  pins that version so the first build uses the same one.
+- Checked with Wrangler **4.176.0** (dry-run upload list and local serving). The deploy script
+  pins that version.
 
 ## Three separate steps, each with its own authorization from Andrew
 
 Each step below needs Andrew's own go-ahead for that step. Approval of one is not approval of the
-next.
+next. **Merging to `main` never publishes anything to Cloudflare.** The repo is not connected to
+Cloudflare Workers Builds, so no push can deploy.
 
 ### Step A. Merge these settings (this PR)
 
-Merging changes nothing that crews see. No Cloudflare Worker exists yet and GitHub Pages is
-unchanged. Record the merge commit SHA on `main`: that is the approved revision for Step B.
+Merging changes nothing crews see: no Cloudflare Worker exists yet and GitHub Pages is unchanged.
 
-### Step B. First production deploy (Andrew, in the Cloudflare dashboard)
+### Step B. First production deploy, by hand, of one authorized commit
 
-Before starting:
+Andrew authorizes one exact full commit SHA for deployment (separately from the merge). Nothing
+else may be deployed.
 
-1. Check that `main` is still at the merge commit recorded in Step A. If `main` has moved, stop:
-   the first build would serve a different revision. Get the newer `main` approved first.
-2. **Check for an existing `jsa` record.** In Cloudflare, sentriqsi.com > DNS > Records, and
-   Workers & Pages, look for anything already using `jsa.sentriqsi.com`. If something exists,
-   **stop.** Write down what it is (record type, target, proxy setting, or the Worker/Pages project
-   it belongs to) so it can be put back exactly, and get Andrew's separate authorization to replace
-   it before going on. Cloudflare will not create the custom domain over an existing record:
-   https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+Before starting, **check for an existing `jsa` record.** In Cloudflare, sentriqsi.com > DNS >
+Records, and Workers & Pages, look for anything already using `jsa.sentriqsi.com`. If something
+exists, **stop.** Write down what it is (record type, target, proxy setting, or the Worker/Pages
+project it belongs to) so it can be put back exactly, and get Andrew's separate authorization to
+replace it before going on. Cloudflare will not create the custom domain over an existing record:
+https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 
-Then:
+Then, on a computer with Node.js 20 or later, signed in to the Cloudflare account:
 
-1. Workers & Pages > **Create application** > **Import a repository** (From Git) > **GitHub**.
-2. If `Adena---JSA` is not in the list, choose **Configure GitHub app** and add `Adena---JSA` to
-   the repositories Cloudflare may see (keep **Only select repositories**).
-3. Select `Adena---JSA` and fill in:
-   - **Project / Worker name:** `sentriq-jsa` (must match `name` in wrangler.toml)
-   - **Build command:** leave empty
-   - **Deploy command:** `npx wrangler@4.176.0 deploy`
-   - **Root directory:** leave as is (the repo root)
-   - **Production branch:** `main`
-   - **Preview / non-production branch builds:** off
-4. **Deploy**. In the build log, check the commit SHA it built matches Step A. The build creates the
-   custom domain `jsa.sentriqsi.com`.
+```
+git clone https://github.com/Aliasase/Adena---JSA jsa-deploy
+cd jsa-deploy
+git checkout --detach <AUTHORIZED_FULL_SHA>
+npx --yes wrangler@4.176.0 login
+DRY_RUN=1 bash scripts/cf-deploy-pinned.sh <AUTHORIZED_FULL_SHA>
+bash scripts/cf-deploy-pinned.sh <AUTHORIZED_FULL_SHA>
+```
+
+`scripts/cf-deploy-pinned.sh` refuses to upload anything unless the checkout is clean and HEAD is
+exactly the authorized SHA. It deploys with Wrangler 4.176.0 and labels the deployment with the SHA
+(tag = first 7 characters, message = full SHA), so Workers & Pages > `sentriq-jsa` > Deployments
+shows which commit is live. The dry run must list only `adena-jsa.html`, `sw.js`, `manifest.json`,
+`icons/*.png` and `_redirects` being read as assets.
+
+The first deploy creates the Worker `sentriq-jsa` and the custom domain `jsa.sentriqsi.com`.
 
 Before anyone but Andrew uses the new address, check on the target iPhone and iPad:
 
@@ -68,14 +71,22 @@ Before anyone but Andrew uses the new address, check on the target iPhone and iP
   Screen, open from the icon.
 - Offline reopen: airplane mode, close the app fully, reopen from the icon; it loads and a JSA can
   be started and saved.
-- Update: after the next approved build, reopen online twice; the footer shows the new build.
+- Update: after the next authorized deploy, reopen online twice; the footer shows the new build.
 
-### Step C. Keep automatic builds on (separate authorization)
+Every later deploy is the same: a new authorized SHA, a fresh clone, the script.
 
-Connecting the repo in Step B turns on builds for every push to `main`. If Andrew has not
-authorized recurring builds, turn them off after the first deploy is checked: Workers & Pages >
-`sentriq-jsa` > Settings > Build > disconnect the Git repository. The Worker keeps serving the
-deployed revision. Reconnect only when automatic builds are authorized.
+### Step C. Connecting the repo to Cloudflare builds (only with separate authorization)
+
+Not part of this setup. If Andrew later authorizes it, the exact-SHA gate must stay:
+
+- Connect the repo in Workers & Pages with **Deploy command** `npx wrangler@4.176.0 versions upload`
+  (never `wrangler deploy`). Builds then only upload versions; nothing goes live.
+- Non-production branch builds stay off.
+- Going live stays a separate, explicit act: in Deployments, promote only the version built from
+  the authorized SHA (check the commit in its build), or run the Step B script instead.
+
+References: https://developers.cloudflare.com/workers/ci-cd/builds/ and
+https://developers.cloudflare.com/workers/versions-and-deployments/
 
 ## Moving devices to the new address
 
@@ -95,5 +106,6 @@ settings stay with the old address on each device and do not move.
   remove `jsa.sentriqsi.com` (or delete the Worker). If a `jsa` record was replaced in Step B, put
   back the record written down there. Crews go back to the GitHub Pages address, which never
   stopped serving.
-- **Remove the settings from the repo:** disconnect Git first, then a PR that deletes
-  `wrangler.toml`, `.assetsignore`, `_redirects` and this file.
+- **Remove the settings from the repo:** a PR that deletes `wrangler.toml`, `.assetsignore`,
+  `_redirects`, `scripts/cf-deploy-pinned.sh` and this file (disconnect Git first if Step C was
+  ever done).
