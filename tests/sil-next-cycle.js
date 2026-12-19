@@ -48,6 +48,8 @@ T('U17-1 new spool, shop', 'Fabricate pipe spool in shop', {noHz: PROC_HZ.concat
   ids: ['H-BT-002'], hz: ['Pinch during flange assembly']});
 T('U17-2 lift new spool (PKG-004 scenario 12 cue)', 'Lift pipe spool fabricated in shop', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('U17-3 fit-up of new flanges', 'Fit up new flanges on pipe spool in fab shop', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('U17-4b new spool pressurized with nitrogen', 'Pressurize new pipe spool with nitrogen', {hz: PRESS_HZ, noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
+T('U17-4c new spool air test', 'Air test new pipe spool to 100 psi', {hz: PRESS_HZ, noHz: PROC_HZ});
 T('U17-4 new spool, pressure test keeps stored-pressure hazards', 'Hydro test new pipe spool', {hz: PRESS_HZ, noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
 /* cumulative: fabrication plus a break into an existing process line */
 T('U17-5 mixed: fabricate + break existing process flange', 'Fabricate spool in shop, then break existing process flange on acid line',

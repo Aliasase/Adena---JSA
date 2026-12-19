@@ -3275,7 +3275,8 @@ var SIL_RX = {
   /* P3-U17: fabrication of new pipe spools / new piping, and in-service work cues that override it */
   spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
   existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect)\\w*|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?"),
-  pressureTest: silRx("hydro(static)?[- ]?test\\w*|pressure[- ]?test\\w*|pneumatic (pressure )?test\\w*|leak[- ]?test\\w*"),
+  /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
+  pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|\\bnitrogen\\b|\\bpsi\\b"),
   /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
   roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|built[- ]?up roof\\w*|\\bbur\\b"),
   roofModBit: silRx("modified bitumen|\\bmod[- ]?bit\\b"),
