@@ -1,0 +1,265 @@
+/* Next-cycle corrections suite — A3-U1 and P3-U17 to P3-U19 (SIL-UNRESOLVED-REGISTER.md on revision-a4;
+   Architect dispositions of PO-009 and PO-010 closure; acceptance evidence per the Architect's Package 004 r2.1
+   review, findings 13 and 17). Runs against ../adena-jsa.html (no copy of the app code is kept here).
+   Usage: node tests/sil-next-cycle.js */
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const html = fs.readFileSync(path.join(__dirname, '..', 'adena-jsa.html'), 'utf8');
+let pass = 0, fail = 0; const fails = [];
+function check(name, cond, info){ if(cond) pass++; else { fail++; fails.push('  ✗ ' + name + (info ? ' :: ' + info : '')); } }
+
+/* ---------- engine (same extraction as sil-regression.js / sil-pkg003.js) ---------- */
+const a = html.indexOf('const TASK_TO_HAZARD = [');
+const b = html.indexOf('];', html.indexOf('const HAZ_TO_CONTROL = [')) + 2;
+const e1 = html.indexOf('/* ============================================================\n   SAFETY INTELLIGENCE LIBRARY (SIL)');
+const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
+const E = {}; vm.createContext(E);
+vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
+const hzId = {}; E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
+function run(task){
+  const hz = E.getSuggestions('hazard', task, {});
+  const ctl = E.getSuggestions('control', hz.join('\n'), {task});
+  return {hz, ctl, ids: hz.map(h => hzId[norm(h)]).filter(Boolean)};
+}
+function has(list, s){ return list.some(x => x.toLowerCase().indexOf(s.toLowerCase()) !== -1); }
+function T(id, task, o){
+  const r = run(task);
+  (o.hz || []).forEach(s => check(id + ' hazard includes "' + s + '"', has(r.hz, s), task));
+  (o.noHz || []).forEach(s => check(id + ' hazard excludes "' + s + '"', !has(r.hz, s), task));
+  (o.ids || []).forEach(h => check(id + ' hazard ' + h, r.ids.includes(h), task));
+  (o.noIds || []).forEach(h => check(id + ' no hazard ' + h, !r.ids.includes(h), task));
+  (o.ctl || []).forEach(s => check(id + ' control includes "' + s + '"', has(r.ctl, s), task));
+  (o.noCtl || []).forEach(s => check(id + ' control excludes "' + s + '"', !has(r.ctl, s), task));
+  check(id + ' no duplicate hazards', new Set(r.hz.map(x => x.toLowerCase())).size === r.hz.length, task);
+  check(id + ' no duplicate controls', new Set(r.ctl.map(x => x.toLowerCase())).size === r.ctl.length, task);
+  return r;
+}
+const PROC_HZ = ['Chemical exposure from process fluid release', 'Thermal burns from hot process piping or steam',
+  'Toxic atmosphere from process fluid vapor', 'Fire from flammable process fluids'];
+const PRESS_HZ = ['Stored pressure release injury', 'Struck-by from pressurized line failure'];
+const LINEBREAK_CTL = ['Depressurize, drain, and verify zero pressure', 'Double block and bleed or blind/blank lines',
+  'Verify process fluid is purged', 'Obtain line break permit'];
+const CUT_CTL = ['Keep hands out of line of cut', 'Secure material before cutting', 'Maintain sharp and properly seated blades',
+  'Do not bypass or defeat safety devices on cutting tools', 'Keep bystanders out of the cutting zone', 'Use all tool guards as designed'];
+const TORCH_HZ = ['Thermal burns from torch and hot kettle', 'Fume inhalation from asphalt and torch'];
+
+/* ===== P3-U17 — pipe-spool fabrication vs. existing process piping ===== */
+T('U17-1 new spool, shop', 'Fabricate pipe spool in shop', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL,
+  ids: ['H-BT-002'], hz: ['Pinch during flange assembly']});
+T('U17-2 lift new spool (PKG-004 scenario 12 cue)', 'Lift pipe spool fabricated in shop', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('U17-3 fit-up of new flanges', 'Fit up new flanges on pipe spool in fab shop', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('U17-4b new spool pressurized with nitrogen', 'Pressurize new pipe spool with nitrogen', {hz: PRESS_HZ, noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
+T('U17-4c new spool air test', 'Air test new pipe spool to 100 psi', {hz: PRESS_HZ, noHz: PROC_HZ});
+T('U17-4 new spool, pressure test keeps stored-pressure hazards', 'Hydro test new pipe spool', {hz: PRESS_HZ, noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
+/* cumulative: fabrication plus a break into an existing process line */
+T('U17-5 mixed: fabricate + break existing process flange', 'Fabricate spool in shop, then break existing process flange on acid line',
+  {hz: PROC_HZ.concat(PRESS_HZ), ctl: LINEBREAK_CTL});
+T('U17-6 existing spool removal is in-service work', 'Pull spool from line and replace gasket', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+T('U17-7 replace spool on existing line', 'Replace pipe spool on existing line', {hz: ['Chemical exposure from process fluid release'], ctl: ['Verify process fluid is purged']});
+T('U17-8 process plant spool install', 'Install new pipe spool in the process plant', {hz: ['Chemical exposure from process fluid release']});
+/* connecting a new spool to existing equipment, and flushing a new spool (ChatGPT findings on 0d29934, Engineer probe) */
+T('U17-13 bolt new spool to pump discharge', 'Bolt new spool to the pump discharge flange', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+T('U17-14 connect new spool to header', 'Fabricate new pipe spool and connect it to the header', {hz: ['Chemical exposure from process fluid release']});
+T('U17-15 flush new spool keeps stored pressure', 'Flush new pipe spool with water', {hz: PRESS_HZ, noHz: PROC_HZ});
+T('U17-16 cutting a bare spool with a torch keeps process hazards', 'Cut and bevel pipe spool with torch', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+T('U17-17 welding a spool in the shop is new work', 'Weld pipe spool in shop', {noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
+/* positive new-work cue required; named residual contents keep process-fluid hazards (Codex review of 463ef76) */
+T('U17-18 bare spool lift keeps process hazards (as p11)', 'Lift pipe spool', {hz: ['Chemical exposure from process fluid release']});
+T('U17-19 spool with residual gasoline', 'Lift pipe spool containing residual gasoline', {hz: ['Chemical exposure from process fluid release', 'Fire from flammable process fluids', 'Toxic atmosphere from process fluid vapor']});
+/* the new-work cue must belong to the piping (Codex review of c2ad634) */
+T('U17-24 new brackets, existing spool', 'Fabricate steel brackets and lift pipe spool', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+T('U17-25 new crane, existing spool', 'Lift pipe spool with new crane', {hz: ['Chemical exposure from process fluid release']});
+T('U17-26 spool from the fab shop', 'Set pipe spool from the fab shop on temporary supports', {noHz: PROC_HZ});
+T('U17-27 shop-built spool', 'Rig shop-built pipe spool for shipping', {noHz: PROC_HZ});
+T('U17-21 new spool filled with natural gas', 'Lift new pipe spool filled with natural gas', {hz: ['Fire from flammable process fluids', 'Toxic atmosphere from process fluid vapor', 'Stored pressure release injury']});
+T('U17-22 new spool charged with propane', 'Move new pipe spool charged with propane', {hz: ['Fire from flammable process fluids']});
+T('U17-23 nitrogen-pressurized new spool stays pressure-only', 'Pressurize new pipe spool with nitrogen', {hz: PRESS_HZ, noHz: PROC_HZ});
+T('U17-20 new shop spool with residual contents', 'Lift new pipe spool from the shop with residual oil inside', {hz: ['Chemical exposure from process fluid release']});
+/* in-service cues override the fabrication reading (Codex review of e95f066) */
+T('U17-11 spool on a line under pressure', 'Disconnect pipe spool from line under pressure', {hz: PRESS_HZ, ctl: ['Depressurize, drain, and verify zero pressure', 'Obtain line break permit']});
+T('U17-12 disconnect existing spool', 'Disconnect pipe spool and set it on the ground', {hz: ['Chemical exposure from process fluid release']});
+/* Architect finding 13: energy isolation on an existing non-process machine is not gated on process context */
+T('U17-9 existing non-process machine removal', 'Remove existing conveyor drive motor', {
+  ctl: ['Identify ALL energy sources', 'Apply LOTO per site energy control', 'Verify absence of energy', 'Block, support, or restrain equipment'],
+  noCtl: LINEBREAK_CTL});
+T('U17-10 existing compressor removal', 'Disconnect and remove existing air compressor', {
+  hz: ['Stored energy release'], ctl: ['Release or control all forms of stored energy', 'Verify zero energy state'], noCtl: LINEBREAK_CTL});
+
+/* ===== P3-U18 — sharp-metal exposure vs. cutting-tool controls ===== */
+T('U18-1 steel erection, no cutting', 'Erect structural steel beams and columns', {ids: ['H-BT-002'], noCtl: CUT_CTL,
+  ctl: ['Wear work gloves when working with steel', 'Keep hands off unprotected plate', 'Wear proper cut-resistant gloves']});
+T('U18-2 handle sharp-edged steel', 'Lift sharp-edged steel with roundslings', {noCtl: CUT_CTL});
+T('U18-3 new spool lift, no cutting', 'Lift pipe spool fabricated in shop', {noCtl: CUT_CTL});
+/* positive cutting cases (Architect finding 17) */
+T('U18-4 band saw cutting', 'Cut steel plate with a band saw', {ctl: ['Keep hands out of line of cut', 'Keep bystanders out of the cutting zone', 'Maintain sharp and properly seated blades']});
+T('U18-5 cutting steel with sharp edges', 'Cut and deburr steel angle with a portable band saw', {ids: ['H-BT-002'], ctl: ['Keep hands out of line of cut', 'Secure material before cutting']});
+T('U18-6 knife work', 'Cut banding straps on steel bundles with a utility knife', {ctl: ['Keep hands out of line of cut']});
+T('U18-7 snips on sheet metal', 'Cut sheet metal flashing with tin snips', {ids: ['H-BT-002'], ctl: ['Keep hands out of line of cut']});
+T('U18-9 spool fabrication includes cutting', 'Fabricate pipe spool in shop', {ctl: ['Keep hands out of line of cut']});
+T('U18-10 bevel pipe', 'Bevel pipe ends with a beveling machine', {ctl: ['Keep hands out of line of cut']});
+T('U18-11 bolt-up only', 'Bolt up steel connections', {noCtl: CUT_CTL});
+/* named cutting tools without the word "cut" (Codex review of 123568f): checked with H-BT-002 as the only hazard line */
+(function(){
+  const H2 = 'Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges';
+  ['Use a nibbler on sheet metal', 'Trim angle with a bandsaw', 'Size steel strap on the portaband', 'Use a cold saw on pipe', 'Use a reciprocating saw on the steel stud', 'Use a pipe cutter on the copper line'].forEach(function(task, i){
+    const out = E.getSuggestions('control', H2, {task});
+    check('U18-12.' + (i + 1) + ' named cutting tool keeps line-of-cut controls: ' + task, has(out, 'Keep hands out of line of cut') && has(out, 'Keep bystanders out of the cutting zone'));
+  });
+  const out = E.getSuggestions('control', H2, {task: 'Carry steel plate to the laydown yard'});
+  check('U18-13 H-BT-002 only, no cutting: no cutting-tool lines', !CUT_CTL.some(s => has(out, s)) && has(out, 'Wear work gloves when working with steel'));
+})();
+/* controls requested with no task text keep the previous behavior (nothing to judge) */
+(function(){
+  const out = E.getSuggestions('control', 'Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges', {task: ''});
+  check('U18-8 no task text: cutting-tool lines kept', has(out, 'Keep hands out of line of cut'));
+})();
+
+/* ===== P3-U19 — non-torch roofing vs. torch and kettle hazards ===== */
+T('U19-1 TPO', 'Install TPO membrane on roof', {noHz: TORCH_HZ, noIds: ['H-HW-007', 'H-HW-001'], hz: ['Fall exposure at leading edge and roof perimeter']});
+T('U19-2 mechanically fastened EPDM', 'Install mechanically fastened EPDM roofing', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('U19-3 adhered single-ply', 'Install fully adhered single-ply roofing membrane', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('U19-4 self-adhered mod bit', 'Install self-adhered modified bitumen roofing', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('U19-5 torch-applied', 'Install torch-applied modified bitumen cap sheet', {hz: TORCH_HZ, ids: ['H-HW-007']});
+T('U19-6 kettle / hot mop', 'Hot mop built-up roof using asphalt kettle', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-7 mixed torch + TPO', 'Install torch-applied modified bitumen and TPO membrane on roof', {hz: TORCH_HZ, ids: ['H-HW-007']});
+T('U19-9 sheet-metal flashing, no torch', 'Shear sheet metal flashing to length', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('U19-10 mixed self-adhered base + torch cap sheet', 'Install self-adhered base sheet and modified bitumen cap sheet using a torch', {hz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-001']});
+T('U19-11 hot-air seam welding keeps a burn hazard', 'Heat weld TPO seams with hot air welder', {noHz: TORCH_HZ, noIds: ['H-HW-007'], ids: ['H-HW-008']});
+T('U19-11b induction-welded TPO plates keep a burn hazard', 'Install TPO with induction welding plates', {noHz: TORCH_HZ, ids: ['H-HW-008']});
+T('U19-12 TPO install without welding adds no heat burn', 'Install TPO membrane on roof', {noIds: ['H-HW-008']});
+T('U19-13 molten asphalt', 'Apply molten asphalt roofing', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-14 molten bitumen', 'Install roofing with molten bitumen', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-15 mopping asphalt', 'Mop asphalt on built-up roof plies', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-16 coal tar pitch roofing', 'Install coal tar pitch roofing', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-17 asphalt shingles are not hot work', 'Install asphalt shingles on roof', {noHz: TORCH_HZ});
+T('U19-18 cold-applied bitumen coating', 'Apply cold-applied bitumen coating to roof', {noHz: TORCH_HZ});
+T('U19-8 unspecified mod bit keeps torch hazards', 'Install modified bitumen roofing', {hz: TORCH_HZ, ids: ['H-HW-007']});
+
+/* ===== A3-U1 — legacy signed JSA document integrity ===== */
+function grab(name){
+  const i = html.indexOf('function ' + name + '(');
+  if(i < 0) throw new Error('missing function ' + name);
+  let d = 0, j = html.indexOf('{', i);
+  for(; j < html.length; j++){ if(html[j] === '{') d++; else if(html[j] === '}'){ d--; if(d === 0) break; } }
+  return html.slice(i, j + 1);
+}
+function grabVar(name){ const m = html.match(new RegExp('var ' + name + ' *=.*?;')); return m[0]; }
+const APP_FNS = ['pad2', 'toDateStr', 'escapeHtml', 'nl2br', 'createNewState', 'loadState', 'persist', 'snapshotMaterialContent',
+  'getAckStatus', 'getLegacySigners', 'getLegacyBaseline', 'establishLegacyBaseline', 'legacyBaselineText',
+  'doSupervisorReack', 'doCrewReack', 'printPageConditionsSupervisor', 'printPagesCrew'];
+function boot(stored){
+  const store = {}; if(stored) store['adena_jsa_current'] = JSON.stringify(stored);
+  const ctx = {
+    localStorage: {getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }},
+    genJsaId: () => 'JSA-TEST', fmtDT: iso => 'T[' + iso + ']', printHeader: () => '',
+    onStateChanged: () => {}, console
+  };
+  vm.createContext(ctx);
+  const src = [grabVar('APP_VERSION'), grabVar('APP_BUILD'), grabVar('ACK_STATEMENT'), grabVar('STORAGE_KEY')]
+    .concat(APP_FNS.map(grab)).join('\n') +
+    '\nvar state = loadState();\nestablishLegacyBaseline();';
+  vm.runInContext(src, ctx);
+  ctx.__store = store;
+  return ctx;
+}
+check('A3U1-0 app establishes the baseline right after loadState', /var state = loadState\(\);\s*\nestablishLegacyBaseline\(\);/.test(html));
+const today = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+/* a JSA signed in v1.2.0-p1 or earlier: signatures present, no snapshots field at all */
+function legacyJsa(date){
+  return {
+    id: 'JSA-LEGACY', created: '2026-11-25T12:00:00.000Z', revised: '2026-11-25T12:30:00.000Z',
+    job: {project: 'P', jobNumber: '1', location: 'L', date: date, startTime: '', finishTime: '', trade: '', crewSize: '', description: 'Set new pump'},
+    hazards: {fall: true}, hazardsOther: '', ppe: {hardhat: true}, ppeOther: '', permits: {}, permitsOther: '',
+    steps: [{id: 1, desc: 'Rig pump', hazard: 'Suspended load', control: 'Tag lines'}],
+    conditions: {highHeat: null, coldStress: null, heatIndex: '', weather: '', notes: ''},
+    supervisor: {name: 'Sup One', phone: '555', sig: 'data:image/png;base64,SUP', timestamp: '2026-11-25T12:10:00.000Z'},
+    crew: [{id: 1, name: 'Crew A', sig: 'data:image/png;base64,AAA', timestamp: '2026-11-25T12:20:00.000Z'},
+           {id: 2, name: 'Crew B', sig: 'data:image/png;base64,BBB', timestamp: '2026-11-25T12:21:00.000Z'}],
+    nextStepId: 2, nextCrewId: 3
+  };
+}
+(function(){
+  const orig = legacyJsa(today);
+  const C = boot(orig);
+  const s = C.state;
+  const base = s.snapshots.filter(x => x.event === 'legacy_baseline');
+  check('A3U1-1 one prospective baseline recorded on recovery', base.length === 1 && s.snapshots.length === 1, JSON.stringify(s.snapshots.map(x => x.event)));
+  const bl = base[0] || {};
+  check('A3U1-2 baseline marked recovered and not verified', bl.recovered === true && bl.verified === false);
+  check('A3U1-3 baseline is not an acknowledgment (no signer, no signature, no statement)', !('signerName' in bl) && !('sig' in bl) && !('ackStatement' in bl));
+  check('A3U1-4 baseline names the legacy signers', bl.legacySupervisor === true && JSON.stringify(bl.legacyCrewIds) === '[1,2]');
+  check('A3U1-5 no fabricated historical acknowledgment (no supervisor/crew events created)', !s.snapshots.some(x => /^(supervisor|crew)/.test(x.event)));
+  check('A3U1-6 baseline content is the recovered material content', JSON.stringify(bl.content) === JSON.stringify(C.snapshotMaterialContent()));
+  check('A3U1-7 original supervisor signature, name and timestamp unchanged', JSON.stringify(s.supervisor) === JSON.stringify(orig.supervisor));
+  check('A3U1-8 original crew signatures, names and timestamps unchanged', JSON.stringify(s.crew) === JSON.stringify(orig.crew));
+  check('A3U1-9 revised timestamp not touched by recovery', s.revised === orig.revised);
+  check('A3U1-10 baseline persisted', JSON.parse(C.__store['adena_jsa_current']).snapshots.length === 1);
+  let st = C.getAckStatus();
+  check('A3U1-11 unchanged since baseline: legacy, not outstanding', st.supervisor.current === null && st.supervisor.legacy === true &&
+    st.crew.every(e => e.current === null && e.legacy) && !st.anyOutstanding);
+  /* reload: baseline recorded once only */
+  C.establishLegacyBaseline();
+  check('A3U1-12 baseline not duplicated on a later open', C.state.snapshots.filter(x => x.event === 'legacy_baseline').length === 1);
+  /* administrative change: no re-acknowledgment */
+  s.job.location = 'Other area'; s.job.crewSize = '5';
+  st = C.getAckStatus();
+  check('A3U1-13 administrative change does not require re-acknowledgment', !st.anyOutstanding && st.supervisor.current === null);
+  /* material change after the baseline: individual re-acknowledgment required */
+  s.steps[0].control = 'Tag lines and exclusion zone';
+  st = C.getAckStatus();
+  check('A3U1-14 material change requires supervisor re-acknowledgment', st.supervisor.current === false && st.anyOutstanding);
+  check('A3U1-15 material change requires each legacy crew member to re-acknowledge', st.crew.every(e => e.current === false));
+  C.doCrewReack(1);
+  st = C.getAckStatus();
+  const c1 = st.crew.find(e => e.member.id === 1), c2 = st.crew.find(e => e.member.id === 2);
+  check('A3U1-16 re-acknowledgment is individual', c1.current === true && c1.legacy === true && c2.current === false && st.supervisor.current === false);
+  const ra = C.state.snapshots[C.state.snapshots.length - 1];
+  check('A3U1-17 re-acknowledgment recorded as a new electronic acknowledgment, no signature', ra.event === 'crew_reack' && ra.crewMemberId === 1 && !('sig' in ra) && ra.timestamp >= bl.timestamp);
+  C.doSupervisorReack();
+  st = C.getAckStatus();
+  check('A3U1-18 supervisor re-acknowledgment current, still marked legacy', st.supervisor.current === true && st.supervisor.legacy === true && st.supervisor.snap.event === 'supervisor_reack');
+  check('A3U1-19 signatures still unchanged after re-acknowledgments', JSON.stringify(C.state.supervisor) === JSON.stringify(orig.supervisor) && JSON.stringify(C.state.crew) === JSON.stringify(orig.crew));
+  /* PDF / history */
+  const sup = C.printPageConditionsSupervisor(), crew = C.printPagesCrew();
+  check('A3U1-20 PDF states the supervisor signature was made before Revision A-3', sup.includes('Signed before Revision A-3'));
+  check('A3U1-21 PDF identifies the baseline as recovered, not the original and not verified', sup.includes('document baseline was recorded on') && sup.includes('not the originally signed content') && sup.includes('not verified'));
+  check('A3U1-22 PDF shows the supervisor electronic re-acknowledgment', sup.includes('Electronic Acknowledgment (Revised JSA)'));
+  check('A3U1-23 PDF crew table: re-acknowledged legacy member marked current and initial sig pre-A3', /Crew A[\s\S]*?Current[\s\S]*?Initial sig pre-A3/.test(crew));
+  check('A3U1-24 PDF crew table: legacy member still outstanding marked re-ack required', /Crew B[\s\S]*?Re-ack Required/.test(crew));
+  check('A3U1-25 PDF crew page explains the baseline', crew.includes('Pre-A3: Signed before Revision A-3'));
+  check('A3U1-26 history keeps every event in order', JSON.stringify(C.state.snapshots.map(x => x.event)) === '["legacy_baseline","crew_reack","supervisor_reack"]' &&
+    C.state.snapshots.every((x, i) => x.revIndex === i));
+})();
+/* a legacy JSA where the supervisor signed after Revision A-3 and one crew member before it */
+(function(){
+  const j = legacyJsa(today);
+  j.snapshots = [{event: 'supervisor', signerName: 'Sup One', sig: j.supervisor.sig, timestamp: j.supervisor.timestamp, revIndex: 0, content: null}];
+  const C0 = boot(null); C0.state = j; j.snapshots[0].content = C0.snapshotMaterialContent();
+  const C = boot(j);
+  const bl = C.state.snapshots.find(x => x.event === 'legacy_baseline');
+  check('A3U1-27 mixed JSA: baseline lists only the pre-A3 signers', bl && bl.legacySupervisor === false && JSON.stringify(bl.legacyCrewIds) === '[1,2]');
+  const st = C.getAckStatus();
+  check('A3U1-28 mixed JSA: A-3 supervisor signature not marked legacy', st.supervisor.legacy === false && st.supervisor.current === true);
+})();
+/* a JSA with every signature made after Revision A-3: no baseline */
+(function(){
+  const C0 = boot(null); const s = C0.state;
+  s.supervisor = {name: 'S', phone: '', sig: 'x', timestamp: 't'};
+  s.snapshots.push({event: 'supervisor', signerName: 'S', sig: 'x', timestamp: 't', revIndex: 0, content: C0.snapshotMaterialContent()});
+  C0.persist();
+  const C = boot(JSON.parse(C0.__store['adena_jsa_current']));
+  check('A3U1-29 A-3 JSA: no baseline added', !C.state.snapshots.some(x => x.event === 'legacy_baseline'));
+})();
+/* unsigned JSA: no baseline */
+check('A3U1-30 unsigned JSA: no baseline', boot(Object.assign(legacyJsa(today), {supervisor: null, crew: []})).state.snapshots.length === 0);
+/* prior-day legacy JSA is still rejected and gets no baseline */
+(function(){
+  const C = boot(legacyJsa('2026-11-24'));
+  check('A3U1-31 prior-day legacy JSA rejected on load', C.state.id === 'JSA-TEST' && C.state.supervisor === null && C.state.crew.length === 0);
+  check('A3U1-32 prior-day JSA gets no baseline', C.state.snapshots.length === 0);
+})();
+
+console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
+if(fails.length) console.log(fails.join('\n'));
+console.log('PASS ' + pass + ' FAIL ' + fail);
+process.exit(fail ? 1 : 0);
