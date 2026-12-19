@@ -3464,13 +3464,21 @@ function silConcepts(text){
     op = {t: ot, roofing: op.roofing};
     /* removal or inspection counts only as the operation's own action ("tear off …", "strip the old roof"), not as a
        word describing the substrate ("on stripped roof deck") (Codex review of f50fa47) */
-    return op.roofing && !R.roofHot.test(op.t) && !/^(please )?(go |to )?(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t) &&
-      (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t) || /built[- ]?up roof\w*|\bbur\b/.test(op.t)) && !R.roofCold.test(op.t.replace(/\b(self[- ]?adher\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick)( [a-z-]+){0,2} (primers?|mastics?|adhesives?|emulsions?|coatings?|cements?|sealants?|caulk\w*|tapes?)\b/g, ' ')) &&
-      /* shingles, emulsion, primer, mastic or coating settle the method only when they are the product itself; beside a
-         sheet or built-up product ("modified bitumen roofing using asphalt primer") they are ancillary and the
-         sheet's method is still unstated (Codex review of f012f46) */
-      !(/shingl\w*|emulsion|primer|mastic|coating/.test(op.t) &&
-        !/modified bitumen|\bmod[- ]?bit\b|built[- ]?up roof\w*|\bbur\b|\b(cap|base|ply) sheets?\b|\bfelts?\b/.test(op.t));
+    if(!op.roofing || R.roofHot.test(op.t) || /^(please )?(go |to )?(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t)) return false;
+    /* a bituminous product's method is settled as cold only by a cold cue stated on that product itself
+       ("self-adhered modified bitumen", "modified bitumen roofing, self-adhered"); a bituminous word that names an
+       ancillary material ("asphalt primer", "asphalt shingles", "bitumen mastic") is not a sheet product. Any
+       bituminous product left after that has an unstated method, whatever else the step names (flashing, underlayment,
+       primer): its hazards are kept and marked to confirm (PO decision; Codex reviews of f012f46 to f991baf). */
+    var COLD = '(self[- ]?adher\\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick)';
+    var BIT = '(modified bitumen|mod[- ]?bit|built[- ]?up roof\\w*|bur|bitumen|bituminous|asphalt|coal[- ]?tar|tar|pitch)';
+    var FORM = '( (roofing|membranes?|cap sheets?|base sheets?|sheets?|roll roofing|systems?|plies|ply))?';
+    var bitText = op.t
+      .replace(new RegExp('\\b' + COLD + '( [a-z-]+)? ' + BIT + FORM + '\\b', 'g'), ' ')
+      .replace(new RegExp('\\b' + BIT + FORM + ' ?,? (that is |which is |is |are )?' + COLD + '(?!( [a-z-]+)? (flashings?|underlayments?|membranes?|sheets?|tapes?|primers?|boards?|insulation|vapou?r|barriers?|layers?|plies|ply|cants?|strips?)\\b)', 'g'), ' ')
+      .replace(new RegExp('\\b' + BIT + ' (primers?|shingl\\w*|emulsions?|mastics?|coatings?|cements?|sealants?|adhesives?|paving|pavement|driveways?)\\b', 'g'), ' ')
+      .replace(/\bshingl\w*|\bemulsions?\b|\bprimers?\b|\bmastics?\b|\bcoatings?\b/g, ' ');
+    return new RegExp('\\b' + BIT + '\\b').test(bitText);
   });
   function opNoTorch(op){ return allNoTorch || /zznotorch/.test(op.t); }
   function opNoKettle(op){ return allNoKettle || /zznokettle/.test(op.t); }
@@ -4058,7 +4066,7 @@ function silRoofHeatText(t){
    operation is roofing when it names roofing work or a roof itself, or, with no work action of its own, continues a
    roofing operation ("roof repair with asphalt"); "install asphalt driveway" is not roofing. */
 function silRoofOps(x){
-  var prod = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet)s?\b|\btpo\b|\bepdm\b|\bpvc\b|shingl\w*|roofing\b/;
+  var prod = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet|flashing|board|barrier|cant)s?\b|\btpo\b|\bepdm\b|\bpvc\b|shingl\w*|insulation|roofing\b/;
   var out = [];
   x.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before|with)\b/).forEach(function(p){
     p = (p || '').trim(); if(!p) return;
