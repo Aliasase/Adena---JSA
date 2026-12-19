@@ -63,6 +63,10 @@ T('U17-14 connect new spool to header', 'Fabricate new pipe spool and connect it
 T('U17-15 flush new spool keeps stored pressure', 'Flush new pipe spool with water', {hz: PRESS_HZ, noHz: PROC_HZ});
 T('U17-16 cutting a bare spool with a torch keeps process hazards', 'Cut and bevel pipe spool with torch', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
 T('U17-17 welding a spool in the shop is new work', 'Weld pipe spool in shop', {noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
+/* positive new-work cue required; named residual contents keep process-fluid hazards (Codex review of 463ef76) */
+T('U17-18 bare spool lift keeps process hazards (as p11)', 'Lift pipe spool', {hz: ['Chemical exposure from process fluid release']});
+T('U17-19 spool with residual gasoline', 'Lift pipe spool containing residual gasoline', {hz: ['Chemical exposure from process fluid release', 'Fire from flammable process fluids', 'Toxic atmosphere from process fluid vapor']});
+T('U17-20 new shop spool with residual contents', 'Lift new pipe spool from the shop with residual oil inside', {hz: ['Chemical exposure from process fluid release']});
 /* in-service cues override the fabrication reading (Codex review of e95f066) */
 T('U17-11 spool on a line under pressure', 'Disconnect pipe spool from line under pressure', {hz: PRESS_HZ, ctl: ['Depressurize, drain, and verify zero pressure', 'Obtain line break permit']});
 T('U17-12 disconnect existing spool', 'Disconnect pipe spool and set it on the ground', {hz: ['Chemical exposure from process fluid release']});
@@ -113,7 +117,14 @@ T('U19-7 mixed torch + TPO', 'Install torch-applied modified bitumen and TPO mem
 T('U19-9 sheet-metal flashing, no torch', 'Shear sheet metal flashing to length', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('U19-10 mixed self-adhered base + torch cap sheet', 'Install self-adhered base sheet and modified bitumen cap sheet using a torch', {hz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-001']});
 T('U19-11 hot-air seam welding keeps a burn hazard', 'Heat weld TPO seams with hot air welder', {noHz: TORCH_HZ, noIds: ['H-HW-007'], ids: ['H-HW-008']});
+T('U19-11b induction-welded TPO plates keep a burn hazard', 'Install TPO with induction welding plates', {noHz: TORCH_HZ, ids: ['H-HW-008']});
 T('U19-12 TPO install without welding adds no heat burn', 'Install TPO membrane on roof', {noIds: ['H-HW-008']});
+T('U19-13 molten asphalt', 'Apply molten asphalt roofing', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-14 molten bitumen', 'Install roofing with molten bitumen', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-15 mopping asphalt', 'Mop asphalt on built-up roof plies', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-16 coal tar pitch roofing', 'Install coal tar pitch roofing', {hz: ['Thermal burns from torch and hot kettle']});
+T('U19-17 asphalt shingles are not hot work', 'Install asphalt shingles on roof', {noHz: TORCH_HZ});
+T('U19-18 cold-applied bitumen coating', 'Apply cold-applied bitumen coating to roof', {noHz: TORCH_HZ});
 T('U19-8 unspecified mod bit keeps torch hazards', 'Install modified bitumen roofing', {hz: TORCH_HZ, ids: ['H-HW-007']});
 
 /* ===== A3-U1 — legacy signed JSA document integrity ===== */
