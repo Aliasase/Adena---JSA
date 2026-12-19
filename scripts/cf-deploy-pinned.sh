@@ -7,8 +7,11 @@
 #
 # Refuses (exit 1, nothing uploaded) when:
 #   - no SHA is given, or it is not a full 40-character SHA
-#   - the checkout has any uncommitted, untracked or ignored-but-present change
+#   - Git cannot report the checkout's state (any git error stops the deploy)
+#   - the checkout has any uncommitted, untracked (all files, whatever the Git defaults) or
+#     ignored-but-present change
 #   - HEAD is not exactly the authorized SHA
+# Tests: bash tests/cf-deploy-pinned.test.sh (uses a stub in place of npx; never deploys).
 set -euo pipefail
 
 WRANGLER_VERSION="4.176.0"   # the version these settings were checked with
@@ -19,18 +22,27 @@ if [[ ! "$AUTH_SHA" =~ ^[0-9a-f]{40}$ ]]; then
   exit 1
 fi
 
-cd "$(git rev-parse --show-toplevel)"
+refuse() { echo "REFUSED: $*" >&2; exit 1; }
 
-if [[ -n "$(git status --porcelain --ignored)" ]]; then
-  echo "REFUSED: this checkout is not clean. Use a fresh clone checked out at the authorized SHA." >&2
-  git status --short --ignored >&2
-  exit 1
+# Each Git call is checked on its own exit status, so a Git error can never read as "clean".
+if ! TOP="$(git rev-parse --show-toplevel)" || [[ -z "$TOP" ]]; then
+  refuse "Git could not find the repository."
+fi
+cd "$TOP" || refuse "could not open $TOP."
+
+if ! STATUS="$(git status --porcelain --ignored --untracked-files=all)"; then
+  refuse "Git could not check that this checkout is clean."
+fi
+if [[ -n "$STATUS" ]]; then
+  echo "$STATUS" >&2
+  refuse "this checkout is not clean. Use a fresh clone checked out at the authorized SHA."
 fi
 
-HEAD_SHA="$(git rev-parse HEAD)"
+if ! HEAD_SHA="$(git rev-parse --verify HEAD)"; then
+  refuse "Git could not read HEAD."
+fi
 if [[ "$HEAD_SHA" != "$AUTH_SHA" ]]; then
-  echo "REFUSED: HEAD is $HEAD_SHA, not the authorized $AUTH_SHA." >&2
-  exit 1
+  refuse "HEAD is $HEAD_SHA, not the authorized $AUTH_SHA."
 fi
 
 echo "Checkout is clean and at the authorized commit $AUTH_SHA."

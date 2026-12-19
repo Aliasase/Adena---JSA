@@ -57,8 +57,10 @@ DRY_RUN=1 bash scripts/cf-deploy-pinned.sh <AUTHORIZED_FULL_SHA>
 bash scripts/cf-deploy-pinned.sh <AUTHORIZED_FULL_SHA>
 ```
 
-`scripts/cf-deploy-pinned.sh` refuses to upload anything unless the checkout is clean and HEAD is
-exactly the authorized SHA. It deploys with Wrangler 4.176.0 and labels the deployment with the SHA
+`scripts/cf-deploy-pinned.sh` refuses to upload anything unless Git confirms the checkout is clean
+(all untracked and ignored files counted, whatever the local Git settings) and HEAD is exactly the
+authorized SHA; any Git error also stops it. `bash tests/cf-deploy-pinned.test.sh` checks these
+refusals with a stub in place of npx (it never deploys). It deploys with Wrangler 4.176.0 and labels the deployment with the SHA
 (tag = first 7 characters, message = full SHA), so Workers & Pages > `sentriq-jsa` > Deployments
 shows which commit is live. The dry run must list only `adena-jsa.html`, `sw.js`, `manifest.json`,
 `icons/*.png` and `_redirects` being read as assets.
