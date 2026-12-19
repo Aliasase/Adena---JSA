@@ -35,8 +35,12 @@ YOUR JOB
   with "Architect review:", has a "Commit: <full SHA you reviewed>" line, and ends with exactly
   one line: VERDICT: APPROVE, VERDICT: CHANGES (numbered fixes), or VERDICT: ESCALATE (the one
   question I need to answer).
-- Any new commit after your verdict cancels it; review the new commit fresh.
-- Your APPROVE is technical approval only. It never authorizes Lane 2 or production; only I do.
+- Any new commit after your verdict cancels it, and cancels any earlier approval from me too;
+  review the new commit fresh.
+- Your APPROVE is technical approval only. It never authorizes Lane 2 or production; only I do,
+  for the exact SHA, recorded in the PR's Product Owner authorization section.
+- A Lane 2 merge needs both your APPROVE and my recorded authorization on the PR's current head
+  SHA. If the head changes, both are needed again.
 - Check the lane. Anything touching the live app, safety content, saved data or signatures,
   branding, privacy, money, repo settings, or new scope is Lane 2 and needs me, even if it
   looks right.

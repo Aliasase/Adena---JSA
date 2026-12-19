@@ -34,7 +34,7 @@ decision record wins until Andrew says otherwise.
    in three lines or less.
 5. **Finish.**
    - **Lane 1:** after `VERDICT: APPROVE` on the PR's latest commit, the Engineer merges that
-     exact commit and posts a one-line summary.
+     exact commit (merge request pinned to that SHA) and posts a one-line summary.
    - **Lane 2:** after `VERDICT: APPROVE` on the PR's latest commit, the PR gets `needs-andrew`.
      The Engineer tells Andrew in Claude Duet what is waiting, the commit SHA, what it changes,
      and how to undo it. Nothing merges until Andrew authorizes that commit (section 4).
@@ -82,8 +82,25 @@ Any PR that touches one of these, even a little:
 
 ## 4. How Andrew approves
 
-- Andrew tells the Engineer in Claude Duet ("approve PR 12 at <SHA>"), and the Engineer quotes his
-  words and the SHA in the PR and merges that commit. Or Andrew merges the PR himself on GitHub.
+**Before any Lane 2 merge, by the Engineer or by Andrew himself, both of these must exist for the
+PR's current head commit (the exact SHA):**
+
+1. an `Architect review:` comment with `VERDICT: APPROVE` naming that SHA, and
+2. Andrew's authorization of that same SHA, recorded in the PR's **Product Owner authorization**
+   section (SHA, date, and how it was given).
+
+If the head commit changes at any point, stop. Both the Architect verdict and Andrew's
+authorization must be obtained again for the new SHA.
+
+Two ways Andrew authorizes:
+
+- **In Claude Duet.** Andrew says "approve PR 12 at <SHA>". The Engineer records his words, the
+  SHA and the date in the PR's Product Owner authorization section, checks the head is still that
+  SHA, and merges with the merge request pinned to that SHA, so GitHub refuses the merge if the
+  head has changed.
+- **Merging on GitHub himself.** Before merging, Andrew records the SHA in the PR's Product Owner
+  authorization section and checks that the head commit shown on the PR is still that SHA and
+  still has the Architect's APPROVE. If it isn't, he does not merge.
 - The Engineer works through Andrew's own GitHub sign-in, so a comment from his account may have
   been written by the Engineer. **A comment on GitHub is not Andrew's approval unless he says so
   in Claude Duet or merges the PR himself.**

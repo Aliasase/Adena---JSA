@@ -21,7 +21,8 @@ After:
 - [ ] Docs / records only
 - [ ] Tests only
 
-## Tests
+## Tests (on the SHA under review)
+- Commit tested:
 - [ ] `node tests/sil-regression.js` — result:
 - [ ] `node tests/sil-pkg003.js` — result:
 - [ ] Browser suites — run / not run (why):
@@ -34,5 +35,14 @@ After:
 
 ## Architect verdict
 <!-- The Architect posts a comment starting "Architect review:" with a "Commit: <full SHA>" line,
-ending with VERDICT: APPROVE / CHANGES / ESCALATE. A new commit cancels earlier verdicts and
-approvals (GOVERNANCE.md §4A). -->
+ending with VERDICT: APPROVE / CHANGES / ESCALATE. Architect approval is technical only and never
+authorizes Lane 2 or production. -->
+- Architect APPROVE on SHA:
+
+## Product Owner authorization (Lane 2 and production only)
+<!-- GOVERNANCE.md §4. Must name the PR's current head SHA, which must match the Architect's
+APPROVE above. Any new commit cancels this authorization and the Architect verdict; get both
+again. -->
+- Authorized SHA:
+- Date:
+- How given (Claude Duet, quoted / Andrew on GitHub):

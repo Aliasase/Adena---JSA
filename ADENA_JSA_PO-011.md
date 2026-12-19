@@ -33,5 +33,7 @@ Framework approved. Implementation and verification pending.
 | Matching wording in `CLAUDE.md`, PR template and ChatGPT onboarding prompt | Done | 2026-12-19 |
 | Recorded in `BASELINE.md` | Done | 2026-12-19 |
 | Production, repository settings, automation | Not changed | — |
-| Architect verification | Pending | — |
+| Architect review of `1d319259` | VERDICT: CHANGES (3 findings: recorded PO authorization for direct merges; carry the rules through all five docs; run the required Node suites) | 2026-12-19 |
+| Architect findings addressed | `GOVERNANCE.md` §2, §4; `AGENTS.md`; `docs/REVIEW_GUIDE.md` §0; `CLAUDE.md`; PR template; onboarding prompt. Node suites run on the resubmitted commit (results in PR #1) | 2026-12-19 |
+| Architect verification of the resubmitted commit | Pending | — |
 | Product Owner final merge authorization | Pending | — |

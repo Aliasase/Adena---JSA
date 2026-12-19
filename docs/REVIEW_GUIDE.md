@@ -4,9 +4,12 @@ Use this for every PR. Keep the review short: findings first, then the verdict.
 
 ## 0. Commit (GOVERNANCE.md §4A)
 - Review the PR's latest commit and name its full SHA in the `Commit:` line.
-- Any commit pushed after your verdict cancels it; the new latest commit needs a fresh review.
+- Any commit pushed after your verdict cancels it, and cancels any earlier Product Owner
+  approval too; the new latest commit needs a fresh review and, for Lane 2, fresh authorization.
 - APPROVE is technical approval only. It never authorizes a Lane 2 change or a production
-  deployment; only Andrew does.
+  deployment; only Andrew does, for the exact SHA, recorded in the PR's Product Owner
+  authorization section (GOVERNANCE.md §4).
+- If the PR shows a Product Owner authorization for a SHA other than the current head, flag it.
 
 ## 1. Lane check
 - Does the PR's lane match GOVERNANCE.md §3? If any file touches a Lane 2 item, the PR is
