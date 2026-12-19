@@ -3606,7 +3606,7 @@ function silConceptsP3(c, t){
   /* the task must positively identify new work (new, shop, fabrication, fit-up, laydown); a bare "spool" may be an
      existing one, and named residual contents always keep the process-fluid hazards */
   var spoolNewCue = /\bnew\b|\bshop\b|fabricat\w*|prefab\w*|\bfit[- ]?up\b|\blaydown\b/.test(t);
-  var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b/.test(t);
+  var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charged|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(t);
   c.newSpoolOnly = spoolNewCue && !residualCue && h('spoolFab') && !c.processCtx && !h('existingLine') && !h('inService') &&
     !SIL_RX.opening.test(t.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));
   /* P3-U19 (Architect disposition, PO-009 closure): torch and kettle hazards need a hot roofing method in the task */
