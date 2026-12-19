@@ -3431,6 +3431,7 @@ function silConcepts(text){
      paving is not roofing. Classified here, before the hot-work flags, so every hot-work rule sees it. */
   var roofText = silRoofHeatText(t);
   c.roofHot = R.roofHot.test(roofText);
+  c.roofHeatSource = h('roofingAct') && /\btorch\w*|\bkettles?\b|hot[- ]?(mop\w*|asphalt|tar|pitch|bitumen|applied)|\bmop(s|ped|ping)?\b|molten|\bmelt\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\bflame\b|\bburners?\b/.test(roofText);
   c.noTorch = /zznotorch/.test(t);
   /* each roofing operation is judged on its own method: a cold (self-adhered) operation does not settle the method of a
      separate bituminous operation in the same task (P3-U19, Codex review of f48fd0c) */
@@ -3476,7 +3477,9 @@ function silConcepts(text){
   c.hotTapAny = /\bhot[- ]?tap\w*/.test(t);
   c.hotTapMech = /mechanical (hot[- ]?tap\w* |tapping )?(saddles?|fittings?|sleeves?|machines?)|bolt[- ]?on (saddles?|fittings?|sleeves?)|\b(no|without) (any )?weld\w*|cold[- ]?tap\w*/.test(t);
   c.hotTap = c.hotTapAny && !c.hotTapMech;
-  var hwDefinite = c.weld || c.braze || c.cutThermal || c.gouge || c.heatFlame || c.roofTorch ||
+  /* P3-U19: a named roofing heat source (torch, kettle, hot mop or hot asphalt, molten or heated bitumen, open flame,
+     burner) is hot work; the system name alone (built-up roof, BUR) is not, since tear-off or re-cover is not heating */
+  var hwDefinite = c.weld || c.braze || c.cutThermal || c.gouge || c.heatFlame || c.roofTorch || c.roofHeatSource ||
                    c.grindMetal || (c.cutAbrasive && !c.concrete) || c.hotRivet || c.hotTap;
   /* induction and resistance heating (SIL PO Decision 005 §2; AR-005 §10; AD-010 §3.3): hot work where an ignition
      cue is present — a "no ignition hazard" statement never overrides a contradictory cue, and combustible
@@ -3740,7 +3743,7 @@ var SIL_RULES = {
   'H-HW-004': function(c){ if(!(c.hotWork || c.hotWorkPossible)) return null; if(c.flammable) return 'E'; return (c.confined || c.container) ? 'C' : null; },
   'H-HW-005': function(c){ return ((c.hotWork || c.hotWorkPossible) && c.combDust) ? 'E' : null; },
   'H-HW-006': function(c){ if(c.weld || c.cutThermal || c.gouge || c.grindMetal || c.braze) return 'E'; return (c.grindUnknown || c.hotWorkPossible) ? 'C' : null; },
-  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return (c.roofHotUnspec && !c.noTorch) ? 'C' : null; },
+  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return ((c.roofHotUnspec || (c.roofHeatSource && /\bkettles?\b|\bburners?\b|\bflames?\b|-?fired\b/.test(c.text))) && !c.noTorch) ? 'C' : null; },
   'H-HW-008': function(c){ if(c.weld || c.cutThermal || c.braze || c.heatGeneric || c.gouge) return 'E'; return c.grindMetal ? 'C' : null; },
   'H-HW-009': function(c){ return (c.arcProcess || c.oxyfuel && (c.cutThermal || c.braze || c.heatFlame)) ? 'E' : null; },
   'H-HW-010': function(c){ if(!c.arcProcess) return null; return c.othersNear ? 'E' : 'C'; },
@@ -3963,8 +3966,11 @@ var SIL_LEGACY_CONFIRM = {
 /* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
    non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
 function silNegNorm(t){
+  /* a method joined by "and" stays negated only where the negated phrase ends there ("without torch and kettle",
+     "no cutting and sawing on site"); "without cutting and cut steel plate" or "without torch and torch apply cap
+     sheet" starts a separate, affirmative action (Codex review of 45fe6ec) */
   return t.replace(/\bpre-?cut\w*/g, ' precut stock ')
-    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(\s*(,|or|and|\/|nor)\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?))*/g, function(m){
+    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(\s*(,|or|\/|nor)\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)|\s*and\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, function(m){
       /* leave markers so the roofing rules know which methods were ruled out */
       return ' ' + (/torch|flame|burner/.test(m) ? 'zznotorch ' : '') + (/kettle/.test(m) ? 'zznokettle ' : '');
     });
@@ -3987,7 +3993,7 @@ function silClauses(t){
    that are about steel, pipe or other trades with no roofing words */
 function silRoofHeatText(t){
   var x = t.replace(/\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|cut\w* with (a |the )?torch/g, ' ')
-           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(,|or|and|\/|nor)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt))*/g, ' ');
+           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(,|or|\/|nor)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)|\s*and\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, ' ');
   return silClauses(x).filter(function(cl){
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?)\b/.test(cl);
   }).join(' ; ');

@@ -148,6 +148,8 @@ T('U18-11 bolt-up only', 'Bolt up steel connections', {noCtl: CUT_CTL});
 /* Architect review of 59b0ec4, finding 2: actual cutting work, not generic fabrication or pre-cut stock */
 T('A59-9 dry fit-up and bolting only', 'Prefabricate new pipe spool by dry fit-up and bolting only', {noCtl: CUT_CTL});
 T('A59-10 pre-cut parts, no cutting', 'Fabricate steel frame by bolting pre-cut parts, no cutting', {noCtl: CUT_CTL});
+T('A59-41 negated cutting, then a separate cutting operation', 'Bolt brackets without cutting and cut steel plate', {ctl: ['Keep hands out of line of cut'], hz: ['Cut-free material falling, swinging or springing']});
+T('A59-42 no cutting and sawing on site stays negated', 'Bolt pre-cut parts with no cutting and sawing on site', {noCtl: CUT_CTL});
 T('A59-11 bevel keeps cutting controls', 'Fabricate pipe spool and bevel the pipe ends', {ctl: ['Keep hands out of line of cut']});
 T('A59-12 band saw keeps cutting controls', 'Fabricate steel frame and cut the braces with a band saw', {ctl: ['Keep hands out of line of cut']});
 T('A59-12b knife keeps cutting controls', 'Bolt pre-cut parts and cut the banding with a utility knife', {ctl: ['Keep hands out of line of cut']});
@@ -196,6 +198,11 @@ T('A59-30 method stated after the product still counts', 'Install modified bitum
 T('A59-33 unspecified mod bit near flammables keeps the explosion hazard', 'Install modified bitumen roofing near gasoline storage', {hz: TORCH_HZ, ids: ['H-HW-004', 'H-HW-007'], noIds: ['H-HW-006', 'H-HW-038']});
 T('A59-34 asphalt paving is not roofing', 'Install asphalt driveway', {noHz: TORCH_HZ, noIds: ['H-HW-007', 'H-HW-001', 'H-HW-036']});
 T('A59-35 roof repair with asphalt stays roofing', 'Roof repair with asphalt', {hz: TORCH_HZ});
+T('A59-36 fired kettle near flammables is hot work', 'Install modified bitumen roofing using propane-fired kettle near gasoline storage', {ids: ['H-HW-001', 'H-HW-004', 'H-HW-007'], hz: ['Thermal burns from torch and hot kettle']});
+T('A59-37 hot mop is hot work', 'Mop hot asphalt on roof', {ids: ['H-HW-001']});
+T('A59-38 tearing off a built-up roof is not hot work', 'Tear off old built-up roof', {noIds: ['H-HW-001', 'H-HW-003', 'H-HW-007']});
+T('A59-39 negated torch, then a separate torch operation', 'Install self-adhered roofing without torch and torch apply cap sheet', {hz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-001']});
+T('A59-40 without torch and kettle on site stays negated', 'Install modified bitumen roofing without torch and kettle on site', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('A59-13 TPO with no torch or kettle', 'Install TPO roofing with no torch or kettle', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('A59-14 TPO; torch-cut steel separately', 'Install TPO roofing; torch-cut steel separately', {noHz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-006']});
 T('A59-15 roofing plus torch-cutting pipe supports', 'Install EPDM roofing and torch cut the old pipe supports', {noHz: TORCH_HZ});
