@@ -155,6 +155,8 @@ T('C49-21 comma after a negated torch, then a separate torch operation', 'Instal
 T('C49-22 comma list of negated methods stays negated', 'Install modified bitumen roofing, no torch, kettle or open flame', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('C49-23 gerund actions split operations: torch cutting is not roofing', 'Installing TPO roofing and cutting steel with torch', {noHz: TORCH_HZ, hz: ['Flashback or sustained backfire', 'Inhalation of welding or cutting fume', 'Fuel gas leak and ignition']});
 T('C49-24 gerund actions: removal then a separate cap sheet', 'Removing old roofing and installing modified bitumen cap sheet', {hz: TORCH_HZ});
+T('C49-25 qualified cutting torch is not a roofing torch', 'Install TPO roofing and cut scrap with propane torch', {noHz: TORCH_HZ, hz: ['Burns from sparks, molten metal and slag', 'Inhalation of welding or cutting fume']});
+T('C49-26 torch cutting step with no torch wording after it', 'Install TPO roofing; torch cut and remove scrap angle', {noHz: TORCH_HZ});
 T('A59-11 bevel keeps cutting controls', 'Fabricate pipe spool and bevel the pipe ends', {ctl: ['Keep hands out of line of cut']});
 T('A59-12 band saw keeps cutting controls', 'Fabricate steel frame and cut the braces with a band saw', {ctl: ['Keep hands out of line of cut']});
 T('A59-12b knife keeps cutting controls', 'Bolt pre-cut parts and cut the banding with a utility knife', {ctl: ['Keep hands out of line of cut']});
