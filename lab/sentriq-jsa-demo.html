@@ -8,6 +8,8 @@
   Build p4 (December 19, 2026): sentriqsi.com opening animation as the launch screen; Option D Sentriq logos.
   Build p9 (December 19, 2026): Design Lab look (lab/lab.css), red danger tape on fatal-four items and the
     high-risk banner, Save as PDF asks for a file name (default: JSA + the JSA's date). No library or engine change.
+  Build p10 (December 19, 2026): Brand color in About & Company (presets + custom). One color drives every
+    accent; safety red, amber and green stay fixed; red brand colors refused; saved per device. Screen only.
   Branding/UI only — no library data or engine logic changed.
   Development branch: revision-a4
   Production merge requires separate Product Owner authorization.
@@ -1903,7 +1905,7 @@ function companyPrintMarkHtml(b){
 
 /* About & Company modal */
 function refreshAboutCompany(){
-  renderAccentSwatches(); /* LAB */
+  renderAccentSwatches(); /* p10 */
   var b = getCompanyBrand();
   paintCompanyMark(document.getElementById('coPreviewMark'), b);
   document.getElementById('coPreviewName').textContent = b.name;
@@ -1953,7 +1955,7 @@ function removeCompanyLogo(){
   if(saveCompanyBrand(b)){ applyCompanyBrand(); refreshAboutCompany(); }
 }
 function resetCompanyBrand(){
-  clearBrandAccent(); /* LAB */
+  clearBrandAccent(); /* p10 */
   try{ localStorage.removeItem(COMPANY_BRAND_KEY); }catch(e){}
   document.getElementById('coNameInput').value = COMPANY_BRAND_DEFAULT.name;
   applyCompanyBrand(); refreshAboutCompany();
@@ -4778,7 +4780,7 @@ function restorePrintTitle(){ if(labSavedTitle !== null){ document.title = labSa
 /* Brand color: one color drives every accent (keys, tabs, focus rings, icons, readouts).
    Safety colors (red danger tape, high-risk red, hazard amber, green signed) never change.
    Saved on this device only, like the logo. Reset to Default in About & Company clears it. */
-var ACCENT_KEY = 'sentriq_demo_brand_accent';
+var ACCENT_KEY = 'sentriq_demo_brand_accent'; /* LAB: own key */
 var ACCENT_PRESETS = [
   {name:'Sentriq Teal', hex:'#3A8395', def:true},
   {name:'Steel Blue',   hex:'#2F6FA8'},

@@ -17,11 +17,40 @@ BUILD = sys.argv[1] if len(sys.argv) > 1 else 'p9'
 
 p = os.path.join(ROOT, 'adena-jsa.html')
 t = open(p, encoding='utf-8').read()
-if 'SENTRIQ DESIGN LAB' in t or 'openPdfNameModal' in t:
-    sys.exit('promote_live: live file already has the lab changes')
+if 'SENTRIQ DESIGN LAB' in t:
+    sys.exit('promote_live: live file is a lab build')
 css = open(os.path.join(HERE, 'lab.css'), encoding='utf-8').read().replace('/*ICONS*/', bl.icon_css())
 css = css.replace('SENTRIQ DESIGN LAB (test build) — visual layer only.\n   Inlined after the live stylesheet by lab/build_lab.py.',
                   'SENTRIQ VISUAL LAYER (build ' + BUILD + ', from the Design Lab) — visual layer only.')
+if 'SENTRIQ VISUAL LAYER (build' not in css:
+    sys.exit('promote_live: lab.css header comment changed; update the replace above')
+
+if 'openPdfNameModal' in t:
+    # Already promoted (p9 onward): swap the embedded visual layer for the current lab.css and
+    # add the Brand color palette (owner's go-ahead, Dec 19 2026: "Push that live").
+    if 'renderAccentSwatches' in t:
+        sys.exit('promote_live: live file already has brand color')
+    k = t.index('SENTRIQ VISUAL LAYER (build')
+    start = t.rindex('/* ====', 0, k); end = t.index('</style>', k)
+    t = t[:start] + css + '\n' + t[end:]
+    t = bl.add_brand_accent(t, 'jsa_brand_accent', BUILD)
+    t = re.sub(r"var APP_BUILD   = '[^']*';", "var APP_BUILD   = '" + BUILD + "';", t, count=1)
+    t = once(t, "    high-risk banner, Save as PDF asks for a file name (default: JSA + the JSA's date). No library or engine change.\n",
+             "    high-risk banner, Save as PDF asks for a file name (default: JSA + the JSA's date). No library or engine change.\n"
+             "  Build " + BUILD + " (December 19, 2026): Brand color in About & Company (presets + custom). One color drives every\n"
+             "    accent; safety red, amber and green stay fixed; red brand colors refused; saved per device. Screen only.\n", 'header comment')
+    open(p, 'w', encoding='utf-8').write(t)
+    s = os.path.join(ROOT, 'sw.js'); w = open(s, encoding='utf-8').read()
+    w = re.sub(r"var CACHE_NAME = 'adena-jsa-v1\.4\.1-p\d+'; /\* APP_BUILD = 'p\d+' in adena-jsa\.html \*/",
+               "var CACHE_NAME = 'adena-jsa-v1.4.1-" + BUILD + "'; /* APP_BUILD = '" + BUILD + "' in adena-jsa.html */", w)
+    w = w.replace(" *   adena-jsa-v1.4.1-p9   — Design Lab look, red danger tape on fatal-four items, PDF file-name step (Dec 19 2026)\n",
+                  " *   adena-jsa-v1.4.1-p9   — Design Lab look, red danger tape on fatal-four items, PDF file-name step (Dec 19 2026)\n"
+                  " *   adena-jsa-v1.4.1-" + BUILD + "  — Brand color palette in About & Company, saved per device (Dec 19 2026)\n")
+    if ("var CACHE_NAME = 'adena-jsa-v1.4.1-" + BUILD + "'") not in w or ("adena-jsa-v1.4.1-" + BUILD + "  —") not in w:
+        sys.exit('promote_live: sw.js not updated')
+    open(s, 'w', encoding='utf-8').write(w)
+    print('live adena-jsa.html + sw.js updated to', BUILD, '(brand color)')
+    sys.exit(0)
 pdf_js = bl.PDF_JS.replace('/* LAB: ', '/* ' + BUILD + ': ')
 pdf_modal = bl.PDF_MODAL.replace('<!-- LAB: ', '<!-- ' + BUILD + ': ')
 

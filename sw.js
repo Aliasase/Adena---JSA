@@ -24,6 +24,7 @@
  *   adena-jsa-v1.4.1-p7   — rings faded on all still Sentriq logos and icons so the S reads clearly (Dec 19 2026)
  *   adena-jsa-v1.4.1-p8   — Sentriq logo removed from the top header (company only up top); Powered by tag and ghost stay (Dec 19 2026)
  *   adena-jsa-v1.4.1-p9   — Design Lab look, red danger tape on fatal-four items, PDF file-name step (Dec 19 2026)
+ *   adena-jsa-v1.4.1-p10  — Brand color palette in About & Company, saved per device (Dec 19 2026)
  */
 
 /* GOVERNING REQUIREMENT (PO-006 / 2026-11-25):
@@ -37,7 +38,7 @@
  * Active JSA data lives in localStorage and is unaffected by cache changes.
  */
 var CACHE_PREFIX = 'adena-jsa-';
-var CACHE_NAME = 'adena-jsa-v1.4.1-p9'; /* APP_BUILD = 'p9' in adena-jsa.html */
+var CACHE_NAME = 'adena-jsa-v1.4.1-p10'; /* APP_BUILD = 'p10' in adena-jsa.html */
 var PRECACHE_URLS = [
   './adena-jsa.html',
   './manifest.json',

@@ -67,6 +67,7 @@ unless a revision package specifically directs otherwise:
 | Branding p7 v1.4.1-p7 | Rings faded on every still Sentriq logo (header, About, ghost, Powered by tag, PDF footer, app icons) so the S reads first (PO, December 19, 2026). Opening animation unchanged. Icons now rendered from `branding/sentriq-mark.svg`. Rollback: `rollback/v1.4.1-p6`. | 1.4.1 |
 | Branding p8 v1.4.1-p8 | Sentriq logo and SENTRIQ name removed from the top header (PO, December 19, 2026: a company using the app for its own purposes won't want Sentriq up top). Header shows the company logo and the app line only. "Powered by Sentriq" tag, ghost background, launch animation, icons and PDF footer unchanged. Rollback: `rollback/v1.4.1-p7`. | 1.4.1 |
 | Design p9 v1.4.1-p9 | Design Lab look made live (PO, December 19, 2026: "make that live"): dark instrument header, tab dock and footer, pressable keys, drawn panel icons, red/white danger tape on fatal-four items and around the high-risk banner. Save as PDF now asks for a file name, filled in as "JSA " + the date stamped on the JSA. Applied by `lab/promote_live.py` from `lab/lab.css`; screen only, printed/PDF page layout unchanged. No library or engine change (sil-regression 447/0, sil-pkg003 1162/0). Rollback: `rollback/v1.4.1-p8`. | 1.4.1 |
+| Brand color p10 v1.4.1-p10 | Brand color palette in About & Company (PO, December 19, 2026: "Push that live for both the JSA Lab and the other JSA app"): 7 presets (Sentriq Teal default) plus a custom color; one color drives every accent on screen; danger red, high-risk red, hazard amber and signed green stay fixed; red brand colors are refused; contrast is enforced; saved per device (`jsa_brand_accent`); Reset to Default clears it. Applied by `lab/promote_live.py p10`; screen only, PDF unchanged. No library or engine change (sil-regression 447/0, sil-pkg003 1162/0). Rollback: `rollback/v1.4.1-p9`. | 1.4.1 |
 
 ## Production Baseline Tags
 
@@ -83,4 +84,5 @@ unless a revision package specifically directs otherwise:
 | branch `rollback/v1.4.1-p6` | `d5d3d3b` | v1.4.1-p6 | Rollback point for p7. |
 | branch `rollback/v1.4.1-p7` | `f1d0d1b` | v1.4.1-p7 | Rollback point for p8. |
 | branch `rollback/v1.4.1-p8` | `e350f64` | v1.4.1-p8 | Rollback point for p9. |
-| *(untagged)* | *(main commit — see `git log main`)* | v1.4.1-p9 — Design Lab look + PDF file name | Active production baseline. |
+| branch `rollback/v1.4.1-p9` | `48e8384` | v1.4.1-p9 | Rollback point for p10. |
+| *(untagged)* | *(main commit — see `git log main`)* | v1.4.1-p10 — Brand color palette | Active production baseline. |
