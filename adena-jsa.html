@@ -3922,6 +3922,10 @@ function silBest(a, b){ var r = {E:0, I:1, C:3}; if(!a) return b || null; if(!b)
   /* P3-U19: a bituminous roofing system with no named method may be torch-applied or hot-mopped: the hot-work fire
      hazards are offered as conditional, to confirm (Architect review of 59b0ec4, finding 3) */
   ['H-HW-001', 'H-HW-002', 'H-HW-003', 'H-HW-036'].forEach(function(id){ add(id, function(c){ return c.roofHotUnspec ? 'C' : null; }); });
+  /* P3-U19: a torch is ruled out but a kettle is not: the kettle's hot-material burn is offered, to confirm, with the
+     library's neutral wording, because the legacy lines name a torch and a stated exclusion is respected (Architect
+     review of c49ea49, finding 2; Codex review of 5726755) */
+  add('H-HW-008', function(c){ return (c.roofHotUnspec && !c.roofUnspecTorch) ? 'C' : null; });
   /* P3-U19: hot-air / heat seam welding of roofing membranes is not torch work but still burns (heated nozzle and seam) */
   add('H-HW-008', function(c){ return /hot[- ]air (weld\w*|gun)|heat gun|heat[- ]?weld\w*|seam weld\w*|induction (weld\w*|plates?)|automatic (roof(ing)? )?welder|robotic welder/.test(c.text) && (c.roofingAct || /\b(tpo|pvc|epdm|membrane)s?\b/.test(c.text)) ? 'E' : null; });
   add('H-HW-029', function(c){ return (c.drill || c.fastenTool || c.anchorInstallAct || c.coreDrill) ? 'E' : null; });

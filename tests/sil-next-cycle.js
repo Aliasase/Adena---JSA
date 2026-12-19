@@ -451,6 +451,11 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   const t = 'Install modified bitumen roofing using hot-applied primer', r = run(t);
   check('C49-49 a hot-applied primer does not settle the roofing method: torch flame kept', r.ids.includes('H-HW-007') && has(COND(t), 'Burns from direct torch flame'), t);
 })();
+(function(){
+  const t = 'Install modified bitumen roofing without torch', r = run(t), cd = COND(t);
+  check('C49-50 torch ruled out, kettle still possible: kettle burn kept with neutral wording, marked to confirm', r.ids.includes('H-HW-008') && has(cd, 'Burns from touching recently heated material'), t);
+  check('C49-50 torch ruled out: no line naming a torch', !r.hz.some(h => /torch/i.test(h)), t);
+})();
 /* the drawer itself: the confirm note is drawn under each method-specific suggestion only */
 (function(){
   const src = ['SIL_METHOD_CONFIRM_NOTE', 'lastConditional'].every(k => html.indexOf(k) !== -1);
