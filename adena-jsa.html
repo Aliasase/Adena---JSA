@@ -3461,7 +3461,9 @@ function silConcepts(text){
       .replace(new RegExp('\\b(over|on top of|onto|atop)( the| an?)?( [a-z-]+){0,2} ' + SUB + '\\b', 'g'), ' ');
     if(hotAsphaltStep(roofOps[i + 1]) && !R.roofModBit.test(ot)) return false;
     op = {t: ot, roofing: op.roofing};
-    return op.roofing && !R.roofHot.test(op.t) && !/\b(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t) &&
+    /* removal or inspection counts only as the operation's own action ("tear off …", "strip the old roof"), not as a
+       word describing the substrate ("on stripped roof deck") (Codex review of f50fa47) */
+    return op.roofing && !R.roofHot.test(op.t) && !/^(please )?(go |to )?(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t) &&
       (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t) || /built[- ]?up roof\w*|\bbur\b/.test(op.t)) && !R.roofCold.test(op.t) &&
       !/shingl\w*|emulsion|primer|mastic|coating/.test(op.t);
   });
@@ -3475,7 +3477,11 @@ function silConcepts(text){
   if(SIL_ASSUME_METHOD_ABSENT){ c.roofHotUnspec = false; c.roofUnspecTorch = false; }
 
   /* a torch tied to cutting by the wording is a cutting torch even in a roofing task (Codex reviews of 09cedc1, 6318780) */
-  c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && (!c.roofTorch || SIL_TORCH_TIED_CUT.test(t)));
+  /* when a torch and cutting share a step and no other cutting tool is named there, the torch may be doing the cutting:
+     the thermal-cutting hazards are kept (PO decision: keep hazards when the wording is unclear) */
+  c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && (!c.roofTorch || SIL_TORCH_TIED_CUT.test(t) ||
+    silClauses(t).some(function(cl){ return /\btorch\w*/.test(cl) && /\b(cut|cuts|cutting)\b/.test(cl) &&
+      !/\b(knife|knives|blade|razor|hook ?blade|saw\w*|shears?|snips?|cutters?|nibbler|scissors)\b/.test(cl); })));
   c.cutAbrasive = h('cutAbrasive');
   c.grind = h('grind');
   c.grinderFixed = h('grinderFixed');
@@ -4033,8 +4039,8 @@ function silClauses(t){
    it is called or where it stands in the sentence ("cut scrap with a propane torch", "use a propane torch to cut
    scrap", "torch braze copper"); a torch not tied that way stays with the roofing work, even when another tool does
    the cutting ("torch-applied roofing, using a knife to cut the sheets") (Codex reviews of c40d731 to 6318780) */
-var SIL_TORCH_TIED_CUT = /\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|\bcut\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\w*|\btorch\w* to cut\w*/;
-var SIL_TORCH_TIED = new RegExp(SIL_TORCH_TIED_CUT.source + '|\\btorch[- ]?(braz|solder|sweat|goug)\\w*|\\b(braz|solder|sweat|goug)\\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\\w*|\\btorch\\w* to (braz|solder|sweat|goug)\\w*', 'g');
+var SIL_TORCH_TIED_CUT = /\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|\bcut\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\w*|\btorch\w*( [a-z0-9-]+){0,3} (to|for) cut\w*/;
+var SIL_TORCH_TIED = new RegExp(SIL_TORCH_TIED_CUT.source + '|\\btorch[- ]?(braz|solder|sweat|goug)\\w*|\\b(braz|solder|sweat|goug)\\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\\w*|\\btorch\\w*( [a-z0-9-]+){0,3} (to|for) (braz|solder|sweat|goug)\\w*', 'g');
 function silRoofHeatText(t){
   var x = t.replace(SIL_TORCH_TIED, ' ')
            .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, ' ');
