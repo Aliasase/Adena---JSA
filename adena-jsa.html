@@ -3441,7 +3441,7 @@ function silConcepts(text){
      "no torch or kettle" said of one operation, does not settle the method of a separate bituminous operation in the
      same task (P3-U19, Codex reviews of f48fd0c and 033cacd). A non-use statement that names no roofing product of its
      own ("No torch or kettle on this job") covers every operation. */
-  var roofOps = silRoofOps(roofText), roofProd = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet)s?\b|\btpo\b|\bepdm\b|roofing\b|\broofs?\b/;
+  var roofOps = silRoofOps(roofText), roofProd = {test: function(x){ return SIL_ROOF_PROD.test(x) || /\broofs?\b/.test(x); }};
   var allNoTorch = roofOps.some(function(op){ return /zznotorch/.test(op.t) && !roofProd.test(op.t); }),
       allNoKettle = roofOps.some(function(op){ return /zznokettle/.test(op.t) && !roofProd.test(op.t); });
   /* method certainty is per operation too: a hot-mopped or torch-applied operation does not state the method of a
@@ -4061,12 +4061,14 @@ function silRoofHeatText(t){
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
   }).join(' ; ');
 }
+/* roofing products and components, one list for splitting operations and for scoping stated non-use to them */
+var SIL_ROOF_PROD = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet|flashing|board|barrier|cant)s?\b|\btpo\b|\bepdm\b|\bpvc\b|shingl\w*|insulation|roofing\b/;
 /* split roofing text into operations (P3-U19): a new operation starts at a part with its own work action or its own
    roofing product; a part with neither ("self-adhered", "fully adhered") describes the operation before it. Each
    operation is roofing when it names roofing work or a roof itself, or, with no work action of its own, continues a
    roofing operation ("roof repair with asphalt"); "install asphalt driveway" is not roofing. */
 function silRoofOps(x){
-  var prod = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet|flashing|board|barrier|cant)s?\b|\btpo\b|\bepdm\b|\bpvc\b|shingl\w*|insulation|roofing\b/;
+  var prod = SIL_ROOF_PROD;
   var out = [];
   x.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before|with)\b/).forEach(function(p){
     p = (p || '').trim(); if(!p) return;
