@@ -1,9 +1,8 @@
 # JSA App — Review and Approval Rules
 
-> **STATUS: FRAMEWORK APPROVED BY THE PRODUCT OWNER (PO-011, December 19, 2026), WITH THE
-> THREE REFINEMENTS IN SECTION 4A. FINAL MERGE AUTHORIZATION PENDING.**
-> Until the Product Owner merges or authorizes the merge of this file, every change still goes
-> to him as before.
+> **STATUS: APPROVED AND IN EFFECT.** Approved by the Product Owner (PO-011, December 19, 2026),
+> with the three refinements in section 4A. Merged to `main` on December 19, 2026 (PR #1, merge
+> commit `336a2ed`), after Architect APPROVE and Product Owner authorization on `e2798b5`.
 
 **Builds on:** AD-008 §3 (roles) and §6 (permanent records). Where this file and an approved
 Architectural Directive (AD) or Product Owner Decision Record (PO) disagree, the directive or
