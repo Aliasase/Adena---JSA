@@ -18,6 +18,8 @@
  *   adena-jsa-v1.4.1-p2   — Sentriq branding + company placeholder; adds icons/apple-touch-icon.png (Dec 11 2026)
  *   adena-jsa-v1.4.1-p3   — Adena Corporation logo in header + PDF header; Powered by Sentriq tag on screen (Dec 16 2026)
  *   adena-jsa-v1.4.1-p4   — sentriqsi.com opening animation as launch screen; Option D Sentriq logos and icons (Dec 19 2026)
+ *   adena-jsa-v1.4.1-p5   — install fetches files fresh from the server (cache: 'reload'), so a new build can't pick up
+ *                           the browser's short-term copy of the old page (Dec 19 2026). Same app as p4.
  */
 
 /* GOVERNING REQUIREMENT (PO-006 / 2026-11-25):
@@ -31,7 +33,7 @@
  * Active JSA data lives in localStorage and is unaffected by cache changes.
  */
 var CACHE_PREFIX = 'adena-jsa-';
-var CACHE_NAME = 'adena-jsa-v1.4.1-p4'; /* APP_BUILD = 'p4' in adena-jsa.html */
+var CACHE_NAME = 'adena-jsa-v1.4.1-p5'; /* APP_BUILD = 'p5' in adena-jsa.html */
 var PRECACHE_URLS = [
   './adena-jsa.html',
   './manifest.json',
@@ -44,7 +46,9 @@ self.addEventListener('install', function(event) {
   console.log('[Adena JSA SW] Installing cache:', CACHE_NAME);
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(PRECACHE_URLS);
+      /* cache: 'reload' skips the browser's HTTP cache (GitHub Pages allows 10 minutes), so a new
+         CACHE_NAME is always filled with the files just deployed, never a stale copy of the old build. */
+      return cache.addAll(PRECACHE_URLS.map(function(u){ return new Request(u, {cache: 'reload'}); }));
     }).then(function() {
       console.log('[Adena JSA SW] Install complete, scope: ' + self.registration.scope);
       return self.skipWaiting();
