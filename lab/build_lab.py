@@ -159,6 +159,9 @@ def build_demo(t):
     t = once(t, 'href="./manifest.json"', 'href="./manifest-demo.json"', 'demo manifest')
     t = once(t, '<span class="lab-chip">Test</span>', '<span class="lab-chip">Demo</span>', 'demo chip')
     t = once(t, '<div class="brand-name" id="coBrandName">ADENA CORPORATION</div>', '<div class="brand-name" id="coBrandName">SENTRIQ SAFETY INTELLIGENCE</div>', 'demo header text')
+    # PDF header rule in Sentriq teal instead of Adena red (applies on screen, in print and in the PDF)
+    i = t.index('</style>')
+    t = t[:i] + "\n/* DEMO: Sentriq teal header rule on PDF pages */\n.ph-header{border-bottom-color:#41889A;}\n" + t[i:]
     t = t.replace('SENTRIQ DESIGN LAB (TEST BUILD)', 'SENTRIQ MARKETING DEMO (Sentriq logo in the company spot)', 1)
     open(os.path.join(HERE, 'sentriq-jsa-demo.html'), 'w', encoding='utf-8').write(t)
     print('wrote lab/sentriq-jsa-demo.html (%d bytes)' % len(t))
