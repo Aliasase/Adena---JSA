@@ -3273,6 +3273,9 @@ var SIL_RX = {
   roofEdge: silRx("roof (edges?|perimeters?|openings?|hatch\\w*)|edge of (the )?roof|parapets?|skylights?|unprotected (roof|side|edge)s?"),
   processCtx: silRx("\\bprocess\\b|line break\\w*|break(ing|s)? (a |the |into )?(process )?(line|flange|pip\\w*)|open(ing|s)? (a |the |up )?(process )?(line|flange|pip\\w*)|hot[- ]?tap\\w*|cold[- ]?tap\\w*|tie[- ]?ins?\\b|in[- ]service (line|pip\\w*|system|equipment)|\\blive (line|pip\\w*)|pressuri[sz]ed (line|pip\\w*|system|equipment)|(chemical|acid|ammonia|caustic|slurry|steam|gas|fuel|h2s|condensate|oil) (line|pip\\w*|header|system)s?|\\b(vessels?|reactors?|tanks?|heat exchangers?|exchangers?)\\b|\\b(chemical|process|processing|refinery|phosphate) plant|\\bplant (piping|line|system|equipment)|drain line|vent line|\\bline (blind|blank)"),
   /* P3-U17 / P3-U19: a clause that opens with its own work action (used to keep cues with the item they describe) */
+  /* work objects that are plainly not piping (P3-U17 clause scoping): a clause about one of these, naming no piping,
+     does not carry existing-line or contents cues to the spool */
+  nonPipeObject: silRx("\\b(saws?|grinders?|tools?|tables?|benches|bench|carts?|washers?|forklifts?|trucks?|trailers?|cranes?|man ?lifts?|aerial lifts?|scissor lifts?|motors?|conveyors?|machines?|welders?|generators?|compressors?|light(s|ing)?|panels?|doors?|walls?|floors?|roofs?|concrete|debris|trash|dumpsters?|scaffold\\w*|ladders?|cords?|brackets?|beams?|columns?|steel|rebar|frames?|braces?|slings?|shackles?|tarps?|barricades?|signs?|cones?|forms?|ductwork|ducts?|conduit|cable trays?|wiring|fixtures?|desks?|chairs?|furniture|shelv\\w*|racks?|pallets?|boxes|crates?|vehicles?|equipment yard)\\b"),
   clauseAction: silRx("^(please )?(go |to )?(disconnect|reconnect|connect|repair|drain|fuel|refuel|remove|replace|clean|wash|move|relocate|lift|set|install|inspect|check|cut|torch|weld|grind|bolt|unbolt|paint|sweep|service|tighten|loosen|adjust|fix|change|swap|unload|load|stage|stack|store|carry|deliver|haul|rig|hoist|pick|place|build|fabricate|prefabricate|assemble|erect|demolish|tear|dig|excavate|pour|form|frame|hang|mount|attach|tie|wire|test|flush|purge|blow|open|close|operate|start|stop|lock|tag|isolate|verify|measure|mark|lay|drill|thread|bevel|saw|shear|snip|trim|sand|prime|coat|seal|caulk|wrap|insulate|label|walk|survey|use|apply|spray|mix|bring|take|return|put|heat|melt|mop|roll|unroll|glue|adhere|fasten|screw|nail|weld|braze|solder|replace|haul|sort|shake|plumb|level|align|fit|prep|prepare|cover|protect|barricade|secure|support|brace|shore|crib|jack)\\b"),
   /* P3-U17: fabrication of new pipe spools / new piping, and in-service work cues that override it */
   spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
@@ -3623,12 +3626,14 @@ function silConceptsP3(c, t){
     if(new RegExp(NEWB).test(before) || new RegExp(NEWA).test(after)) pipeNew++;
   }
   var spoolNewCue = pipeSeen > 0 && pipeNew === pipeSeen;
-  /* existing-line, in-service, contents and opening cues count only in a clause about the piping or its system
-     (a clause naming piping, a piping-system item, or "it/them"); "disconnect the portable saw" or "repair the shop
-     table" in the same task says nothing about the spool (Architect review of 59b0ec4, finding 1) */
+  /* existing-line, in-service, contents and opening cues count in every clause except one whose work is plainly on a
+     different, non-piping object: "disconnect the portable saw" or "repair the shop table" in the same task says nothing
+     about the spool (Architect review of 59b0ec4, finding 1), but a follow-up step that names no object of its own
+     ("drain contents", "vent and drain") is about the piping item before it and keeps its cues. Unknown wording stays
+     with the piping, so the process-fluid hazards are kept when in doubt. */
+  var pipeObj = new RegExp('\\b' + PIPE + '\\b|\\b(headers?|lines?|valves?|pumps?|nozzles?|vessels?|tanks?|manifolds?|systems?|units?|it|them|its)\\b');
   var pipeClauses = silClauses(t).filter(function(cl){
-    return new RegExp('\\b' + PIPE + '\\b').test(cl) ||
-      /\b(headers?|lines?|valves?|pumps?|nozzles?|vessels?|tanks?|manifolds?|systems?|units?|it|them|its)\b/.test(cl);
+    return pipeObj.test(cl) || !SIL_RX.nonPipeObject.test(cl);
   }).join(' ; ');
   var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charged|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(pipeClauses);
   c.newSpoolOnly = spoolNewCue && !residualCue && h('spoolFab') && !c.processCtx &&
@@ -3642,8 +3647,11 @@ function silConceptsP3(c, t){
   var roofText = silRoofHeatText(t);
   c.roofHot = R.roofHot.test(roofText);
   c.noTorch = /zznotorch/.test(t);
-  c.roofHotUnspec = !c.roofHot && !(c.noTorch && /zznokettle/.test(t)) && (R.roofModBit.test(roofText) || R.roofBitumen.test(roofText)) &&
-    !R.roofCold.test(roofText) && !/shingl\w*|emulsion|primer|mastic|coating/.test(roofText);
+  /* each roofing operation is judged on its own method: a cold (self-adhered) operation does not settle the method of a
+     separate bituminous operation in the same task (P3-U19, Codex review of f48fd0c) */
+  c.roofHotUnspec = !c.roofHot && !(c.noTorch && /zznokettle/.test(t)) && silRoofOps(roofText).some(function(op){
+    return (R.roofModBit.test(op) || R.roofBitumen.test(op)) && !R.roofCold.test(op) && !/shingl\w*|emulsion|primer|mastic|coating/.test(op);
+  });
   c.dustyOp = c.drill || c.coreDrill || c.cutGeneric || c.cutAbrasive || c.grind || c.chip || /\bsand(ing|er|ed)?\b|jack ?hammer|chipping|scarif\w*|break(ing)? (up|out) concrete/.test(t) || (c.anchorInstallAct && !c.patTool);
   c.wood = h('woodMat');
   c.drywallComp = h('dustMaterial');
@@ -3960,7 +3968,7 @@ function silClauses(t){
   parts.forEach(function(p){
     /* only a clause that opens with its own work action stands alone; anything else ("leaking gasoline",
        "filled with gas", "still under pressure") describes the item before it, so unknown wording stays attached */
-    if(out.length && !SIL_RX.clauseAction.test(p)) out[out.length - 1] += ' ' + p;
+    if(out.length && !SIL_RX.clauseAction.test(p)) out[out.length - 1] += ' , ' + p;
     else out.push(p);
   });
   return out;
@@ -3973,6 +3981,18 @@ function silRoofHeatText(t){
   return silClauses(x).filter(function(cl){
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?)\b/.test(cl);
   }).join(' ; ');
+}
+/* split roofing text into operations (P3-U19): a new operation starts at a part with its own work action or its own
+   roofing product; a part with neither ("self-adhered", "fully adhered") describes the operation before it */
+function silRoofOps(x){
+  var prod = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet)s?\b|\btpo\b|\bepdm\b|\bpvc\b|shingl\w*|roofing\b/;
+  var out = [];
+  x.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before|with)\b/).forEach(function(p){
+    p = (p || '').trim(); if(!p) return;
+    if(out.length && !SIL_RX.clauseAction.test(p) && !prod.test(p)) out[out.length - 1] += ' ' + p;
+    else out.push(p);
+  });
+  return out;
 }
 /* phrase-scoped legacy key masks per entry (defects F-3 to F-7, F-10, F-12, F-14, F-15) */
 function silClampNorm(t){

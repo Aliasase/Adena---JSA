@@ -89,6 +89,8 @@ T('A59-22 comma-separated leakage', 'Lift new pipe spool, leaking gasoline', {hz
 T('A59-23 comma-separated condition', 'Set new pipe spool, corroded inside', {hz: ['Chemical exposure from process fluid release']});
 T('A59-24 second sentence about the spool', 'Lift new pipe spool. It is leaking at the flange', {hz: ['Chemical exposure from process fluid release']});
 T('A59-25 comma-separated service state', 'Lift new pipe spool, hot from service', {hz: ['Thermal burns from hot process piping or steam']});
+T('A59-26 follow-up step with no object of its own', 'Lift new pipe spool, drain contents', {hz: PROC_HZ.concat(PRESS_HZ)});
+T('A59-27 follow-up vent and drain', 'Set new pipe spool and vent and drain', {hz: ['Chemical exposure from process fluid release']});
 T('A59-1 new spool + disconnect the portable saw', 'Fabricate new pipe spool in shop and disconnect the portable saw', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('A59-2 new spool + repair the shop table', 'Fabricate new pipe spool in shop and repair the shop table', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('A59-3 new spool + drain the parts washer', 'Fabricate new pipe spool in shop, then drain the parts washer', {noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
@@ -186,6 +188,9 @@ T('U19-19 open-flame roofing', 'Seal roofing membrane seams with an open flame b
   const t = run('Install torch-applied modified bitumen roofing');
   check('U19-8d torch-applied mod bit: torch flame asserted ahead of heat stress', t.ids.indexOf('H-HW-007') !== -1 && t.ids.indexOf('H-HW-007') < t.ids.indexOf('H-HW-021'));
 })();
+T('A59-28 cold operation does not settle a separate mod bit operation', 'Install self-adhered roofing and install modified bitumen cap sheet', {hz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-001']});
+T('A59-29 self-adhered base, unstated cap sheet method', 'Install self-adhered base sheet and modified bitumen cap sheet', {hz: TORCH_HZ});
+T('A59-30 method stated after the product still counts', 'Install modified bitumen roofing, self-adhered', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('A59-13 TPO with no torch or kettle', 'Install TPO roofing with no torch or kettle', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('A59-14 TPO; torch-cut steel separately', 'Install TPO roofing; torch-cut steel separately', {noHz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-006']});
 T('A59-15 roofing plus torch-cutting pipe supports', 'Install EPDM roofing and torch cut the old pipe supports', {noHz: TORCH_HZ});
