@@ -80,6 +80,16 @@ T('U17-32 new spool at a refinery', 'Install new pipe spool at the refinery', {h
 T('U17-33 new and old spool in one task', 'Lift new pipe spool and lift old pipe spool', {hz: ['Chemical exposure from process fluid release']});
 T('U17-34 new spool and a second unqualified spool', 'Set new pipe spool and then remove the spool beside it', {hz: ['Chemical exposure from process fluid release']});
 T('U17-35 two new spools', 'Lift new pipe spool and new flange spool from the fab shop', {noHz: PROC_HZ});
+/* Architect review of 59b0ec4, finding 1: repair, disconnect and contents cues belong to the piping clause */
+T('A59-1 new spool + disconnect the portable saw', 'Fabricate new pipe spool in shop and disconnect the portable saw', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('A59-2 new spool + repair the shop table', 'Fabricate new pipe spool in shop and repair the shop table', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('A59-3 new spool + drain the parts washer', 'Fabricate new pipe spool in shop, then drain the parts washer', {noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
+T('A59-4 new spool + fuel the forklift', 'Fabricate new pipe spool in shop and fuel the forklift', {noHz: PROC_HZ});
+T('A59-5 mixed: new spool, disconnect existing line', 'Fabricate new pipe spool in shop and disconnect the existing line', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+T('A59-6 mixed: new spool, connect it to the header', 'Fabricate new pipe spool in shop and connect it to the header', {hz: ['Chemical exposure from process fluid release']});
+T('A59-7 new spool, then pressure test it', 'Fabricate new pipe spool in shop and pressure test it', {hz: PRESS_HZ, noHz: PROC_HZ});
+T('A59-8 new spool + separate non-process machine removal', 'Fabricate new pipe spool in shop and remove the existing conveyor drive motor', {noHz: PROC_HZ,
+  ctl: ['Identify ALL energy sources', 'Verify absence of energy', 'Block, support, or restrain equipment']});
 T('U17-21 new spool filled with natural gas', 'Lift new pipe spool filled with natural gas', {hz: ['Fire from flammable process fluids', 'Toxic atmosphere from process fluid vapor', 'Stored pressure release injury']});
 T('U17-22 new spool charged with propane', 'Move new pipe spool charged with propane', {hz: ['Fire from flammable process fluids']});
 T('U17-23 nitrogen-pressurized new spool stays pressure-only', 'Pressurize new pipe spool with nitrogen', {hz: PRESS_HZ, noHz: PROC_HZ});
@@ -104,7 +114,7 @@ T('U18-4 band saw cutting', 'Cut steel plate with a band saw', {ctl: ['Keep hand
 T('U18-5 cutting steel with sharp edges', 'Cut and deburr steel angle with a portable band saw', {ids: ['H-BT-002'], ctl: ['Keep hands out of line of cut', 'Secure material before cutting']});
 T('U18-6 knife work', 'Cut banding straps on steel bundles with a utility knife', {ctl: ['Keep hands out of line of cut']});
 T('U18-7 snips on sheet metal', 'Cut sheet metal flashing with tin snips', {ids: ['H-BT-002'], ctl: ['Keep hands out of line of cut']});
-T('U18-9 spool fabrication includes cutting', 'Fabricate pipe spool in shop', {ctl: ['Keep hands out of line of cut']});
+T('U18-9 generic fabrication is not a cutting method', 'Fabricate pipe spool in shop', {noCtl: CUT_CTL});
 T('U18-10 bevel pipe', 'Bevel pipe ends with a beveling machine', {ctl: ['Keep hands out of line of cut']});
 T('U18-11 bolt-up only', 'Bolt up steel connections', {noCtl: CUT_CTL});
 /* named cutting tools without the word "cut" (Codex review of 123568f): checked with H-BT-002 as the only hazard line */
@@ -123,6 +133,12 @@ T('U18-11 bolt-up only', 'Bolt up steel connections', {noCtl: CUT_CTL});
     check('U18-14.' + (i + 1) + ' saw and chop verbs count as cutting: ' + task, has(E.getSuggestions('control', H2, {task}), 'Keep hands out of line of cut'));
   });
 })();
+/* Architect review of 59b0ec4, finding 2: actual cutting work, not generic fabrication or pre-cut stock */
+T('A59-9 dry fit-up and bolting only', 'Prefabricate new pipe spool by dry fit-up and bolting only', {noCtl: CUT_CTL});
+T('A59-10 pre-cut parts, no cutting', 'Fabricate steel frame by bolting pre-cut parts, no cutting', {noCtl: CUT_CTL});
+T('A59-11 bevel keeps cutting controls', 'Fabricate pipe spool and bevel the pipe ends', {ctl: ['Keep hands out of line of cut']});
+T('A59-12 band saw keeps cutting controls', 'Fabricate steel frame and cut the braces with a band saw', {ctl: ['Keep hands out of line of cut']});
+T('A59-12b knife keeps cutting controls', 'Bolt pre-cut parts and cut the banding with a utility knife', {ctl: ['Keep hands out of line of cut']});
 /* controls requested with no task text keep the previous behavior (nothing to judge) */
 (function(){
   const out = E.getSuggestions('control', 'Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges', {task: ''});
@@ -149,7 +165,26 @@ T('U19-16 coal tar pitch roofing', 'Install coal tar pitch roofing', {hz: ['Ther
 T('U19-17 asphalt shingles are not hot work', 'Install asphalt shingles on roof', {noHz: TORCH_HZ});
 T('U19-18 cold-applied bitumen coating', 'Apply cold-applied bitumen coating to roof', {noHz: TORCH_HZ});
 T('U19-19 open-flame roofing', 'Seal roofing membrane seams with an open flame burner', {hz: ['Thermal burns from torch and hot kettle']});
-T('U19-8 unspecified mod bit keeps torch hazards', 'Install modified bitumen roofing', {hz: TORCH_HZ, ids: ['H-HW-007']});
+/* Architect review of 59b0ec4, finding 3: the heat source must belong to the roofing operation; explicit non-use is
+   honored; a bituminous system with no named method is offered for confirmation (conditional, after the definite hazards) */
+(function(){
+  const r = run('Install modified bitumen roofing');
+  const iFall = r.hz.findIndex(x => /Fall exposure at leading edge and roof perimeter/.test(x));
+  const iTorch = r.hz.findIndex(x => /Thermal burns from torch and hot kettle/.test(x));
+  check('U19-8 unspecified mod bit: torch/kettle offered for confirmation', iTorch !== -1 && has(r.hz, 'Fume inhalation from asphalt and torch'));
+  check('U19-8b unspecified mod bit: offered after the definite roofing hazards', iFall !== -1 && iTorch > iFall, 'fall ' + iFall + ' torch ' + iTorch);
+  check('U19-8c unspecified mod bit: torch flame conditional, not asserted', r.ids.includes('H-HW-007') && r.ids.indexOf('H-HW-007') > r.ids.indexOf('H-HW-021'));
+  check('U19-8e unspecified mod bit: hot-work fire offered for confirmation, after the definite hazards', r.ids.includes('H-HW-001') && r.ids.indexOf('H-HW-001') > r.ids.indexOf('H-BT-018'));
+  const t = run('Install torch-applied modified bitumen roofing');
+  check('U19-8d torch-applied mod bit: torch flame asserted ahead of heat stress', t.ids.indexOf('H-HW-007') !== -1 && t.ids.indexOf('H-HW-007') < t.ids.indexOf('H-HW-021'));
+})();
+T('A59-13 TPO with no torch or kettle', 'Install TPO roofing with no torch or kettle', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('A59-14 TPO; torch-cut steel separately', 'Install TPO roofing; torch-cut steel separately', {noHz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-006']});
+T('A59-15 roofing plus torch-cutting pipe supports', 'Install EPDM roofing and torch cut the old pipe supports', {noHz: TORCH_HZ});
+T('A59-16 mod bit without a torch: no torch flame', 'Install modified bitumen roofing without a torch', {noIds: ['H-HW-007']});
+T('A59-16b no torch or kettle on mod bit', 'Install modified bitumen roofing, no torch or kettle', {noIds: ['H-HW-007'], noHz: TORCH_HZ});
+T('A59-17 TPO and heat the seams with a torch', 'Install TPO membrane and heat the seams with a torch', {hz: TORCH_HZ, ids: ['H-HW-007']});
+T('A59-18 genuine mixed hot and cold', 'Install self-adhered base sheet and torch-applied cap sheet', {hz: TORCH_HZ, ids: ['H-HW-007']});
 
 /* ===== A3-U1 — legacy signed JSA document integrity ===== */
 function grab(name){
