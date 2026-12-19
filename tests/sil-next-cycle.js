@@ -93,6 +93,8 @@ T('A59-26 follow-up step with no object of its own', 'Lift new pipe spool, drain
 T('A59-27 follow-up vent and drain', 'Set new pipe spool and vent and drain', {hz: ['Chemical exposure from process fluid release']});
 T('A59-31 follow-up step with a destination', 'Lift new pipe spool, drain contents into truck', {hz: PROC_HZ.concat(PRESS_HZ), ctl: ['Depressurize, drain, and verify zero pressure']});
 T('A59-32 load the truck is about the truck', 'Fabricate new pipe spool in shop and load the truck', {noHz: PROC_HZ});
+T('C49-47 new supports do not make the spool new', 'Install new supports for pipe spool', {hz: PROC_HZ.concat(PRESS_HZ)});
+T('C49-48 new pipe spool on new supports is new work', 'Set new pipe spool on new supports', {noHz: PROC_HZ});
 T('A59-1 new spool + disconnect the portable saw', 'Fabricate new pipe spool in shop and disconnect the portable saw', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('A59-2 new spool + repair the shop table', 'Fabricate new pipe spool in shop and repair the shop table', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('A59-3 new spool + drain the parts washer', 'Fabricate new pipe spool in shop, then drain the parts washer', {noHz: PROC_HZ, noCtl: LINEBREAK_CTL});

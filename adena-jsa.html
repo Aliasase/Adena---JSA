@@ -3691,7 +3691,9 @@ function silConceptsP3(c, t){
      existing one, and named residual contents always keep the process-fluid hazards */
   /* the new-work cue must belong to the piping itself (not to brackets, a crane or other items in the same task) */
   var PIPE = '(pipe ?spools?|spools?|piping|pipes?|pipe ?lines?|flanges?)';
-  var NEAR = '(?:(?!and\\b|then\\b|with\\b)[a-z0-9-]+ ){0,2}';
+  /* "new" describes the piping only across describing words, never across another object's phrase ("new supports
+     for pipe spool" makes the supports new, not the spool) (Codex review of d9ef61c) */
+  var NEAR = '(?:(?!(?:and|then|with|for|of|on|at|to|from|in|into|onto|under|over|near|by|beside|behind|between|around|across|through|via|plus|or|nor|supports?|hangers?|brackets?|clamps?|shoes?|guides?|saddles?|stands?|racks?|frames?|bases?|skids?)\\b)[a-z0-9-]+ ){0,2}';
   /* every piping item named in the task must carry its own new-work cue: one new spool does not make an old one new */
   var NEWB = '\\b(new|shop[- ]?(built|made|fabricated)?|prefab\\w*|fabricat\\w*|prefabricat\\w*|fit(s|ting)?[- ]?up) ' + NEAR + '$';
   var NEWA = '^ (that (was|were) )?(fabricated|prefabricated|shop[- ]built)\\b|^ (in|at|from) (the )?(fab(rication)? )?(shop|laydown( yard| area)?|fab yard)\\b';
