@@ -3274,7 +3274,7 @@ var SIL_RX = {
   processCtx: silRx("\\bprocess\\b|line break\\w*|break(ing|s)? (a |the |into )?(process )?(line|flange|pip\\w*)|open(ing|s)? (a |the |up )?(process )?(line|flange|pip\\w*)|hot[- ]?tap\\w*|cold[- ]?tap\\w*|tie[- ]?ins?\\b|in[- ]service (line|pip\\w*|system|equipment)|\\blive (line|pip\\w*)|pressuri[sz]ed (line|pip\\w*|system|equipment)|(chemical|acid|ammonia|caustic|slurry|steam|gas|fuel|h2s|condensate|oil) (line|pip\\w*|header|system)s?|\\b(vessels?|reactors?|tanks?|heat exchangers?|exchangers?)\\b|\\b(chemical|process|processing|refinery|phosphate) plant|\\bplant (piping|line|system|equipment)|drain line|vent line|\\bline (blind|blank)"),
   /* P3-U17: fabrication of new pipe spools / new piping, and in-service work cues that override it */
   spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
-  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect|leak|weep|corro[ds]|damag|crack|patch|plug)\\w*|\\bworn\\b|in (place|situ)|\\b(running|energi[sz]ed|active|refiner\\w*|pipelines?|terminal|tank farm|(pump|compressor|meter\\w*) stations?)\\b|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
+  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect|leak|weep|corro[ds]|damag|crack|patch|plug)\\w*|\\b(worn|old|used|spent)\\b|in (place|situ)|\\b(running|energi[sz]ed|active|refiner\\w*|pipelines?|terminal|tank farm|(pump|compressor|meter\\w*) stations?)\\b|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
   /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
   pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|\\bnitrogen\\b|\\bpsi\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
   /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
@@ -3608,11 +3608,16 @@ function silConceptsP3(c, t){
   /* the new-work cue must belong to the piping itself (not to brackets, a crane or other items in the same task) */
   var PIPE = '(pipe ?spools?|spools?|piping|pipes?|pipe ?lines?|flanges?)';
   var NEAR = '(?:(?!and\\b|then\\b|with\\b)[a-z0-9-]+ ){0,2}';
-  var spoolNewCue = new RegExp(
-    '\\b(new|shop[- ]?(built|made|fabricated)?|prefab\\w*) ' + NEAR + PIPE + '\\b' +
-    '|\\b(fabricat\\w*|prefabricat\\w*|fit(s|ting)?[- ]?up) ' + NEAR + PIPE + '\\b' +
-    '|\\b' + PIPE + ' (that (was|were) )?(fabricated|prefabricated|shop[- ]built)\\b' +
-    '|\\b' + PIPE + ' (in|at|from) (the )?(fab(rication)? )?(shop|laydown( yard| area)?|fab yard)\\b').test(t);
+  /* every piping item named in the task must carry its own new-work cue: one new spool does not make an old one new */
+  var NEWB = '\\b(new|shop[- ]?(built|made|fabricated)?|prefab\\w*|fabricat\\w*|prefabricat\\w*|fit(s|ting)?[- ]?up) ' + NEAR + '$';
+  var NEWA = '^ (that (was|were) )?(fabricated|prefabricated|shop[- ]built)\\b|^ (in|at|from) (the )?(fab(rication)? )?(shop|laydown( yard| area)?|fab yard)\\b';
+  var pipeRx = new RegExp('\\b' + PIPE + '\\b', 'g'), pm, pipeSeen = 0, pipeNew = 0;
+  while((pm = pipeRx.exec(t))){
+    pipeSeen++;
+    var before = t.slice(Math.max(0, pm.index - 60), pm.index), after = t.slice(pm.index + pm[0].length, pm.index + pm[0].length + 60);
+    if(new RegExp(NEWB).test(before) || new RegExp(NEWA).test(after)) pipeNew++;
+  }
+  var spoolNewCue = pipeSeen > 0 && pipeNew === pipeSeen;
   var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charged|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(t);
   c.newSpoolOnly = spoolNewCue && !residualCue && h('spoolFab') && !c.processCtx && !h('existingLine') && !h('inService') &&
     !SIL_RX.opening.test(t.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));

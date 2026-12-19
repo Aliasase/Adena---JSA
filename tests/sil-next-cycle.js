@@ -76,6 +76,10 @@ T('U17-29 welding a spool alone is not new work', 'Weld pipe spool', {hz: ['Chem
 T('U17-30 corroded spool', 'Patch corroded section of new pipe spool', {hz: ['Chemical exposure from process fluid release']});
 T('U17-31 new spool on a running line', 'Install new pipe spool on the running line', {hz: ['Chemical exposure from process fluid release']});
 T('U17-32 new spool at a refinery', 'Install new pipe spool at the refinery', {hz: ['Chemical exposure from process fluid release']});
+/* each piping item needs its own new-work cue (Codex review of 7a3d078) */
+T('U17-33 new and old spool in one task', 'Lift new pipe spool and lift old pipe spool', {hz: ['Chemical exposure from process fluid release']});
+T('U17-34 new spool and a second unqualified spool', 'Set new pipe spool and then remove the spool beside it', {hz: ['Chemical exposure from process fluid release']});
+T('U17-35 two new spools', 'Lift new pipe spool and new flange spool from the fab shop', {noHz: PROC_HZ});
 T('U17-21 new spool filled with natural gas', 'Lift new pipe spool filled with natural gas', {hz: ['Fire from flammable process fluids', 'Toxic atmosphere from process fluid vapor', 'Stored pressure release injury']});
 T('U17-22 new spool charged with propane', 'Move new pipe spool charged with propane', {hz: ['Fire from flammable process fluids']});
 T('U17-23 nitrogen-pressurized new spool stays pressure-only', 'Pressurize new pipe spool with nitrogen', {hz: PRESS_HZ, noHz: PROC_HZ});
