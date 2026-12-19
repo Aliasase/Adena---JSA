@@ -12,7 +12,11 @@
   Build p11 (December 19, 2026): High-risk banner: striped edges replaced by translucent red bands with DANGER, STAY ALERT
     scrolling (top right to left, bottom left to right), each phrase led by the triangle and a spinning
     beacon. Still with Reduce Motion. Fatal-four item tape unchanged. Screen only.
-  Branding/UI only — no library data or engine logic changed.
+  Builds p2 to p11: branding/UI only — no library data or engine logic changed.
+  Build p12 (December 19, 2026, pending Architect review and PO authorization): next-cycle corrections.
+    P3-U17 new pipe-spool fabrication vs. in-service process piping; P3-U18 sharp metal no longer triggers
+    cutting-tool controls without a cutting activity; P3-U19 non-torch roofing no longer triggers torch/kettle
+    hazards; A3-U1 prospective document baseline for JSAs signed before Revision A-3. No library records changed.
   Development branch: revision-a4
   Production merge requires separate Product Owner authorization.
   See BASELINE.md in the project root for revision history.
@@ -1793,7 +1797,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'p11';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'p12';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without
@@ -2074,6 +2078,7 @@ function loadState(){
 }
 
 var state = loadState();
+establishLegacyBaseline(); /* A3-U1: legacy signed JSA recovered on this device */
 
 function persist(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){ /* storage full/unavailable */ }
@@ -2429,29 +2434,34 @@ function renderSupervisor(){
     var revCount = (state.snapshots||[]).filter(function(sn){ return sn.event==='supervisor'; }).length;
     var revLabel = revCount > 1 ? ' — Acknowledgment #'+revCount : '';
     var reackSection = '';
+    var supLegacyNote = (supSt && supSt.legacy)
+      ? '<div style="margin-top:8px;font-size:11px;color:#888;font-style:italic;">' + escapeHtml(legacyBaselineText(ackSt.baseline)) + '</div>'
+      : ''; /* A3-U1 */
     if(supSt && supSt.current === false){
       /* dev4: ACK statement prominently at top of tab; inline I Acknowledge button — no modal */
       topAckStatement =
         '<div class="reack-statement" style="margin:0 0 12px 0;">' +
           escapeHtml(ACK_STATEMENT) +
         '</div>';
-      reackSection =
+      reackSection = supLegacyNote +
         '<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(245,159,0,0.3);">' +
-          '<div style="font-size:12px;color:#7d5c00;font-weight:600;margin-bottom:6px;">&#9888;&#xFE0E; JSA content has been revised since this acknowledgment. Renewed supervisor acknowledgment required before work continues.</div>' +
+          '<div style="font-size:12px;color:#7d5c00;font-weight:600;margin-bottom:6px;">&#9888;&#xFE0E; JSA content has been revised since ' + ((supSt.legacy && !supSt.snap) ? 'the document baseline was recorded' : 'this acknowledgment') + '. Renewed supervisor acknowledgment required before work continues.</div>' +
           '<button type="button" class="btn-reack" onclick="doSupervisorReack()">&#10003;&nbsp; I Acknowledge</button>' +
         '</div>';
     } else if(supSt && supSt.current === true && supSt.snap && supSt.snap.event === 'supervisor_reack'){
       /* dev3: last acknowledgment was electronic tap-to-confirm — show green ack box */
-      reackSection =
+      reackSection = supLegacyNote +
         '<div style="margin-top:10px;padding:10px;background:#eafaf1;border:1px solid #27ae60;border-radius:8px;">' +
           '<div style="font-size:11px;font-weight:700;color:#1e8449;margin-bottom:4px;">&#10003; ELECTRONIC ACKNOWLEDGMENT</div>' +
           '<div style="font-size:11px;color:#2d6a4f;margin-bottom:6px;line-height:1.4;">"'+escapeHtml(supSt.snap.ackStatement || ACK_STATEMENT)+'"</div>' +
           '<div style="font-size:11px;color:#555;">'+escapeHtml(supSt.snap.signerName)+' &mdash; '+fmtDT(supSt.snap.timestamp)+'</div>' +
         '</div>';
     } else if(supSt && supSt.current === null){
-      /* Legacy signature: acknowledged pre-A3, content not on record */
+      /* Legacy signature: acknowledged pre-A3, content not on record (A3-U1: no material change since the baseline) */
       reackSection =
-        '<div style="margin-top:8px;font-size:11px;color:#888;font-style:italic;">Acknowledged prior to Revision A-3 — original acknowledged content not on record.</div>';
+        '<div style="margin-top:8px;font-size:11px;color:#888;font-style:italic;">Acknowledged prior to Revision A-3 — original acknowledged content not on record.' +
+          (ackSt.baseline ? ' ' + escapeHtml(legacyBaselineText(ackSt.baseline).replace(/^Signed before Revision A-3, when the signed JSA content was not recorded\. /, '')) + ' No material change since the baseline.' : '') +
+        '</div>';
     }
     /* dev3: label initial sig explicitly when electronic reack also present */
     var sigLabel = (supSt && supSt.snap && supSt.snap.event === 'supervisor_reack')
@@ -2529,8 +2539,12 @@ function renderCrew(){
             '<button type="button" class="btn-reack" style="font-size:11px;padding:6px 10px;" onclick="doCrewReack('+c.id+')">&#10003;&nbsp; I Acknowledge</button>' +
           '</div>';
       } else {
-        /* null = legacy / no A3 snapshot */
+        /* null = legacy / no A3 snapshot (A3-U1: no material change since the recovered baseline) */
         statusHtml = '<span style="font-size:10px;color:#aaa;font-style:italic;">Pre-A3</span>';
+      }
+      /* A3-U1: the initial signature of a legacy signer stays marked as made before Revision A-3 */
+      if(st && st.legacy && current !== null){
+        statusHtml += '<div style="font-size:9px;color:#888;font-style:italic;text-align:right;margin-top:2px;">Initial sig pre-A3</div>';
       }
       /* dev3: label initial sig when electronic reack is also present */
       var sigLabel = (st && st.snap && st.snap.event === 'crew_reack')
@@ -2549,6 +2563,8 @@ function renderCrew(){
     '<div class="card">' +
       '<div class="card-header"><span class="card-icon">&#128100;</span><h2>Crew Signatures</h2></div>' +
       topAckStatement + note + rowsHtml + /* dev4: topAckStatement shown before note when any reack required */
+      (getAckStatus().crew.some(function(e){ return e.legacy; })
+        ? '<div style="margin-top:8px;font-size:11px;color:#888;font-style:italic;">Pre-A3: ' + escapeHtml(legacyBaselineText(getLegacyBaseline())) + '</div>' : '') + /* A3-U1 */
       '<div style="margin-top:12px;"><button type="button" class="btn-dashed-red" onclick="openCrewModal()">+ Add Crew Member</button></div>' +
     '</div>';
 }
@@ -2758,24 +2774,33 @@ function snapshotMaterialContent(){
      { supervisor: { current: bool|null, snap }, crew: [{ member, current: bool|null, snap }], anyOutstanding: bool }
    current === true  → signer's last snapshot matches current material content
    current === false → material has changed since signer's last acknowledgment (re-ack required)
-   current === null  → legacy signature (pre-A3, content not on record — not treated as outstanding)
+   current === null  → legacy signature (pre-A3, content not on record), and no material change since the
+                       recovered document baseline (A3-U1) — not treated as outstanding
+   legacy === true   → the signer's initial signature was made before Revision A-3 (no signing snapshot)
+   baseline          → the recovered document baseline (A3-U1), or null
 */
 function getAckStatus(){
   var currentContent = JSON.stringify(snapshotMaterialContent());
   var snaps = state.snapshots || [];
-  var status = { supervisor: null, crew: [], anyOutstanding: false };
+  var baseline = getLegacyBaseline();
+  var baselineCurrent = baseline ? JSON.stringify(baseline.content) === currentContent : true;
+  var status = { supervisor: null, crew: [], anyOutstanding: false, baseline: baseline };
 
   if(state.supervisor){
     /* dev3: include supervisor_reack (tap-to-confirm) alongside initial handwritten sig */
     var supSnaps = snaps.filter(function(s){ return s.event === 'supervisor' || s.event === 'supervisor_reack'; });
+    var supLegacy = !snaps.some(function(s){ return s.event === 'supervisor'; });
     if(supSnaps.length > 0){
       var lastSup = supSnaps[supSnaps.length - 1];
       var supCurrent = JSON.stringify(lastSup.content) === currentContent;
-      status.supervisor = { current: supCurrent, snap: lastSup };
+      status.supervisor = { current: supCurrent, snap: lastSup, legacy: supLegacy };
       if(!supCurrent) status.anyOutstanding = true;
     } else {
-      /* Legacy supervisor: signed pre-A3, original content not on record */
-      status.supervisor = { current: null, snap: null };
+      /* Legacy supervisor: signed pre-A3, original content not on record. A3-U1: a material change after the
+         recovered document baseline requires renewed acknowledgment. */
+      var supBase = baselineCurrent ? null : false;
+      status.supervisor = { current: supBase, snap: null, legacy: true };
+      if(supBase === false) status.anyOutstanding = true;
     }
   }
 
@@ -2784,17 +2809,69 @@ function getAckStatus(){
       return (s.event === 'crew' || s.event === 'crew_reack') && s.crewMemberId === member.id;
     });
     var lastSnap = memberSnaps.length > 0 ? memberSnaps[memberSnaps.length - 1] : null;
+    var legacy = !memberSnaps.some(function(s){ return s.event === 'crew'; });
     var isCurrent;
     if(!lastSnap){
-      isCurrent = null; /* Legacy crew member: signed pre-A3, content not on record */
+      /* Legacy crew member: signed pre-A3, content not on record. A3-U1: compared with the recovered baseline. */
+      isCurrent = baselineCurrent ? null : false;
     } else {
       isCurrent = JSON.stringify(lastSnap.content) === currentContent;
     }
-    status.crew.push({ member: member, current: isCurrent, snap: lastSnap });
+    status.crew.push({ member: member, current: isCurrent, snap: lastSnap, legacy: legacy });
     if(isCurrent === false) status.anyOutstanding = true;
   });
 
   return status;
+}
+
+/* ============================================================
+   A3-U1 — LEGACY SIGNED JSA DOCUMENT INTEGRITY (Architect disposition of PO-010 closure)
+   A JSA signed before Revision A-3 (v1.2.0-p1 or earlier) has no signing snapshot for those signatures.
+   When such a JSA is opened in this build, a prospective document baseline is recorded once, before any
+   further edit. The baseline:
+     - is not an acknowledgment and names no signer (no historical acknowledgment is created);
+     - is marked recovered and not verified: it is the content found on the device, not the content that was
+       originally signed, and it was not checked against it;
+     - lets a later material change (same material / administrative split as A-3) require individual
+       re-acknowledgment from each legacy signer.
+   Original signatures, names and timestamps are not touched. Prior-day JSAs are still rejected by loadState().
+   ============================================================ */
+function getLegacySigners(){
+  var snaps = state.snapshots || [];
+  var sup = !!state.supervisor && !snaps.some(function(s){ return s.event === 'supervisor' || s.event === 'supervisor_reack'; });
+  var crewIds = (state.crew || []).filter(function(m){
+    return !snaps.some(function(s){ return (s.event === 'crew' || s.event === 'crew_reack') && s.crewMemberId === m.id; });
+  }).map(function(m){ return m.id; });
+  return { supervisor: sup, crewIds: crewIds };
+}
+function getLegacyBaseline(){
+  var snaps = state.snapshots || [];
+  for(var i = snaps.length - 1; i >= 0; i--){ if(snaps[i].event === 'legacy_baseline') return snaps[i]; }
+  return null;
+}
+function establishLegacyBaseline(){
+  if(!state || !state.snapshots) return;
+  if(getLegacyBaseline()) return; /* recorded once */
+  var ls = getLegacySigners();
+  if(!ls.supervisor && ls.crewIds.length === 0) return;
+  state.snapshots.push({
+    event:            'legacy_baseline',
+    recovered:        true,
+    verified:         false,  /* not the originally signed content; never checked against it */
+    timestamp:        new Date().toISOString(),
+    appBuild:         APP_VERSION + '-' + APP_BUILD,
+    legacySupervisor: ls.supervisor,
+    legacyCrewIds:    ls.crewIds,
+    revIndex:         state.snapshots.length,
+    content:          snapshotMaterialContent()
+  });
+  persist(); /* revised timestamp unchanged: recording the baseline is not an edit */
+}
+/* Plain-language legacy notes, screen and PDF */
+function legacyBaselineText(baseline){
+  return 'Signed before Revision A-3, when the signed JSA content was not recorded. ' +
+    (baseline ? 'A document baseline was recorded on ' + fmtDT(baseline.timestamp) + ' when this JSA was opened in the updated app. ' +
+      'The baseline is not the originally signed content and was not verified against it.' : 'Original signed content not on record.');
 }
 
 function checkMaterialChangeSinceLastSig(){
@@ -3195,6 +3272,16 @@ var SIL_RX = {
   roofLoc: silRx("\\broof\\w*|rooftops?|parapets?"),
   roofEdge: silRx("roof (edges?|perimeters?|openings?|hatch\\w*)|edge of (the )?roof|parapets?|skylights?|unprotected (roof|side|edge)s?"),
   processCtx: silRx("\\bprocess\\b|line break\\w*|break(ing|s)? (a |the |into )?(process )?(line|flange|pip\\w*)|open(ing|s)? (a |the |up )?(process )?(line|flange|pip\\w*)|hot[- ]?tap\\w*|cold[- ]?tap\\w*|tie[- ]?ins?\\b|in[- ]service (line|pip\\w*|system|equipment)|\\blive (line|pip\\w*)|pressuri[sz]ed (line|pip\\w*|system|equipment)|(chemical|acid|ammonia|caustic|slurry|steam|gas|fuel|h2s|condensate|oil) (line|pip\\w*|header|system)s?|\\b(vessels?|reactors?|tanks?|heat exchangers?|exchangers?)\\b|\\b(chemical|process|processing|refinery|phosphate) plant|\\bplant (piping|line|system|equipment)|drain line|vent line|\\bline (blind|blank)"),
+  /* P3-U17: fabrication of new pipe spools / new piping, and in-service work cues that override it */
+  spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
+  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?)\\w*|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?"),
+  pressureTest: silRx("hydro(static)?[- ]?test\\w*|pressure[- ]?test\\w*|pneumatic (pressure )?test\\w*|leak[- ]?test\\w*"),
+  /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
+  roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|built[- ]?up roof\\w*|\\bbur\\b"),
+  roofModBit: silRx("modified bitumen|\\bmod[- ]?bit\\b"),
+  roofCold: silRx("self[- ]?adher\\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick"),
+  /* P3-U18: a cutting activity named in the task */
+  cutTaskExtra: silRx("\\bsaw(s|ed|ing)?\\b|\\bshear(s|ed|ing)?\\b|\\bsnip(s|ped|ping)?\\b|\\bslit(s|ting)?\\b|\\btrim(s|med|ming)?\\b|\\bcutters?\\b"),
   clampAnchor: silRx("pivot(ing)? d-?ring (sliding )?beam (clamp |anchor )*(anchors?|clamps?)|fall (protection|arrest) beam (clamps?|anchors?)|sliding beam clamp anchors?|sliding beam (clamps?|anchors?)|sliding anchors?|beam[- ]?glide( anchors?)?|(temporary )?beam anchorage connectors?|temporary beam (anchors?|clamps?)|anchorage connectors?|beam[- ]?straps?( anchors?)?|\\bbeamers?\\b|trolley anchors?|clamp[- ]?(on )?anchor(s|age)?|(lifting )?beam[- ]?clamps?|girder clamps?|beam anchors?|beam trolle(y|ys)"),
   fpCtx: silRx("fall (protection|arrest)|tie[- ]?off|tied off|tying off|lanyards?|\\bsrls?\\b|self[- ]retract\\w*|harness\\w*|lifelines?|personal fall|100 ?% tie|anchorage"),
   liftCtx: silRx("\\blift(s|ing)?\\b|rigging|\\brig\\b|\\bhoists?\\b|hoisting|chain ?falls?|come[- ]?alongs?|lever hoists?|material[- ]handling|monorail|\\bloads?\\b|\\bpick(s|ing)?\\b"),
@@ -3323,7 +3410,8 @@ function silConcepts(text){
   c.knife = h('knife');
   c.plasma = h('plasma');
   c.gouge = h('gouge');
-  c.roofTorch = h('roofTorch');
+  /* P3-U19: modified bitumen named as self-adhered or cold-applied is not torch work */
+  c.roofTorch = h('roofTorch') && !(h('roofCold') && !/roofing torch|torch[- ]?(down|applied)/.test(t));
   c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && !c.roofTorch);
   c.cutAbrasive = h('cutAbrasive');
   c.grind = h('grind');
@@ -3508,6 +3596,14 @@ function silConceptsP3(c, t){
   if(c.roofLoc) c.elevated = true;
   /* process-system context: an in-service process line, system or plant equipment named in the task */
   c.processCtx = h('processCtx');
+  /* P3-U17 (Architect disposition, PO-009 closure): fabricating or setting a new spool / new piping is not in-service
+     process work. Without process-system context or an existing-line cue it establishes no process-fluid hazards and
+     no line-break controls. Any process-system cue in the same task restores them (cumulative applicability). */
+  c.pressureTest = h('pressureTest');
+  c.newSpoolOnly = h('spoolFab') && !c.processCtx && !h('existingLine') &&
+    !SIL_RX.opening.test(t.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));
+  /* P3-U19 (Architect disposition, PO-009 closure): torch and kettle hazards need a hot roofing method in the task */
+  c.roofHot = h('roofHot') || (h('roofModBit') && !h('roofCold'));
   c.dustyOp = c.drill || c.coreDrill || c.cutGeneric || c.cutAbrasive || c.grind || c.chip || /\bsand(ing|er|ed)?\b|jack ?hammer|chipping|scarif\w*|break(ing)? (up|out) concrete/.test(t) || (c.anchorInstallAct && !c.patTool);
   c.wood = h('woodMat');
   c.drywallComp = h('dustMaterial');
@@ -3783,7 +3879,19 @@ var SIL_LEGACY_DROP = {
   '11|Struck-by from concrete pump hose': function(c){ return !c.placement; },
   '11|Fall into form or excavation': function(c){ return !c.placement; },
   '23|Injection injury from high-pressure fluid': function(c){ return !c.hydraulicCue; },
-  '23|Eye injury from pressure spray': function(c){ return !c.hydraulicCue; }
+  '23|Eye injury from pressure spray': function(c){ return !c.hydraulicCue; },
+  /* P3-U17: new spool / new piping fabrication without process-system context establishes no in-service process
+     hazards; stored-pressure lines stay when the task names a pressure test */
+  '31|Chemical exposure from process fluid release (phosphoric acid, sulfuric acid, ammonia, fluoride, slurry)': function(c){ return c.newSpoolOnly; },
+  '31|Thermal burns from hot process piping or steam': function(c){ return c.newSpoolOnly; },
+  '31|Toxic atmosphere from process fluid vapor': function(c){ return c.newSpoolOnly; },
+  '31|Fire from flammable process fluids': function(c){ return c.newSpoolOnly; },
+  '31|Stored pressure release injury': function(c){ return c.newSpoolOnly && !c.pressureTest; },
+  '31|Struck-by from pressurized line failure': function(c){ return c.newSpoolOnly && !c.pressureTest; },
+  /* P3-U19: torch and kettle hazards need torch-applied, hot-mopped, built-up or kettle work in the task */
+  '35|Thermal burns from torch and hot kettle': function(c){ return !c.roofHot; },
+  '35|Fume inhalation from asphalt and torch': function(c){ return !c.roofHot; },
+  '35|Fire from torch application near combustibles': function(c){ return !c.roofHot; }
 };
 /* phrase-scoped legacy key masks per entry (defects F-3 to F-7, F-10, F-12, F-14, F-15) */
 function silClampNorm(t){
@@ -3903,6 +4011,12 @@ function silP3Cond(label, c){
 /* legacy library entries that describe process systems (hazard side: 30 vessels/process equipment, 31 process piping, 34 chemical/process plant; control side: 22 process piping/line break, 23 vessel entry, 24 chemical plant) */
 var SIL_PROC_HZ_ENTRY = {30: 1, 31: 1, 34: 1};
 var SIL_PROC_CTL_ENTRY = {22: 1, 23: 1, 24: 1};
+/* legacy control entry 3 (cutting tools): lines about the cutting operation itself (P3-U18). The cut-resistant glove
+   line is hand protection for handling and is not gated. */
+var SIL_CUT_CTL_ENTRY = 3;
+var SIL_CUT_TOOL_CTL = {'Keep hands out of line of cut at all times': 1, 'Use all tool guards as designed — never remove or bypass': 1,
+  'Secure material before cutting to prevent movement': 1, 'Maintain sharp and properly seated blades': 1,
+  'Do not bypass or defeat safety devices on cutting tools': 1, 'Keep bystanders out of the cutting zone': 1};
 
 /* legacy control lines with an equivalent canonical control (SIL-CONTROL-REGISTRY.md) */
 var SIL_CTRL_EQ = {"Never work under a suspended load": "C-000033", "Use tag lines to control load swing where practical": "C-000035", "Verify support is stable before releasing rigging or mechanical hold": "C-000037", "Maintain 100% tie-off when exposed to fall hazards at 6 feet or greater": "C-000039", "Use approved anchorage points rated for fall arrest forces": "C-000042", "Inspect harness, lanyard, SRL, and all connectors before each use": "C-000043", "Review fall rescue plan before work begins": "C-000044", "Barricade area below or around work if debris may affect others": "C-000047", "Wear hearing protection when noise levels exceed 85 dBA": "C-000049", "Wear approved safety glasses at all times in work area": "C-000054", "Remove or protect all combustibles within 35 feet of hot work": "C-000114", "Assign fire watch during and for minimum 30 minutes after hot work": "C-000115", "Complete hot work permit before beginning any hot work operations": "C-000116", "Maintain charged fire extinguisher in the work area at all times": "C-000118", "Use fire blankets and screens to contain sparks and slag": "C-000119", "Control all sparks and slag direction away from personnel and materials": "C-000120", "Monitor workers for signs of heat illness (confusion, nausea, stopping sweating)": "C-000184", "Know site first aid response for heat stroke — cool rapidly and call 911": "C-000185", "Use buddy system in high-heat conditions": "C-000263", "Follow site silica exposure control plan": "C-000319", "Avoid dry sweeping — use wet methods or HEPA vacuum": "C-000318"};
@@ -4145,10 +4259,24 @@ function silControls(hazardText, taskText){
   var legacyText = lines.filter(function(line){ var n = silNorm(line); var x = SIL_HZ_BY_TEXT[n]; return !SIL_VARIANT[n] && !(x && x.id.indexOf('H-DF') === 0); }).join('\n');
   /* process-system legacy controls (process piping / line break, vessel entry, chemical plant) need process-system
      context in the task; hazard wording such as "pipe ends and flanges" never establishes it (Architect disposition of dev2) */
-  var procTask = !(taskText && taskText.trim()) || cTask.processCtx ||
-    silLegacy('hazard', taskText.toLowerCase(), cTask).some(function(o){ return SIL_PROC_HZ_ENTRY[o.entry]; });
+  var hasTask = !!(taskText && taskText.trim());
+  /* P3-U17: a new spool / new piping fabrication task does not establish process-system context through the
+     process-piping keywords alone */
+  var procTask = !hasTask || cTask.processCtx ||
+    (!cTask.newSpoolOnly && silLegacy('hazard', taskText.toLowerCase(), cTask).some(function(o){ return SIL_PROC_HZ_ENTRY[o.entry]; }));
+  /* P3-U18: sharp-metal exposure (H-BT-002) does not independently trigger cutting-tool controls; they need a cutting
+     activity in the task, or another hazard line that calls for them (cumulative applicability) */
+  var cutTask = !hasTask || cTask.cutGeneric || cTask.cutThermal || cTask.cutAbrasive || cTask.knife || SIL_RX.cutTaskExtra.test(cTask.text);
+  var cutFromOther = cutTask || silLegacy('control', lines.filter(function(line){
+    var n = silNorm(line); var x = SIL_HZ_BY_TEXT[n];
+    if(SIL_VARIANT[n] || (x && x.id.indexOf('H-DF') === 0)) return false; /* not in legacy matching (above) */
+    if(x && x.id === 'H-BT-002') return false;
+    if(!x && (SIL_SUPERSEDED_TEXT[n] || []).indexOf('H-BT-002') !== -1) return false; /* saved pre-v1.4.0 wording of H-BT-002 */
+    return true;
+  }).join('\n').toLowerCase()).some(function(o){ return o.entry === SIL_CUT_CTL_ENTRY && SIL_CUT_TOOL_CTL[o.text]; });
   silLegacy('control', legacyText.toLowerCase()).forEach(function(o){
     if(SIL_PROC_CTL_ENTRY[o.entry] && !procTask) return;
+    if(o.entry === SIL_CUT_CTL_ENTRY && SIL_CUT_TOOL_CTL[o.text] && !cutFromOther) return;
     if(o.text === SIL_RESP_LEGACY){ add('C-000164'); add('C-000271'); return; }
     if(hzSeen['H-DF-023'] && SIL_P3_C6EQ[o.text]){ add(SIL_P3_C6EQ[o.text]); return; } /* C6 lines equivalent for anchor adhesives only */
     if(hzSeen['H-DF-017'] && (cTask.drill || cTask.coreDrill) && SIL_P3_SILICA_DROP[o.text]) return; /* weaker C5 lines not shown beside the prescribed drilling method (AR-005 §3) */
@@ -4454,13 +4582,17 @@ function printPageConditionsSupervisor(){
     var pdfSupStatusNote = '';
     var pdfElecAckSection = '';
     var isElecAck = pdfSupSt && pdfSupSt.current === true && pdfSupSt.snap && pdfSupSt.snap.event === 'supervisor_reack';
+    /* A3-U1: legacy signature status stated on the PDF */
+    var pdfLegacyNote = (pdfSupSt && pdfSupSt.legacy)
+      ? '<div style="color:#888;font-style:italic;font-size:11px;margin:4px 0 2px;">' + escapeHtml(legacyBaselineText(getLegacyBaseline())) + '</div>' : '';
     if(pdfSupSt && pdfSupSt.current === false){
-      pdfSupStatusNote = '<div style="color:#b7791f;font-weight:600;font-size:11px;margin:4px 0 2px;">&#9888; ACKNOWLEDGMENT SUPERSEDED — JSA content revised after this signature. Renewed acknowledgment required.</div>';
+      pdfSupStatusNote = pdfLegacyNote + '<div style="color:#b7791f;font-weight:600;font-size:11px;margin:4px 0 2px;">&#9888; ACKNOWLEDGMENT SUPERSEDED — JSA content revised after ' + ((pdfSupSt.legacy && !pdfSupSt.snap) ? 'the document baseline was recorded' : 'this signature') + '. Renewed acknowledgment required.</div>';
     } else if(pdfSupSt && pdfSupSt.current === null){
-      pdfSupStatusNote = '<div style="color:#888;font-style:italic;font-size:11px;margin:4px 0 2px;">Acknowledged prior to Revision A-3 — original acknowledged content not on record.</div>';
+      pdfSupStatusNote = '<div style="color:#888;font-style:italic;font-size:11px;margin:4px 0 2px;">Acknowledged prior to Revision A-3 — original acknowledged content not on record.</div>' +
+        (getLegacyBaseline() ? pdfLegacyNote + '<div style="color:#888;font-style:italic;font-size:11px;margin:2px 0;">No material change since the document baseline.</div>' : '');
     } else if(isElecAck){
       /* dev3: electronic tap-to-confirm current — note appears after sig; green ack box below */
-      pdfSupStatusNote = '<div style="color:#276749;font-size:11px;margin:4px 0 2px;">&#10003; Initial handwritten signature on record (see above).</div>';
+      pdfSupStatusNote = '<div style="color:#276749;font-size:11px;margin:4px 0 2px;">&#10003; Initial handwritten signature on record (see above).</div>' + pdfLegacyNote;
       pdfElecAckSection =
         '<div style="margin-top:10px;padding:8px 10px;border:1px solid #27ae60;border-radius:6px;background:#eafaf1;">' +
           '<div style="font-size:10px;font-weight:700;color:#1e8449;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Electronic Acknowledgment (Revised JSA)</div>' +
@@ -4530,6 +4662,8 @@ function printPagesCrew(){
         } else {
           statusCell = '<span style="color:#888;font-style:italic;">Pre-A3</span>';
         }
+        /* A3-U1: the initial signature of a legacy signer stays marked as made before Revision A-3 */
+        if(cSt && cSt.legacy && cCurrent !== null) statusCell += '<br><span style="color:#888;font-style:italic;font-size:9px;">Initial sig pre-A3</span>';
         trs += '<tr><td>'+rowNum+'</td><td>'+escapeHtml(c.name)+'</td><td>'+fmtDT(c.timestamp)+'</td><td><img class="sig-img" src="'+c.sig+'" alt="signature"></td><td>'+statusCell+'</td></tr>';
       } else {
         trs += '<tr><td>'+rowNum+'</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>';
@@ -4538,6 +4672,8 @@ function printPagesCrew(){
     out += '<div class="print-page">' + printHeader() +
       '<h2 class="pp-title">Crew Attendance / Signatures'+(totalPages>1?' (Page '+(p+1)+' of '+totalPages+')':'')+'</h2>' +
       '<table class="pp-table"><thead><tr><th>#</th><th>Employee Name</th><th>Timestamp</th><th>Signature</th><th>Status</th></tr></thead><tbody>'+trs+'</tbody></table>' +
+      (crewAckSt.some(function(e){ return e.legacy; })
+        ? '<div style="color:#888;font-style:italic;font-size:10px;margin-top:6px;">Pre-A3: ' + escapeHtml(legacyBaselineText(getLegacyBaseline())) + '</div>' : '') + /* A3-U1 */
     '</div>';
   }
   return out;
