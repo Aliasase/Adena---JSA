@@ -1,0 +1,27 @@
+# Cloudflare Worker settings for serving the JSA app at jsa.sentriqsi.com (Dec 19, 2026).
+# Set up the same way as the job map: Cloudflare Workers Builds deploys this repo from main.
+# The Worker in the Cloudflare dashboard must be named sentriq-jsa to match. Deploy command:
+# npx wrangler@4.176.0 deploy (the version these settings were checked with). See CLOUDFLARE.md for
+# the staged setup (merge, first deploy, automatic builds) and the stop rules.
+# Hosting only: the app files are served exactly as they are on GitHub Pages; nothing in the app
+# changes. GitHub Pages keeps running alongside. See CLOUDFLARE.md.
+name = "sentriq-jsa"
+compatibility_date = "2026-12-01"
+# The workers.dev address is for checking a deploy only. It is a separate site to the browser
+# (its own saved JSAs and settings), so it is NOT a fallback for crews or for a JSA in progress.
+workers_dev = true
+# No separate preview links.
+preview_urls = false
+routes = [
+  { pattern = "jsa.sentriqsi.com", custom_domain = true }
+]
+
+# Static files only, no Worker code. .assetsignore limits what is uploaded to the live app files:
+# adena-jsa.html, sw.js, manifest.json, icons/ and _redirects. Docs, records, tests, lab/ and
+# branding/ are never uploaded.
+[assets]
+directory = "./"
+# Serve /adena-jsa.html at exactly that address. Cloudflare's default would redirect it to
+# /adena-jsa, and a redirected page breaks the offline service worker on iPad and iPhone.
+html_handling = "none"
+not_found_handling = "none"

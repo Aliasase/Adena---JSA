@@ -1,0 +1,10 @@
+# Cloudflare uploads only what is NOT listed here (gitignore rules). Everything is ignored except
+# the live app files below. Keep this list in step with PRECACHE_URLS in sw.js.
+/*
+!/adena-jsa.html
+!/sw.js
+!/manifest.json
+!/_redirects
+!/icons
+/icons/*
+!/icons/*.png
