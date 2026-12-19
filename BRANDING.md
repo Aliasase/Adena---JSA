@@ -1,6 +1,6 @@
 # Branding — Sentriq product brand + customer company placeholder
 
-**Build:** v1.4.1-p4 (December 19, 2026; p3 December 16, p2 December 11) · **Scope:** branding and UI only. No hazard/control library data, suggestion engine logic, signature, acknowledgment or document-integrity behavior was changed.
+**Build:** v1.4.1-p8 (December 19, 2026; p3 December 16, p2 December 11) · **Scope:** branding and UI only. No hazard/control library data, suggestion engine logic, signature, acknowledgment or document-integrity behavior was changed.
 
 ## Two brands, two places
 
@@ -9,7 +9,7 @@
 | **Sentriq** (product owner) | The product's own brand | App icon, launch screen, About screen, faint shield behind the form, shield + SENTRIQ in the header beside the company logo (p3), "Powered by SENTRIQ" tag at the bottom right of every screen (p3), "Powered by SENTRIQ" footer on each PDF page | Fixed (`PRODUCT_BRAND` in `adena-jsa.html`) |
 | **Company** (customer) | The company using the app | App header (top-left) and PDF header | Per deployment (`COMPANY_BRAND_DEFAULT`) and per device (About & Company) |
 
-Since p3 the header carries both: the company logo first, then a divider and the Sentriq shield with SENTRIQ over the app line. On phones (under 640 px wide) the text lines drop and both logos stay. The PDF header stays company-only; Sentriq stays in the PDF footer.
+Since p8 the top header is company-only (company logo and the app line): a customer using the app under its own name won't want Sentriq up top. Sentriq stays in the "Powered by" tag, the ghost background, the launch screen, the icons and the PDF footer. (p3 to p7 showed the Sentriq shield beside the company logo.) The PDF header stays company-only; Sentriq stays in the PDF footer.
 
 ## Design rules
 

@@ -65,6 +65,7 @@ unless a revision package specifically directs otherwise:
 | Fix p5 v1.4.1-p5 | **Production fix, service worker only** (December 19, 2026). The Product Owner's device still showed the old logos after p4. Install now fetches every precached file with `cache: 'reload'`, so a new CACHE_NAME can't be filled from the browser's short-term HTTP copy of the previous build. App content is the same as p4. APP_BUILD `p5`, CACHE_NAME `adena-jsa-v1.4.1-p5`. Rollback: branch `rollback/v1.4.1-p4` (or `rollback/v1.4.1-p3`). | 1.4.1 |
 | Branding p6 v1.4.1-p6 | Header Sentriq mark enlarged (32x40, 26x33 on phones) so Option D reads at phone size (PO, December 19, 2026). Rollback: `rollback/v1.4.1-p5`. | 1.4.1 |
 | Branding p7 v1.4.1-p7 | Rings faded on every still Sentriq logo (header, About, ghost, Powered by tag, PDF footer, app icons) so the S reads first (PO, December 19, 2026). Opening animation unchanged. Icons now rendered from `branding/sentriq-mark.svg`. Rollback: `rollback/v1.4.1-p6`. | 1.4.1 |
+| Branding p8 v1.4.1-p8 | Sentriq logo and SENTRIQ name removed from the top header (PO, December 19, 2026: a company using the app for its own purposes won't want Sentriq up top). Header shows the company logo and the app line only. "Powered by Sentriq" tag, ghost background, launch animation, icons and PDF footer unchanged. Rollback: `rollback/v1.4.1-p7`. | 1.4.1 |
 
 ## Production Baseline Tags
 
@@ -79,4 +80,5 @@ unless a revision package specifically directs otherwise:
 | branch `rollback/v1.4.1-p4` | `27d3d5f` | v1.4.1-p4 — opening animation + Option D logos | Rollback point for v1.4.1-p5. |
 | branch `rollback/v1.4.1-p5` | `35b69a6` | v1.4.1-p5 | Rollback point for p6. |
 | branch `rollback/v1.4.1-p6` | `d5d3d3b` | v1.4.1-p6 | Rollback point for p7. |
-| *(untagged)* | *(main commit — see `git log main`)* | v1.4.1-p7 — faded rings on still logos | Active production baseline. |
+| branch `rollback/v1.4.1-p7` | `f1d0d1b` | v1.4.1-p7 | Rollback point for p8. |
+| *(untagged)* | *(main commit — see `git log main`)* | v1.4.1-p8 — company-only header | Active production baseline. |
