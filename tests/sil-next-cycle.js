@@ -57,6 +57,12 @@ T('U17-5 mixed: fabricate + break existing process flange', 'Fabricate spool in 
 T('U17-6 existing spool removal is in-service work', 'Pull spool from line and replace gasket', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
 T('U17-7 replace spool on existing line', 'Replace pipe spool on existing line', {hz: ['Chemical exposure from process fluid release'], ctl: ['Verify process fluid is purged']});
 T('U17-8 process plant spool install', 'Install new pipe spool in the process plant', {hz: ['Chemical exposure from process fluid release']});
+/* connecting a new spool to existing equipment, and flushing a new spool (ChatGPT findings on 0d29934, Engineer probe) */
+T('U17-13 bolt new spool to pump discharge', 'Bolt new spool to the pump discharge flange', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+T('U17-14 connect new spool to header', 'Fabricate new pipe spool and connect it to the header', {hz: ['Chemical exposure from process fluid release']});
+T('U17-15 flush new spool keeps stored pressure', 'Flush new pipe spool with water', {hz: PRESS_HZ, noHz: PROC_HZ});
+T('U17-16 cutting a bare spool with a torch keeps process hazards', 'Cut and bevel pipe spool with torch', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+T('U17-17 welding a spool in the shop is new work', 'Weld pipe spool in shop', {noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
 /* in-service cues override the fabrication reading (Codex review of e95f066) */
 T('U17-11 spool on a line under pressure', 'Disconnect pipe spool from line under pressure', {hz: PRESS_HZ, ctl: ['Depressurize, drain, and verify zero pressure', 'Obtain line break permit']});
 T('U17-12 disconnect existing spool', 'Disconnect pipe spool and set it on the ground', {hz: ['Chemical exposure from process fluid release']});
@@ -71,12 +77,15 @@ T('U17-10 existing compressor removal', 'Disconnect and remove existing air comp
 T('U18-1 steel erection, no cutting', 'Erect structural steel beams and columns', {ids: ['H-BT-002'], noCtl: CUT_CTL,
   ctl: ['Wear work gloves when working with steel', 'Keep hands off unprotected plate', 'Wear proper cut-resistant gloves']});
 T('U18-2 handle sharp-edged steel', 'Lift sharp-edged steel with roundslings', {noCtl: CUT_CTL});
-T('U18-3 new spool, no cutting', 'Fabricate pipe spool in shop', {noCtl: CUT_CTL});
+T('U18-3 new spool lift, no cutting', 'Lift pipe spool fabricated in shop', {noCtl: CUT_CTL});
 /* positive cutting cases (Architect finding 17) */
 T('U18-4 band saw cutting', 'Cut steel plate with a band saw', {ctl: ['Keep hands out of line of cut', 'Keep bystanders out of the cutting zone', 'Maintain sharp and properly seated blades']});
 T('U18-5 cutting steel with sharp edges', 'Cut and deburr steel angle with a portable band saw', {ids: ['H-BT-002'], ctl: ['Keep hands out of line of cut', 'Secure material before cutting']});
 T('U18-6 knife work', 'Cut banding straps on steel bundles with a utility knife', {ctl: ['Keep hands out of line of cut']});
 T('U18-7 snips on sheet metal', 'Cut sheet metal flashing with tin snips', {ids: ['H-BT-002'], ctl: ['Keep hands out of line of cut']});
+T('U18-9 spool fabrication includes cutting', 'Fabricate pipe spool in shop', {ctl: ['Keep hands out of line of cut']});
+T('U18-10 bevel pipe', 'Bevel pipe ends with a beveling machine', {ctl: ['Keep hands out of line of cut']});
+T('U18-11 bolt-up only', 'Bolt up steel connections', {noCtl: CUT_CTL});
 /* controls requested with no task text keep the previous behavior (nothing to judge) */
 (function(){
   const out = E.getSuggestions('control', 'Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges', {task: ''});
@@ -93,6 +102,8 @@ T('U19-6 kettle / hot mop', 'Hot mop built-up roof using asphalt kettle', {hz: [
 T('U19-7 mixed torch + TPO', 'Install torch-applied modified bitumen and TPO membrane on roof', {hz: TORCH_HZ, ids: ['H-HW-007']});
 T('U19-9 sheet-metal flashing, no torch', 'Shear sheet metal flashing to length', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('U19-10 mixed self-adhered base + torch cap sheet', 'Install self-adhered base sheet and modified bitumen cap sheet using a torch', {hz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-001']});
+T('U19-11 hot-air seam welding keeps a burn hazard', 'Heat weld TPO seams with hot air welder', {noHz: TORCH_HZ, noIds: ['H-HW-007'], ids: ['H-HW-008']});
+T('U19-12 TPO install without welding adds no heat burn', 'Install TPO membrane on roof', {noIds: ['H-HW-008']});
 T('U19-8 unspecified mod bit keeps torch hazards', 'Install modified bitumen roofing', {hz: TORCH_HZ, ids: ['H-HW-007']});
 
 /* ===== A3-U1 — legacy signed JSA document integrity ===== */

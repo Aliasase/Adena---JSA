@@ -3274,15 +3274,15 @@ var SIL_RX = {
   processCtx: silRx("\\bprocess\\b|line break\\w*|break(ing|s)? (a |the |into )?(process )?(line|flange|pip\\w*)|open(ing|s)? (a |the |up )?(process )?(line|flange|pip\\w*)|hot[- ]?tap\\w*|cold[- ]?tap\\w*|tie[- ]?ins?\\b|in[- ]service (line|pip\\w*|system|equipment)|\\blive (line|pip\\w*)|pressuri[sz]ed (line|pip\\w*|system|equipment)|(chemical|acid|ammonia|caustic|slurry|steam|gas|fuel|h2s|condensate|oil) (line|pip\\w*|header|system)s?|\\b(vessels?|reactors?|tanks?|heat exchangers?|exchangers?)\\b|\\b(chemical|process|processing|refinery|phosphate) plant|\\bplant (piping|line|system|equipment)|drain line|vent line|\\bline (blind|blank)"),
   /* P3-U17: fabrication of new pipe spools / new piping, and in-service work cues that override it */
   spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
-  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect)\\w*|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?"),
+  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect)\\w*|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
   /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
-  pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|\\bnitrogen\\b|\\bpsi\\b"),
+  pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|\\bnitrogen\\b|\\bpsi\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
   /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
   roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|built[- ]?up roof\\w*|\\bbur\\b"),
   roofModBit: silRx("modified bitumen|\\bmod[- ]?bit\\b"),
   roofCold: silRx("self[- ]?adher\\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick"),
   /* P3-U18: a cutting activity named in the task */
-  cutTaskExtra: silRx("\\bsaw(s|ed|ing)?\\b|\\bshear(s|ed|ing)?\\b|\\bsnip(s|ped|ping)?\\b|\\bslit(s|ting)?\\b|\\btrim(s|med|ming)?\\b|\\bcutters?\\b"),
+  cutTaskExtra: silRx("\\bsaw(s|ed|ing)?\\b|\\bshear(s|ed|ing)?\\b|\\bsnip(s|ped|ping)?\\b|\\bslit(s|ting)?\\b|\\btrim(s|med|ming)?\\b|\\bcutters?\\b|\\b(pre)?fabricat(e|es|ing|ion)\\b|\\bbevel(s|ing|ling)?\\b"),
   clampAnchor: silRx("pivot(ing)? d-?ring (sliding )?beam (clamp |anchor )*(anchors?|clamps?)|fall (protection|arrest) beam (clamps?|anchors?)|sliding beam clamp anchors?|sliding beam (clamps?|anchors?)|sliding anchors?|beam[- ]?glide( anchors?)?|(temporary )?beam anchorage connectors?|temporary beam (anchors?|clamps?)|anchorage connectors?|beam[- ]?straps?( anchors?)?|\\bbeamers?\\b|trolley anchors?|clamp[- ]?(on )?anchor(s|age)?|(lifting )?beam[- ]?clamps?|girder clamps?|beam anchors?|beam trolle(y|ys)"),
   fpCtx: silRx("fall (protection|arrest)|tie[- ]?off|tied off|tying off|lanyards?|\\bsrls?\\b|self[- ]retract\\w*|harness\\w*|lifelines?|personal fall|100 ?% tie|anchorage"),
   liftCtx: silRx("\\blift(s|ing)?\\b|rigging|\\brig\\b|\\bhoists?\\b|hoisting|chain ?falls?|come[- ]?alongs?|lever hoists?|material[- ]handling|monorail|\\bloads?\\b|\\bpick(s|ing)?\\b"),
@@ -3602,7 +3602,11 @@ function silConceptsP3(c, t){
      process work. Without process-system context or an existing-line cue it establishes no process-fluid hazards and
      no line-break controls. Any process-system cue in the same task restores them (cumulative applicability). */
   c.pressureTest = h('pressureTest');
+  /* cutting or hot work on a spool reads as new fabrication only where the task says new, shop or fabrication;
+     a bare "spool" being cut or heated may be an existing one with residual contents */
+  var spoolNewCue = /\bnew\b|\bshop\b|fabricat\w*|prefab\w*|\bfit[- ]?up\b|\blaydown\b/.test(t);
   c.newSpoolOnly = h('spoolFab') && !c.processCtx && !h('existingLine') && !h('inService') &&
+    (spoolNewCue || !(c.cutGeneric || c.cutThermal || c.cutAbrasive || c.weld || c.grind || c.hotWork || c.hotWorkPossible)) &&
     !SIL_RX.opening.test(t.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));
   /* P3-U19 (Architect disposition, PO-009 closure): torch and kettle hazards need a hot roofing method in the task */
   c.roofHot = h('roofHot') || (h('roofModBit') && !h('roofCold'));
@@ -3802,6 +3806,8 @@ function silBest(a, b){ var r = {E:0, I:1, C:3}; if(!a) return b || null; if(!b)
   add('H-BT-029', function(c){ return (c.hammerSet || c.hotRivet) ? 'E' : null; });
   add('H-BT-030', function(c){ return (c.hammerSet || c.hotRivet) ? 'E' : null; });
   add('H-HW-008', function(c){ if(c.hotRivet) return 'E'; return (c.drill && c.metal) ? 'C' : null; });
+  /* P3-U19: hot-air / heat seam welding of roofing membranes is not torch work but still burns (heated nozzle and seam) */
+  add('H-HW-008', function(c){ return /hot[- ]air (weld\w*|gun)|heat[- ]?weld\w*|seam weld\w*|automatic (roof(ing)? )?welder|robotic welder/.test(c.text) && (c.roofingAct || /\b(tpo|pvc|epdm|membrane)s?\b/.test(c.text)) ? 'E' : null; });
   add('H-HW-029', function(c){ return (c.drill || c.fastenTool || c.anchorInstallAct || c.coreDrill) ? 'E' : null; });
   add('H-HW-030', function(c){ var change = /(chang\w*|replac\w*|swap\w*|install\w*) (the |a )?(drill )?(bits?|cutters?|blades?|chucks?|hole ?saws?|attachments?)|\bjam\w*|clear(ing)? (a |the )?jam/.test(c.text);
                                if(change && (c.drill || c.fastenTool)) return 'E'; return null; });
