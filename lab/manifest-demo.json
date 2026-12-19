@@ -1,0 +1,15 @@
+{
+  "name": "Sentriq JSA (demo)",
+  "short_name": "Sentriq JSA Demo",
+  "description": "Marketing demo of the Sentriq JSA app",
+  "display": "standalone",
+  "orientation": "any",
+  "start_url": "./sentriq-jsa-demo.html",
+  "scope": "./",
+  "background_color": "#030506",
+  "theme_color": "#0A0E10",
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
