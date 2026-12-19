@@ -16,7 +16,7 @@ import os, re, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-LAB_BUILD = 'lab3'
+LAB_BUILD = 'lab4'
 
 def svg(body, fill=False):
     attrs = ('fill="#000" stroke="none"' if fill else

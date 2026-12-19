@@ -92,10 +92,17 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 /* ---------- Banners ---------- */
 .hr-banner{margin:14px max(12px, calc((100% - 936px) / 2)) 0;position:relative;overflow:hidden;border:1px solid rgba(200,16,46,.30);border-radius:16px;padding:24px 16px 24px;
   background:linear-gradient(180deg,#FFF6F7,#FFECEE);box-shadow:0 1px 0 #fff inset, 0 10px 24px -14px rgba(200,16,46,.55);}
-.hr-banner::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;
-  background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFFFFF 9px 18px);box-shadow:inset 0 -1px 0 rgba(110,8,24,.35);}
-.hr-banner::after{content:'';position:absolute;left:0;right:0;bottom:0;height:9px;
-  background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFFFFF 9px 18px);box-shadow:inset 0 1px 0 rgba(110,8,24,.35);}
+.hr-banner{padding-top:36px;padding-bottom:36px;}
+/* High-risk bands (his ask, Dec 19): translucent red bands with DANGER, STAY ALERT scrolling;
+   top right to left, bottom left to right. Transform-only animation (GPU, light on battery);
+   the text is two identical halves, so moving by -50% loops with no jump. Still with reduced motion. */
+.hr-banner::before,.hr-banner::after{content:"DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0DANGER, STAY ALERT\0000a0\0000a0\0000a0\0026A0\0000a0\0000a0\0000a0";position:absolute;left:0;width:max-content;height:22px;line-height:22px;
+  white-space:pre;font-size:11.5px;font-weight:800;letter-spacing:2.4px;color:#A10C24;
+  background:rgba(200,16,46,.16);will-change:transform;pointer-events:none;}
+.hr-banner::before{top:0;box-shadow:inset 0 -1px 0 rgba(200,16,46,.38);animation:hrTickerLeft 36s linear infinite;}
+.hr-banner::after{bottom:0;box-shadow:inset 0 1px 0 rgba(200,16,46,.38);animation:hrTickerRight 36s linear infinite;}
+@keyframes hrTickerLeft{from{transform:translate3d(0,0,0);}to{transform:translate3d(-50%,0,0);}}
+@keyframes hrTickerRight{from{transform:translate3d(-50%,0,0);}to{transform:translate3d(0,0,0);}}
 .hr-banner-title{letter-spacing:.3px;}
 .hr-chip{background:linear-gradient(180deg,#DA2A45,#B80F2A);color:#fff;border:none;padding:5px 10px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 2px 0 #7A0A1C;}
@@ -269,6 +276,7 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 
 /* Press feedback and panel motion stop for people who turn motion off */
 @media (prefers-reduced-motion: reduce){
+  .hr-banner::before,.hr-banner::after{animation:none;transform:none;}
   .tab-panel.active,.modal,.ai-drawer,.badge-highrisk{animation:none !important;}
   .btn,.tab-btn,.check-item,.ai-btn,.seg-btn,.step-remove{transition:none !important;}
 }
