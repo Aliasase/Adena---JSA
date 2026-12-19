@@ -3465,7 +3465,7 @@ function silConcepts(text){
     /* removal or inspection counts only as the operation's own action ("tear off …", "strip the old roof"), not as a
        word describing the substrate ("on stripped roof deck") (Codex review of f50fa47) */
     return op.roofing && !R.roofHot.test(op.t) && !/^(please )?(go |to )?(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t) &&
-      (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t) || /built[- ]?up roof\w*|\bbur\b/.test(op.t)) && !R.roofCold.test(op.t) &&
+      (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t) || /built[- ]?up roof\w*|\bbur\b/.test(op.t)) && !R.roofCold.test(op.t.replace(/\b(self[- ]?adher\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick)( [a-z-]+){0,2} (primers?|mastics?|adhesives?|emulsions?|coatings?|cements?|sealants?|caulk\w*|tapes?)\b/g, ' ')) &&
       /* shingles, emulsion, primer, mastic or coating settle the method only when they are the product itself; beside a
          sheet or built-up product ("modified bitumen roofing using asphalt primer") they are ancillary and the
          sheet's method is still unstated (Codex review of f012f46) */
