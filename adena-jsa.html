@@ -3423,6 +3423,21 @@ function silConcepts(text){
   /* P3-U19: definite roofing torch work only where the roofing operation names a torch (not a bare modified bitumen,
      not a torch used for cutting or other trades, not "no torch") */
   c.roofTorch = /roofing torch|torch[- ]?(down|applied)|\btorch\w*/.test(silRoofHeatText(t)) && h('roofingAct');
+  /* P3-U19 (Architect disposition, PO-009 closure; Architect review of 59b0ec4, finding 3): torch and kettle hazards need a
+     hot roofing method in the roofing operation itself. A torch used for something else (torch-cutting, or a clause about
+     steel or pipe with no roofing words) and explicit non-use ("no torch or kettle") do not count. A bituminous system
+     named with no application method (modified bitumen, asphalt, tar, pitch) is not assumed to be torch work: its
+     torch/kettle hazards are offered as conditional, to confirm (c.roofHotUnspec), only in a roofing operation: asphalt
+     paving is not roofing. Classified here, before the hot-work flags, so every hot-work rule sees it. */
+  var roofText = silRoofHeatText(t);
+  c.roofHot = R.roofHot.test(roofText);
+  c.noTorch = /zznotorch/.test(t);
+  /* each roofing operation is judged on its own method: a cold (self-adhered) operation does not settle the method of a
+     separate bituminous operation in the same task (P3-U19, Codex review of f48fd0c) */
+  c.roofHotUnspec = !c.roofHot && !(c.noTorch && /zznokettle/.test(t)) && silRoofOps(roofText).some(function(op){
+    return op.roofing && (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t)) && !R.roofCold.test(op.t) &&
+      !/shingl\w*|emulsion|primer|mastic|coating/.test(op.t);
+  });
   c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && !c.roofTorch);
   c.cutAbrasive = h('cutAbrasive');
   c.grind = h('grind');
@@ -3475,6 +3490,9 @@ function silConcepts(text){
   var hwPossible = (c.grindUnknown) || c.roofHotUnspec || (c.cutGeneric && c.metal && !c.coldCut && !c.knife && !c.cutAbrasive && !c.cutThermal) || genericHeat || (c.hotTapAny && c.hotTapMech && !c.weld);
   c.hotWork = (!c.exclHotWork && hwDefinite) || c.irHot;
   c.hotWorkPossible = !c.hotWork && ((!c.exclHotWork && hwPossible) || irPossible);
+  /* P3-U19: when an unspecified roofing method is the only possible heat source, the possible exposures are those of
+     torch or kettle roofing (fire, flammable atmosphere, fall protection), not sparks, molten metal or slag */
+  c.hwPossibleRoofOnly = c.hotWorkPossible && c.roofHotUnspec && !irPossible && !(c.grindUnknown || (c.cutGeneric && c.metal && !c.coldCut && !c.knife && !c.cutAbrasive && !c.cutThermal) || genericHeat || (c.hotTapAny && c.hotTapMech && !c.weld));
   c.cutUndetermined = c.cutGeneric && !c.cutThermal && !c.cutAbrasive && !c.coldCut && !c.knife;
   /* policy triggers */
   c.demo = h('demo'); c.ssLath = h('ssLath'); c.remove = h('remove');
@@ -3627,31 +3645,21 @@ function silConceptsP3(c, t){
   }
   var spoolNewCue = pipeSeen > 0 && pipeNew === pipeSeen;
   /* existing-line, in-service, contents and opening cues count in every clause except one whose work is plainly on a
-     different, non-piping object: "disconnect the portable saw" or "repair the shop table" in the same task says nothing
+     different, non-piping object (the object the step works on, not where things go): "disconnect the portable saw" or "repair the shop table" in the same task says nothing
      about the spool (Architect review of 59b0ec4, finding 1), but a follow-up step that names no object of its own
      ("drain contents", "vent and drain") is about the piping item before it and keeps its cues. Unknown wording stays
      with the piping, so the process-fluid hazards are kept when in doubt. */
   var pipeObj = new RegExp('\\b' + PIPE + '\\b|\\b(headers?|lines?|valves?|pumps?|nozzles?|vessels?|tanks?|manifolds?|systems?|units?|it|them|its)\\b');
   var pipeClauses = silClauses(t).filter(function(cl){
-    return pipeObj.test(cl) || !SIL_RX.nonPipeObject.test(cl);
+    /* the object a step works on comes before its first preposition: "drain contents into truck" works on the contents,
+       the truck is only where they go */
+    var head = cl.split(/\b(?:into|onto|to|from|in|at|on|near|with|using|by|for|under|over|inside|beside|behind|toward|towards|via|through|across|around)\b/)[0];
+    return pipeObj.test(cl) || !SIL_RX.nonPipeObject.test(head);
   }).join(' ; ');
   var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charged|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(pipeClauses);
   c.newSpoolOnly = spoolNewCue && !residualCue && h('spoolFab') && !c.processCtx &&
     !R.existingLine.test(pipeClauses) && !R.inService.test(pipeClauses) &&
     !R.opening.test(pipeClauses.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));
-  /* P3-U19 (Architect disposition, PO-009 closure; Architect review of 59b0ec4, finding 3): torch and kettle hazards need a
-     hot roofing method in the roofing operation itself. A torch used for something else (torch-cutting, or a clause about
-     steel or pipe with no roofing words) and explicit non-use ("no torch or kettle") do not count. A bituminous system
-     named with no application method (modified bitumen, asphalt, tar, pitch) is not assumed to be torch work: its
-     torch/kettle hazards are offered as conditional, to confirm (c.roofHotUnspec). */
-  var roofText = silRoofHeatText(t);
-  c.roofHot = R.roofHot.test(roofText);
-  c.noTorch = /zznotorch/.test(t);
-  /* each roofing operation is judged on its own method: a cold (self-adhered) operation does not settle the method of a
-     separate bituminous operation in the same task (P3-U19, Codex review of f48fd0c) */
-  c.roofHotUnspec = !c.roofHot && !(c.noTorch && /zznokettle/.test(t)) && silRoofOps(roofText).some(function(op){
-    return (R.roofModBit.test(op) || R.roofBitumen.test(op)) && !R.roofCold.test(op) && !/shingl\w*|emulsion|primer|mastic|coating/.test(op);
-  });
   c.dustyOp = c.drill || c.coreDrill || c.cutGeneric || c.cutAbrasive || c.grind || c.chip || /\bsand(ing|er|ed)?\b|jack ?hammer|chipping|scarif\w*|break(ing)? (up|out) concrete/.test(t) || (c.anchorInstallAct && !c.patTool);
   c.wood = h('woodMat');
   c.drywallComp = h('dustMaterial');
@@ -3892,7 +3900,9 @@ function silBest(a, b){ var r = {E:0, I:1, C:3}; if(!a) return b || null; if(!b)
   add('H-DF-041', function(c){ return c.emfHeat ? 'E' : null; });
   /* induction and resistance heating do not establish sparks, molten metal or slag (AR-005 §10; F-11) */
   var hw006 = SIL_RULES['H-HW-006'];
-  SIL_RULES['H-HW-006'] = function(c){ var r = hw006(c); if(r === 'C' && c.hotWorkPossible && !c.grindUnknown && (c.heatInduction || c.heatResistance || c.heatGeneric)) return null; return r; };
+  SIL_RULES['H-HW-006'] = function(c){ var r = hw006(c); if(r === 'C' && c.hotWorkPossible && !c.grindUnknown && (c.heatInduction || c.heatResistance || c.heatGeneric)) return null; if(r === 'C' && c.hwPossibleRoofOnly) return null; return r; };
+  var hw038 = SIL_RULES['H-HW-038'];
+  SIL_RULES['H-HW-038'] = function(c){ var r = hw038(c); return (r === 'C' && c.hwPossibleRoofOnly) ? null : r; };
 })();
 ['H-DF-012','H-DF-013','H-DF-014','H-DF-015','H-DF-010','H-DF-011','H-DF-027','H-DF-028','H-DF-029','H-DF-030','H-DF-031','H-DF-026','H-DF-017','H-DF-024','H-DF-040','H-DF-039']
   .forEach(function(id){ SIL_CONSEQ[id] = 3; });
@@ -3983,15 +3993,20 @@ function silRoofHeatText(t){
   }).join(' ; ');
 }
 /* split roofing text into operations (P3-U19): a new operation starts at a part with its own work action or its own
-   roofing product; a part with neither ("self-adhered", "fully adhered") describes the operation before it */
+   roofing product; a part with neither ("self-adhered", "fully adhered") describes the operation before it. Each
+   operation is roofing when it names roofing work or a roof itself, or, with no work action of its own, continues a
+   roofing operation ("roof repair with asphalt"); "install asphalt driveway" is not roofing. */
 function silRoofOps(x){
   var prod = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet)s?\b|\btpo\b|\bepdm\b|\bpvc\b|shingl\w*|roofing\b/;
   var out = [];
   x.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before|with)\b/).forEach(function(p){
     p = (p || '').trim(); if(!p) return;
-    if(out.length && !SIL_RX.clauseAction.test(p) && !prod.test(p)) out[out.length - 1] += ' ' + p;
-    else out.push(p);
+    var act = SIL_RX.clauseAction.test(p);
+    if(out.length && !act && !prod.test(p)){ out[out.length - 1].t += ' ' + p; return; }
+    var own = SIL_RX.roofingAct.test(p) || /\broofs?\b|\broof ?tops?\b/.test(p);
+    out.push({t: p, act: act, roofing: own || (!act && out.length > 0 && out[out.length - 1].roofing)});
   });
+  out.forEach(function(op){ if(!op.roofing) op.roofing = SIL_RX.roofingAct.test(op.t) || /\broofs?\b/.test(op.t); });
   return out;
 }
 /* phrase-scoped legacy key masks per entry (defects F-3 to F-7, F-10, F-12, F-14, F-15) */
