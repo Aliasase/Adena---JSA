@@ -16,7 +16,7 @@ import os, re, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-LAB_BUILD = 'lab2'
+LAB_BUILD = 'lab3'
 
 def svg(body, fill=False):
     attrs = ('fill="#000" stroke="none"' if fill else
@@ -78,6 +78,89 @@ function setPrintTitle(filename){ if(labSavedTitle === null) labSavedTitle = doc
 function restorePrintTitle(){ if(labSavedTitle !== null){ document.title = labSavedTitle; labSavedTitle = null; } }
 """
 
+ACCENT_HTML = """<label class="field-label" style="margin-top:16px;">Brand color</label>
+      <div class="ac-swatches" id="acSwatches"></div>
+      <div class="ac-name" id="acName"></div>
+      <div class="ac-warn" id="acWarn" style="display:none"></div>
+      """
+
+ACCENT_JS = r"""/* Brand color: one color drives every accent (keys, tabs, focus rings, icons, readouts).
+   Safety colors (red danger tape, high-risk red, hazard amber, green signed) never change.
+   Saved on this device only, like the logo. Reset to Default in About & Company clears it. */
+var ACCENT_KEY = '__ACCENT_KEY__';
+var ACCENT_PRESETS = [
+  {name:'Sentriq Teal', hex:'#3A8395', def:true},
+  {name:'Steel Blue',   hex:'#2F6FA8'},
+  {name:'Navy',         hex:'#1F3F73'},
+  {name:'Forest Green', hex:'#2E7D4F'},
+  {name:'Slate',        hex:'#4A5866'},
+  {name:'Purple',       hex:'#5B4B9A'},
+  {name:'Bronze',       hex:'#7A5A3A'}
+];
+var ACCENT_VARS = ['--ac-1','--ac-2','--ac-3','--ac-edge','--ac-ink','--ac-led','--ac-led2','--ac-paletext','--ac-line','--ac-line2',
+  '--ac-tint1','--ac-tint2','--ac-soft','--ac-border','--ac-dash','--ac-deep','--ac-rgb','--ac-glow-rgb','--ac-led-rgb','--ac-edge-rgb','--ac-led2-rgb','--ac-ink-rgb'];
+function acHexToRgb(h){ h = String(h||'').replace('#',''); if(h.length===3) h = h.replace(/(.)/g,'$1$1');
+  var n = parseInt(h,16); return isNaN(n) || h.length!==6 ? null : [(n>>16)&255,(n>>8)&255,n&255]; }
+function acRgbToHex(c){ return '#' + c.map(function(v){ v = Math.max(0,Math.min(255,Math.round(v))); return (v<16?'0':'')+v.toString(16); }).join('').toUpperCase(); }
+function acMix(c, to, t){ return [c[0]+(to[0]-c[0])*t, c[1]+(to[1]-c[1])*t, c[2]+(to[2]-c[2])*t]; }
+function acLum(c){ var a = c.map(function(v){ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; }
+function acContrast(a, b){ var x = acLum(a), y = acLum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); }
+/* Red is kept for danger items, so a red brand color is refused (hue near 0 with real saturation). */
+function acIsRed(c){ var r=c[0]/255,g=c[1]/255,b=c[2]/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  if(d < 0.18) return false; var h; if(mx===r) h = ((g-b)/d)%6; else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4; h*=60; if(h<0) h+=360;
+  return (h >= 340 || h <= 18); }
+function acPalette(hex){
+  var W=[255,255,255], K=[0,0,0], DOCK=[10,14,16], c = acHexToRgb(hex); if(!c) return null;
+  var n = 0; while(acContrast(c, W) < 4.6 && n++ < 40) c = acMix(c, K, 0.05);  /* white text on keys stays readable */
+  var led = acMix(c, W, 0.42); n = 0; while(acContrast(led, DOCK) < 6 && n++ < 40) led = acMix(led, W, 0.08);  /* counts on the dark tab bar */
+  var led2 = acMix(led, W, 0.35), glow = acMix(c, W, 0.3), edge = acMix(c, K, 0.55), ink = acMix(c, K, 0.3);
+  var deep = acMix(c, K, 0.45); n = 0; while(acContrast(deep, [238,245,247]) < 7 && n++ < 40) deep = acMix(deep, K, 0.08);
+  function rgb(x){ return x.map(Math.round).join(','); }
+  return {'--ac-1':acRgbToHex(acMix(c,W,0.2)), '--ac-2':acRgbToHex(c), '--ac-3':acRgbToHex(acMix(c,K,0.2)), '--ac-edge':acRgbToHex(edge),
+    '--ac-ink':acRgbToHex(ink), '--ac-led':acRgbToHex(led), '--ac-led2':acRgbToHex(led2), '--ac-paletext':acRgbToHex(acMix(c,W,0.8)),
+    '--ac-line':acRgbToHex(acMix(c,W,0.55)), '--ac-line2':acRgbToHex(acMix(c,W,0.65)), '--ac-tint1':acRgbToHex(acMix(c,W,0.92)),
+    '--ac-tint2':acRgbToHex(acMix(c,W,0.86)), '--ac-soft':acRgbToHex(acMix(c,W,0.95)), '--ac-border':acRgbToHex(acMix(c,W,0.78)),
+    '--ac-dash':acRgbToHex(acMix(c,W,0.45)), '--ac-deep':acRgbToHex(deep), '--ac-rgb':rgb(acMix(c,W,0.1)), '--ac-glow-rgb':rgb(glow),
+    '--ac-led-rgb':rgb(led), '--ac-edge-rgb':rgb(edge), '--ac-led2-rgb':rgb(led2), '--ac-ink-rgb':rgb(ink)};
+}
+function getBrandAccent(){ try{ return localStorage.getItem(ACCENT_KEY) || ''; }catch(e){ return ''; } }
+function applyBrandAccent(){
+  var hex = getBrandAccent(), root = document.documentElement, pal = hex ? acPalette(hex) : null;
+  ACCENT_VARS.forEach(function(v){ if(pal) root.style.setProperty(v, pal[v]); else root.style.removeProperty(v); });
+}
+function setBrandAccent(hex){
+  var warn = document.getElementById('acWarn'), c = acHexToRgb(hex);
+  if(!c) return;
+  if(acIsRed(c)){ warn.textContent = 'Red is kept for danger and high-risk items, so it can\'t be a brand color. Pick another color.'; warn.style.display = 'block'; return; }
+  warn.style.display = 'none';
+  var def = ACCENT_PRESETS[0].hex.toUpperCase() === acRgbToHex(c);
+  try{ if(def) localStorage.removeItem(ACCENT_KEY); else localStorage.setItem(ACCENT_KEY, acRgbToHex(c)); }catch(e){}
+  applyBrandAccent(); renderAccentSwatches();
+}
+function clearBrandAccent(){ try{ localStorage.removeItem(ACCENT_KEY); }catch(e){} applyBrandAccent(); renderAccentSwatches(); }
+function renderAccentSwatches(){
+  var box = document.getElementById('acSwatches'); if(!box) return;
+  var cur = (getBrandAccent() || ACCENT_PRESETS[0].hex).toUpperCase(), name = 'Custom color';
+  var html = ACCENT_PRESETS.map(function(p){
+    var on = p.hex.toUpperCase() === cur; if(on) name = p.name + (p.def ? ' (default)' : '');
+    return '<button type="button" class="ac-swatch' + (on ? ' on' : '') + '" style="background:' + p.hex + '" title="' + p.name + '" aria-label="' + p.name + '" onclick="setBrandAccent(\'' + p.hex + '\')"></button>';
+  }).join('');
+  var custom = !ACCENT_PRESETS.some(function(p){ return p.hex.toUpperCase() === cur; });
+  html += '<label class="ac-swatch ac-custom' + (custom ? ' on' : '') + '" title="Custom color" aria-label="Custom color"' + (custom ? ' style="background:' + cur + '"' : '') + '>' +
+          '<input type="color" value="' + cur.toLowerCase() + '" onchange="setBrandAccent(this.value)"></label>';
+  box.innerHTML = html;
+  document.getElementById('acName').textContent = custom ? 'Custom color ' + cur : name;
+}
+applyBrandAccent();
+"""
+
+def add_brand_accent(t, key, tag):
+    t = once(t, '<div class="co-note">Saved on this device only.', ACCENT_HTML + '<div class="co-note">Saved on this device only.', 'accent html')
+    t = once(t, "function refreshAboutCompany(){\n", "function refreshAboutCompany(){\n  renderAccentSwatches(); /* " + tag + " */\n", 'accent refresh')
+    t = once(t, "function resetCompanyBrand(){\n", "function resetCompanyBrand(){\n  clearBrandAccent(); /* " + tag + " */\n", 'accent reset')
+    t = once(t, "// Bind version + build footer display", ACCENT_JS.replace('__ACCENT_KEY__', key) + "\n// Bind version + build footer display", 'accent js')
+    return t
+
 def icon_css():
     out = [':root{--ic-spark:%s;}' % SPARK]
     for tab, url in ICONS.items():
@@ -111,24 +194,35 @@ def main():
     # TEST chip in the header so it can't be mistaken for the live app
     t = once(t, '<div class="logo-mark" id="coLogoMark">A</div>',
              '<div class="logo-mark" id="coLogoMark">A</div>\n    <span class="lab-chip">Test</span>', 'header chip')
-    # --- PDF file name (his ask, Dec 19): Save as PDF first shows a File name field, filled in with
-    #     "JSA " + the date stamped on the JSA at creation; the person can change it before saving.
-    t = once(t, "async function handleSaveAsPdf(){\n  if(pdfGenerating) return;\n",
-             "function handleSaveAsPdf(){ if(pdfGenerating) return; openPdfNameModal(); } /* LAB: name first */\n"
-             "async function runSaveAsPdf(filename){\n  if(pdfGenerating) return;\n", 'handleSaveAsPdf')
-    t = once(t, "  if(!canShareFiles){\n    openPrintPreview();\n    return;\n  }",
-             "  if(!canShareFiles){\n    setPrintTitle(filename);\n    openPrintPreview();\n    return;\n  }", 'no-share path')
-    t = once(t, "    var filename = buildPdfFilename();\n", "", 'filename line')
-    t = once(t, "function closePrintPreview(){\n", "function closePrintPreview(){\n  restorePrintTitle(); /* LAB */\n", 'closePrintPreview')
-    t = once(t, "<!-- PRINT PREVIEW OVERLAY -->", PDF_MODAL + "\n<!-- PRINT PREVIEW OVERLAY -->", 'pdf modal')
-    t = once(t, "// Bind version + build footer display", PDF_JS + "\n// Bind version + build footer display", 'pdf js')
-    # Lab stylesheet after the live one (first </style> closes the app stylesheet)
-    i = t.index('</style>')
-    t = t[:i] + '\n' + css + '\n' + t[i:]
-    # iOS Safari only shows :active press states when a touch listener exists
-    t = once(t, "if('serviceWorker' in navigator){",
-             "document.addEventListener('touchstart', function(){}, {passive:true}); /* LAB: enables :active press feedback on iOS */\n"
-             "if('serviceWorker' in navigator){", 'sw block')
+    # The live app took the lab layer in p9 (lab/promote_live.py). If it is there, swap the embedded
+    # visual layer for the current lab.css; otherwise add everything as before.
+    promoted = 'SENTRIQ VISUAL LAYER (build' in t
+    if promoted:
+        k = t.index('SENTRIQ VISUAL LAYER (build')
+        start = t.rindex('/* ====', 0, k)
+        end = t.index('</style>', k)
+        t = t[:start] + css + '\n' + t[end:]
+    else:
+        # --- PDF file name (his ask, Dec 19): Save as PDF first shows a File name field, filled in with
+        #     "JSA " + the date stamped on the JSA at creation; the person can change it before saving.
+        t = once(t, "async function handleSaveAsPdf(){\n  if(pdfGenerating) return;\n",
+                 "function handleSaveAsPdf(){ if(pdfGenerating) return; openPdfNameModal(); } /* LAB: name first */\n"
+                 "async function runSaveAsPdf(filename){\n  if(pdfGenerating) return;\n", 'handleSaveAsPdf')
+        t = once(t, "  if(!canShareFiles){\n    openPrintPreview();\n    return;\n  }",
+                 "  if(!canShareFiles){\n    setPrintTitle(filename);\n    openPrintPreview();\n    return;\n  }", 'no-share path')
+        t = once(t, "    var filename = buildPdfFilename();\n", "", 'filename line')
+        t = once(t, "function closePrintPreview(){\n", "function closePrintPreview(){\n  restorePrintTitle(); /* LAB */\n", 'closePrintPreview')
+        t = once(t, "<!-- PRINT PREVIEW OVERLAY -->", PDF_MODAL + "\n<!-- PRINT PREVIEW OVERLAY -->", 'pdf modal')
+        t = once(t, "// Bind version + build footer display", PDF_JS + "\n// Bind version + build footer display", 'pdf js')
+        # Lab stylesheet after the live one (first </style> closes the app stylesheet)
+        i = t.index('</style>')
+        t = t[:i] + '\n' + css + '\n' + t[i:]
+        # iOS Safari only shows :active press states when a touch listener exists
+        t = once(t, "if('serviceWorker' in navigator){",
+                 "document.addEventListener('touchstart', function(){}, {passive:true}); /* LAB: enables :active press feedback on iOS */\n"
+                 "if('serviceWorker' in navigator){", 'sw block')
+    # --- Brand color (his ask, Dec 19): About & Company gets a palette; one color drives every accent.
+    t = add_brand_accent(t, 'sentriq_lab_brand_accent', 'LAB')
     t = re.sub(r'<!--\s*\n\s*Adena JSA / PTP Application',
                '<!--\n  SENTRIQ DESIGN LAB (TEST BUILD) — generated by lab/build_lab.py from adena-jsa.html. Do not edit by hand.\n  Adena JSA / PTP Application', t, count=1)
     open(os.path.join(HERE, 'sentriq-jsa.html'), 'w', encoding='utf-8').write(t)
@@ -150,7 +244,8 @@ def build_demo(t):
     t = once(t, "  logo: COMPANY_LOGO_ADENA,", "  logo: COMPANY_LOGO_SENTRIQ,", 'demo logo')
     for a, b in (("'sentriq_lab_jsa_current'", "'sentriq_demo_jsa_current'"),
                  ("'sentriq_lab_company_brand'", "'sentriq_demo_company_brand'"),
-                 ("'sentriq_lab_splash_seen'", "'sentriq_demo_splash_seen'")):
+                 ("'sentriq_lab_splash_seen'", "'sentriq_demo_splash_seen'"),
+                 ("'sentriq_lab_brand_accent'", "'sentriq_demo_brand_accent'")):
         if a not in t: sys.exit('build_lab: demo key missing ' + a)
         t = t.replace(a, b)
     t = re.sub(r"var APP_BUILD   = '[^']*';", "var APP_BUILD   = '" + LAB_BUILD + "-demo';", t, count=1)
