@@ -21,6 +21,13 @@ unless a specific revision package calls for them.
 - **Claude Code** — Engineer: HTML/CSS/JS implementation, bug fixes, refactoring,
   optimization, integration, strictly within approved revision packages
 
+**Review and approval framework (PO-011, December 19, 2026):** the Product Owner approved
+`GOVERNANCE.md` (pull requests, Architect review, Lane 1 / Lane 2, `needs-andrew`) with three
+mandatory refinements: every Architect verdict and PO approval names the exact commit SHA; any
+later commit cancels earlier approvals and needs fresh review; Architect approval never counts as
+PO authorization for Lane 2 or production. Final merge authorization pending. No production,
+repository-setting or automation change. See `ADENA_JSA_PO-011.md`.
+
 ## Protected Baseline Behaviors
 
 The following capabilities are established as-is at v1.0.0 and must remain unchanged
