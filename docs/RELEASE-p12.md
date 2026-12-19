@@ -35,7 +35,10 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
      Prior day:
      7. The next day (or with the device date moved forward), open **After** and confirm yesterday's JSA is not
         restored.
-   - Record device, iOS version, candidate SHA and pass or fail for each step in the PR. A new commit voids the
+   - The candidate page's name, worker and cache carry an id made from the candidate's own content, and the TEST bar
+     shows that id and the git commit it was built from, so a rebuilt candidate can never be shown under an older
+     one's name. Build from a clean checkout of the exact candidate SHA (the bar must not say "uncommitted changes").
+   - Record device, iOS version, candidate SHA, the id on the TEST bar and pass or fail for each step in the PR. A new commit voids the
      evidence, as it voids approvals.
 4. Rollback refs verified (section 2).
 

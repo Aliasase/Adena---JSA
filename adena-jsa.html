@@ -3284,7 +3284,7 @@ var SIL_RX = {
   spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
   existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect|leak|weep|corro[ds]|damag|crack|patch|plug)\\w*|\\b(worn|old|used|spent)\\b|in (place|situ)|\\bservice\\b|\\bhot\\b(?![- ]dip)|\\b(running|energi[sz]ed|active|refiner\\w*|pipelines?|terminal|tank farm|(pump|compressor|meter\\w*) stations?)\\b|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
   /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
-  pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|\\bnitrogen\\b|\\bpsi\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
+  pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|charg\\w* ([a-z-]+ ){0,4}with (compressed )?(air|nitrogen|gas|inert gas)|\\bcompressed air\\b|\\bnitrogen\\b|\\bpsi\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
   /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
   roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|\\bmop(s|ped|ping)?\\b|molten|\\bmelt\\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\\bflame\\b|propane burner|\\bburner\\b"),
   roofBitumen: silRx("\\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\\b"),
@@ -3470,7 +3470,9 @@ function silConcepts(text){
      suggestions exist only because the method is unstated; the app labels those as needing confirmation */
   if(SIL_ASSUME_METHOD_ABSENT){ c.roofHotUnspec = false; c.roofUnspecTorch = false; }
 
-  c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && !c.roofTorch);
+  /* a torch named in the same step as cutting is a cutting torch even in a roofing task (Codex review of 09cedc1) */
+  c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && (!c.roofTorch || silClauses(t).some(function(cl){
+    return /\btorch\w*/.test(cl) && /\b(cut|cuts|cutting)\b/.test(cl); })));
   c.cutAbrasive = h('cutAbrasive');
   c.grind = h('grind');
   c.grinderFixed = h('grinderFixed');
@@ -3691,7 +3693,7 @@ function silConceptsP3(c, t){
     var head = cl.split(/\b(?:into|onto|to|in|at|on|near|with|using|by|for|under|over|inside|beside|behind|toward|towards|via|through|across|around)\b/)[0];
     return pipeObj.test(cl) || !SIL_RX.nonPipeObject.test(head);
   }).join(' ; ');
-  var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charged|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(pipeClauses);
+  var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charg\w*|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(pipeClauses);
   c.newSpoolOnly = spoolNewCue && !residualCue && h('spoolFab') && !c.processCtx &&
     !R.existingLine.test(pipeClauses) && !R.inService.test(pipeClauses) &&
     !R.opening.test(pipeClauses.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));
@@ -4031,9 +4033,9 @@ function silRoofHeatText(t){
   return silClauses(x).filter(function(cl){
     /* a step whose purpose is cutting, brazing, soldering, sweating, gouging or grinding is that trade's work, and any
        torch in it is that trade's torch, whatever the object, the torch's name or the word order ("cut scrap with a
-       propane torch", "use a propane torch to cut scrap") (Codex reviews of c40d731 and c0f7730) */
-    if(/\b(cut|cuts|cutting|braz\w*|solder\w*|sweat\w*|goug\w*|grind\w*)\b/.test(cl) &&
-       !/\b(roofing|membranes?|tpo|epdm|pvc|modified bitumen|mod[- ]?bit|cap sheets?|base sheets?|flashings?|shingl\w*)\b/.test(cl)) return false;
+       propane torch", "use a propane torch to cut scrap", "cut metal flashing with a torch") (Codex reviews of c40d731,
+       c0f7730 and 09cedc1) */
+    if(/\b(cut|cuts|cutting|braz\w*|solder\w*|sweat\w*|goug\w*|grind\w*)\b/.test(cl)) return false;
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
   }).join(' ; ');
 }

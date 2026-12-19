@@ -159,6 +159,9 @@ T('C49-25 qualified cutting torch is not a roofing torch', 'Install TPO roofing 
 T('C49-26 torch cutting step with no torch wording after it', 'Install TPO roofing; torch cut and remove scrap angle', {noHz: TORCH_HZ});
 T('C49-27 tool-first torch for cutting is not a roofing torch', 'Install TPO roofing and use propane torch to cut scrap', {noHz: TORCH_HZ, hz: ['Burns from sparks, molten metal and slag', 'Inhalation of welding or cutting fume']});
 T('C49-28 cutting roofing membrane keeps roofing context', 'Install modified bitumen cap sheet and cut membrane with torch at the drain', {hz: TORCH_HZ});
+T('C49-29 torch cutting of metal flashing stays cutting', 'Install TPO roofing and use propane torch to cut metal flashing', {noHz: TORCH_HZ, hz: ['Burns from sparks, molten metal and slag', 'Inhalation of welding or cutting fume']});
+T('C49-30 air charge on a new spool keeps stored-pressure hazards', 'Charge new pipe spool with air', {hz: PRESS_HZ});
+T('C49-31 charge with nitrogen keeps stored-pressure hazards', 'Charge the new pipe spool with nitrogen to 50 psi', {hz: ['Stored pressure release injury']});
 T('A59-11 bevel keeps cutting controls', 'Fabricate pipe spool and bevel the pipe ends', {ctl: ['Keep hands out of line of cut']});
 T('A59-12 band saw keeps cutting controls', 'Fabricate steel frame and cut the braces with a band saw', {ctl: ['Keep hands out of line of cut']});
 T('A59-12b knife keeps cutting controls', 'Bolt pre-cut parts and cut the banding with a utility knife', {ctl: ['Keep hands out of line of cut']});
@@ -358,8 +361,13 @@ function legacyJsa(date){
   const C = boot(rec);
   const base = C.state.snapshots.filter(x => x.event === 'legacy_baseline');
   check('A3U1-34 pre-A-3 fixture is recovered with one baseline naming all three signers', base.length === 1 && base[0].legacySupervisor === true && JSON.stringify(base[0].legacyCrewIds) === '[1,2]');
-  check('A3U1-35 upgrade test uses only its own storage keys', ['p11.html', 'p12.html'].every(f => { const h = fs.readFileSync(path.join(out, f), 'utf8'); return h.indexOf("'adena_jsa_current'") === -1 && h.indexOf("'upgtest_jsa_current'") !== -1; }));
-  check('A3U1-36 upgrade test workers never use the live cache prefix', ['sw-p11.js', 'sw-p12.js'].every(f => /var CACHE_PREFIX = 'jsa-upgtest-';/.test(fs.readFileSync(path.join(out, f), 'utf8'))));
+  const names = fs.readdirSync(out), cp_ = names.find(f => /^cand-[0-9a-f]{10}\.html$/.test(f)), cw = names.find(f => /^sw-cand-[0-9a-f]{10}\.js$/.test(f));
+  check('A3U1-35 upgrade test uses only its own storage keys', !!cp_ && ['p11.html', cp_].every(f => { const h = fs.readFileSync(path.join(out, f), 'utf8'); return h.indexOf("'adena_jsa_current'") === -1 && h.indexOf("'upgtest_jsa_current'") !== -1; }));
+  check('A3U1-36 upgrade test workers never use the live cache prefix', !!cw && ['sw-p11.js', cw].every(f => /var CACHE_PREFIX = 'jsa-upgtest-';/.test(fs.readFileSync(path.join(out, f), 'utf8'))));
+  const id = cp_ ? cp_.slice(5, 15) : 'x';
+  check('A3U1-37 candidate page, worker, cache and launcher all carry the candidate id', !!cw && cw.indexOf(id) !== -1 &&
+    fs.readFileSync(path.join(out, cw), 'utf8').indexOf("'jsa-upgtest-p12-" + id + "'") !== -1 && idx.indexOf('./' + cp_) !== -1 &&
+    fs.readFileSync(path.join(out, cp_), 'utf8').indexOf("register('./" + cw + "')") !== -1);
   fs.rmSync(out, {recursive: true, force: true});
 })();
 /* unsigned JSA: no baseline */

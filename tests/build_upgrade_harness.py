@@ -6,10 +6,12 @@
 Writes a self-contained test folder on the same origin as the live app, so iPad and phone Safari behave exactly as
 they will for crews, but with nothing shared with the live app:
   - p11.html     production p11, read from the given git ref (never edited in place)
-  - p12.html     the candidate, read from the working tree's adena-jsa.html
-  - sw-p11.js / sw-p12.js   each build's own service worker, cache prefix 'jsa-upgtest-' (the live worker's cleanup
-                 only deletes 'adena-jsa-' caches, and these never touch them); registering sw-p12.js at the same
-                 scope replaces sw-p11.js, which is the upgrade being tested
+  - cand-<id>.html   the candidate, read from the working tree's adena-jsa.html; <id> is a hash of the candidate's
+                 page and worker, so every rebuild gets a new page address and cache and a device can never keep
+                 showing an older candidate under the same name (the TEST bar shows the id and the git commit)
+  - sw-p11.js / sw-cand-<id>.js   each build's own service worker, cache prefix 'jsa-upgtest-' (the live worker's
+                 cleanup only deletes 'adena-jsa-' caches, and these never touch them); registering the candidate's
+                 worker at the same scope replaces sw-p11.js, which is the upgrade being tested
   - index.html   launcher: "Before (p11)" and "After (candidate)", remembers the phase; add this page to the Home
                  Screen so the installed-app storage is tested too. It can also load a pre-A-3 signed JSA (signatures
                  with no signing records, as v1.2.0-p1 saved them) into test storage, because p11 itself always
@@ -20,7 +22,7 @@ A red bar on every page says TEST, NOT FOR FIELD USE. Each edit must match exact
 build stops the script instead of producing a broken copy. Publishing the folder is a separate step that needs
 the Product Owner's yes; this script only writes files.
 """
-import argparse, os, subprocess, sys
+import argparse, glob, hashlib, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BAR = ('<div style="position:sticky;top:0;z-index:99999;background:#b00020;color:#fff;font:bold 13px/1.3 '
@@ -89,7 +91,7 @@ font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.15)}.on{outline:3px solid #0a8
 <body><div class="bar">UPGRADE TEST, NOT FOR FIELD USE</div>
 <p>Step 1: open <b>Before</b>, make and sign the test JSA. Step 2: come back here and open <b>After</b>.</p>
 <a id="b" href="./p11.html" onclick="setPhase('p11')">Before: production p11</a>
-<a id="a" href="./p12.html" onclick="setPhase('p12')">After: candidate __CAND__</a>
+<a id="a" href="./__CANDPAGE__" onclick="setPhase('p12')">After: candidate __CAND__</a>
 <p>Pre-A-3 check: tap below to load a JSA dated today that was signed before Revision A-3 (supervisor and two crew
 signatures, no signing records, as a v1.2.0-p1 JSA was saved; the signature images are placeholders). Then open
 <b>After</b>.</p>
@@ -147,22 +149,33 @@ def main():
     cand_html = open(os.path.join(ROOT, 'adena-jsa.html'), encoding='utf-8').read()
     cand_sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
     cand = cand_html.split("var APP_BUILD   = '", 1)[1].split("'", 1)[0]
+    ident = hashlib.sha256((cand_html + '\n' + cand_sw).encode('utf-8')).hexdigest()[:10]
+    try:
+        head = subprocess.check_output(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD']).decode().strip()
+        dirty = subprocess.call(['git', '-C', ROOT, 'diff', '--quiet', 'HEAD', '--', 'adena-jsa.html', 'sw.js'])
+        commit = head + (' + uncommitted changes' if dirty else '')
+    except Exception:
+        commit = 'unknown commit'
+    label = '%s %s (commit %s)' % (cand, ident, commit)
+    page, sw_name = 'cand-%s.html' % ident, 'sw-cand-%s.js' % ident
     if "'p11'" not in p11_html.split('var APP_BUILD', 1)[1][:40]:
         sys.exit('build_upgrade_harness: %s is not build p11' % a.p11_ref)
     out = os.path.join(ROOT, a.out)
     os.makedirs(out, exist_ok=True)
+    for old in glob.glob(os.path.join(out, 'cand-*.html')) + glob.glob(os.path.join(out, 'sw-cand-*.js')):
+        os.remove(old)  # only this script's own earlier candidate files
     files = {
         'p11.html': app(p11_html, 'p11', 'sw-p11.js'),
-        'p12.html': app(cand_html, cand, 'sw-p12.js'),
+        page: app(cand_html, label, sw_name),
         'sw-p11.js': worker(p11_sw, 'p11.html', 'p11'),
-        'sw-p12.js': worker(cand_sw, 'p12.html', cand),
-        'index.html': LAUNCHER.replace('__CAND__', cand),
+        sw_name: worker(cand_sw, page, cand + '-' + ident),
+        'index.html': LAUNCHER.replace('__CANDPAGE__', page).replace('__CAND__', label),
         'manifest.json': MANIFEST,
     }
     for name, text in files.items():
         with open(os.path.join(out, name), 'w', encoding='utf-8') as f:
             f.write(text)
-    print('wrote %s: %s (candidate build %s)' % (a.out, ', '.join(sorted(files)), cand))
+    print('wrote %s: %s (candidate %s)' % (a.out, ', '.join(sorted(files)), label))
 
 
 if __name__ == '__main__':
