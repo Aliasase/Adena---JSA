@@ -1,0 +1,14 @@
+> **Repository Record (AD-008 §6):** Product Owner decision to advance the four scheduled next-cycle corrections (A3-U1, P3-U17, P3-U18, P3-U19) now, as their own pull request, separately from SIL Package 004. Recorded by the Engineer at the Architect's request (review of PR #4 at `59b0ec4`, finding 4). **This is a scope decision only. It is not release authorization**: PR #4 still needs the Architect's APPROVE and the Product Owner's authorization of the exact head SHA (GOVERNANCE.md §4, §4A).
+
+PO-012 — Advance the next-cycle corrections separately from Package 004
+
+**Decision (December 19, 2026, given by voice in Claude Duet):** asked whether to fix the four defects logged for the next development cycle now, bundle them into one pull request, and send it for Architect review, the Product Owner answered "Yes" (21:20 UTC).
+
+**Scope**
+
+- In: A3-U1 (legacy signed JSA document integrity) and P3-U17 to P3-U19 (recognition corrections), with the acceptance evidence set by the Architect's Package 004 r2.1 review (findings 13 and 17) and the Architect's review of PR #4.
+- Out: every other Package 004 finding. Package 004 r2.2 waits for a separate Product Owner decision.
+
+**Relationship to earlier dispositions.** The Architect's A3-U1 disposition (PO-010 closure) scheduled the correction "for the next authorized development cycle" and said "Await SIL-PKG-004". This decision starts that cycle for these four items only, ahead of Package 004.
+
+**Not authorized by this record:** merging, deploying, or releasing to crews.
