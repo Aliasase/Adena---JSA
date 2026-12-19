@@ -46,9 +46,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # fetch-depth: 0 above already fetched every branch with the workflow's own read token,
+      # so origin/main is here without a second (unauthenticated) fetch, also once the repo is private.
       - name: Refuse a commit that is not on main
         run: |
-          git fetch --no-tags origin main
+          if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+            echo "REFUSED: could not find main to check the commit against." >&2
+            exit 1
+          fi
           if ! git merge-base --is-ancestor "$AUTH_SHA" origin/main; then
             echo "REFUSED: $AUTH_SHA is not on main. Only merged, approved commits can be deployed." >&2
             exit 1
