@@ -153,6 +153,8 @@ T('A59-42 no cutting and sawing on site stays negated', 'Bolt pre-cut parts with
 T('C49-20 comma after a negation, then a separate cutting operation', 'Bolt brackets without cutting, cut steel plate', {ctl: ['Keep hands out of line of cut'], hz: ['Cut-free material falling, swinging or springing']});
 T('C49-21 comma after a negated torch, then a separate torch operation', 'Install self-adhered roofing without torch, torch apply cap sheet', {hz: TORCH_HZ, ids: ['H-HW-007']});
 T('C49-22 comma list of negated methods stays negated', 'Install modified bitumen roofing, no torch, kettle or open flame', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('C49-23 gerund actions split operations: torch cutting is not roofing', 'Installing TPO roofing and cutting steel with torch', {noHz: TORCH_HZ, hz: ['Flashback or sustained backfire', 'Inhalation of welding or cutting fume', 'Fuel gas leak and ignition']});
+T('C49-24 gerund actions: removal then a separate cap sheet', 'Removing old roofing and installing modified bitumen cap sheet', {hz: TORCH_HZ});
 T('A59-11 bevel keeps cutting controls', 'Fabricate pipe spool and bevel the pipe ends', {ctl: ['Keep hands out of line of cut']});
 T('A59-12 band saw keeps cutting controls', 'Fabricate steel frame and cut the braces with a band saw', {ctl: ['Keep hands out of line of cut']});
 T('A59-12b knife keeps cutting controls', 'Bolt pre-cut parts and cut the banding with a utility knife', {ctl: ['Keep hands out of line of cut']});
