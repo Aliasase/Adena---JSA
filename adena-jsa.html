@@ -3272,9 +3272,11 @@ var SIL_RX = {
   roofLoc: silRx("\\broof\\w*|rooftops?|parapets?"),
   roofEdge: silRx("roof (edges?|perimeters?|openings?|hatch\\w*)|edge of (the )?roof|parapets?|skylights?|unprotected (roof|side|edge)s?"),
   processCtx: silRx("\\bprocess\\b|line break\\w*|break(ing|s)? (a |the |into )?(process )?(line|flange|pip\\w*)|open(ing|s)? (a |the |up )?(process )?(line|flange|pip\\w*)|hot[- ]?tap\\w*|cold[- ]?tap\\w*|tie[- ]?ins?\\b|in[- ]service (line|pip\\w*|system|equipment)|\\blive (line|pip\\w*)|pressuri[sz]ed (line|pip\\w*|system|equipment)|(chemical|acid|ammonia|caustic|slurry|steam|gas|fuel|h2s|condensate|oil) (line|pip\\w*|header|system)s?|\\b(vessels?|reactors?|tanks?|heat exchangers?|exchangers?)\\b|\\b(chemical|process|processing|refinery|phosphate) plant|\\bplant (piping|line|system|equipment)|drain line|vent line|\\bline (blind|blank)"),
+  /* P3-U17 / P3-U19: a clause that opens with its own work action (used to keep cues with the item they describe) */
+  clauseAction: silRx("^(please )?(go |to )?(disconnect|reconnect|connect|repair|drain|fuel|refuel|remove|replace|clean|wash|move|relocate|lift|set|install|inspect|check|cut|torch|weld|grind|bolt|unbolt|paint|sweep|service|tighten|loosen|adjust|fix|change|swap|unload|load|stage|stack|store|carry|deliver|haul|rig|hoist|pick|place|build|fabricate|prefabricate|assemble|erect|demolish|tear|dig|excavate|pour|form|frame|hang|mount|attach|tie|wire|test|flush|purge|blow|open|close|operate|start|stop|lock|tag|isolate|verify|measure|mark|lay|drill|thread|bevel|saw|shear|snip|trim|sand|prime|coat|seal|caulk|wrap|insulate|label|walk|survey|use|apply|spray|mix|bring|take|return|put|heat|melt|mop|roll|unroll|glue|adhere|fasten|screw|nail|weld|braze|solder|replace|haul|sort|shake|plumb|level|align|fit|prep|prepare|cover|protect|barricade|secure|support|brace|shore|crib|jack)\\b"),
   /* P3-U17: fabrication of new pipe spools / new piping, and in-service work cues that override it */
   spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
-  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect|leak|weep|corro[ds]|damag|crack|patch|plug)\\w*|\\b(worn|old|used|spent)\\b|in (place|situ)|\\b(running|energi[sz]ed|active|refiner\\w*|pipelines?|terminal|tank farm|(pump|compressor|meter\\w*) stations?)\\b|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
+  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect|leak|weep|corro[ds]|damag|crack|patch|plug)\\w*|\\b(worn|old|used|spent)\\b|in (place|situ)|\\bservice\\b|\\bhot\\b(?![- ]dip)|\\b(running|energi[sz]ed|active|refiner\\w*|pipelines?|terminal|tank farm|(pump|compressor|meter\\w*) stations?)\\b|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
   /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
   pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|\\bnitrogen\\b|\\bpsi\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
   /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
@@ -3956,7 +3958,9 @@ function silClauses(t){
      "…, which held acid") stays with that item's clause */
   var out = [];
   parts.forEach(function(p){
-    if(out.length && /^(filled|charged|full|containing|contains|contained|holding|carrying|loaded|with|under|that|which|who|still|wet|previously|formerly|recently|currently|now|already|being|in service|in place|is|are|was|were|has|had|having|used|empty|emptied|drained|purged|residual)\b/.test(p)) out[out.length - 1] += ' ' + p;
+    /* only a clause that opens with its own work action stands alone; anything else ("leaking gasoline",
+       "filled with gas", "still under pressure") describes the item before it, so unknown wording stays attached */
+    if(out.length && !SIL_RX.clauseAction.test(p)) out[out.length - 1] += ' ' + p;
     else out.push(p);
   });
   return out;

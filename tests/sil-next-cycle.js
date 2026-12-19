@@ -85,6 +85,10 @@ T('U17-35 two new spools', 'Lift new pipe spool and new flange spool from the fa
 T('A59-19 comma-separated contents', 'Lift new pipe spool, filled with natural gas', {hz: ['Fire from flammable process fluids', 'Stored pressure release injury']});
 T('A59-20 comma-separated pressure state', 'Set new pipe spool, still under pressure', {hz: PRESS_HZ});
 T('A59-21 comma-separated prior contents', 'Rig new pipe spool, which previously held acid', {hz: ['Chemical exposure from process fluid release']});
+T('A59-22 comma-separated leakage', 'Lift new pipe spool, leaking gasoline', {hz: PROC_HZ.concat(PRESS_HZ), ctl: ['Depressurize, drain, and verify zero pressure', 'Obtain line break permit']});
+T('A59-23 comma-separated condition', 'Set new pipe spool, corroded inside', {hz: ['Chemical exposure from process fluid release']});
+T('A59-24 second sentence about the spool', 'Lift new pipe spool. It is leaking at the flange', {hz: ['Chemical exposure from process fluid release']});
+T('A59-25 comma-separated service state', 'Lift new pipe spool, hot from service', {hz: ['Thermal burns from hot process piping or steam']});
 T('A59-1 new spool + disconnect the portable saw', 'Fabricate new pipe spool in shop and disconnect the portable saw', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('A59-2 new spool + repair the shop table', 'Fabricate new pipe spool in shop and repair the shop table', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('A59-3 new spool + drain the parts washer', 'Fabricate new pipe spool in shop, then drain the parts washer', {noHz: PROC_HZ, noCtl: LINEBREAK_CTL});
