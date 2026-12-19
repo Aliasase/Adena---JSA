@@ -13,10 +13,8 @@
     scrolling (top right to left, bottom left to right), each phrase led by the triangle and a spinning
     beacon. Still with Reduce Motion. Fatal-four item tape unchanged. Screen only.
   Builds p2 to p11: branding/UI only — no library data or engine logic changed.
-  Build p12 (December 19, 2026, pending Architect review and PO authorization): next-cycle corrections.
-    P3-U17 new pipe-spool fabrication vs. in-service process piping; P3-U18 sharp metal no longer triggers
-    cutting-tool controls without a cutting activity; P3-U19 non-torch roofing no longer triggers torch/kettle
-    hazards; A3-U1 prospective document baseline for JSAs signed before Revision A-3. No library records changed.
+  Build p13 (prepared revert, NOT released): p12 with the suggestion engine returned to p11 (P3-U17 to P3-U19 removed).
+    A3-U1 legacy signed JSA baseline and re-acknowledgment kept. Use only if a suggestion-engine problem is found in p12.
   Development branch: revision-a4
   Production merge requires separate Product Owner authorization.
   See BASELINE.md in the project root for revision history.
@@ -1797,7 +1795,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'p12';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'p13';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without
@@ -3272,18 +3270,6 @@ var SIL_RX = {
   roofLoc: silRx("\\broof\\w*|rooftops?|parapets?"),
   roofEdge: silRx("roof (edges?|perimeters?|openings?|hatch\\w*)|edge of (the )?roof|parapets?|skylights?|unprotected (roof|side|edge)s?"),
   processCtx: silRx("\\bprocess\\b|line break\\w*|break(ing|s)? (a |the |into )?(process )?(line|flange|pip\\w*)|open(ing|s)? (a |the |up )?(process )?(line|flange|pip\\w*)|hot[- ]?tap\\w*|cold[- ]?tap\\w*|tie[- ]?ins?\\b|in[- ]service (line|pip\\w*|system|equipment)|\\blive (line|pip\\w*)|pressuri[sz]ed (line|pip\\w*|system|equipment)|(chemical|acid|ammonia|caustic|slurry|steam|gas|fuel|h2s|condensate|oil) (line|pip\\w*|header|system)s?|\\b(vessels?|reactors?|tanks?|heat exchangers?|exchangers?)\\b|\\b(chemical|process|processing|refinery|phosphate) plant|\\bplant (piping|line|system|equipment)|drain line|vent line|\\bline (blind|blank)"),
-  /* P3-U17: fabrication of new pipe spools / new piping, and in-service work cues that override it */
-  spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
-  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect|leak|weep|corro[ds]|damag|crack|patch|plug)\\w*|\\b(worn|old|used|spent)\\b|in (place|situ)|\\b(running|energi[sz]ed|active|refiner\\w*|pipelines?|terminal|tank farm|(pump|compressor|meter\\w*) stations?)\\b|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
-  /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
-  pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|\\bnitrogen\\b|\\bpsi\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
-  /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
-  roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|built[- ]?up roof\\w*|\\bbur\\b|\\bmop(s|ped|ping)?\\b|molten|\\bmelt\\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\\bflame\\b|propane burner|\\bburner\\b"),
-  roofBitumen: silRx("\\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\\b"),
-  roofModBit: silRx("modified bitumen|\\bmod[- ]?bit\\b"),
-  roofCold: silRx("self[- ]?adher\\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick"),
-  /* P3-U18: a cutting activity named in the task */
-  cutTaskExtra: silRx("[a-z]*saw(s|ed|ing)?\\b|\\b(chop|rip|score|slice|chisel)(s|ped|ping|ed|ing)?\\b|\\bshear(s|ed|ing)?\\b|\\bsnip(s|ped|ping)?\\b|\\bslit(s|ting)?\\b|\\btrim(s|med|ming)?\\b|\\bcutters?\\b|\\bbevel(s|ing|ling)?\\b"),
   clampAnchor: silRx("pivot(ing)? d-?ring (sliding )?beam (clamp |anchor )*(anchors?|clamps?)|fall (protection|arrest) beam (clamps?|anchors?)|sliding beam clamp anchors?|sliding beam (clamps?|anchors?)|sliding anchors?|beam[- ]?glide( anchors?)?|(temporary )?beam anchorage connectors?|temporary beam (anchors?|clamps?)|anchorage connectors?|beam[- ]?straps?( anchors?)?|\\bbeamers?\\b|trolley anchors?|clamp[- ]?(on )?anchor(s|age)?|(lifting )?beam[- ]?clamps?|girder clamps?|beam anchors?|beam trolle(y|ys)"),
   fpCtx: silRx("fall (protection|arrest)|tie[- ]?off|tied off|tying off|lanyards?|\\bsrls?\\b|self[- ]retract\\w*|harness\\w*|lifelines?|personal fall|100 ?% tie|anchorage"),
   liftCtx: silRx("\\blift(s|ing)?\\b|rigging|\\brig\\b|\\bhoists?\\b|hoisting|chain ?falls?|come[- ]?alongs?|lever hoists?|material[- ]handling|monorail|\\bloads?\\b|\\bpick(s|ing)?\\b"),
@@ -3347,7 +3333,6 @@ function silConcepts(text){
   /* clamp-type anchor phrases are one device: "beam", "clamp" and "anchor" inside them establish no other activity (ED-1) */
   c.clampAnchor = R.clampAnchor.test(t);
   t = silClampNorm(t);
-  t = silNegNorm(t); /* P3-U18 / P3-U19: pre-cut stock and explicit non-use are not cutting or torch work */
   function h(k){ return R[k].test(t); }
   c.text = t;
   c.fastener = h('fastener');
@@ -3413,11 +3398,7 @@ function silConcepts(text){
   c.knife = h('knife');
   c.plasma = h('plasma');
   c.gouge = h('gouge');
-  /* P3-U19: modified bitumen named as self-adhered or cold-applied is not torch work, unless a torch is named anywhere
-     in the task (mixed cold and torch-applied layers keep the torch hazards) */
-  /* P3-U19: definite roofing torch work only where the roofing operation names a torch (not a bare modified bitumen,
-     not a torch used for cutting or other trades, not "no torch") */
-  c.roofTorch = /roofing torch|torch[- ]?(down|applied)|\btorch\w*/.test(silRoofHeatText(t)) && h('roofingAct');
+  c.roofTorch = h('roofTorch');
   c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && !c.roofTorch);
   c.cutAbrasive = h('cutAbrasive');
   c.grind = h('grind');
@@ -3467,7 +3448,7 @@ function silConcepts(text){
   c.noIgnition = R.noIgnition.test(t);
   var irPossible = heatIR && !c.irHot && !c.noIgnition && !c.exclHotWork;
   var genericHeat = h('heatGeneric') && !heatIR && !c.heatFlame;
-  var hwPossible = (c.grindUnknown) || c.roofHotUnspec || (c.cutGeneric && c.metal && !c.coldCut && !c.knife && !c.cutAbrasive && !c.cutThermal) || genericHeat || (c.hotTapAny && c.hotTapMech && !c.weld);
+  var hwPossible = (c.grindUnknown) || (c.cutGeneric && c.metal && !c.coldCut && !c.knife && !c.cutAbrasive && !c.cutThermal) || genericHeat || (c.hotTapAny && c.hotTapMech && !c.weld);
   c.hotWork = (!c.exclHotWork && hwDefinite) || c.irHot;
   c.hotWorkPossible = !c.hotWork && ((!c.exclHotWork && hwPossible) || irPossible);
   c.cutUndetermined = c.cutGeneric && !c.cutThermal && !c.cutAbrasive && !c.coldCut && !c.knife;
@@ -3602,46 +3583,6 @@ function silConceptsP3(c, t){
   if(c.roofLoc) c.elevated = true;
   /* process-system context: an in-service process line, system or plant equipment named in the task */
   c.processCtx = h('processCtx');
-  /* P3-U17 (Architect disposition, PO-009 closure): fabricating or setting a new spool / new piping is not in-service
-     process work. Without process-system context or an existing-line cue it establishes no process-fluid hazards and
-     no line-break controls. Any process-system cue in the same task restores them (cumulative applicability). */
-  c.pressureTest = h('pressureTest');
-  /* the task must positively identify new work (new, shop, fabrication, fit-up, laydown); a bare "spool" may be an
-     existing one, and named residual contents always keep the process-fluid hazards */
-  /* the new-work cue must belong to the piping itself (not to brackets, a crane or other items in the same task) */
-  var PIPE = '(pipe ?spools?|spools?|piping|pipes?|pipe ?lines?|flanges?)';
-  var NEAR = '(?:(?!and\\b|then\\b|with\\b)[a-z0-9-]+ ){0,2}';
-  /* every piping item named in the task must carry its own new-work cue: one new spool does not make an old one new */
-  var NEWB = '\\b(new|shop[- ]?(built|made|fabricated)?|prefab\\w*|fabricat\\w*|prefabricat\\w*|fit(s|ting)?[- ]?up) ' + NEAR + '$';
-  var NEWA = '^ (that (was|were) )?(fabricated|prefabricated|shop[- ]built)\\b|^ (in|at|from) (the )?(fab(rication)? )?(shop|laydown( yard| area)?|fab yard)\\b';
-  var pipeRx = new RegExp('\\b' + PIPE + '\\b', 'g'), pm, pipeSeen = 0, pipeNew = 0;
-  while((pm = pipeRx.exec(t))){
-    pipeSeen++;
-    var before = t.slice(Math.max(0, pm.index - 60), pm.index), after = t.slice(pm.index + pm[0].length, pm.index + pm[0].length + 60);
-    if(new RegExp(NEWB).test(before) || new RegExp(NEWA).test(after)) pipeNew++;
-  }
-  var spoolNewCue = pipeSeen > 0 && pipeNew === pipeSeen;
-  /* existing-line, in-service, contents and opening cues count only in a clause about the piping or its system
-     (a clause naming piping, a piping-system item, or "it/them"); "disconnect the portable saw" or "repair the shop
-     table" in the same task says nothing about the spool (Architect review of 59b0ec4, finding 1) */
-  var pipeClauses = silClauses(t).filter(function(cl){
-    return new RegExp('\\b' + PIPE + '\\b').test(cl) ||
-      /\b(headers?|lines?|valves?|pumps?|nozzles?|vessels?|tanks?|manifolds?|systems?|units?|it|them|its)\b/.test(cl);
-  }).join(' ; ');
-  var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charged|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(pipeClauses);
-  c.newSpoolOnly = spoolNewCue && !residualCue && h('spoolFab') && !c.processCtx &&
-    !R.existingLine.test(pipeClauses) && !R.inService.test(pipeClauses) &&
-    !R.opening.test(pipeClauses.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));
-  /* P3-U19 (Architect disposition, PO-009 closure; Architect review of 59b0ec4, finding 3): torch and kettle hazards need a
-     hot roofing method in the roofing operation itself. A torch used for something else (torch-cutting, or a clause about
-     steel or pipe with no roofing words) and explicit non-use ("no torch or kettle") do not count. A bituminous system
-     named with no application method (modified bitumen, asphalt, tar, pitch) is not assumed to be torch work: its
-     torch/kettle hazards are offered as conditional, to confirm (c.roofHotUnspec). */
-  var roofText = silRoofHeatText(t);
-  c.roofHot = R.roofHot.test(roofText);
-  c.noTorch = /zznotorch/.test(t);
-  c.roofHotUnspec = !c.roofHot && !(c.noTorch && /zznokettle/.test(t)) && (R.roofModBit.test(roofText) || R.roofBitumen.test(roofText)) &&
-    !R.roofCold.test(roofText) && !/shingl\w*|emulsion|primer|mastic|coating/.test(roofText);
   c.dustyOp = c.drill || c.coreDrill || c.cutGeneric || c.cutAbrasive || c.grind || c.chip || /\bsand(ing|er|ed)?\b|jack ?hammer|chipping|scarif\w*|break(ing)? (up|out) concrete/.test(t) || (c.anchorInstallAct && !c.patTool);
   c.wood = h('woodMat');
   c.drywallComp = h('dustMaterial');
@@ -3722,7 +3663,7 @@ var SIL_RULES = {
   'H-HW-004': function(c){ if(!(c.hotWork || c.hotWorkPossible)) return null; if(c.flammable) return 'E'; return (c.confined || c.container) ? 'C' : null; },
   'H-HW-005': function(c){ return ((c.hotWork || c.hotWorkPossible) && c.combDust) ? 'E' : null; },
   'H-HW-006': function(c){ if(c.weld || c.cutThermal || c.gouge || c.grindMetal || c.braze) return 'E'; return (c.grindUnknown || c.hotWorkPossible) ? 'C' : null; },
-  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return (c.roofHotUnspec && !c.noTorch) ? 'C' : null; },
+  'H-HW-007': function(c){ return (c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) ? 'E' : null; },
   'H-HW-008': function(c){ if(c.weld || c.cutThermal || c.braze || c.heatGeneric || c.gouge) return 'E'; return c.grindMetal ? 'C' : null; },
   'H-HW-009': function(c){ return (c.arcProcess || c.oxyfuel && (c.cutThermal || c.braze || c.heatFlame)) ? 'E' : null; },
   'H-HW-010': function(c){ if(!c.arcProcess) return null; return c.othersNear ? 'E' : 'C'; },
@@ -3838,11 +3779,6 @@ function silBest(a, b){ var r = {E:0, I:1, C:3}; if(!a) return b || null; if(!b)
   add('H-BT-029', function(c){ return (c.hammerSet || c.hotRivet) ? 'E' : null; });
   add('H-BT-030', function(c){ return (c.hammerSet || c.hotRivet) ? 'E' : null; });
   add('H-HW-008', function(c){ if(c.hotRivet) return 'E'; return (c.drill && c.metal) ? 'C' : null; });
-  /* P3-U19: a bituminous roofing system with no named method may be torch-applied or hot-mopped: the hot-work fire
-     hazards are offered as conditional, to confirm (Architect review of 59b0ec4, finding 3) */
-  ['H-HW-001', 'H-HW-002', 'H-HW-003', 'H-HW-036'].forEach(function(id){ add(id, function(c){ return (c.roofHotUnspec && !c.noTorch) ? 'C' : null; }); });
-  /* P3-U19: hot-air / heat seam welding of roofing membranes is not torch work but still burns (heated nozzle and seam) */
-  add('H-HW-008', function(c){ return /hot[- ]air (weld\w*|gun)|heat gun|heat[- ]?weld\w*|seam weld\w*|induction (weld\w*|plates?)|automatic (roof(ing)? )?welder|robotic welder/.test(c.text) && (c.roofingAct || /\b(tpo|pvc|epdm|membrane)s?\b/.test(c.text)) ? 'E' : null; });
   add('H-HW-029', function(c){ return (c.drill || c.fastenTool || c.anchorInstallAct || c.coreDrill) ? 'E' : null; });
   add('H-HW-030', function(c){ var change = /(chang\w*|replac\w*|swap\w*|install\w*) (the |a )?(drill )?(bits?|cutters?|blades?|chucks?|hole ?saws?|attachments?)|\bjam\w*|clear(ing)? (a |the )?jam/.test(c.text);
                                if(change && (c.drill || c.fastenTool)) return 'E'; return null; });
@@ -3922,46 +3858,8 @@ var SIL_LEGACY_DROP = {
   '11|Struck-by from concrete pump hose': function(c){ return !c.placement; },
   '11|Fall into form or excavation': function(c){ return !c.placement; },
   '23|Injection injury from high-pressure fluid': function(c){ return !c.hydraulicCue; },
-  '23|Eye injury from pressure spray': function(c){ return !c.hydraulicCue; },
-  /* P3-U17: new spool / new piping fabrication without process-system context establishes no in-service process
-     hazards; stored-pressure lines stay when the task names a pressure test */
-  '31|Chemical exposure from process fluid release (phosphoric acid, sulfuric acid, ammonia, fluoride, slurry)': function(c){ return c.newSpoolOnly; },
-  '31|Thermal burns from hot process piping or steam': function(c){ return c.newSpoolOnly; },
-  '31|Toxic atmosphere from process fluid vapor': function(c){ return c.newSpoolOnly; },
-  '31|Fire from flammable process fluids': function(c){ return c.newSpoolOnly; },
-  '31|Stored pressure release injury': function(c){ return c.newSpoolOnly && !c.pressureTest; },
-  '31|Struck-by from pressurized line failure': function(c){ return c.newSpoolOnly && !c.pressureTest; },
-  /* P3-U19: torch and kettle hazards need torch-applied, hot-mopped, built-up or kettle work in the task */
-  '35|Thermal burns from torch and hot kettle': function(c){ return !c.roofHot && !c.roofHotUnspec; },
-  '35|Fume inhalation from asphalt and torch': function(c){ return !c.roofHot && !c.roofHotUnspec; },
-  '35|Fire from torch application near combustibles': function(c){ return !c.roofHot && !c.roofHotUnspec; }
+  '23|Eye injury from pressure spray': function(c){ return !c.hydraulicCue; }
 };
-var SIL_LEGACY_CONFIRM = {
-  '35|Thermal burns from torch and hot kettle': function(c){ return c.roofHotUnspec; },
-  '35|Fume inhalation from asphalt and torch': function(c){ return c.roofHotUnspec; }
-};
-/* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
-   non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
-function silNegNorm(t){
-  return t.replace(/\bpre-?cut\w*/g, ' precut stock ')
-    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(\s*(,|or|and|\/|nor)\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?))*/g, function(m){
-      /* leave markers so the roofing rules know which methods were ruled out */
-      return ' ' + (/torch|flame|burner/.test(m) ? 'zznotorch ' : '') + (/kettle/.test(m) ? 'zznokettle ' : '');
-    });
-}
-/* split a task into clauses (P3-U17, P3-U19): cues that belong to one item or operation are read in its own clause */
-function silClauses(t){
-  return t.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before)\b/).map(function(x){ return (x || '').trim(); }).filter(Boolean);
-}
-/* the roofing operation's text for heat-source cues (P3-U19): drop torch-cutting phrases, explicit non-use, and clauses
-   that are about steel, pipe or other trades with no roofing words */
-function silRoofHeatText(t){
-  var x = t.replace(/\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|cut\w* with (a |the )?torch/g, ' ')
-           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(,|or|and|\/|nor)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt))*/g, ' ');
-  return silClauses(x).filter(function(cl){
-    return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?)\b/.test(cl);
-  }).join(' ; ');
-}
 /* phrase-scoped legacy key masks per entry (defects F-3 to F-7, F-10, F-12, F-14, F-15) */
 function silClampNorm(t){
   if(!SIL_RX.clampAnchor.test(t)) return t;
@@ -4080,12 +3978,6 @@ function silP3Cond(label, c){
 /* legacy library entries that describe process systems (hazard side: 30 vessels/process equipment, 31 process piping, 34 chemical/process plant; control side: 22 process piping/line break, 23 vessel entry, 24 chemical plant) */
 var SIL_PROC_HZ_ENTRY = {30: 1, 31: 1, 34: 1};
 var SIL_PROC_CTL_ENTRY = {22: 1, 23: 1, 24: 1};
-/* legacy control entry 3 (cutting tools): lines about the cutting operation itself (P3-U18). The cut-resistant glove
-   line is hand protection for handling and is not gated. */
-var SIL_CUT_CTL_ENTRY = 3;
-var SIL_CUT_TOOL_CTL = {'Keep hands out of line of cut at all times': 1, 'Use all tool guards as designed — never remove or bypass': 1,
-  'Secure material before cutting to prevent movement': 1, 'Maintain sharp and properly seated blades': 1,
-  'Do not bypass or defeat safety devices on cutting tools': 1, 'Keep bystanders out of the cutting zone': 1};
 
 /* legacy control lines with an equivalent canonical control (SIL-CONTROL-REGISTRY.md) */
 var SIL_CTRL_EQ = {"Never work under a suspended load": "C-000033", "Use tag lines to control load swing where practical": "C-000035", "Verify support is stable before releasing rigging or mechanical hold": "C-000037", "Maintain 100% tie-off when exposed to fall hazards at 6 feet or greater": "C-000039", "Use approved anchorage points rated for fall arrest forces": "C-000042", "Inspect harness, lanyard, SRL, and all connectors before each use": "C-000043", "Review fall rescue plan before work begins": "C-000044", "Barricade area below or around work if debris may affect others": "C-000047", "Wear hearing protection when noise levels exceed 85 dBA": "C-000049", "Wear approved safety glasses at all times in work area": "C-000054", "Remove or protect all combustibles within 35 feet of hot work": "C-000114", "Assign fire watch during and for minimum 30 minutes after hot work": "C-000115", "Complete hot work permit before beginning any hot work operations": "C-000116", "Maintain charged fire extinguisher in the work area at all times": "C-000118", "Use fire blankets and screens to contain sparks and slag": "C-000119", "Control all sparks and slag direction away from personnel and materials": "C-000120", "Monitor workers for signs of heat illness (confusion, nausea, stopping sweating)": "C-000184", "Know site first aid response for heat stroke — cool rapidly and call 911": "C-000185", "Use buddy system in high-heat conditions": "C-000263", "Follow site silica exposure control plan": "C-000319", "Avoid dry sweeping — use wet methods or HEPA vacuum": "C-000318"};
@@ -4257,8 +4149,6 @@ function silHazards(text){
   legacy.forEach(function(o, pos){
     var key = o.entry + '|' + o.text;
     if(SIL_LEGACY_DROP[key] && SIL_LEGACY_DROP[key](c)) return;
-    /* P3-U19: roofing torch/kettle lines for a bituminous system with no named method are conditional (to confirm) */
-    if(SIL_LEGACY_CONFIRM[key] && SIL_LEGACY_CONFIRM[key](c)){ legacyOut.push({text: o.text, rank: 3, pos: pos}); return; }
     var sup = SIL_SUPERSEDE[key];
     if(sup){
       var anyRule = sup.some(function(id){ return SIL_RULES[id] && SIL_RULES[id](c); });
@@ -4330,28 +4220,10 @@ function silControls(hazardText, taskText){
   var legacyText = lines.filter(function(line){ var n = silNorm(line); var x = SIL_HZ_BY_TEXT[n]; return !SIL_VARIANT[n] && !(x && x.id.indexOf('H-DF') === 0); }).join('\n');
   /* process-system legacy controls (process piping / line break, vessel entry, chemical plant) need process-system
      context in the task; hazard wording such as "pipe ends and flanges" never establishes it (Architect disposition of dev2) */
-  var hasTask = !!(taskText && taskText.trim());
-  /* P3-U17: a new spool / new piping fabrication task does not establish process-system context through the
-     process-piping keywords alone */
-  var procTask = !hasTask || cTask.processCtx ||
-    (!cTask.newSpoolOnly && silLegacy('hazard', taskText.toLowerCase(), cTask).some(function(o){ return SIL_PROC_HZ_ENTRY[o.entry]; }));
-  /* P3-U18: sharp-metal exposure (H-BT-002) does not independently trigger cutting-tool controls; they need a cutting
-     activity in the task, or another hazard line that calls for them (cumulative applicability) */
-  /* actual cutting work in the task (Architect review of 59b0ec4, finding 2): pre-cut stock and explicit non-use
-     ("no cutting", "without cutting") are not cutting; generic fabrication is not a cutting method */
-  var cutText = cTask.text.replace(/\bpre-?cut\w*/g, ' ')
-    .replace(/\b(no|not|without|never)\s+((any|field|on-?site)\s+)?(cut\w*|saw\w*|torch\w*)/g, ' ');
-  var cutTask = !hasTask || ['cutGeneric', 'cutThermal', 'cutAbrasive', 'coldCut', 'knife', 'cutTaskExtra'].some(function(k){ return SIL_RX[k].test(cutText); });
-  var cutFromOther = cutTask || silLegacy('control', lines.filter(function(line){
-    var n = silNorm(line); var x = SIL_HZ_BY_TEXT[n];
-    if(SIL_VARIANT[n] || (x && x.id.indexOf('H-DF') === 0)) return false; /* not in legacy matching (above) */
-    if(x && x.id === 'H-BT-002') return false;
-    if(!x && (SIL_SUPERSEDED_TEXT[n] || []).indexOf('H-BT-002') !== -1) return false; /* saved pre-v1.4.0 wording of H-BT-002 */
-    return true;
-  }).join('\n').toLowerCase()).some(function(o){ return o.entry === SIL_CUT_CTL_ENTRY && SIL_CUT_TOOL_CTL[o.text]; });
+  var procTask = !(taskText && taskText.trim()) || cTask.processCtx ||
+    silLegacy('hazard', taskText.toLowerCase(), cTask).some(function(o){ return SIL_PROC_HZ_ENTRY[o.entry]; });
   silLegacy('control', legacyText.toLowerCase()).forEach(function(o){
     if(SIL_PROC_CTL_ENTRY[o.entry] && !procTask) return;
-    if(o.entry === SIL_CUT_CTL_ENTRY && SIL_CUT_TOOL_CTL[o.text] && !cutFromOther) return;
     if(o.text === SIL_RESP_LEGACY){ add('C-000164'); add('C-000271'); return; }
     if(hzSeen['H-DF-023'] && SIL_P3_C6EQ[o.text]){ add(SIL_P3_C6EQ[o.text]); return; } /* C6 lines equivalent for anchor adhesives only */
     if(hzSeen['H-DF-017'] && (cTask.drill || cTask.coreDrill) && SIL_P3_SILICA_DROP[o.text]) return; /* weaker C5 lines not shown beside the prescribed drilling method (AR-005 §3) */
