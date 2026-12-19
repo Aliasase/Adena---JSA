@@ -3605,7 +3605,14 @@ function silConceptsP3(c, t){
   c.pressureTest = h('pressureTest');
   /* the task must positively identify new work (new, shop, fabrication, fit-up, laydown); a bare "spool" may be an
      existing one, and named residual contents always keep the process-fluid hazards */
-  var spoolNewCue = /\bnew\b|\bshop\b|fabricat\w*|prefab\w*|\bfit[- ]?up\b|\blaydown\b/.test(t);
+  /* the new-work cue must belong to the piping itself (not to brackets, a crane or other items in the same task) */
+  var PIPE = '(pipe ?spools?|spools?|piping|pipes?|pipe ?lines?|flanges?)';
+  var NEAR = '(?:(?!and\\b|then\\b|with\\b)[a-z0-9-]+ ){0,2}';
+  var spoolNewCue = new RegExp(
+    '\\b(new|shop[- ]?(built|made|fabricated)?|prefab\\w*) ' + NEAR + PIPE + '\\b' +
+    '|\\b(fabricat\\w*|prefabricat\\w*|fit(s|ting)?[- ]?up|assembl\\w*|weld(s|ing)?|build(s|ing)?) ' + NEAR + PIPE + '\\b' +
+    '|\\b' + PIPE + ' (that (was|were) )?(fabricated|prefabricated|built|assembled|welded)\\b' +
+    '|\\b' + PIPE + ' (in|at|from) (the )?(fab(rication)? )?(shop|laydown( yard| area)?|fab yard)\\b').test(t);
   var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charged|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(t);
   c.newSpoolOnly = spoolNewCue && !residualCue && h('spoolFab') && !c.processCtx && !h('existingLine') && !h('inService') &&
     !SIL_RX.opening.test(t.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));

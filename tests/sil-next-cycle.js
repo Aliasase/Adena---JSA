@@ -66,6 +66,11 @@ T('U17-17 welding a spool in the shop is new work', 'Weld pipe spool in shop', {
 /* positive new-work cue required; named residual contents keep process-fluid hazards (Codex review of 463ef76) */
 T('U17-18 bare spool lift keeps process hazards (as p11)', 'Lift pipe spool', {hz: ['Chemical exposure from process fluid release']});
 T('U17-19 spool with residual gasoline', 'Lift pipe spool containing residual gasoline', {hz: ['Chemical exposure from process fluid release', 'Fire from flammable process fluids', 'Toxic atmosphere from process fluid vapor']});
+/* the new-work cue must belong to the piping (Codex review of c2ad634) */
+T('U17-24 new brackets, existing spool', 'Fabricate steel brackets and lift pipe spool', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
+T('U17-25 new crane, existing spool', 'Lift pipe spool with new crane', {hz: ['Chemical exposure from process fluid release']});
+T('U17-26 spool from the fab shop', 'Set pipe spool from the fab shop on temporary supports', {noHz: PROC_HZ});
+T('U17-27 shop-built spool', 'Rig shop-built pipe spool for shipping', {noHz: PROC_HZ});
 T('U17-21 new spool filled with natural gas', 'Lift new pipe spool filled with natural gas', {hz: ['Fire from flammable process fluids', 'Toxic atmosphere from process fluid vapor', 'Stored pressure release injury']});
 T('U17-22 new spool charged with propane', 'Move new pipe spool charged with propane', {hz: ['Fire from flammable process fluids']});
 T('U17-23 nitrogen-pressurized new spool stays pressure-only', 'Pressurize new pipe spool with nitrogen', {hz: PRESS_HZ, noHz: PROC_HZ});
