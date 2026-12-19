@@ -71,6 +71,11 @@ T('U17-24 new brackets, existing spool', 'Fabricate steel brackets and lift pipe
 T('U17-25 new crane, existing spool', 'Lift pipe spool with new crane', {hz: ['Chemical exposure from process fluid release']});
 T('U17-26 spool from the fab shop', 'Set pipe spool from the fab shop on temporary supports', {noHz: PROC_HZ});
 T('U17-27 shop-built spool', 'Rig shop-built pipe spool for shipping', {noHz: PROC_HZ});
+T('U17-28 welding a leaking spool is repair', 'Weld leaking pipe spool', {hz: PRESS_HZ.concat(['Chemical exposure from process fluid release']), ctl: ['Depressurize, drain, and verify zero pressure', 'Double block and bleed']});
+T('U17-29 welding a spool alone is not new work', 'Weld pipe spool', {hz: ['Chemical exposure from process fluid release']});
+T('U17-30 corroded spool', 'Patch corroded section of new pipe spool', {hz: ['Chemical exposure from process fluid release']});
+T('U17-31 new spool on a running line', 'Install new pipe spool on the running line', {hz: ['Chemical exposure from process fluid release']});
+T('U17-32 new spool at a refinery', 'Install new pipe spool at the refinery', {hz: ['Chemical exposure from process fluid release']});
 T('U17-21 new spool filled with natural gas', 'Lift new pipe spool filled with natural gas', {hz: ['Fire from flammable process fluids', 'Toxic atmosphere from process fluid vapor', 'Stored pressure release injury']});
 T('U17-22 new spool charged with propane', 'Move new pipe spool charged with propane', {hz: ['Fire from flammable process fluids']});
 T('U17-23 nitrogen-pressurized new spool stays pressure-only', 'Pressurize new pipe spool with nitrogen', {hz: PRESS_HZ, noHz: PROC_HZ});
@@ -108,6 +113,12 @@ T('U18-11 bolt-up only', 'Bolt up steel connections', {noCtl: CUT_CTL});
   const out = E.getSuggestions('control', H2, {task: 'Carry steel plate to the laydown yard'});
   check('U18-13 H-BT-002 only, no cutting: no cutting-tool lines', !CUT_CTL.some(s => has(out, s)) && has(out, 'Wear work gloves when working with steel'));
 })();
+(function(){
+  const H2 = 'Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges';
+  ['Hacksaw the threaded rod', 'Use a jigsaw on the steel plate', 'Chop steel angle to length'].forEach(function(task, i){
+    check('U18-14.' + (i + 1) + ' saw and chop verbs count as cutting: ' + task, has(E.getSuggestions('control', H2, {task}), 'Keep hands out of line of cut'));
+  });
+})();
 /* controls requested with no task text keep the previous behavior (nothing to judge) */
 (function(){
   const out = E.getSuggestions('control', 'Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges', {task: ''});
@@ -133,6 +144,7 @@ T('U19-15 mopping asphalt', 'Mop asphalt on built-up roof plies', {hz: ['Thermal
 T('U19-16 coal tar pitch roofing', 'Install coal tar pitch roofing', {hz: ['Thermal burns from torch and hot kettle']});
 T('U19-17 asphalt shingles are not hot work', 'Install asphalt shingles on roof', {noHz: TORCH_HZ});
 T('U19-18 cold-applied bitumen coating', 'Apply cold-applied bitumen coating to roof', {noHz: TORCH_HZ});
+T('U19-19 open-flame roofing', 'Seal roofing membrane seams with an open flame burner', {hz: ['Thermal burns from torch and hot kettle']});
 T('U19-8 unspecified mod bit keeps torch hazards', 'Install modified bitumen roofing', {hz: TORCH_HZ, ids: ['H-HW-007']});
 
 /* ===== A3-U1 — legacy signed JSA document integrity ===== */
