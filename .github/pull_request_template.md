@@ -33,5 +33,6 @@ After:
 - How to undo:
 
 ## Architect verdict
-<!-- The Architect posts a comment starting "Architect review:" ending with
-VERDICT: APPROVE / CHANGES / ESCALATE -->
+<!-- The Architect posts a comment starting "Architect review:" with a "Commit: <full SHA>" line,
+ending with VERDICT: APPROVE / CHANGES / ESCALATE. A new commit cancels earlier verdicts and
+approvals (GOVERNANCE.md §4A). -->

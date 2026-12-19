@@ -12,7 +12,11 @@ Read these first, in this order:
 ## Review guidelines
 
 - Every review ends with exactly one verdict line: `VERDICT: APPROVE`, `VERDICT: CHANGES` or
-  `VERDICT: ESCALATE`. Start the comment with `Architect review:`.
+  `VERDICT: ESCALATE`. Start the comment with `Architect review:` and name the full SHA of the
+  commit you reviewed in a `Commit:` line. Review the PR's latest commit only.
+- Any new commit after your verdict cancels it. Review the new latest commit fresh.
+- Your APPROVE is technical approval only. It never authorizes a Lane 2 change or a production
+  deployment; only Andrew does (GOVERNANCE.md §4A).
 - Check the lane. If any file falls under GOVERNANCE.md §3 Lane 2, say so and require
   `needs-andrew`, even if the change looks fine.
 - Treat these as serious: a hazard or control removed, weakened or no longer suggested; a saved

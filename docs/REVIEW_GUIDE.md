@@ -2,6 +2,12 @@
 
 Use this for every PR. Keep the review short: findings first, then the verdict.
 
+## 0. Commit (GOVERNANCE.md §4A)
+- Review the PR's latest commit and name its full SHA in the `Commit:` line.
+- Any commit pushed after your verdict cancels it; the new latest commit needs a fresh review.
+- APPROVE is technical approval only. It never authorizes a Lane 2 change or a production
+  deployment; only Andrew does.
+
 ## 1. Lane check
 - Does the PR's lane match GOVERNANCE.md §3? If any file touches a Lane 2 item, the PR is
   Lane 2, whatever it says.
@@ -35,6 +41,7 @@ Use this for every PR. Keep the review short: findings first, then the verdict.
 
 ```
 Architect review:
+Commit: <full SHA reviewed>
 Lane: 1 or 2 (reason)
 Findings:
 1. ...

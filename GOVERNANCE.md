@@ -1,8 +1,9 @@
 # JSA App — Review and Approval Rules
 
-> **STATUS: DRAFT — NOT YET APPROVED BY THE PRODUCT OWNER.**
-> Until Andrew approves this file, every change still goes to him as before.
-> When approved, record the date here and in `BASELINE.md`.
+> **STATUS: FRAMEWORK APPROVED BY THE PRODUCT OWNER (PO-011, December 19, 2026), WITH THE
+> THREE REFINEMENTS IN SECTION 4A. FINAL MERGE AUTHORIZATION PENDING.**
+> Until the Product Owner merges or authorizes the merge of this file, every change still goes
+> to him as before.
 
 **Builds on:** AD-008 §3 (roles) and §6 (permanent records). Where this file and an approved
 Architectural Directive (AD) or Product Owner Decision Record (PO) disagree, the directive or
@@ -22,8 +23,9 @@ decision record wins until Andrew says otherwise.
    The Engineer opens a branch and a pull request (PR) using the PR template.
 2. **Engineer check.** The Engineer runs the tests (section 5), fills in the template, picks the
    lane, and adds the label `architect-review`.
-3. **Architect review.** The Architect reviews the PR and posts one comment that starts with
-   `Architect review:` and ends with one verdict:
+3. **Architect review.** The Architect reviews the PR at its latest commit and posts one comment
+   that starts with `Architect review:`, names that commit in a `Commit:` line (full SHA), and ends
+   with one verdict:
    - `VERDICT: APPROVE`
    - `VERDICT: CHANGES` (with a numbered list of what to fix)
    - `VERDICT: ESCALATE` (with the question Andrew must answer)
@@ -31,10 +33,11 @@ decision record wins until Andrew says otherwise.
    Engineer still disagree after **two rounds**, the PR gets `needs-andrew` with both positions
    in three lines or less.
 5. **Finish.**
-   - **Lane 1:** after `VERDICT: APPROVE`, the Engineer merges and posts a one-line summary.
-   - **Lane 2:** after `VERDICT: APPROVE`, the PR gets `needs-andrew`. The Engineer tells Andrew
-     in Claude Duet what is waiting, what it changes, and how to undo it. Nothing merges until
-     Andrew approves.
+   - **Lane 1:** after `VERDICT: APPROVE` on the PR's latest commit, the Engineer merges that
+     exact commit and posts a one-line summary.
+   - **Lane 2:** after `VERDICT: APPROVE` on the PR's latest commit, the PR gets `needs-andrew`.
+     The Engineer tells Andrew in Claude Duet what is waiting, the commit SHA, what it changes,
+     and how to undo it. Nothing merges until Andrew authorizes that commit (section 4).
 
 ## 3. Lanes
 
@@ -79,14 +82,26 @@ Any PR that touches one of these, even a little:
 
 ## 4. How Andrew approves
 
-- Andrew tells the Engineer in Claude Duet ("approve PR 12"), and the Engineer quotes his words
-  in the PR and merges. Or Andrew merges the PR himself on GitHub.
+- Andrew tells the Engineer in Claude Duet ("approve PR 12 at <SHA>"), and the Engineer quotes his
+  words and the SHA in the PR and merges that commit. Or Andrew merges the PR himself on GitHub.
 - The Engineer works through Andrew's own GitHub sign-in, so a comment from his account may have
   been written by the Engineer. **A comment on GitHub is not Andrew's approval unless he says so
   in Claude Duet or merges the PR himself.**
 - Every Engineer comment starts with `Engineer (Claude):`. The Engineer never writes as the
   Architect or as Andrew.
 - Approvals that set scope or safety content are also kept as a PO decision record (AD-008 §6).
+
+## 4A. Approval integrity (PO-011)
+
+1. **Commit-specific approval.** Every Architect verdict and every Product Owner approval names
+   the exact commit SHA it covers. A verdict or approval with no SHA does not count.
+2. **Mandatory re-review.** Any new commit on the PR after a verdict or approval cancels every
+   earlier verdict and approval. The new latest commit needs a fresh Architect review and, for
+   Lane 2, fresh Product Owner authorization. The Engineer removes `architect-approved` and
+   re-adds `architect-review` when it pushes.
+3. **Separation of authority.** Architect technical approval never counts as Product Owner
+   authorization for a Lane 2 change or a production deployment, whatever the verdict says.
+   Only the Product Owner authorizes those (section 4).
 
 ## 5. Tests that must pass before review
 
@@ -104,7 +119,7 @@ in the PR when they were not run.
 |---|---|
 | `architect-review` | Waiting on the Architect (ChatGPT) |
 | `changes-requested` | Architect asked for fixes; Engineer is on it |
-| `architect-approved` | Architect said APPROVE |
+| `architect-approved` | Architect said APPROVE on the PR's latest commit (removed on any new commit) |
 | `needs-andrew` | Lane 2, or a disagreement or question only Andrew can settle |
 | `lane-1` | Fits Lane 1 |
 | `live-release` | Would change the production app |

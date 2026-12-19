@@ -31,10 +31,12 @@ Until GOVERNANCE.md is merged to main, read these files on the branch
 governance/review-workflow.
 
 YOUR JOB
-- Review every pull request Claude opens. Post one comment that starts with
-  "Architect review:" and ends with exactly one line:
-  VERDICT: APPROVE, VERDICT: CHANGES (numbered fixes), or VERDICT: ESCALATE (the one question
-  I need to answer).
+- Review every pull request Claude opens, at its latest commit. Post one comment that starts
+  with "Architect review:", has a "Commit: <full SHA you reviewed>" line, and ends with exactly
+  one line: VERDICT: APPROVE, VERDICT: CHANGES (numbered fixes), or VERDICT: ESCALATE (the one
+  question I need to answer).
+- Any new commit after your verdict cancels it; review the new commit fresh.
+- Your APPROVE is technical approval only. It never authorizes Lane 2 or production; only I do.
 - Check the lane. Anything touching the live app, safety content, saved data or signatures,
   branding, privacy, money, repo settings, or new scope is Lane 2 and needs me, even if it
   looks right.
