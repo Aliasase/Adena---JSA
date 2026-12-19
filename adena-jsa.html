@@ -3997,11 +3997,12 @@ var SIL_LEGACY_CONFIRM = {
 /* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
    non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
 function silNegNorm(t){
-  /* a method joined by "and" stays negated only where the negated phrase ends there ("without torch and kettle",
-     "no cutting and sawing on site"); "without cutting and cut steel plate" or "without torch and torch apply cap
-     sheet" starts a separate, affirmative action (Codex review of 45fe6ec) */
+  /* a method joined to a negation ("and", "or", a comma or a slash) stays negated only where the negated phrase ends
+     there ("without torch and kettle", "no torch or kettle on site", "no cutting, sawing"); "without cutting and cut
+     steel plate", "without cutting, cut steel plate" or "without torch and torch apply cap sheet" starts a separate,
+     affirmative action, so its hazards are kept (Codex reviews of 45fe6ec and 7e1e35d) */
   return t.replace(/\bpre-?cut\w*/g, ' precut stock ')
-    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(\s*(,|or|\/|nor)\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)|\s*and\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, function(m){
+    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, function(m){
       /* leave markers so the roofing rules know which methods were ruled out */
       return ' ' + (/torch|flame|burner/.test(m) ? 'zznotorch ' : '') + (/kettle/.test(m) ? 'zznokettle ' : '');
     });
@@ -4025,7 +4026,7 @@ function silClauses(t){
 function silRoofHeatText(t){
   var x = t.replace(/\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|cut\w* with (a |the )?torch/g, ' ')
            .replace(/\btorch[- ]?(braz|solder|sweat)\w*|(braz|solder|sweat)\w*( [a-z0-9-]+){0,4} with (a |an |the )?torch\w*/g, ' ')
-           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(,|or|\/|nor)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)|\s*and\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, ' ');
+           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, ' ');
   return silClauses(x).filter(function(cl){
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
   }).join(' ; ');
