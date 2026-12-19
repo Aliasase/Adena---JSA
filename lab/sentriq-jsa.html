@@ -414,10 +414,12 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 .tab-btn.active .tab-count{background:rgba(0,0,0,.30);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
 
 /* ---------- Banners ---------- */
-.hr-banner{margin:14px max(12px, calc((100% - 936px) / 2)) 0;position:relative;overflow:hidden;border:1px solid rgba(200,16,46,.30);border-radius:16px;padding:22px 16px 14px;
+.hr-banner{margin:14px max(12px, calc((100% - 936px) / 2)) 0;position:relative;overflow:hidden;border:1px solid rgba(200,16,46,.30);border-radius:16px;padding:24px 16px 24px;
   background:linear-gradient(180deg,#FFF6F7,#FFECEE);box-shadow:0 1px 0 #fff inset, 0 10px 24px -14px rgba(200,16,46,.55);}
-.hr-banner::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;
-  background:repeating-linear-gradient(-45deg,#1B1F22 0 9px,#F2C230 9px 18px);}
+.hr-banner::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;
+  background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFFFFF 9px 18px);box-shadow:inset 0 -1px 0 rgba(110,8,24,.35);}
+.hr-banner::after{content:'';position:absolute;left:0;right:0;bottom:0;height:9px;
+  background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFFFFF 9px 18px);box-shadow:inset 0 1px 0 rgba(110,8,24,.35);}
 .hr-banner-title{letter-spacing:.3px;}
 .hr-chip{background:linear-gradient(180deg,#DA2A45,#B80F2A);color:#fff;border:none;padding:5px 10px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 2px 0 #7A0A1C;}
@@ -468,10 +470,10 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 .check-item:has(input:checked){border-color:rgba(65,136,154,.55);background:linear-gradient(180deg,#EEF7F9,#E3F1F4);
   transform:translateY(1px);box-shadow:inset 0 1px 2px rgba(23,74,86,.10), 0 1px 0 #B9D4DB;}
 .check-item:has(input:checked) .check-label{font-weight:650;}
-/* High-risk items carry a hazard-stripe edge; when picked they light red */
+/* High-risk (fatal four) items carry red danger-tape on the edge; when picked they light red */
 .check-item.hi{padding-left:16px;overflow:hidden;}
 .check-item.hi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;
-  background:repeating-linear-gradient(-45deg,#1B1F22 0 5px,#F2C230 5px 10px);}
+  background:repeating-linear-gradient(-45deg,#C8102E 0 5px,#FFFFFF 5px 10px);box-shadow:inset -1px 0 0 rgba(110,8,24,.25);}
 .check-item.hi .check-label{color:#B30E29;}
 .check-item.hi input:checked + .check-box{border-color:#9B0D23;background:linear-gradient(180deg,#E2354F,#A50C25);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 3px rgba(200,16,46,.15), 0 0 12px rgba(226,53,79,.5);}
@@ -570,6 +572,10 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 #panel-conditions .card-header::after{content:'06 / 08';}
 #panel-supervisor .card-header::after{content:'07 / 08';}
 #panel-crew .card-header::after{content:'08 / 08';}
+.pdfname-row{display:flex;align-items:center;gap:8px;}
+.pdfname-row .text-input{flex:1;min-width:0;}
+.pdfname-ext{font-weight:700;color:var(--sq-ink3);font-size:15px;}
+.pdfname-hint{font-size:12px;color:var(--sq-ink3);margin-top:8px;line-height:1.4;}
 :root{--ic-spark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22none%22%3E%3Cpath%20d%3D%22M12%202.5c.7%204.6%203%206.9%207.5%207.5-4.5.7-6.8%203-7.5%207.5-.7-4.5-3-6.8-7.5-7.5%204.5-.6%206.8-2.9%207.5-7.5zM19%2015.5c.3%201.8%201.2%202.7%203%203-1.8.3-2.7%201.2-3%203-.3-1.8-1.2-2.7-3-3%201.8-.3%202.7-1.2%203-3z%22%2F%3E%3C%2Fsvg%3E");}
 .tab-btn[data-tab="jobinfo"],#panel-jobinfo .card-icon{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%2214%22%20height%3D%2217%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%202.8h6v3.4H9z%22%2F%3E%3Cpath%20d%3D%22M8.5%2011h7M8.5%2015h5%22%2F%3E%3C%2Fsvg%3E");}
 .tab-btn[data-tab="hazards"],#panel-hazards .card-icon{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203.2%202.6%2019.8h18.8z%22%2F%3E%3Cpath%20d%3D%22M12%209.8v4.6M12%2017.2v.1%22%2F%3E%3C%2Fsvg%3E");}
@@ -952,6 +958,21 @@ function hideBrandSplash(){
   </div>
 </div>
 
+<!-- LAB: PDF FILE NAME (asked before Save as PDF) -->
+<div id="pdfNameModal" class="modal-overlay" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header"><h3>Save as PDF</h3><button type="button" class="modal-x" onclick="closePdfNameModal()">&times;</button></div>
+    <div class="modal-body">
+      <label class="field-label" for="pdfNameInput">File name</label>
+      <div class="pdfname-row"><input type="text" id="pdfNameInput" class="text-input" maxlength="80" autocomplete="off" autocapitalize="words" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmPdfName();}"><span class="pdfname-ext">.pdf</span></div>
+      <div class="pdfname-hint">Filled in as JSA and the date on this JSA. Change it if you like.</div>
+    </div>
+    <div class="modal-footer modal-footer-row">
+      <button type="button" class="btn btn-light" onclick="closePdfNameModal()">Cancel</button>
+      <button type="button" class="btn btn-red" onclick="confirmPdfName()">Save PDF</button>
+    </div>
+  </div>
+</div>
 <!-- PRINT PREVIEW OVERLAY -->
 <div id="printOverlay" class="print-overlay" style="display:none">
   <div class="print-toolbar no-print">
@@ -1717,7 +1738,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'lab1';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'lab2';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without
@@ -4476,6 +4497,7 @@ function openPrintPreview(){
   document.getElementById('printOverlay').style.display = 'block';
 }
 function closePrintPreview(){
+  restorePrintTitle(); /* LAB */
   document.getElementById('printOverlay').style.display = 'none';
 }
 
@@ -4558,7 +4580,8 @@ var pdfGenerating = false;
    file, not just the presence of navigator.share). Falls back to the
    existing print-preview workflow -- unchanged -- for desktop browsers,
    unsupported devices, or if anything goes wrong. */
-async function handleSaveAsPdf(){
+function handleSaveAsPdf(){ if(pdfGenerating) return; openPdfNameModal(); } /* LAB: name first */
+async function runSaveAsPdf(filename){
   if(pdfGenerating) return;
 
   var canShareFiles = false;
@@ -4570,6 +4593,7 @@ async function handleSaveAsPdf(){
   }catch(e){ canShareFiles = false; }
 
   if(!canShareFiles){
+    setPrintTitle(filename);
     openPrintPreview();
     return;
   }
@@ -4581,7 +4605,6 @@ async function handleSaveAsPdf(){
   btn.disabled = true;
   try{
     var blob = await generatePdfBlob();
-    var filename = buildPdfFilename();
     var file = new File([blob], filename, {type:'application/pdf'});
     if(navigator.canShare({files:[file]})){
       try{
@@ -4696,6 +4719,31 @@ initBranding();
 renderAll();
 updateViewportVars();
 console.log('Sentriq JSA / PTP — v' + APP_VERSION + '-' + APP_BUILD + ' (company: ' + getCompanyBrand().name + ')');
+/* LAB: PDF file name. Default is "JSA " + the date stamped on the JSA at creation (state.job.date). */
+function defaultPdfName(){
+  var d = (state && state.job && state.job.date) ? state.job.date : toDateStr(new Date(state.created));
+  return 'JSA ' + d;
+}
+function cleanPdfName(s){
+  return (s || '').replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80);
+}
+function openPdfNameModal(){
+  document.getElementById('pdfNameInput').value = defaultPdfName();
+  document.getElementById('pdfNameModal').style.display = 'flex';
+}
+function closePdfNameModal(){ document.getElementById('pdfNameModal').style.display = 'none'; }
+function confirmPdfName(){
+  var input = document.getElementById('pdfNameInput');
+  input.blur();
+  var name = cleanPdfName(input.value) || defaultPdfName();
+  closePdfNameModal();
+  runSaveAsPdf(name + '.pdf');
+}
+/* Print-preview fallback: the browser's Save as PDF takes the page title as the file name */
+var labSavedTitle = null;
+function setPrintTitle(filename){ if(labSavedTitle === null) labSavedTitle = document.title; document.title = filename.replace(/\.pdf$/i, ''); }
+function restorePrintTitle(){ if(labSavedTitle !== null){ document.title = labSavedTitle; labSavedTitle = null; } }
+
 // Bind version + build footer display
 (function(){
   var el = document.getElementById('app-version-footer');

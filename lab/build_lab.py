@@ -16,7 +16,7 @@ import os, re, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-LAB_BUILD = 'lab1'
+LAB_BUILD = 'lab2'
 
 def svg(body, fill=False):
     attrs = ('fill="#000" stroke="none"' if fill else
@@ -35,6 +35,48 @@ ICONS = {
     'crew':       svg('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.2c2.8 0 4.8 2.1 4.8 5.3"/>'),
 }
 SPARK = svg('<path d="M12 2.5c.7 4.6 3 6.9 7.5 7.5-4.5.7-6.8 3-7.5 7.5-.7-4.5-3-6.8-7.5-7.5 4.5-.6 6.8-2.9 7.5-7.5zM19 15.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>', fill=True)
+
+PDF_MODAL = """<!-- LAB: PDF FILE NAME (asked before Save as PDF) -->
+<div id="pdfNameModal" class="modal-overlay" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header"><h3>Save as PDF</h3><button type="button" class="modal-x" onclick="closePdfNameModal()">&times;</button></div>
+    <div class="modal-body">
+      <label class="field-label" for="pdfNameInput">File name</label>
+      <div class="pdfname-row"><input type="text" id="pdfNameInput" class="text-input" maxlength="80" autocomplete="off" autocapitalize="words" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmPdfName();}"><span class="pdfname-ext">.pdf</span></div>
+      <div class="pdfname-hint">Filled in as JSA and the date on this JSA. Change it if you like.</div>
+    </div>
+    <div class="modal-footer modal-footer-row">
+      <button type="button" class="btn btn-light" onclick="closePdfNameModal()">Cancel</button>
+      <button type="button" class="btn btn-red" onclick="confirmPdfName()">Save PDF</button>
+    </div>
+  </div>
+</div>"""
+
+PDF_JS = r"""/* LAB: PDF file name. Default is "JSA " + the date stamped on the JSA at creation (state.job.date). */
+function defaultPdfName(){
+  var d = (state && state.job && state.job.date) ? state.job.date : toDateStr(new Date(state.created));
+  return 'JSA ' + d;
+}
+function cleanPdfName(s){
+  return (s || '').replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80);
+}
+function openPdfNameModal(){
+  document.getElementById('pdfNameInput').value = defaultPdfName();
+  document.getElementById('pdfNameModal').style.display = 'flex';
+}
+function closePdfNameModal(){ document.getElementById('pdfNameModal').style.display = 'none'; }
+function confirmPdfName(){
+  var input = document.getElementById('pdfNameInput');
+  input.blur();
+  var name = cleanPdfName(input.value) || defaultPdfName();
+  closePdfNameModal();
+  runSaveAsPdf(name + '.pdf');
+}
+/* Print-preview fallback: the browser's Save as PDF takes the page title as the file name */
+var labSavedTitle = null;
+function setPrintTitle(filename){ if(labSavedTitle === null) labSavedTitle = document.title; document.title = filename.replace(/\.pdf$/i, ''); }
+function restorePrintTitle(){ if(labSavedTitle !== null){ document.title = labSavedTitle; labSavedTitle = null; } }
+"""
 
 def icon_css():
     out = [':root{--ic-spark:%s;}' % SPARK]
@@ -69,6 +111,17 @@ def main():
     # TEST chip in the header so it can't be mistaken for the live app
     t = once(t, '<div class="logo-mark" id="coLogoMark">A</div>',
              '<div class="logo-mark" id="coLogoMark">A</div>\n    <span class="lab-chip">Test</span>', 'header chip')
+    # --- PDF file name (his ask, Dec 19): Save as PDF first shows a File name field, filled in with
+    #     "JSA " + the date stamped on the JSA at creation; the person can change it before saving.
+    t = once(t, "async function handleSaveAsPdf(){\n  if(pdfGenerating) return;\n",
+             "function handleSaveAsPdf(){ if(pdfGenerating) return; openPdfNameModal(); } /* LAB: name first */\n"
+             "async function runSaveAsPdf(filename){\n  if(pdfGenerating) return;\n", 'handleSaveAsPdf')
+    t = once(t, "  if(!canShareFiles){\n    openPrintPreview();\n    return;\n  }",
+             "  if(!canShareFiles){\n    setPrintTitle(filename);\n    openPrintPreview();\n    return;\n  }", 'no-share path')
+    t = once(t, "    var filename = buildPdfFilename();\n", "", 'filename line')
+    t = once(t, "function closePrintPreview(){\n", "function closePrintPreview(){\n  restorePrintTitle(); /* LAB */\n", 'closePrintPreview')
+    t = once(t, "<!-- PRINT PREVIEW OVERLAY -->", PDF_MODAL + "\n<!-- PRINT PREVIEW OVERLAY -->", 'pdf modal')
+    t = once(t, "// Bind version + build footer display", PDF_JS + "\n// Bind version + build footer display", 'pdf js')
     # Lab stylesheet after the live one (first </style> closes the app stylesheet)
     i = t.index('</style>')
     t = t[:i] + '\n' + css + '\n' + t[i:]

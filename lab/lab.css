@@ -84,10 +84,12 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 .tab-btn.active .tab-count{background:rgba(0,0,0,.30);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
 
 /* ---------- Banners ---------- */
-.hr-banner{margin:14px max(12px, calc((100% - 936px) / 2)) 0;position:relative;overflow:hidden;border:1px solid rgba(200,16,46,.30);border-radius:16px;padding:22px 16px 14px;
+.hr-banner{margin:14px max(12px, calc((100% - 936px) / 2)) 0;position:relative;overflow:hidden;border:1px solid rgba(200,16,46,.30);border-radius:16px;padding:24px 16px 24px;
   background:linear-gradient(180deg,#FFF6F7,#FFECEE);box-shadow:0 1px 0 #fff inset, 0 10px 24px -14px rgba(200,16,46,.55);}
-.hr-banner::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;
-  background:repeating-linear-gradient(-45deg,#1B1F22 0 9px,#F2C230 9px 18px);}
+.hr-banner::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;
+  background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFFFFF 9px 18px);box-shadow:inset 0 -1px 0 rgba(110,8,24,.35);}
+.hr-banner::after{content:'';position:absolute;left:0;right:0;bottom:0;height:9px;
+  background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFFFFF 9px 18px);box-shadow:inset 0 1px 0 rgba(110,8,24,.35);}
 .hr-banner-title{letter-spacing:.3px;}
 .hr-chip{background:linear-gradient(180deg,#DA2A45,#B80F2A);color:#fff;border:none;padding:5px 10px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 2px 0 #7A0A1C;}
@@ -138,10 +140,10 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 .check-item:has(input:checked){border-color:rgba(65,136,154,.55);background:linear-gradient(180deg,#EEF7F9,#E3F1F4);
   transform:translateY(1px);box-shadow:inset 0 1px 2px rgba(23,74,86,.10), 0 1px 0 #B9D4DB;}
 .check-item:has(input:checked) .check-label{font-weight:650;}
-/* High-risk items carry a hazard-stripe edge; when picked they light red */
+/* High-risk (fatal four) items carry red danger-tape on the edge; when picked they light red */
 .check-item.hi{padding-left:16px;overflow:hidden;}
 .check-item.hi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;
-  background:repeating-linear-gradient(-45deg,#1B1F22 0 5px,#F2C230 5px 10px);}
+  background:repeating-linear-gradient(-45deg,#C8102E 0 5px,#FFFFFF 5px 10px);box-shadow:inset -1px 0 0 rgba(110,8,24,.25);}
 .check-item.hi .check-label{color:#B30E29;}
 .check-item.hi input:checked + .check-box{border-color:#9B0D23;background:linear-gradient(180deg,#E2354F,#A50C25);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 3px rgba(200,16,46,.15), 0 0 12px rgba(226,53,79,.5);}
@@ -240,6 +242,10 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 #panel-conditions .card-header::after{content:'06 / 08';}
 #panel-supervisor .card-header::after{content:'07 / 08';}
 #panel-crew .card-header::after{content:'08 / 08';}
+.pdfname-row{display:flex;align-items:center;gap:8px;}
+.pdfname-row .text-input{flex:1;min-width:0;}
+.pdfname-ext{font-weight:700;color:var(--sq-ink3);font-size:15px;}
+.pdfname-hint{font-size:12px;color:var(--sq-ink3);margin-top:8px;line-height:1.4;}
 /*ICONS*/
 }
 
