@@ -55,6 +55,9 @@ T('U17-5 mixed: fabricate + break existing process flange', 'Fabricate spool in 
 T('U17-6 existing spool removal is in-service work', 'Pull spool from line and replace gasket', {hz: ['Chemical exposure from process fluid release'], ctl: ['Depressurize, drain, and verify zero pressure']});
 T('U17-7 replace spool on existing line', 'Replace pipe spool on existing line', {hz: ['Chemical exposure from process fluid release'], ctl: ['Verify process fluid is purged']});
 T('U17-8 process plant spool install', 'Install new pipe spool in the process plant', {hz: ['Chemical exposure from process fluid release']});
+/* in-service cues override the fabrication reading (Codex review of e95f066) */
+T('U17-11 spool on a line under pressure', 'Disconnect pipe spool from line under pressure', {hz: PRESS_HZ, ctl: ['Depressurize, drain, and verify zero pressure', 'Obtain line break permit']});
+T('U17-12 disconnect existing spool', 'Disconnect pipe spool and set it on the ground', {hz: ['Chemical exposure from process fluid release']});
 /* Architect finding 13: energy isolation on an existing non-process machine is not gated on process context */
 T('U17-9 existing non-process machine removal', 'Remove existing conveyor drive motor', {
   ctl: ['Identify ALL energy sources', 'Apply LOTO per site energy control', 'Verify absence of energy', 'Block, support, or restrain equipment'],
@@ -87,6 +90,7 @@ T('U19-5 torch-applied', 'Install torch-applied modified bitumen cap sheet', {hz
 T('U19-6 kettle / hot mop', 'Hot mop built-up roof using asphalt kettle', {hz: ['Thermal burns from torch and hot kettle']});
 T('U19-7 mixed torch + TPO', 'Install torch-applied modified bitumen and TPO membrane on roof', {hz: TORCH_HZ, ids: ['H-HW-007']});
 T('U19-9 sheet-metal flashing, no torch', 'Shear sheet metal flashing to length', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('U19-10 mixed self-adhered base + torch cap sheet', 'Install self-adhered base sheet and modified bitumen cap sheet using a torch', {hz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-001']});
 T('U19-8 unspecified mod bit keeps torch hazards', 'Install modified bitumen roofing', {hz: TORCH_HZ, ids: ['H-HW-007']});
 
 /* ===== A3-U1 — legacy signed JSA document integrity ===== */
