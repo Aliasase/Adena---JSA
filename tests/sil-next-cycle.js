@@ -203,6 +203,8 @@ T('A59-37 hot mop is hot work', 'Mop hot asphalt on roof', {ids: ['H-HW-001']});
 T('A59-38 tearing off a built-up roof is not hot work', 'Tear off old built-up roof', {noIds: ['H-HW-001', 'H-HW-003', 'H-HW-007']});
 T('A59-39 negated torch, then a separate torch operation', 'Install self-adhered roofing without torch and torch apply cap sheet', {hz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-001']});
 T('A59-40 without torch and kettle on site stays negated', 'Install modified bitumen roofing without torch and kettle on site', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('A59-43 non-use said of one operation does not cover a separate one', 'Install self-adhered roofing without torch or kettle and install modified bitumen cap sheet near gasoline storage', {hz: TORCH_HZ, ids: ['H-HW-004', 'H-HW-007']});
+T('A59-44 a task-wide non-use statement covers every operation', 'No torch or kettle on this job. Install modified bitumen roofing', {noHz: TORCH_HZ, noIds: ['H-HW-007', 'H-HW-001']});
 T('A59-13 TPO with no torch or kettle', 'Install TPO roofing with no torch or kettle', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('A59-14 TPO; torch-cut steel separately', 'Install TPO roofing; torch-cut steel separately', {noHz: TORCH_HZ, ids: ['H-HW-007', 'H-HW-006']});
 T('A59-15 roofing plus torch-cutting pipe supports', 'Install EPDM roofing and torch cut the old pipe supports', {noHz: TORCH_HZ});

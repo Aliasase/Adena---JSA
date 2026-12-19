@@ -3433,12 +3433,23 @@ function silConcepts(text){
   c.roofHot = R.roofHot.test(roofText);
   c.roofHeatSource = h('roofingAct') && /\btorch\w*|\bkettles?\b|hot[- ]?(mop\w*|asphalt|tar|pitch|bitumen|applied)|\bmop(s|ped|ping)?\b|molten|\bmelt\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\bflame\b|\bburners?\b/.test(roofText);
   c.noTorch = /zznotorch/.test(t);
-  /* each roofing operation is judged on its own method: a cold (self-adhered) operation does not settle the method of a
-     separate bituminous operation in the same task (P3-U19, Codex review of f48fd0c) */
-  c.roofHotUnspec = !c.roofHot && !(c.noTorch && /zznokettle/.test(t)) && silRoofOps(roofText).some(function(op){
+  /* each roofing operation is judged on its own method and its own stated non-use: a cold (self-adhered) operation, or
+     "no torch or kettle" said of one operation, does not settle the method of a separate bituminous operation in the
+     same task (P3-U19, Codex reviews of f48fd0c and 033cacd). A non-use statement that names no roofing product of its
+     own ("No torch or kettle on this job") covers every operation. */
+  var roofOps = silRoofOps(roofText), roofProd = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet)s?\b|\btpo\b|\bepdm\b|roofing\b|\broofs?\b/;
+  var allNoTorch = roofOps.some(function(op){ return /zznotorch/.test(op.t) && !roofProd.test(op.t); }),
+      allNoKettle = roofOps.some(function(op){ return /zznokettle/.test(op.t) && !roofProd.test(op.t); });
+  var unspecOps = c.roofHot ? [] : roofOps.filter(function(op){
     return op.roofing && (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t)) && !R.roofCold.test(op.t) &&
       !/shingl\w*|emulsion|primer|mastic|coating/.test(op.t);
   });
+  function opNoTorch(op){ return allNoTorch || /zznotorch/.test(op.t); }
+  function opNoKettle(op){ return allNoKettle || /zznokettle/.test(op.t); }
+  c.roofHotUnspec = unspecOps.some(function(op){ return !(opNoTorch(op) && opNoKettle(op)); });
+  /* an unspecified operation where a torch has not been ruled out */
+  c.roofUnspecTorch = unspecOps.some(function(op){ return !opNoTorch(op); });
+
   c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && !c.roofTorch);
   c.cutAbrasive = h('cutAbrasive');
   c.grind = h('grind');
@@ -3743,7 +3754,7 @@ var SIL_RULES = {
   'H-HW-004': function(c){ if(!(c.hotWork || c.hotWorkPossible)) return null; if(c.flammable) return 'E'; return (c.confined || c.container) ? 'C' : null; },
   'H-HW-005': function(c){ return ((c.hotWork || c.hotWorkPossible) && c.combDust) ? 'E' : null; },
   'H-HW-006': function(c){ if(c.weld || c.cutThermal || c.gouge || c.grindMetal || c.braze) return 'E'; return (c.grindUnknown || c.hotWorkPossible) ? 'C' : null; },
-  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return ((c.roofHotUnspec || (c.roofHeatSource && /\bkettles?\b|\bburners?\b|\bflames?\b|-?fired\b/.test(c.text))) && !c.noTorch) ? 'C' : null; },
+  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return (c.roofUnspecTorch || (c.roofHeatSource && /\bkettles?\b|\bburners?\b|\bflames?\b|-?fired\b/.test(c.text) && !c.noTorch)) ? 'C' : null; },
   'H-HW-008': function(c){ if(c.weld || c.cutThermal || c.braze || c.heatGeneric || c.gouge) return 'E'; return c.grindMetal ? 'C' : null; },
   'H-HW-009': function(c){ return (c.arcProcess || c.oxyfuel && (c.cutThermal || c.braze || c.heatFlame)) ? 'E' : null; },
   'H-HW-010': function(c){ if(!c.arcProcess) return null; return c.othersNear ? 'E' : 'C'; },
@@ -3861,7 +3872,7 @@ function silBest(a, b){ var r = {E:0, I:1, C:3}; if(!a) return b || null; if(!b)
   add('H-HW-008', function(c){ if(c.hotRivet) return 'E'; return (c.drill && c.metal) ? 'C' : null; });
   /* P3-U19: a bituminous roofing system with no named method may be torch-applied or hot-mopped: the hot-work fire
      hazards are offered as conditional, to confirm (Architect review of 59b0ec4, finding 3) */
-  ['H-HW-001', 'H-HW-002', 'H-HW-003', 'H-HW-036'].forEach(function(id){ add(id, function(c){ return (c.roofHotUnspec && !c.noTorch) ? 'C' : null; }); });
+  ['H-HW-001', 'H-HW-002', 'H-HW-003', 'H-HW-036'].forEach(function(id){ add(id, function(c){ return c.roofHotUnspec ? 'C' : null; }); });
   /* P3-U19: hot-air / heat seam welding of roofing membranes is not torch work but still burns (heated nozzle and seam) */
   add('H-HW-008', function(c){ return /hot[- ]air (weld\w*|gun)|heat gun|heat[- ]?weld\w*|seam weld\w*|induction (weld\w*|plates?)|automatic (roof(ing)? )?welder|robotic welder/.test(c.text) && (c.roofingAct || /\b(tpo|pvc|epdm|membrane)s?\b/.test(c.text)) ? 'E' : null; });
   add('H-HW-029', function(c){ return (c.drill || c.fastenTool || c.anchorInstallAct || c.coreDrill) ? 'E' : null; });
