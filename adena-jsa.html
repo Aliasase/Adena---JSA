@@ -3284,7 +3284,8 @@ var SIL_RX = {
   spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
   existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect|leak|weep|corro[ds]|damag|crack|patch|plug)\\w*|\\b(worn|old|used|spent)\\b|in (place|situ)|\\bservice\\b|\\bhot\\b(?![- ]dip)|\\b(running|energi[sz]ed|active|refiner\\w*|pipelines?|terminal|tank farm|(pump|compressor|meter\\w*) stations?)\\b|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
   /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
-  pressureTest: silRx("hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|charg\\w* ([a-z-]+ ){0,4}with (compressed )?(air|nitrogen|gas|inert gas)|\\bcompressed air\\b|\\bnitrogen\\b|\\bpsi\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
+  /* any pressure wording keeps the stored-pressure hazards on new piping (PO decision: keep hazards when unclear) */
+  pressureTest: silRx("\\btest\\w*|\\bpneumat\\w*|\\bhydro\\w*|\\bcompress\\w*|\\brated\\b|\\bmawp\\b|hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|charg\\w* ([a-z-]+ ){0,4}with (compressed )?(air|nitrogen|gas|inert gas)|\\bcompressed air\\b|\\bnitrogen\\b|\\bpsi[ag]?\\b|\\b\\d+ ?(bar[ag]?|kpa|mpa)\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
   /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
   roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|\\bmop(s|ped|ping)?\\b|molten|\\bmelt\\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\\bflame\\b|propane burner|\\bburner\\b"),
   roofBitumen: silRx("\\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\\b"),
@@ -3465,7 +3466,11 @@ function silConcepts(text){
        word describing the substrate ("on stripped roof deck") (Codex review of f50fa47) */
     return op.roofing && !R.roofHot.test(op.t) && !/^(please )?(go |to )?(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t) &&
       (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t) || /built[- ]?up roof\w*|\bbur\b/.test(op.t)) && !R.roofCold.test(op.t) &&
-      !/shingl\w*|emulsion|primer|mastic|coating/.test(op.t);
+      /* shingles, emulsion, primer, mastic or coating settle the method only when they are the product itself; beside a
+         sheet or built-up product ("modified bitumen roofing using asphalt primer") they are ancillary and the
+         sheet's method is still unstated (Codex review of f012f46) */
+      !(/shingl\w*|emulsion|primer|mastic|coating/.test(op.t) &&
+        !/modified bitumen|\bmod[- ]?bit\b|built[- ]?up roof\w*|\bbur\b|\b(cap|base|ply) sheets?\b|\bfelts?\b/.test(op.t));
   });
   function opNoTorch(op){ return allNoTorch || /zznotorch/.test(op.t); }
   function opNoKettle(op){ return allNoKettle || /zznokettle/.test(op.t); }

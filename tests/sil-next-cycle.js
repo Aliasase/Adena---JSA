@@ -166,6 +166,10 @@ T('C49-32 roofing torch stays when a knife does the cutting', 'Install torch-app
 T('C49-34 new shingles still have no torch method', 'Install asphalt shingles on roof', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('C49-35 torch for cutting is a cutting torch', 'Install TPO roofing and use propane torch for cutting scrap', {noHz: TORCH_HZ, hz: ['Burns from sparks, molten metal and slag', 'Inhalation of welding or cutting fume']});
 T('C49-36 a stripped deck under new roofing does not settle its method', 'Install modified bitumen roofing on stripped roof deck', {hz: TORCH_HZ, ids: ['H-HW-007']});
+T('C49-37 primer beside a modified bitumen roof does not settle its method', 'Install modified bitumen roofing using asphalt primer', {hz: TORCH_HZ, ids: ['H-HW-007']});
+T('C49-38 applying primer alone is not a torch method', 'Apply asphalt primer to roof deck', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('C49-39 gauge pressure units keep stored-pressure hazards', 'Lift new pipe spool at 100 psig', {hz: PRESS_HZ});
+T('C49-40 metric pressure units keep stored-pressure hazards', 'Set new pipe spool rated 10 bar', {hz: PRESS_HZ});
 T('A59-11 bevel keeps cutting controls', 'Fabricate pipe spool and bevel the pipe ends', {ctl: ['Keep hands out of line of cut']});
 T('A59-12 band saw keeps cutting controls', 'Fabricate steel frame and cut the braces with a band saw', {ctl: ['Keep hands out of line of cut']});
 T('A59-12b knife keeps cutting controls', 'Bolt pre-cut parts and cut the banding with a utility knife', {ctl: ['Keep hands out of line of cut']});
