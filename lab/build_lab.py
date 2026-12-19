@@ -59,7 +59,8 @@ def main():
     if n < 1: sys.exit('build_lab: splash key not found')
     t = t.replace("'jsa_splash_seen'", "'sentriq_lab_splash_seen'")
     # Build tag, titles
-    t = once(t, "var APP_BUILD   = '", "var APP_BUILD   = '" + LAB_BUILD + "-from-", 'APP_BUILD')
+    t = re.sub(r"var APP_BUILD   = '[^']*';", "var APP_BUILD   = '" + LAB_BUILD + "';", t, count=1)
+    if "var APP_BUILD   = '" + LAB_BUILD + "';" not in t: sys.exit('build_lab: APP_BUILD not found')
     t = once(t, '<title>Sentriq JSA / PTP</title>', '<title>Sentriq JSA Lab (test)</title>', 'title')
     t = once(t, '<meta name="apple-mobile-web-app-title" content="Sentriq JSA">', '<meta name="apple-mobile-web-app-title" content="JSA Lab">', 'apple title')
     t = once(t, '<meta name="theme-color" content="#111111">', '<meta name="theme-color" content="#0A0E10">', 'theme-color')

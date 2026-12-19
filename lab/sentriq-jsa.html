@@ -586,7 +586,7 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
   .tab-panel.active,.modal,.ai-drawer,.badge-highrisk{animation:none !important;}
   .btn,.tab-btn,.check-item,.ai-btn,.seg-btn,.step-remove{transition:none !important;}
 }
-@media (max-width:420px){.lab-chip{font-size:8px;letter-spacing:1px;padding:2px 5px;}}
+@media (max-width:640px){.topbar-left{position:relative;}.lab-chip{position:absolute;left:4px;bottom:-1px;font-size:7.5px;letter-spacing:1px;padding:1px 5px;background:#0A0E10;}}
 
 </style>
 </head>
@@ -1717,7 +1717,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'lab1-from-p8';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'lab1';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without

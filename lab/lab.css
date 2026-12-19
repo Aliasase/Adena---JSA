@@ -248,4 +248,4 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
   .tab-panel.active,.modal,.ai-drawer,.badge-highrisk{animation:none !important;}
   .btn,.tab-btn,.check-item,.ai-btn,.seg-btn,.step-remove{transition:none !important;}
 }
-@media (max-width:420px){.lab-chip{font-size:8px;letter-spacing:1px;padding:2px 5px;}}
+@media (max-width:640px){.topbar-left{position:relative;}.lab-chip{position:absolute;left:4px;bottom:-1px;font-size:7.5px;letter-spacing:1px;padding:1px 5px;background:#0A0E10;}}
