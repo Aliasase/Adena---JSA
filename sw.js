@@ -20,6 +20,7 @@
  *   adena-jsa-v1.4.1-p4   — sentriqsi.com opening animation as launch screen; Option D Sentriq logos and icons (Dec 19 2026)
  *   adena-jsa-v1.4.1-p5   — install fetches files fresh from the server (cache: 'reload'), so a new build can't pick up
  *                           the browser's short-term copy of the old page (Dec 19 2026). Same app as p4.
+ *   adena-jsa-v1.4.1-p6   — larger header Sentriq mark with stronger rings and orb so Option D reads on phones (Dec 19 2026)
  */
 
 /* GOVERNING REQUIREMENT (PO-006 / 2026-11-25):
@@ -33,7 +34,7 @@
  * Active JSA data lives in localStorage and is unaffected by cache changes.
  */
 var CACHE_PREFIX = 'adena-jsa-';
-var CACHE_NAME = 'adena-jsa-v1.4.1-p5'; /* APP_BUILD = 'p5' in adena-jsa.html */
+var CACHE_NAME = 'adena-jsa-v1.4.1-p6'; /* APP_BUILD = 'p6' in adena-jsa.html */
 var PRECACHE_URLS = [
   './adena-jsa.html',
   './manifest.json',

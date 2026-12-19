@@ -218,13 +218,13 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
 @media print{.sq-powered{display:none !important;}}
 /* Sentriq product mark in the header, beside the company logo (p3): divider, teal shield, SENTRIQ over the app line. */
 .sq-head-div{width:1px;height:32px;background:#3a3a3a;flex:none;}
-.sq-head-shield{width:24px;height:30px;flex:none;}
+.sq-head-shield{width:32px;height:40px;flex:none;}
 .sq-head-shield svg{width:100%;height:100%;display:block;}
 .sq-head-name{display:none;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:2.5px;line-height:1.15;white-space:nowrap;}
 .co-wordmark .sq-head-name{display:block;}
 /* Phones: keep both logos, drop the text lines so the buttons fit. */
 @media (max-width:640px){.topbar-left .brand-text{display:none;}.logo-mark.wordmark{height:36px;max-width:120px;padding:4px 6px;}.logo-mark.wordmark img{max-width:108px;}}
-@media (max-width:420px){.topbar{padding:0 8px;}.topbar-left{gap:7px;}.logo-mark.wordmark{height:32px;max-width:96px;padding:3px 5px;}.logo-mark.wordmark img{max-width:86px;}.sq-head-div{display:none;}.sq-head-shield{width:20px;height:25px;}}
+@media (max-width:420px){.topbar{padding:0 8px;}.topbar-left{gap:7px;}.logo-mark.wordmark{height:32px;max-width:96px;padding:3px 5px;}.logo-mark.wordmark img{max-width:86px;}.sq-head-div{display:none;}.sq-head-shield{width:26px;height:33px;}}
 /* Ghost shield: shield only, no words, ~5% opacity, never intercepts taps, never printed */
 .brand-ghost{position:fixed;left:50%;top:50%;width:min(62vmin,460px);height:min(78vmin,580px);transform:translate(-50%,-44%);opacity:0.05;pointer-events:none;z-index:30;}
 .brand-ghost svg{width:100%;height:100%;display:block;}
@@ -1457,7 +1457,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'p5';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'p6';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without
@@ -1500,7 +1500,9 @@ var SENTRIQ_SHIELD_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEsAAABg
 var SQ_MARK_N = 0;
 function sentriqShieldSvg(color, small){
   var p = 'sqm' + (++SQ_MARK_N), c = color || PRODUCT_BRAND.color;
-  var ring = small ? ' stroke-width="1.2" vector-effect="non-scaling-stroke"' : ' stroke-width="3"';
+  /* small (header): rings and orb drawn a little stronger so the Option D signal reads at 26-34 px */
+  var ring = small ? ' stroke-width="1.6" vector-effect="non-scaling-stroke"' : ' stroke-width="3"';
+  var ro1 = small ? '1' : '0.85', ro2 = small ? '0.85' : '0.65', halo = small ? 58 : 47, core = small ? 24 : 15;
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 376" aria-hidden="true" style="overflow:visible"><defs>' +
     '<clipPath id="' + p + 'k"><path clip-rule="evenodd" d="M800,100 H1200 V500 H800 Z M1015,273 V440 H1039 V273 Z"/></clipPath>' +
     '<radialGradient id="' + p + 'h"><stop offset="0" stop-color="#9FDCEA" stop-opacity="0.55"/><stop offset="0.35" stop-color="#5FA8BA" stop-opacity="0.22"/><stop offset="1" stop-color="#41889A" stop-opacity="0"/></radialGradient>' +
@@ -1509,10 +1511,10 @@ function sentriqShieldSvg(color, small){
     '<path stroke-linejoin="miter" d="M1027,135 L900,191 L900,302 C900,372 950,422 1027,464 C1104,422 1154,372 1154,302 L1154,191 Z"/>' +
     '<g clip-path="url(#' + p + 'k)"><path stroke-linecap="round" d="M1085,232 L997,232 C970,232 954,245 954,266 L954,282 C954,304 970,319 997,319 L1064,319 C1090,319 1102,334 1102,350 L1102,359 L983,359"/></g>' +
     '<path stroke="#5FA8BA" stroke-width="14" stroke-linecap="round" d="M1027,293 L1027,420"/>' +
-    '<circle cx="1027" cy="263" r="53" stroke="#9FDCEA" stroke-opacity="0.85"' + ring + '/>' +
-    '<circle cx="1027" cy="263" r="89.5" stroke="#9FDCEA" stroke-opacity="0.65"' + ring + '/>' +
-    '<circle cx="1027" cy="263" r="47" fill="url(#' + p + 'h)" stroke="none"/>' +
-    '<circle cx="1027" cy="263" r="15" fill="url(#' + p + 'c)" stroke="none"/>' +
+    '<circle cx="1027" cy="263" r="53" stroke="#9FDCEA" stroke-opacity="' + ro1 + '"' + ring + '/>' +
+    '<circle cx="1027" cy="263" r="89.5" stroke="#9FDCEA" stroke-opacity="' + ro2 + '"' + ring + '/>' +
+    '<circle cx="1027" cy="263" r="' + halo + '" fill="url(#' + p + 'h)" stroke="none"/>' +
+    '<circle cx="1027" cy="263" r="' + core + '" fill="url(#' + p + 'c)" stroke="none"/>' +
     '</g></svg>';
 }
 function sentriqLockupHtml(){
