@@ -11,7 +11,9 @@ they will for crews, but with nothing shared with the live app:
                  only deletes 'adena-jsa-' caches, and these never touch them); registering sw-p12.js at the same
                  scope replaces sw-p11.js, which is the upgrade being tested
   - index.html   launcher: "Before (p11)" and "After (candidate)", remembers the phase; add this page to the Home
-                 Screen so the installed-app storage is tested too
+                 Screen so the installed-app storage is tested too. It can also load a pre-A-3 signed JSA (signatures
+                 with no signing records, as v1.2.0-p1 saved them) into test storage, because p11 itself always
+                 writes signing records and so cannot produce the legacy case A3-U1 recovers.
   - manifest.json  start_url index.html, scope ./ , name "JSA Upgrade Test"
 Storage keys get the prefix 'upgtest_' so the test never reads or writes a live JSA, company logo or brand color.
 A red bar on every page says TEST, NOT FOR FIELD USE. Each edit must match exactly once, so a change in either
@@ -88,8 +90,31 @@ font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.15)}.on{outline:3px solid #0a8
 <p>Step 1: open <b>Before</b>, make and sign the test JSA. Step 2: come back here and open <b>After</b>.</p>
 <a id="b" href="./p11.html" onclick="setPhase('p11')">Before: production p11</a>
 <a id="a" href="./p12.html" onclick="setPhase('p12')">After: candidate __CAND__</a>
+<p>Pre-A-3 check: tap below to load a JSA dated today that was signed before Revision A-3 (supervisor and two crew
+signatures, no signing records, as a v1.2.0-p1 JSA was saved; the signature images are placeholders). Then open
+<b>After</b>.</p>
+<a id="seed" href="#" onclick="seedLegacy();return false;">Load a pre-A-3 signed JSA (test storage only)</a>
+<p id="msg"></p>
 <script>
 function setPhase(p){ try{ localStorage.setItem('upgtest_phase', p); }catch(e){} }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function seedLegacy(){
+  if(localStorage.getItem('upgtest_jsa_current') && !confirm('Replace the test JSA in progress?')) return;
+  var d = new Date(), day = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  var t0 = new Date(d.getTime() - 3600000).toISOString(), t1 = new Date(d.getTime() - 3000000).toISOString();
+  var sig = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+  var rec = {id: 'JSA-PREA3-TEST', created: t0, revised: t1,
+    job: {project: 'Upgrade test', jobNumber: 'TEST', location: 'Test', date: day, startTime: '', finishTime: '', trade: '',
+          crewSize: '', description: 'Pre-A-3 test JSA'},
+    hazards: {fall: true}, hazardsOther: '', ppe: {hardhat: true}, ppeOther: '', permits: {}, permitsOther: '',
+    steps: [{id: 1, desc: 'Rig and set pump', hazard: 'Suspended load', control: 'Tag lines'}],
+    conditions: {highHeat: null, coldStress: null, heatIndex: '', weather: '', notes: ''},
+    supervisor: {name: 'Test Supervisor', phone: '555-0100', sig: sig, timestamp: t0},
+    crew: [{id: 1, name: 'Test Crew A', sig: sig, timestamp: t1}, {id: 2, name: 'Test Crew B', sig: sig, timestamp: t1}],
+    nextStepId: 2, nextCrewId: 3};
+  localStorage.setItem('upgtest_jsa_current', JSON.stringify(rec));
+  document.getElementById('msg').textContent = 'Loaded a pre-A-3 signed JSA dated ' + day + '. Open After.';
+}
 var p = ''; try{ p = localStorage.getItem('upgtest_phase') || ''; }catch(e){}
 if(p === 'p11') document.getElementById('b').className = 'on';
 if(p === 'p12') document.getElementById('a').className = 'on';

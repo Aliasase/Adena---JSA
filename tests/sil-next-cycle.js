@@ -330,6 +330,29 @@ function legacyJsa(date){
   const C = boot(JSON.parse(C0.__store['adena_jsa_current']));
   check('A3U1-29 A-3 JSA: no baseline added', !C.state.snapshots.some(x => x.event === 'legacy_baseline'));
 })();
+/* the isolated upgrade test's pre-A-3 fixture (tests/build_upgrade_harness.py) produces the legacy recovery case */
+(function(){
+  const cp = require('child_process'), os = require('os');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'upgtest-'));
+  let ok = true;
+  try{ cp.execFileSync('python3', [path.join(__dirname, 'build_upgrade_harness.py'), '--out', out], {stdio: 'pipe'}); }
+  catch(e){ ok = false; }
+  check('A3U1-33 upgrade test builds', ok);
+  if(!ok) return;
+  const idx = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  const js = idx.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const store = {};
+  const L = {localStorage: {getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }},
+    document: {getElementById: () => ({set textContent(v){}, set className(v){}})}, confirm: () => true, Date};
+  vm.createContext(L); vm.runInContext(js + '\nseedLegacy();', L);
+  const rec = JSON.parse(store['upgtest_jsa_current']);
+  const C = boot(rec);
+  const base = C.state.snapshots.filter(x => x.event === 'legacy_baseline');
+  check('A3U1-34 pre-A-3 fixture is recovered with one baseline naming all three signers', base.length === 1 && base[0].legacySupervisor === true && JSON.stringify(base[0].legacyCrewIds) === '[1,2]');
+  check('A3U1-35 upgrade test uses only its own storage keys', ['p11.html', 'p12.html'].every(f => { const h = fs.readFileSync(path.join(out, f), 'utf8'); return h.indexOf("'adena_jsa_current'") === -1 && h.indexOf("'upgtest_jsa_current'") !== -1; }));
+  check('A3U1-36 upgrade test workers never use the live cache prefix', ['sw-p11.js', 'sw-p12.js'].every(f => /var CACHE_PREFIX = 'jsa-upgtest-';/.test(fs.readFileSync(path.join(out, f), 'utf8'))));
+  fs.rmSync(out, {recursive: true, force: true});
+})();
 /* unsigned JSA: no baseline */
 check('A3U1-30 unsigned JSA: no baseline', boot(Object.assign(legacyJsa(today), {supervisor: null, crew: []})).state.snapshots.length === 0);
 /* prior-day legacy JSA is still rejected and gets no baseline */
@@ -380,6 +403,11 @@ T('C49-15 built-up roof with the mop step stated separately', 'Install built-up 
 check('C49-15 nothing to confirm when the mop step is stated', COND('Install built-up roof, mop asphalt').length === 0);
 T('C49-16 existing built-up roof under new TPO is not applied', 'Re-roof with TPO over existing built-up roof', {noHz: TORCH_HZ, noIds: ['H-HW-007']});
 T('C49-17 tear-off is not an application method', 'Tear off modified bitumen roofing', {noHz: TORCH_HZ, noIds: ['H-HW-007', 'H-HW-001']});
+(function(){
+  const t = 'Hot mop asphalt on garage roof and install built-up roof on shed', r = run(t), cd = COND(t);
+  check('C49-18 a hot mop on one roof does not settle a built-up roof elsewhere', r.ids.includes('H-HW-007') && has(cd, 'Burns from direct torch flame'), t);
+})();
+T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up roof with hot mop asphalt', {noIds: ['H-HW-007'], hz: ['Thermal burns from torch and hot kettle']});
 /* the drawer itself: the confirm note is drawn under each method-specific suggestion only */
 (function(){
   const src = ['SIL_METHOD_CONFIRM_NOTE', 'lastConditional'].every(k => html.indexOf(k) !== -1);

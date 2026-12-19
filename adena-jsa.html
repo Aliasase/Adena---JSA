@@ -3444,13 +3444,17 @@ function silConcepts(text){
       allNoKettle = roofOps.some(function(op){ return /zznokettle/.test(op.t) && !roofProd.test(op.t); });
   /* method certainty is per operation too: a hot-mopped or torch-applied operation does not state the method of a
      separate cap-sheet operation (Codex review of 0f5d1cc) */
-  /* a hot method applied to asphalt, tar, pitch or bitumen elsewhere in the task ("…, mop asphalt", "… with hot mop
-     asphalt") is the method of a built-up or bituminous operation; it does not settle a modified bitumen cap sheet */
-  var hotAsphaltOp = roofOps.some(function(op){ return R.roofHot.test(op.t) && R.roofBitumen.test(op.t) && !R.roofModBit.test(op.t); });
-  var unspecOps = roofOps.filter(function(op){
+  /* a hot asphalt step that follows a built-up or bituminous operation and names no roof or system of its own
+     ("…, mop asphalt", "… with hot mop asphalt") is that operation's method; it settles only the operation right
+     before it, never a separate operation elsewhere in the task or a modified bitumen cap sheet (Codex review of 9c09f63) */
+  function hotAsphaltStep(op){
+    return !!op && R.roofHot.test(op.t) && R.roofBitumen.test(op.t) && !R.roofModBit.test(op.t) &&
+      !/built[- ]?up roof\w*|\bbur\b|\broofs?\b|\broofing\b|\b(tpo|epdm|pvc)\b|\b(base|cap) sheets?\b|membranes?/.test(op.t);
+  }
+  var unspecOps = roofOps.filter(function(op, i){
     /* an existing or old roof named as the substrate is not being applied */
     var ot = op.t.replace(/\b(existing|old|underlying|current)( [a-z-]+){0,2} (built[- ]?up roof\w*|bur|modified bitumen|mod[- ]?bit|asphalt|tar|pitch|bitumen)\b/g, ' ');
-    if(hotAsphaltOp && !R.roofModBit.test(ot)) return false;
+    if(hotAsphaltStep(roofOps[i + 1]) && !R.roofModBit.test(ot)) return false;
     op = {t: ot, roofing: op.roofing};
     return op.roofing && !R.roofHot.test(op.t) && !/\b(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t) &&
       (R.roofModBit.test(op.t) || R.roofBitumen.test(op.t) || /built[- ]?up roof\w*|\bbur\b/.test(op.t)) && !R.roofCold.test(op.t) &&

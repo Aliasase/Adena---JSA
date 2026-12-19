@@ -15,19 +15,26 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
      on every page. It shares nothing with the live app's saved JSAs, logo or brand color.
    - **Publish:** the `upgrade-test/` folder only, in a separate test PR that changes no live file, with the Product
      Owner's yes. It is served at `https://aliasase.github.io/Adena---JSA/upgrade-test/` and removed after release.
-   - **Check (iPad and phone; add the launcher to the Home Screen on one device so installed-app storage is tested):**
+   - **Check (iPad and phone; add the launcher to the Home Screen on one device so installed-app storage is tested).**
+     Upgrade from p11:
      1. Open **Before (p11)**. Fill in a JSA, have the supervisor and one crew member sign it.
      2. Back on the launcher, open **After (candidate)**. Confirm the footer shows the candidate build and the JSA,
         signatures and timestamps are unchanged.
-     3. Confirm Supervisor and Crew show "Signed before Revision A-3 … baseline … not verified" for those signers.
-     4. Change a task step (material edit). Confirm each earlier signer shows Re-ack required and re-acknowledges on
-        their own; change only the job phone (administrative edit) and confirm no re-acknowledgment is asked.
-     5. Suggestions: "Fabricate new pipe spool in shop" shows no line-break or process-fluid lines; "Install modified
-        bitumen roofing" shows torch and kettle lines marked "Confirm first: only if a torch or kettle is used";
+     3. Change a task step (material edit). Confirm each signer shows Re-ack required and re-acknowledges on their
+        own; change only the job phone (administrative edit) and confirm no re-acknowledgment is asked.
+     Pre-A-3 JSA (p11 always writes signing records, so the legacy case is loaded by the launcher):
+     4. On the launcher, tap **Load a pre-A-3 signed JSA**, then open **After**. Confirm Supervisor and Crew show
+        "Signed before Revision A-3 … baseline … not verified" for the three signers, with their original names and
+        times. Make a material edit and confirm each of the three re-acknowledges on their own.
+     5. Save as PDF. Confirm the pre-A-3 note, the re-acknowledgment entries and the original signatures and times.
+     Suggestions (in **After**):
+     6. "Fabricate new pipe spool in shop" shows no line-break or process-fluid lines; "Install modified bitumen
+        roofing" shows torch and kettle lines marked "Confirm first: only if a torch or kettle is used";
         "Install torch-applied modified bitumen roofing" shows them with no note; "Install TPO membrane on roof"
         shows none; "Bolt pre-cut parts" shows no cutting-tool controls.
-     6. Save as PDF. Confirm the pre-A-3 note, the re-acknowledgment entries and the original signatures and times.
-     7. Set the device date to the next day (or wait a day) and confirm yesterday's JSA is not restored.
+     Prior day:
+     7. The next day (or with the device date moved forward), open **After** and confirm yesterday's JSA is not
+        restored.
    - Record device, iOS version, candidate SHA and pass or fail for each step in the PR. A new commit voids the
      evidence, as it voids approvals.
 4. Rollback refs verified (section 2).
