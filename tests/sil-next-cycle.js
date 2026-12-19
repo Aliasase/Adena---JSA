@@ -81,6 +81,10 @@ T('U17-33 new and old spool in one task', 'Lift new pipe spool and lift old pipe
 T('U17-34 new spool and a second unqualified spool', 'Set new pipe spool and then remove the spool beside it', {hz: ['Chemical exposure from process fluid release']});
 T('U17-35 two new spools', 'Lift new pipe spool and new flange spool from the fab shop', {noHz: PROC_HZ});
 /* Architect review of 59b0ec4, finding 1: repair, disconnect and contents cues belong to the piping clause */
+/* descriptive phrases stay with their piping item (Codex review of a99332e) */
+T('A59-19 comma-separated contents', 'Lift new pipe spool, filled with natural gas', {hz: ['Fire from flammable process fluids', 'Stored pressure release injury']});
+T('A59-20 comma-separated pressure state', 'Set new pipe spool, still under pressure', {hz: PRESS_HZ});
+T('A59-21 comma-separated prior contents', 'Rig new pipe spool, which previously held acid', {hz: ['Chemical exposure from process fluid release']});
 T('A59-1 new spool + disconnect the portable saw', 'Fabricate new pipe spool in shop and disconnect the portable saw', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('A59-2 new spool + repair the shop table', 'Fabricate new pipe spool in shop and repair the shop table', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
 T('A59-3 new spool + drain the parts washer', 'Fabricate new pipe spool in shop, then drain the parts washer', {noHz: PROC_HZ, noCtl: LINEBREAK_CTL});

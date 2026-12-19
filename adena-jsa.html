@@ -3951,7 +3951,15 @@ function silNegNorm(t){
 }
 /* split a task into clauses (P3-U17, P3-U19): cues that belong to one item or operation are read in its own clause */
 function silClauses(t){
-  return t.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before)\b/).map(function(x){ return (x || '').trim(); }).filter(Boolean);
+  var parts = t.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before)\b/).map(function(x){ return (x || '').trim(); }).filter(Boolean);
+  /* a phrase that only describes the item before it ("…spool, filled with natural gas", "…, still under pressure",
+     "…, which held acid") stays with that item's clause */
+  var out = [];
+  parts.forEach(function(p){
+    if(out.length && /^(filled|charged|full|containing|contains|contained|holding|carrying|loaded|with|under|that|which|who|still|wet|previously|formerly|recently|currently|now|already|being|in service|in place|is|are|was|were|has|had|having|used|empty|emptied|drained|purged|residual)\b/.test(p)) out[out.length - 1] += ' ' + p;
+    else out.push(p);
+  });
+  return out;
 }
 /* the roofing operation's text for heat-source cues (P3-U19): drop torch-cutting phrases, explicit non-use, and clauses
    that are about steel, pipe or other trades with no roofing words */
