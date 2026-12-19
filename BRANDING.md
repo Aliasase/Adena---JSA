@@ -1,6 +1,6 @@
 # Branding — Sentriq product brand + customer company placeholder
 
-**Build:** v1.4.1-p3 (December 16, 2026; p2 was December 11) · **Scope:** branding and UI only. No hazard/control library data, suggestion engine logic, signature, acknowledgment or document-integrity behavior was changed.
+**Build:** v1.4.1-p4 (December 19, 2026; p3 December 16, p2 December 11) · **Scope:** branding and UI only. No hazard/control library data, suggestion engine logic, signature, acknowledgment or document-integrity behavior was changed.
 
 ## Two brands, two places
 
@@ -15,7 +15,7 @@ Since p3 the header carries both: the company logo first, then a divider and the
 
 - **Ghost background:** shield only, no words, 5% opacity (`.brand-ghost`). It never takes taps (`pointer-events:none`) and is never printed or included in the PDF.
 - **PDF:** no watermark across the body of the signed JSA. A watermark can read as "draft" to a GC, carrier or OSHA, and blurs on copies. Sentriq appears only as the small footer mark.
-- **Launch screen:** full logo on black, about 1.3 s, once per app session; tap skips it.
+- **Launch screen (p4):** the sentriqsi.com opening animation, same drawing and timings (network burst, shield draws in, orb ignites and sends signal rings, SENTRIQ / SAFETY INTELLIGENCE / Intelligence That Protects. rise in). It ends on the hero frame the owner picked (without the site's Under Construction badge), holds briefly and fades into the app at 4.2 s. Once per app session, from the home screen or the browser; a tap skips it. Inter is embedded as a small subset so it looks the same offline. With Reduce Motion on, the finished frame shows for 1.5 s. Code: `#brandSplash` markup and the inline script right after it in `adena-jsa.html`.
 
 ## Swapping the company for a customer deployment
 
@@ -38,8 +38,11 @@ On a single device: **ⓘ → About & Company** (or tap the version number in th
 
 - `adena-corporation-logo.png` — Adena Corporation full logo (company default since p3), 390x142, transparent.
 
-- `sentriq-shield.svg` — shield-only mark, teal `#41889A`, transparent. Traced from the owner's logo PNG.
-- `sentriq-app-icon.svg` — shield on near-black square; source of `icons/icon-192.png`, `icons/icon-512.png`, `icons/apple-touch-icon.png` (180).
-- `sentriq-lockup.svg` — full logo (shield, SENTRIQ, SAFETY INTELLIGENCE, tagline) on black.
+Since p4 every Sentriq still logo is the owner's **Option D** mark (shield, S, the i, two signal rings and the glowing orb), matching sentriqsi.com. The p2/p3 shield-only SVGs were removed.
+
+- `sentriq-mark.svg` — Option D still mark, transparent, for dark backgrounds (same drawing as `sentriqShieldSvg()` in the app: header, About, ghost background).
+- `sentriq-mark-still-rings-transparent.png` — owner's Option D transparent PNG (816x1000), for light backgrounds.
+- `sentriq-mark-96.png` — the same, trimmed to 75x96; embedded as `SENTRIQ_SHIELD_PNG` for the Powered by tag and the PDF footer.
+- `sentriq-app-icon-1024.png` — owner's Option D app icon; source of `icons/icon-192.png`, `icons/icon-512.png`, `icons/apple-touch-icon.png` (180).
 
 Icons are marked `any maskable`; the shield sits inside the Android safe zone.

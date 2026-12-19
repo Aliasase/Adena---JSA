@@ -6,7 +6,7 @@
   "orientation": "any",
   "start_url": "./adena-jsa.html",
   "scope": "./",
-  "background_color": "#000000",
+  "background_color": "#030506",
   "theme_color": "#111111",
   "icons": [
     {

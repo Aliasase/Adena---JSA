@@ -17,6 +17,7 @@
  *   adena-jsa-v1.3.0-dev4 — A-3 dev4: clickable banner, inline I Acknowledge button, ACK statement at tab top
  *   adena-jsa-v1.4.1-p2   — Sentriq branding + company placeholder; adds icons/apple-touch-icon.png (Dec 11 2026)
  *   adena-jsa-v1.4.1-p3   — Adena Corporation logo in header + PDF header; Powered by Sentriq tag on screen (Dec 16 2026)
+ *   adena-jsa-v1.4.1-p4   — sentriqsi.com opening animation as launch screen; Option D Sentriq logos and icons (Dec 19 2026)
  */
 
 /* GOVERNING REQUIREMENT (PO-006 / 2026-11-25):
@@ -30,7 +31,7 @@
  * Active JSA data lives in localStorage and is unaffected by cache changes.
  */
 var CACHE_PREFIX = 'adena-jsa-';
-var CACHE_NAME = 'adena-jsa-v1.4.1-p3'; /* APP_BUILD = 'p3' in adena-jsa.html */
+var CACHE_NAME = 'adena-jsa-v1.4.1-p4'; /* APP_BUILD = 'p4' in adena-jsa.html */
 var PRECACHE_URLS = [
   './adena-jsa.html',
   './manifest.json',
