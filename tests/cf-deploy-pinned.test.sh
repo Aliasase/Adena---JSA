@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Tests for scripts/cf-deploy-pinned.sh. A stub replaces npx, so nothing is ever deployed:
+# Tests for scripts/cf-deploy-pinned.sh and scripts/check-release-authorization.sh.
+# A stub replaces npx, so nothing is ever deployed:
 # the stub only records that it was called and with which arguments.
 # Run: bash tests/cf-deploy-pinned.test.sh
 set -uo pipefail
 
 SCRIPT="$(cd "$(dirname "$0")/.." && pwd)/scripts/cf-deploy-pinned.sh"
+AUTHCHK="$(cd "$(dirname "$0")/.." && pwd)/scripts/check-release-authorization.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 STUB="$WORK/stub"; mkdir -p "$STUB"
@@ -73,6 +75,30 @@ if [[ $rc -eq 0 && "$(cat "$CALLS" 2>/dev/null)" == "--yes wrangler@4.176.0 depl
 rm -f "$CALLS"
 (cd "$R" && bash scripts/cf-deploy-pinned.sh "$SHA") >"$WORK/out" 2>&1; rc=$?
 if [[ $rc -eq 0 && "$(cat "$CALLS" 2>/dev/null)" == "--yes wrangler@4.176.0 deploy --tag ${SHA:0:7} --message Authorized deploy of $SHA" ]]; then ok "clean + authorized SHA -> deploy tagged with the SHA"; else bad "deploy call (rc=$rc): $(cat "$CALLS" 2>/dev/null)"; fi
+
+
+# ---- scripts/check-release-authorization.sh ----
+# authrepo NAME RECORD : repo whose main (as origin/main) holds deploy/RELEASE_AUTHORIZATION = RECORD
+authrepo() {
+  local d="$WORK/$1"; rm -rf "$d"; mkdir -p "$d/deploy"
+  if [[ "$2" != "__none__" ]]; then printf '%s\n' "$2" > "$d/deploy/RELEASE_AUTHORIZATION"; else echo x > "$d/readme"; fi
+  (cd "$d" && git init -q && git add -A && git commit -qm init && git update-ref refs/remotes/origin/main HEAD)
+}
+expect_auth() { # NAME DIR SHA WANT(ok|refused)
+  (cd "$2" && bash "$AUTHCHK" "$3") >"$WORK/out" 2>&1; local rc=$?
+  if [[ "$4" == ok && $rc -eq 0 ]] || [[ "$4" == refused && $rc -ne 0 ]] && { [[ "$4" == ok ]] || grep -q REFUSED "$WORK/out"; }; then ok "$1"; else bad "$1 (rc=$rc)"; sed 's/^/     /' "$WORK/out"; fi
+}
+A1=1111111111111111111111111111111111111111; A2=2222222222222222222222222222222222222222
+authrepo a1 "sha=$A1";               expect_auth "authorized SHA accepted"                 "$WORK/a1" "$A1" ok
+                                     expect_auth "other SHA refused"                       "$WORK/a1" "$A2" refused
+                                     expect_auth "short SHA refused"                       "$WORK/a1" "${A1:0:7}" refused
+authrepo a2 "sha=none";              expect_auth "sha=none refuses every SHA"              "$WORK/a2" "$A1" refused
+authrepo a3 "$(printf 'sha=%s\nsha=%s' $A1 $A2)"; expect_auth "two sha= lines refused"   "$WORK/a3" "$A1" refused
+authrepo a4 "authorized_by=x";       expect_auth "record without sha= refused"             "$WORK/a4" "$A1" refused
+authrepo a5 "__none__";              expect_auth "no record on main refused"               "$WORK/a5" "$A1" refused
+(cd "$WORK/a1" && git update-ref -d refs/remotes/origin/main)
+                                     expect_auth "no origin/main refused"                  "$WORK/a1" "$A1" refused
+authrepo a6 " sha=$A1";              expect_auth "indented sha line not counted"           "$WORK/a6" "$A1" refused
 
 echo "PASS $PASS FAIL $FAIL"
 [[ $FAIL -eq 0 ]]
