@@ -4274,7 +4274,7 @@ function silControls(hazardText, taskText){
     (!cTask.newSpoolOnly && silLegacy('hazard', taskText.toLowerCase(), cTask).some(function(o){ return SIL_PROC_HZ_ENTRY[o.entry]; }));
   /* P3-U18: sharp-metal exposure (H-BT-002) does not independently trigger cutting-tool controls; they need a cutting
      activity in the task, or another hazard line that calls for them (cumulative applicability) */
-  var cutTask = !hasTask || cTask.cutGeneric || cTask.cutThermal || cTask.cutAbrasive || cTask.knife || SIL_RX.cutTaskExtra.test(cTask.text);
+  var cutTask = !hasTask || cTask.cutGeneric || cTask.cutThermal || cTask.cutAbrasive || cTask.coldCut || cTask.knife || SIL_RX.cutTaskExtra.test(cTask.text);
   var cutFromOther = cutTask || silLegacy('control', lines.filter(function(line){
     var n = silNorm(line); var x = SIL_HZ_BY_TEXT[n];
     if(SIL_VARIANT[n] || (x && x.id.indexOf('H-DF') === 0)) return false; /* not in legacy matching (above) */

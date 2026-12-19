@@ -86,6 +86,16 @@ T('U18-7 snips on sheet metal', 'Cut sheet metal flashing with tin snips', {ids:
 T('U18-9 spool fabrication includes cutting', 'Fabricate pipe spool in shop', {ctl: ['Keep hands out of line of cut']});
 T('U18-10 bevel pipe', 'Bevel pipe ends with a beveling machine', {ctl: ['Keep hands out of line of cut']});
 T('U18-11 bolt-up only', 'Bolt up steel connections', {noCtl: CUT_CTL});
+/* named cutting tools without the word "cut" (Codex review of 123568f): checked with H-BT-002 as the only hazard line */
+(function(){
+  const H2 = 'Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges';
+  ['Use a nibbler on sheet metal', 'Trim angle with a bandsaw', 'Size steel strap on the portaband', 'Use a cold saw on pipe', 'Use a reciprocating saw on the steel stud', 'Use a pipe cutter on the copper line'].forEach(function(task, i){
+    const out = E.getSuggestions('control', H2, {task});
+    check('U18-12.' + (i + 1) + ' named cutting tool keeps line-of-cut controls: ' + task, has(out, 'Keep hands out of line of cut') && has(out, 'Keep bystanders out of the cutting zone'));
+  });
+  const out = E.getSuggestions('control', H2, {task: 'Carry steel plate to the laydown yard'});
+  check('U18-13 H-BT-002 only, no cutting: no cutting-tool lines', !CUT_CTL.some(s => has(out, s)) && has(out, 'Wear work gloves when working with steel'));
+})();
 /* controls requested with no task text keep the previous behavior (nothing to judge) */
 (function(){
   const out = E.getSuggestions('control', 'Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges', {task: ''});
