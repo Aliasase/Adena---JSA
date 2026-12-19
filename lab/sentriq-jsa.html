@@ -10,6 +10,9 @@
     high-risk banner, Save as PDF asks for a file name (default: JSA + the JSA's date). No library or engine change.
   Build p10 (December 19, 2026): Brand color in About & Company (presets + custom). One color drives every
     accent; safety red, amber and green stay fixed; red brand colors refused; saved per device. Screen only.
+  Build p11 (December 19, 2026): High-risk banner: striped edges replaced by translucent red bands with DANGER, STAY ALERT
+    scrolling (top right to left, bottom left to right), each phrase led by the triangle and a spinning
+    beacon. Still with Reduce Motion. Fatal-four item tape unchanged. Screen only.
   Branding/UI only — no library data or engine logic changed.
   Development branch: revision-a4
   Production merge requires separate Product Owner authorization.
@@ -2146,7 +2149,7 @@ function updateTopBarBadge(){
 }
 
 
-/* LAB: high-risk banner bands — DANGER, STAY ALERT tickers with a spinning beacon before each phrase.
+/* p11: high-risk banner bands — DANGER, STAY ALERT tickers with a spinning beacon before each phrase.
    The bands are built once and kept, so ticking items does not restart the scroll; only .hr-body is redrawn. */
 var HR_UNIT = '<span class="hr-u"><span class="hr-tri">&#9888;&#xFE0E;</span><span class="hr-beacon"><i></i></span>DANGER, STAY ALERT</span>';
 function hrBandHtml(pos){ var u=''; for(var i=0;i<16;i++) u+=HR_UNIT; return '<div class="hr-band hr-band-'+pos+'" aria-hidden="true"><div class="hr-track">'+u+'</div></div>'; }
@@ -2166,7 +2169,7 @@ function updateHighRiskBanner(){
     return;
   }
   el.classList.add('show');
-  hrBody(el).innerHTML = /* LAB: bands kept */
+  hrBody(el).innerHTML = /* p11: bands kept */
     '<div class="hr-banner-title">&#9888; HIGH RISK JSA — CRITICAL HAZARDS IDENTIFIED</div>' +
     '<div class="hr-banner-body">One or more critical hazards or permits have been identified for this task. All crew members must be briefed on these items and required controls must be in place and acknowledged before work begins.</div>' +
     '<div class="hr-chips">' + flags.map(function(f){ return '<span class="hr-chip">'+escapeHtml(f)+'</span>'; }).join('') + '</div>';

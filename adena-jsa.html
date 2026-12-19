@@ -9,6 +9,9 @@
     high-risk banner, Save as PDF asks for a file name (default: JSA + the JSA's date). No library or engine change.
   Build p10 (December 19, 2026): Brand color in About & Company (presets + custom). One color drives every
     accent; safety red, amber and green stay fixed; red brand colors refused; saved per device. Screen only.
+  Build p11 (December 19, 2026): High-risk banner: striped edges replaced by translucent red bands with DANGER, STAY ALERT
+    scrolling (top right to left, bottom left to right), each phrase led by the triangle and a spinning
+    beacon. Still with Reduce Motion. Fatal-four item tape unchanged. Screen only.
   Branding/UI only — no library data or engine logic changed.
   Development branch: revision-a4
   Production merge requires separate Product Owner authorization.
@@ -332,7 +335,7 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
 }
 
 /* ============================================================
-   SENTRIQ VISUAL LAYER (build p10, from the Design Lab) — visual layer only. Screen only, so
+   SENTRIQ VISUAL LAYER (build p11, from the Design Lab) — visual layer only. Screen only, so
    printing and the PDF stay exactly as the live app makes them.
    Idea: dark "instrument" chrome (header, tab dock, footer) around a light
    work surface that reads in sun. Keys look and feel pressable: a lit top
@@ -424,10 +427,37 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 /* ---------- Banners ---------- */
 .hr-banner{margin:14px max(12px, calc((100% - 936px) / 2)) 0;position:relative;overflow:hidden;border:1px solid rgba(200,16,46,.30);border-radius:16px;padding:24px 16px 24px;
   background:linear-gradient(180deg,#FFF6F7,#FFECEE);box-shadow:0 1px 0 #fff inset, 0 10px 24px -14px rgba(200,16,46,.55);}
-.hr-banner::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;
-  background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFFFFF 9px 18px);box-shadow:inset 0 -1px 0 rgba(110,8,24,.35);}
-.hr-banner::after{content:'';position:absolute;left:0;right:0;bottom:0;height:9px;
-  background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#FFFFFF 9px 18px);box-shadow:inset 0 1px 0 rgba(110,8,24,.35);}
+.hr-banner{padding-top:36px;padding-bottom:36px;}
+/* High-risk bands (his asks, Dec 19): translucent red bands with DANGER, STAY ALERT scrolling,
+   top right to left, bottom left to right; each phrase led by the red triangle and a spinning,
+   flashing fire-truck beacon. Markup comes from hrBody() in the JS. Transform/opacity-only
+   animation (GPU, light on battery); the track is two identical halves, so -50% loops with no jump.
+   Flash rate stays well under 3 per second. All motion stops with Reduce Motion. */
+.hr-banner::before,.hr-banner::after{content:none;}
+.hr-band{position:absolute;left:0;right:0;height:22px;overflow:hidden;background:rgba(200,16,46,.16);pointer-events:none;}
+.hr-band-top{top:0;box-shadow:inset 0 -1px 0 rgba(200,16,46,.38);}
+.hr-band-bot{bottom:0;box-shadow:inset 0 1px 0 rgba(200,16,46,.38);}
+.hr-track{display:flex;align-items:center;width:max-content;height:22px;white-space:nowrap;will-change:transform;
+  font-size:11.5px;font-weight:800;letter-spacing:2.4px;color:#A10C24;}
+.hr-band-top .hr-track{animation:hrTickerLeft 40s linear infinite;}
+.hr-band-bot .hr-track{animation:hrTickerRight 40s linear infinite;}
+.hr-u{display:inline-flex;align-items:center;padding-right:30px;}
+.hr-tri{font-size:12px;letter-spacing:0;color:#C8102E;}
+.hr-beacon{position:relative;display:inline-block;width:13px;height:14px;margin:0 8px 0 7px;flex:none;}
+.hr-beacon::before{content:'';position:absolute;left:-7px;right:-7px;top:-6px;bottom:-2px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,rgba(255,45,70,.75),rgba(255,45,70,0) 68%);opacity:.2;
+  animation:hrFlash .45s ease-in-out infinite alternate;}
+.hr-beacon::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:1px;
+  background:linear-gradient(180deg,#7B8288,#2E3338);}
+.hr-beacon i{position:absolute;left:1.5px;right:1.5px;top:0;bottom:3px;border-radius:6px 6px 1px 1px;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#FF6E7A,#D3102E 60%,#8C0A1D);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25);}
+.hr-beacon i::before{content:'';position:absolute;left:-6px;right:-6px;top:-6px;bottom:-6px;
+  background:conic-gradient(rgba(255,255,255,0) 0deg,rgba(255,236,238,.95) 22deg,rgba(255,255,255,0) 55deg,rgba(255,255,255,0) 180deg,rgba(255,236,238,.95) 202deg,rgba(255,255,255,0) 235deg);
+  animation:hrSpin .9s linear infinite;}
+@keyframes hrTickerLeft{from{transform:translate3d(0,0,0);}to{transform:translate3d(-50%,0,0);}}
+@keyframes hrTickerRight{from{transform:translate3d(-50%,0,0);}to{transform:translate3d(0,0,0);}}
+@keyframes hrSpin{to{transform:rotate(360deg);}}
+@keyframes hrFlash{from{opacity:.15;}to{opacity:1;}}
 .hr-banner-title{letter-spacing:.3px;}
 .hr-chip{background:linear-gradient(180deg,#DA2A45,#B80F2A);color:#fff;border:none;padding:5px 10px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 2px 0 #7A0A1C;}
@@ -609,6 +639,8 @@ button,input,textarea,select,h1,h2,h3,h4{font-family:var(--sq-font);}
 
 /* Press feedback and panel motion stop for people who turn motion off */
 @media (prefers-reduced-motion: reduce){
+  .hr-track,.hr-beacon i::before{animation:none !important;transform:none !important;}
+  .hr-beacon::before{animation:none !important;opacity:.7;}
   .tab-panel.active,.modal,.ai-drawer,.badge-highrisk{animation:none !important;}
   .btn,.tab-btn,.check-item,.ai-btn,.seg-btn,.step-remove{transition:none !important;}
 }
@@ -1761,7 +1793,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'p10';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'p11';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without
@@ -2113,6 +2145,17 @@ function updateTopBarBadge(){
   el.classList.toggle('show', getActiveFlags().length > 0);
 }
 
+
+/* p11: high-risk banner bands — DANGER, STAY ALERT tickers with a spinning beacon before each phrase.
+   The bands are built once and kept, so ticking items does not restart the scroll; only .hr-body is redrawn. */
+var HR_UNIT = '<span class="hr-u"><span class="hr-tri">&#9888;&#xFE0E;</span><span class="hr-beacon"><i></i></span>DANGER, STAY ALERT</span>';
+function hrBandHtml(pos){ var u=''; for(var i=0;i<16;i++) u+=HR_UNIT; return '<div class="hr-band hr-band-'+pos+'" aria-hidden="true"><div class="hr-track">'+u+'</div></div>'; }
+function hrBody(el){
+  var b = el.querySelector('.hr-body');
+  if(!b){ el.innerHTML = hrBandHtml('top') + '<div class="hr-body"></div>' + hrBandHtml('bot'); b = el.querySelector('.hr-body'); }
+  return b;
+}
+
 function updateHighRiskBanner(){
   var flags = getActiveFlags();
   var el = document.getElementById('highRiskBanner');
@@ -2123,7 +2166,7 @@ function updateHighRiskBanner(){
     return;
   }
   el.classList.add('show');
-  el.innerHTML =
+  hrBody(el).innerHTML = /* p11: bands kept */
     '<div class="hr-banner-title">&#9888; HIGH RISK JSA — CRITICAL HAZARDS IDENTIFIED</div>' +
     '<div class="hr-banner-body">One or more critical hazards or permits have been identified for this task. All crew members must be briefed on these items and required controls must be in place and acknowledged before work begins.</div>' +
     '<div class="hr-chips">' + flags.map(function(f){ return '<span class="hr-chip">'+escapeHtml(f)+'</span>'; }).join('') + '</div>';
