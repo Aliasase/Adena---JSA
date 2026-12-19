@@ -16,7 +16,7 @@ import os, re, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-LAB_BUILD = 'lab4'
+LAB_BUILD = 'lab5'
 
 def svg(body, fill=False):
     attrs = ('fill="#000" stroke="none"' if fill else
@@ -154,6 +154,24 @@ function renderAccentSwatches(){
 applyBrandAccent();
 """
 
+BEACON_JS = r"""
+/* __TAG__: high-risk banner bands — DANGER, STAY ALERT tickers with a spinning beacon before each phrase.
+   The bands are built once and kept, so ticking items does not restart the scroll; only .hr-body is redrawn. */
+var HR_UNIT = '<span class="hr-u"><span class="hr-tri">&#9888;&#xFE0E;</span><span class="hr-beacon"><i></i></span>DANGER, STAY ALERT</span>';
+function hrBandHtml(pos){ var u=''; for(var i=0;i<16;i++) u+=HR_UNIT; return '<div class="hr-band hr-band-'+pos+'" aria-hidden="true"><div class="hr-track">'+u+'</div></div>'; }
+function hrBody(el){
+  var b = el.querySelector('.hr-body');
+  if(!b){ el.innerHTML = hrBandHtml('top') + '<div class="hr-body"></div>' + hrBandHtml('bot'); b = el.querySelector('.hr-body'); }
+  return b;
+}
+"""
+
+def add_beacon_bands(t, tag):
+    t = once(t, "  el.classList.add('show');\n  el.innerHTML =\n    '<div class=\"hr-banner-title\">",
+             "  el.classList.add('show');\n  hrBody(el).innerHTML = /* " + tag + ": bands kept */\n    '<div class=\"hr-banner-title\">", 'hr banner body')
+    t = once(t, "function updateHighRiskBanner(){\n", BEACON_JS.replace('__TAG__', tag) + "\nfunction updateHighRiskBanner(){\n", 'hr beacon js')
+    return t
+
 def add_brand_accent(t, key, tag):
     t = once(t, '<div class="co-note">Saved on this device only.', ACCENT_HTML + '<div class="co-note">Saved on this device only.', 'accent html')
     t = once(t, "function refreshAboutCompany(){\n", "function refreshAboutCompany(){\n  renderAccentSwatches(); /* " + tag + " */\n", 'accent refresh')
@@ -222,6 +240,8 @@ def main():
                  "document.addEventListener('touchstart', function(){}, {passive:true}); /* LAB: enables :active press feedback on iOS */\n"
                  "if('serviceWorker' in navigator){", 'sw block')
     # --- Brand color (his ask, Dec 19): About & Company gets a palette; one color drives every accent.
+    if 'function hrBody(' not in t:
+        t = add_beacon_bands(t, 'LAB')
     if 'renderAccentSwatches' in t:
         # Live took brand color in p10: just give the lab its own key
         t = once(t, "var ACCENT_KEY = 'jsa_brand_accent';", "var ACCENT_KEY = 'sentriq_lab_brand_accent'; /* LAB: own key */", 'accent key')
