@@ -447,6 +447,10 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   const t = 'Install modified bitumen roofing over old shingles', r = run(t), cd = COND(t);
   check('C49-33 old shingles under new modified bitumen do not settle its method', TORCH_HZ.every(h => has(r.hz, h) && has(cd, h)) && r.ids.includes('H-HW-007'), t);
 })();
+(function(){
+  const t = 'Install modified bitumen roofing using hot-applied primer', r = run(t);
+  check('C49-49 a hot-applied primer does not settle the roofing method: torch flame kept', r.ids.includes('H-HW-007') && has(COND(t), 'Burns from direct torch flame'), t);
+})();
 /* the drawer itself: the confirm note is drawn under each method-specific suggestion only */
 (function(){
   const src = ['SIL_METHOD_CONFIRM_NOTE', 'lastConditional'].every(k => html.indexOf(k) !== -1);

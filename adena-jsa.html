@@ -3464,7 +3464,9 @@ function silConcepts(text){
     op = {t: ot, roofing: op.roofing};
     /* removal or inspection counts only as the operation's own action ("tear off …", "strip the old roof"), not as a
        word describing the substrate ("on stripped roof deck") (Codex review of f50fa47) */
-    if(!op.roofing || R.roofHot.test(op.t) || /^(please )?(go |to )?(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t)) return false;
+    /* a heat cue on an ancillary material ("hot-applied primer", "heated mastic") does not state the roofing product's
+       method, as a cold cue on one does not (Codex review of ddaae3e) */
+    if(!op.roofing || R.roofHot.test(op.t.replace(/\b(hot[- ]?applied|hot|heated|molten|warm\w*)( [a-z-]+){0,2} (primers?|mastics?|adhesives?|emulsions?|coatings?|cements?|sealants?|caulk\w*|tapes?)\b/g, ' ')) || /^(please )?(go |to )?(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t)) return false;
     /* a bituminous product's method is settled as cold only by a cold cue stated on that product itself
        ("self-adhered modified bitumen", "modified bitumen roofing, self-adhered"); a bituminous word that names an
        ancillary material ("asphalt primer", "asphalt shingles", "bitumen mastic") is not a sheet product. Any
