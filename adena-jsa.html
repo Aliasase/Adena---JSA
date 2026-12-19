@@ -358,7 +358,7 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
 /* Launch screen animation (p4). Same drawing as the sentriqsi.com hero: an "intelligence network"
    that bursts out of the shield, a rolling floor grid, a scan line, and the glowing orb (the dot of
    the i) that sends signal rings outward. Runs once per app session, then fades into the app. */
-var SQ_SPLASH_HOLD_MS = 4200;   /* the hero frame is fully built at 3.5 s; hold it briefly, then open the app */
+var SQ_SPLASH_HOLD_MS = 600000;   /* the hero frame is fully built at 3.5 s; hold it briefly, then open the app */
 function hideBrandSplash(){
   var el = document.getElementById('brandSplash');
   if(!el || el.classList.contains('hide')) return;
@@ -369,7 +369,7 @@ function hideBrandSplash(){
   var sp = document.getElementById('brandSplash');
   if(!sp) return;
   var seen = false;
-  try{ seen = sessionStorage.getItem('jsa_splash_seen') === '1'; sessionStorage.setItem('jsa_splash_seen', '1'); }catch(e){}
+  try{ seen = false; }catch(e){}
   if(seen){ sp.style.display = 'none'; return; }
 
   var net = document.getElementById('sqsNet'), orb = document.getElementById('sqsOrb');
