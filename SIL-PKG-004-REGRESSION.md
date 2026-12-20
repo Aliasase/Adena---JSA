@@ -42,7 +42,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | A-21 | Lift plate using vertical plate clamp | H-RH-063 **first**; C-000495, C-000496; C-000407 | Empty result (CD-1); H-DF-042 to H-DF-044 |
 | A-22 | Lift steel using beam lifting clamps | H-RH-063 (clamp gripping the load); C-000495; C-000407 | H-DF-042 to H-DF-044, C-000408–C-000418 (fall protection connectors); leading-edge fall |
 | A-23 | Install beamers for fall protection | Unchanged from Package 003 FP-1: H-DF-026, H-DF-042, H-DF-043, H-DF-044, H-BT-001, H-BT-017, H-BT-018 | Any H-RH record (not a lifting operation) |
-| A-24 | Use beam trolley to move material | H-RH-060 **first**; C-000489, C-000521; C-000406; C-000407; H-BT-014; H-RH-002 | H-DF-042 to H-DF-044 and C-000408 to C-000418 |
+| A-24 | Use beam trolley to move material | H-RH-060 **first**; C-000489, C-000521; C-000406; C-000544 (trolley inspection — F15); C-000403, C-000404 (existing trolley); H-BT-014; H-RH-002 | H-DF-042 to H-DF-044 and C-000408 to C-000418; C-000407 (clamp-jaw wording); H-DF-026 (P-4 — trolley positively identified as carrying the load) |
 | A-25 | Lift precast panel using embedded lifting inserts | H-RH-010 **first**; C-000498 | Electrical-panel hazards (CD-7) |
 | A-26 | Lift sheet material using vacuum lifter | H-RH-063 **first**; C-000497 | Empty result (CD-1) |
 | A-27 | Lift steel plate with magnetic lifter | H-RH-063 **first**; C-000497 | Empty result (CD-1) |
