@@ -983,6 +983,22 @@ T('C73-5 cold work only stays out even with welding named', 'Cold work only: fit
   const pos = run(alone), mix = run(mixed);
   ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => check('C75-3.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', pos.ids.includes(id) && mix.ids.includes(id), mix.ids.join(',')));
 });
+/* C76: Architect review of 1a50906. Finding 1: torch use read from the action ("and torch steel"), not from an article after
+   it; equipment-only wording stays negative. Finding 2: the separate abrasive part has to cut. Also equipment-only "hot
+   work kit" handling. */
+(function(){
+  const pos = run('Torch steel near gasoline storage'), mix = run('Check the torch and torch steel near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C76-1 ' + id + ' in "Torch steel near gasoline storage"', pos.ids.includes(id), pos.ids.join(','));
+    check('C76-1 ' + id + ' kept in "Check the torch and torch steel near gasoline storage"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c =>
+    check('C76-1 control "' + c + '" kept when the torch is checked first', has(mix.ctl, c)));
+})();
+['Inspect torches all morning in the tool room', 'Cold cut brackets with a band saw and inspect the abrasive saw',
+ 'Inspect the hot work kit in the tool room', 'Inventory the hot work kit', 'Check torch hoses for the crew'].forEach((t, i) =>
+  T('C76-2.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+T('C76-3 cold cut then a real abrasive cut keeps hot work', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage', {ids: ['H-HW-001', 'H-HW-043', 'H-HW-004']});
 
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
