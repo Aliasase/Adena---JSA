@@ -4525,7 +4525,10 @@ function silConceptsP4(c, t){
   c.p4Fork = h(X.fork) && !c.p4Tele;
   c.p4Excav = h(X.excav);
   /* straps or chains used to lift a load are rigging (Architect review of c4d1736, finding 3); tie-downs and pallets are not */
-  var strapRig = X.liftVerb.test(tx) && /\b(with|using|by|in) (the |a |two |nylon |lifting |web |synthetic |chain )*(straps?|chains?)\b|\b(straps?|chains?) (around|under|choked)\b|\b(lifting|rigging|nylon|web|synthetic) (straps?|chains?)\b/.test(tx);
+  /* the straps or chains must be how the load is lifted, not a tie-down added in another clause (Architect review of 41adb6d, finding 2) */
+  var tieDown = /\bsecur\w*|\btie\w*|\bfasten\w*|\bratchet\w*|\bstrap(s|ped|ping)? (it |them |the \w+ )?down\b|\bbind\w*|\blash\w*/;
+  var strapRig = X.liftVerb.test(tx) && (new RegExp(X.liftVerb.source + '((?!\\band\\b|\\bthen\\b|secur|\\btie|fasten|ratchet|lash|bind)[^,;.])*?\\b(with|using|by|in) (the |a |two |nylon |lifting |web |synthetic |chain )*(straps?|chains?)\\b').test(tx) ||
+    (!tieDown.test(tx) && /\b(straps?|chains?) (around|under|choked)\b/.test(tx)) || /\b(lifting|rigging) (straps?|chains?)\b/.test(tx));
   c.p4Gear = h(X.gear) || strapRig;
   c.p4Slings = h(X.slings) || strapRig;
   c.p4Synthetic = h(X.synthetic) && (c.p4Slings || /slings?|rigging/.test(tx));
@@ -4560,14 +4563,16 @@ function silConceptsP4(c, t){
   var suspObj = new RegExp('\\b(suspended|rigged|hanging|hoisted)\\s+([\\w-]+\\s+)?' + X.loadObj.source);
   /* a load on or hanging from the hook is suspended, whatever it is called */
   var onHook = /\b(on|from|off|under) (the |its )?hook\b|\bhanging (from|on|off)\b/.test(tx);
+  /* a crane move with a load described as suspended or hanging is loaded travel, however the load is worded (Architect review of 41adb6d, finding 1) */
+  var loadedTravel = (c.p4Crane || FTE) && moveV && !h(X.unloaded) && (onHook || /\b(suspended|hanging|on the hook)\b/.test(tx.replace(/crane[- ]suspended (work )?(platforms?|baskets?)|suspended (ceilings?|scaffold\w*|access|platforms?|work platforms?|grid)/g, ' ')));
   c.p4Suspended = (suspObj.test(tx) || onHook || /\brigged\b|\bhoisted\b|on the hook/.test(tx)) && !/crane[- ]suspended (work )?platform/.test(tx.replace(new RegExp(suspObj.source, 'g'), ''));
   /* an aerial lift named at the same location does not cancel a crane-suspended personnel platform */
   c.p4Personnel = h(X.personnel) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
-  c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !c.p4Suspended && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
+  c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !c.p4Suspended && !loadedTravel && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
   var landLoad = new RegExp('\\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up)|lower(s|ed|ing)?)\\s+((the|an?|new|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx);
   c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)) ||
     /* moving the machine with a load on or hanging from the hook (Architect review of c4d1736, finding 1) */
-    (moveV && c.p4Suspended && !c.p4Personnel && (c.p4CraneMobile || c.p4FTESusp)) ||
+    (moveV && c.p4Suspended && !c.p4Personnel && (c.p4CraneMobile || c.p4FTESusp)) || (loadedTravel && !c.p4Personnel && (c.p4CraneMobile || FTE)) ||
     /* travel with a named suspended object (pump, tank, spool...) */
     new RegExp('\\b(travel\\w*|mov\\w*|carr\\w*|transport\\w*|driv\\w*|walk\\w*)\\s+(with\\s+)?((the|an?)\\s+)?(suspended|rigged|hoisted|hanging)\\s+([\\w-]+\\s+)?' + X.loadObj.source).test(tx));
   /* crane set-up, assembly, inspection, hoist installation, pulling and releasing rigging */
@@ -4580,7 +4585,8 @@ function silConceptsP4(c, t){
   c.p4HoistInstall = c.p4HoistInstall || (/\brig(s|ged|ging)?\b/.test(tx) && c.p4HoistDev && /\bfrom\b/.test(tx));
   /* installing the hoist support is its own step, even when the lift follows in the same task */
   c.p4HoistInstall = c.p4HoistInstall || (c.p4HoistDev && /\b(install\w*|hang(s|ing)?|hung|mount\w*|attach\w*|put up)\s+((the|an?|new|temporary)\s+)?(zzclampfixed|beam clamps?|beam trolleys?|trolleys?|(chain |lever |electric |air )?hoists?|chain ?falls?|monorails?)\b/.test(tx));
-  c.p4Pull = (c.p4Puller && !liftV && !liftN && (h(X.pullVerb) || !objs || /\bpull/.test(tx))) ||
+  var holdBack = /\bhold\w* (\w+ ){0,2}back\b|\brestrain\w*|\bsnub\w*|\btie[- ]?back\w*|\bback[- ]?stay\w*/.test(tx);
+  c.p4Pull = (c.p4Puller && !liftV && !liftN && (h(X.pullVerb) || holdBack || !objs || /\bpull/.test(tx))) || ((c.p4Puller || c.p4HoistDev) && holdBack && !liftV && !liftN) ||
     (c.p4HoistDev && !liftV && !liftN && /\bpull(s|ed|ing)?\b|\bdrag\w*|horizontal\w*/.test(tx));
   c.p4Inspect = h(X.inspectVerb) && (c.p4Gear || c.p4Crane || c.p4HoistDev) && !liftV && !liftN && !landLoad && !c.p4Personnel;
   /* an active lifting operation (§7.1): lifting activity with lifting equipment, rigging or a lifted object.
@@ -4590,6 +4596,7 @@ function silConceptsP4(c, t){
   var opCrane = /\b(operat\w*|run\w*|use|using)\b/.test(tx) && c.p4Crane && !c.p4Inspect && !c.p4Festoon;
   /* setting up the crane does not cancel a load that the task also lands or places */
   var L = false;
+  if(loadedTravel && !c.p4Personnel) L = true;
   if(liftV && (lifter || c.p4Gear || objs || c.p4Lines)) L = true;
   if(liftN) L = true;
   if(c.p4Suspended || c.p4Personnel) L = true;
@@ -4629,7 +4636,7 @@ function silConceptsP4(c, t){
     ((steelObj && /\berect\w*|\bset(s|ting)? (the |steel |structural )*(beams?|steel|members?|columns?|girders?|joists?)|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up/.test(tx)) || /christmas[- ]tree\w* (the )?structural steel|structural steel .*christmas/.test(tx));
   /* the exception follows the people being hoisted and their work, not erection crews working nearby (§7.11) */
   /* only the clause that hoists the people says what they will do (Architect review of c4d1736, finding 4) */
-  var plText = tx.split(/[;.]|\bwhile\b|\bthen\b/).filter(function(x){ return X.personnel.test(x); }).join(' ; ') || tx;
+  var plText = tx.split(/[;.,]|\bwhile\b|\bthen\b|\band\b/).filter(function(x){ return X.personnel.test(x); }).join(' ; ') || tx;
   c.p4SteelCoveredPL = c.p4Personnel && X.steelCovered.test(plText.replace(/\b(beside|near|next to|alongside|around|by|adjacent to|while|with)\s+(the\s+)?([\w-]+\s+)?(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b[^,;.]*/g, ' '));
   /* inspection only (§7.3): no suspended-load, stability, swing or power-line records */
   c.p4InspectOnly = c.p4Inspect && !c.p4Lift;
@@ -4644,7 +4651,9 @@ function silConceptsP4(c, t){
   /* critical and complex lifts (§7.12) */
   c.p4Critical = h(X.critical) || (c.p4Lift && c.p4Lines);
   c.p4MultiCrane = h(X.multiCrane);
-  c.p4MultiDevice = h(X.multiDevice) && (c.p4Lift || c.p4HoistDev);
+  var devW = '(cranes?|hoists?|chain ?falls?|come[- ]?alongs?|tuggers?|winch(es)?|trolleys?|telehandlers?|forklifts?|monorails?|derricks?)';
+  var fromTo = new RegExp('\\b(transfer\\w*|hand\\w* (off|over)|pass\\w*|switch\\w*|mov\\w*)\\b[^,;.]*\\bfrom (the |a |one |first )?([\\w-]+ ){0,2}' + devW + '\\b[^,;.]*\\bto (the |a |another |second |other )?([\\w-]+ ){0,2}' + devW + '\\b').test(tx);
+  c.p4MultiDevice = (h(X.multiDevice) || fromTo) && (c.p4Lift || c.p4HoistDev);
   c.p4MultiLift = h(X.multiLift);
   c.p4Rotation = h(X.rotation);
   c.p4Outdoor = !h(X.indoor) && h(X.outdoor);

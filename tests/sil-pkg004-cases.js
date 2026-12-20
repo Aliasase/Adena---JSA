@@ -183,5 +183,15 @@ const CASES = [
 ['CX-31','Lift steel beam with telehandler and lifting straps',{inc:['H-BT-014'],incC:['C-000547']}],
 ['CX-32','Land pump on foundation near overhead power lines with mobile crane and unhook slings',{inc:['H-BT-014','H-RH-044'],incC:['C-000529']}],
 ['CX-33','Tie down load with straps',{noRH:true}],
+// Architect review of 41adb6d on PR #14 (findings 1 to 3) and the two optional Codex notes on 41adb6d
+['AR2-1a','Walk the crawler crane with a chiller suspended near overhead power lines',{inc:['H-RH-036','H-BT-014'],incC:['C-000485'],excC:['C-000530']}],
+['AR2-1b','Install suspended ceiling grid',{noRH:true}],
+['AR2-2a','Lift pallet with forklift and secure it with straps',{exc:['H-BT-014'],excC:['C-000547']}],
+['AR2-2b','Lift the steel beam with straps from the telehandler',{inc:['H-BT-014'],incC:['C-000547']}],
+['AR2-3a','Hoist electricians in a crane-suspended platform to install lights and steel crew welds the beam connections',{incC:['C-000504'],excC:['C-000528']}],
+['AR2-3b','Hoist connectors in crane-suspended platform to make beam connections and bolt up',{incC:['C-000528'],excC:['C-000504']}],
+['CX-34','Hold load back with come-along',{inc:['H-RH-023','H-RH-060'],incC:['C-000460','C-000489'],exc:['H-BT-014']}],
+['CX-35','Transfer pump from mobile crane to chain hoist',{inc:['H-RH-056'],incC:['C-000487','C-000488']}],
+['CX-36','Transfer pump from one chain hoist to another chain hoist',{inc:['H-RH-056'],incC:['C-000487','C-000488']}],
 ];
 module.exports = CASES;
