@@ -2,7 +2,8 @@
 
 # Safety Intelligence Library — Consolidated Unresolved Register
 
-**Status at the v1.4.1-p1 production release (November 26, 2026, PO-009):** 9 carried open (Packages 001–002) · 4 open and 1 deferred (P3-U16) from Package 003 · closed in Package 003: 13 (P2-U16; P3-U1, U2, U3, U4, U5, U6, U8, U9, U13, U14, U15). Package 003 implementation and field acceptance are complete (PO-009); Phase A-4 remains open.
+**Status at the v1.4.1-p1 production release (November 26, 2026, PO-009):** 9 carried open (Packages 001–002) · 4 open and 1 deferred (P3-U16) from Package 003 · 3 recognition defects and 1 document integrity defect scheduled for the next authorized development cycle (P3-U17 to P3-U19; A3-U1) · 6 open from the Package 004 review (P4-U2 to P4-U5, P4-U8, P4-U9) · closed in Package 003: 13 (P2-U16; P3-U1, U2, U3, U4, U5, U6, U8, U9, U13, U14, U15). Package 003 implementation and field acceptance are complete (PO-009); Phase A-4 remains open.
+**Correction rule for P3-U17 to P3-U19:** preserve cumulative applicability — where the task establishes several work methods or exposures (e.g. fabricating a spool and then breaking an existing process flange; cutting steel; torch-applied and adhered roofing in one task), every applicable relationship still applies.
 Resolved items from earlier packages stay recorded in their package files. "Verified (Engineer, …)" records the Engineer's check of a source; it is not Architect validation (Architect Response 005 §13).
 
 ## Open — carried from Packages 001 and 002
@@ -28,6 +29,21 @@ Resolved items from earlier packages stay recorded in their package files. "Veri
 | P3-U11 | OSHA-GI and MSHA (Parts 56, 62) equivalents for drilling, PAT and nailers | Architect |
 | P3-U12 | Retrieve and review the OSHA interpretation on gas-actuated tool training under 1926.302(e). Equipment-specific instruction is kept regardless (C-000405). | Architect |
 | P3-U16 | **Deferred library expansion** (Architect disposition of ED-6, November 26, 2026): foundation, geotechnical and surface-mining drill-rig operations. A bare "drill rig" step returns no hazards in v1.4.1; existing production drilling and mining coverage is preserved. Recorded only — not authorization to develop the package. | Architect / PO |
+| P3-U17 | **Recognition defect** (Architect disposition, PO-009 release closure): distinguish pipe-spool fabrication from existing process-piping work. Shop or field fabrication of new spools ("pipe spool", flange fit-up on new pipe) must not establish in-service process hazards or line-break / depressurization controls without process-system context. | Engineer (next authorized development cycle) |
+| P3-U18 | **Recognition defect** (Architect disposition, PO-009 release closure): sharp-metal exposure (H-BT-002, "Sharp edges on steel") must not independently trigger cutting-tool controls (line of cut, blades, cutting zone). Cutting-tool controls require a cutting activity in the task. | Engineer (next authorized development cycle) |
+| P3-U19 | **Recognition defect** (Architect disposition, PO-009 release closure): non-torch roofing methods (e.g. TPO, EPDM, mechanically fastened or adhered systems) must not automatically trigger torch and hot-kettle hazards. Torch and kettle hazards require torch-applied, hot-mopped, built-up or kettle work in the task. | Engineer (next authorized development cycle) |
+| A3-U1 | **Document integrity defect — accepted** (Architect disposition of PO-010 closure, November 26, 2026; found in PO-010 update-path validation). A JSA signed before Revision A-3 (v1.2.0-p1 or earlier) has no signing snapshot. After it is updated in place, a later material change does not raise re-acknowledgment. **Correction requirements (Architect):** (1) preserve all original signatures, names and timestamps; (2) never fabricate historical acknowledgment records or claim the original signed content was independently verified; (3) establish a prospective document baseline when a legacy signed JSA is recovered, before subsequent edits; (4) distinguish the recovered baseline from a verified original signed document; (5) require individual re-acknowledgment after subsequent material safety changes; (6) apply the existing material vs. administrative change classification; (7) preserve prior-day JSA rejection; (8) represent legacy signature status and subsequent acknowledgments accurately in the PDF and revision history. **Scheduled** for the next authorized development cycle with P3-U17 to P3-U19. No interim application change or standalone release. | Engineer (next authorized development cycle) |
+
+## Open — Package 004 (candidate r1 under review; see `SIL-PKG-004-ENGINEER-REVIEW.md`)
+
+| # | Item | Owner |
+|---|---|---|
+| P4-U2 | Architect record-level validation of the r2 reconciliation: 39 retained and 37 consolidated hazard IDs, proposed controls C-000419 to C-000528 (6 Engineer additions, 9 from Architect Response 001, 1 from Architect Response 002); r2.1 records and P-1 to P-5 pending acceptance, applicability rules and the production crosswalk | Architect |
+| P4-U3 | Proposed changes to approved records P-1 to P-5: text generalizations T-15 to T-19, steel-erection control scoping, legacy supersessions, overhead beam clamps and trolleys to H-RH-060, equipment lifting points | Architect / PO |
+| P4-U4 | Personnel hoisting: C-000506 to C-000511 **withheld** (Architect Response 001) pending technical and regulatory validation; C-000528 states that the steel-erection exception does not authorize the lift or remove the other safeguards (Architect Response 002); 1926.1431 paragraphs beyond (a) and (b)(1) not verified | Architect |
+| P4-U5 | Unverified references (review §4): 1926.1419–1428, 1926.1427, 1926.1424, 1926.1415–1416, other 1926.1404 paragraphs, 1910.179, 1926.602 / 1910.178, ASME B30 series | Architect |
+| P4-U8 | Steel-erection personnel hoisting: 1926.753(a) excludes 1926.1431(a); evaluate the remaining steel-erection provisions separately (Architect Response 001) | Architect |
+| P4-U9 | Multiple-lift rigging outside steel erection (e.g. precast): the current Subpart CC equivalent of former 1926.550(a)(19) was not verified | Architect |
 
 ## Closed
 
@@ -44,4 +60,7 @@ Resolved items from earlier packages stay recorded in their package files. "Veri
 | P3-U9 | Electromagnetic fields near induction heating | **Closed** — new canonical H-DF-041 (AR-005 §9). |
 | P3-U14 | 99% filter efficiency in C-000395 | **Closed** — approved, AD-010 §1; scoped to prescribed dust-collection methods (§3.1). |
 | P3-U15 | C-000164 rewording | **Closed** — approved, AD-010 §1; wording per §3.8. |
+| P4-U1 | Package 004 Product Owner policy decisions 1–10 | **Closed** — decisions 1–8 by SIL PO Decision 007 (no Adena-specific requirements; follow the more protective applicable requirement); decision 9 by Architect Response 001 (withhold unvalidated personnel-hoisting controls); decision 10: mine sites recognized from task context. |
+| P4-U6 | Tag lines on MSHA-regulated sites | **Closed** — Architect Response 001: recognize the MSHA requirement (C-000519); no universal tag-line requirement. |
+| P4-U7 | Multiple-lift rigging gap | **Closed** — added in Package 004 r2 (H-RH-076, C-000522 to C-000527); 1926.753(e) verified by the Engineer. |
 | P3-U13 | v1.4.0-p1 defects F-1 to F-16 (Crosswalk §C) | **Closed** — corrected in v1.4.1-dev1, accepted after PO physical testing of v1.4.1-dev4, and released to production in v1.4.1-p1 (PO-009). |
