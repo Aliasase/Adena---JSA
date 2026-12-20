@@ -4142,7 +4142,9 @@ function silNegScope(t){
       /* the object of an excluded activity ("without torch cutting lead painted steel") is part of the exclusion, up to
          the first place, exposure or condition word (Architect review of 840a255, finding 1) */
       if(new RegExp(SIL_EXCL_ACT + '\\s*$').test(span.slice(0, listEnd))){
-        var obj = /^(?:\s+(?!(?:near|where|when|whenever|while|if|unless|because|so|in|inside|on|at|for|with|without|by|from|to|around|under|over|during|until|and|or|nor|but|then|is|are)\b)[a-z][a-z0-9-]*)*/.exec(span.slice(listEnd));
+        /* at most three words, and never past a place, exposure or condition word, so that a place after the object
+           ("cutting sheet beside gasoline storage") stays with the work (Codex review of 7829266) */
+        var obj = /^(?:\s+(?!(?:near|nearby|next|beside|besides|adjacent|alongside|along|across|against|behind|below|beneath|above|over|under|underneath|between|among|around|outside|inside|within|within|through|throughout|toward|towards|into|onto|upon|off|by|at|in|on|for|with|without|from|to|of|where|when|whenever|while|if|unless|because|so|during|until|and|or|nor|but|then|is|are|was|were|be|close|downwind|upwind)\b)[a-z][a-z0-9-]*){0,3}/.exec(span.slice(listEnd));
         if(obj) listEnd += obj[0].length;
       }
       span = ' ' + (span.slice(0, listEnd).match(SIL_HEAT_METHOD) || []).map(silMethodMark).join(' ') + ' ' + span.slice(listEnd);
