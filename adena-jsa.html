@@ -4567,7 +4567,9 @@ function silConceptsP4(c, t){
   var loadedTravel = (c.p4Crane || FTE) && moveV && !h(X.unloaded) && (onHook || /\b(suspended|hanging|on the hook)\b/.test(tx.replace(/crane[- ]suspended (work )?(platforms?|baskets?)|suspended (ceilings?|scaffold\w*|access|platforms?|work platforms?|grid)/g, ' ')));
   c.p4Suspended = (suspObj.test(tx) || onHook || /\brigged\b|\bhoisted\b|on the hook/.test(tx)) && !/crane[- ]suspended (work )?platform/.test(tx.replace(new RegExp(suspObj.source, 'g'), ''));
   /* an aerial lift named at the same location does not cancel a crane-suspended personnel platform */
-  c.p4Personnel = h(X.personnel) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
+  /* lifting, raising or lowering people with a named crane is personnel hoisting (Codex review of 718ce52) */
+  var plVerb = /\b(lift\w*|rais\w*|lower\w*|fly\w*|pick\w*) (the |a |two |our )?(personnel|workers?|connectors?|electricians?|inspectors?|crews?|people|men|ironworkers?|riggers?|welders?|employees?|painters?|fitters?)\b/;
+  c.p4Personnel = (h(X.personnel) || (c.p4Crane && plVerb.test(tx))) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
   c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !c.p4Suspended && !loadedTravel && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
   var landLoad = new RegExp('\\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up)|lower(s|ed|ing)?)\\s+((the|an?|new|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx);
   c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)) ||
@@ -4637,7 +4639,7 @@ function silConceptsP4(c, t){
     ((steelObj && /\berect\w*|\bset(s|ting)? (the |steel |structural )*(beams?|steel|members?|columns?|girders?|joists?)|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up/.test(tx)) || /christmas[- ]tree\w* (the )?structural steel|structural steel .*christmas/.test(tx));
   /* the exception follows the people being hoisted and their work, not erection crews working nearby (§7.11) */
   /* only the clause that hoists the people says what they will do (Architect review of c4d1736, finding 4) */
-  var plText = tx.split(/[;.,]|\bwhile\b|\bthen\b|\band\b/).filter(function(x){ return X.personnel.test(x); }).join(' ; ') || tx;
+  var plText = tx.split(/[;.,]|\bwhile\b|\bthen\b|\band\b/).filter(function(x){ return X.personnel.test(x) || plVerb.test(x); }).join(' ; ') || tx;
   /* steel-erection evidence only: connectors or ironworkers, or connection work on steel members, not generic "connections" (Codex review of 558c0cc) */
   var steelPL = /\b(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b|\b(bolt|connect|make|complete|weld)\w* (the |up )?(beam|steel|column|structural|moment|shear|girder|joist|truss)\w* (steel )?connections?\b|\bconnect\w* (the )?(beams?|steel|columns?|girders?|joists?|trusses)\b/;
   c.p4SteelCoveredPL = c.p4Personnel && steelPL.test(plText.replace(/\b(beside|near|next to|alongside|around|by|adjacent to|while|with)\s+(the\s+)?([\w-]+\s+)?(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b[^,;.]*/g, ' '));

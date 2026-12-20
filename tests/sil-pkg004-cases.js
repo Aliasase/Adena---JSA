@@ -204,5 +204,9 @@ const CASES = [
 ['CX-42','Land pump on foundation with telehandler using slings',{inc:['H-BT-014','H-BT-015','H-RH-018'],incC:['C-000472','C-000474','C-000547']}],
 ['CX-43','Land motor on pad with forklift using slings',{inc:['H-BT-014','H-BT-015','H-RH-018'],incC:['C-000547']}],
 ['CX-44','Set pallet on rack with forklift',{noRH:true}],
+// Codex review of 718ce52 on PR #14
+['CX-45','Lift workers in basket with mobile crane',{inc:['H-RH-073','H-RH-074'],incC:['C-000504','C-000505']}],
+['CX-46','Raise personnel in work basket with mobile crane',{inc:['H-RH-073','H-RH-074'],incC:['C-000504']}],
+['CX-47','Lift workers with scissor lift',{exc:['H-RH-073','H-RH-074']}],
 ];
 module.exports = CASES;
