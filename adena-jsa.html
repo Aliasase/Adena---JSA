@@ -3482,8 +3482,44 @@ function silConcepts(text){
       .replace(/\bshingl\w*|\bemulsions?\b|\bprimers?\b|\bmastics?\b|\bcoatings?\b/g, ' ');
     return new RegExp('\\b' + BIT + '\\b').test(bitText);
   });
-  function opNoTorch(op){ return allNoTorch || /zznotorch/.test(op.t); }
-  function opNoKettle(op){ return allNoKettle || /zznokettle/.test(op.t); }
+  /* a non-use statement that names a place ("no torch or kettle on lower roof", "no torch on the shed roof") covers
+     only the operation at that place; one that names the whole job ("on this job", "on site", "anywhere") or no place
+     covers as before; a bare "the roof" names no particular roof. An operation whose place is not named keeps its
+     hazards when the statement names a particular place (Architect review of 3d42538, finding 1). */
+  var LOC = /\b(?:on|at|for|in|over|across|to)\s+(?:(?:the|this|that|a|an|our|all|every|each|any|entire|whole)\s+)?((?:[a-z0-9-]+\s+){0,3}?)(roofs?|buildings?|areas?|sides?|wings?|sections?|decks?|sheds?|garages?|houses?|homes?|structures?|units?|levels?|floors?|bays?|blocks?|towers?|annex\w*|canop\w*|porch\w*|jobs?|sites?|projects?|jobsites?|anywhere|everywhere)\b/;
+  function locKey(m){
+    if(!m) return null;
+    var noun = m[2].replace(/(es|s)$/, '').replace(/^jobsite$/, 'job'), q = m[1].trim();
+    if(/^(job|site|project|anywhere|everywhere)$/.test(noun) || /\b(all|every|each|any|entire|whole)\b/.test(m[0])) return 'JOB';
+    return (q ? q + ' ' : '') + noun;
+  }
+  function markLocs(t, which){ /* the place named right after each non-use marker of this kind */
+    var out = [], re = new RegExp('zzno' + which, 'g'), mm;
+    while((mm = re.exec(t))){
+      var after = t.slice(mm.index + mm[0].length).replace(/zzno(torch|kettle)/g, ' ').replace(/^[\s,]*(?:(?:or|and|nor|\/)\s*)?/, ' ').slice(0, 80);
+      var lm = after.match(LOC);
+      out.push((lm && /^\s*$/.test(after.slice(0, lm.index))) ? locKey(lm) : null);
+    }
+    return out;
+  }
+  function opLoc(t){
+    var bare = t.replace(/zzno(torch|kettle)[\s,]*(?:(?:or|and|nor|\/)\s*)?(?:zzno(torch|kettle)\s*)?(?:\b(?:on|at|for|in|over|across|to)\s+(?:(?:the|this|that|a|an|our|all|every|each|any|entire|whole)\s+)?(?:[a-z0-9-]+\s+){0,3}?[a-z]+)?/g, ' ');
+    return locKey(bare.match(LOC));
+  }
+  function covers(key, op){
+    if(key === null || key === 'JOB') return true;
+    if(/^(roof|building|structure)$/.test(key)) return true;
+    return opLoc(op.t) === key;
+  }
+  function opNo(op, which, all){
+    if(markLocs(op.t, which).some(function(k){ return covers(k, op); })) return true;
+    if(all && roofOps.some(function(o){ return /zzno/.test(o.t) && !roofProd.test(o.t) && markLocs(o.t, which).some(function(k){ return covers(k, op); }); })) return true;
+    /* a separate statement naming this operation's own place ("No torch on the upper roof.") */
+    var mine = opLoc(op.t);
+    return !!mine && mine !== 'JOB' && roofOps.some(function(o){ return o !== op && markLocs(o.t, which).indexOf(mine) !== -1; });
+  }
+  function opNoTorch(op){ return opNo(op, 'torch', allNoTorch); }
+  function opNoKettle(op){ return opNo(op, 'kettle', allNoKettle); }
   c.roofHotUnspec = unspecOps.some(function(op){ return !(opNoTorch(op) && opNoKettle(op)); });
   /* an unspecified operation where a torch has not been ruled out */
   c.roofUnspecTorch = unspecOps.some(function(op){ return !opNoTorch(op); });
@@ -4065,7 +4101,7 @@ function silNegNorm(t){
      steel plate", "without cutting, cut steel plate" or "without torch and torch apply cap sheet" starts a separate,
      affirmative action, so its hazards are kept (Codex reviews of 45fe6ec and 7e1e35d) */
   return t.replace(/\bpre-?cut\w*/g, ' precut stock ')
-    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, function(m){
+    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b)))*/g, function(m){
       /* leave markers so the roofing rules know which methods were ruled out */
       return ' ' + (/torch|flame|burner/.test(m) ? 'zznotorch ' : '') + (/kettle/.test(m) ? 'zznokettle ' : '');
     });
@@ -4094,7 +4130,7 @@ var SIL_TORCH_TIED_CUT = /\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|\bcu
 var SIL_TORCH_TIED = new RegExp(SIL_TORCH_TIED_CUT.source + '|\\btorch[- ]?(braz|solder|sweat|goug)\\w*|\\b(braz|solder|sweat|goug)\\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\\w*|\\btorch\\w*( [a-z0-9-]+){0,3} (to|for) (braz|solder|sweat|goug)\\w*', 'g');
 function silRoofHeatText(t){
   var x = t.replace(SIL_TORCH_TIED, ' ')
-           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until)\b)))*/g, ' ');
+           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b)))*/g, ' ');
   return silClauses(x).filter(function(cl){
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
   }).join(' ; ');
