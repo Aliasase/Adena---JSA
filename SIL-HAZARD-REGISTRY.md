@@ -4,8 +4,8 @@
 
 **Rules** (Response 001 Decision 2; Response 004 §2): identifiers are permanent and never reused. A consolidated or retired identifier stays listed. Canonical records are generalized rather than duplicated. User-facing hazard text may be revised by an approved decision without changing the identifier.
 
-**Register status (P003 r2.1 and supplemental directive — implemented in production v1.4.1-p1, PO-009):** 122 identifiers — H-BT-001 to H-BT-036 (36), H-HW-001 to H-HW-042 (42), H-DF-001 to H-DF-044 (44). Next available: **H-DF-045**.
-- **Active:** 100 = 74 in production v1.4.0-p1 + 26 Package 003 records implemented in the v1.4.1 test builds (H-DF-041 added by Architect Response 005 §9; H-DF-042 to H-DF-044 added in v1.4.1-dev4 by the Architect supplemental directive on temporary fall protection anchorage connectors). H-DF-017 has an assessment form for unconfirmed material (AD-010 §3.2).
+**Register status (P003 r2.1 and supplemental directive — implemented in production v1.4.1-p1, PO-009):** 123 identifiers — H-BT-001 to H-BT-036 (36), H-HW-001 to H-HW-043 (43), H-DF-001 to H-DF-044 (44). Next available: **H-HW-044**, **H-DF-045**. H-HW-043 added by PO decision of December 20, 2026 (PR #10, build p12c; pending Architect review and PO authorization).
+- **Active:** 101 with H-HW-043 (PR #10, p12c); 100 before it = 74 in production v1.4.0-p1 + 26 Package 003 records implemented in the v1.4.1 test builds (H-DF-041 added by Architect Response 005 §9; H-DF-042 to H-DF-044 added in v1.4.1-dev4 by the Architect supplemental directive on temporary fall protection anchorage connectors). H-DF-017 has an assessment form for unconfirmed material (AD-010 §3.2).
 - **Retired:** 22 = 4 (Packages 001–002) + 18 Package 003 consolidations (accepted by Architect Response 005 §2; take effect at implementation).
 - **Text revisions (Architect Response 005 §1):** 8 approved records, marked † below, show the revised wording implemented in v1.4.1-dev1 (AD-010). Production v1.4.0-p1 keeps the prior wording, shown in Notes.
 
@@ -89,6 +89,7 @@
 | H-HW-040 | Retired | P002 | — | Consolidated into H-BT-036 (Response 004 §2). Never reused. |
 | H-HW-041 | Active (v1.4.0-p1; v1.4.1-p1) | P002 | Carbon monoxide build-up from engines, generators or fuel-fired equipment | — |
 | H-HW-042 | Active (v1.4.0-p1; v1.4.1-p1) | P002 | Radioactive and respirable dust from grinding thoriated tungsten electrodes | — |
+| H-HW-043 | Active — candidate p12c (PR #10; PO decision December 20, 2026) | PO-2026-12-20 | Flammable or combustible materials near the hot work | Applicability: same as H-HW-001 (definite hot work → offered; possible hot work → offered to confirm). A step that names torch work or hot work is hot work. Controls: C-000114, C-000116, C-000115, C-000118, C-000121 |
 | H-DF-001 | Retired — consolidation (v1.4.1-dev1) | P003 | — | Consolidated into H-BT-010 (accepted, AR-005 §2). Never reused. |
 | H-DF-002 | Retired — consolidation (v1.4.1-dev1) | P003 | — | Consolidated into H-BT-010 (accepted, AR-005 §2). Never reused. |
 | H-DF-003 | Retired — consolidation (v1.4.1-dev1) | P003 | — | Consolidated into H-BT-004 (accepted, AR-005 §2). Never reused. |

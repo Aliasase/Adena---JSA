@@ -23,6 +23,8 @@ function run(task){
 }
 function has(list, s){ return list.some(x => x.toLowerCase().indexOf(s.toLowerCase()) !== -1); }
 /* PO decision of December 20, 2026, "Drop the feature": a torch or kettle exclusion has no effect on the suggestions */
+/* the candidate's build tag (p12, or p12b after the PR #8 fix), as the harness reads it */
+const CAND_BUILD = (fs.readFileSync(path.join(__dirname, '..', 'adena-jsa.html'), 'utf8').match(/var APP_BUILD\s*=\s*'([^']+)'/) || [])[1];
 function sameAsWithout(id, t, base){
   const a = run(t), b = run(base), ca = JSON.stringify(E.silMethodConfirmNotes(t)), cb = JSON.stringify(E.silMethodConfirmNotes(base));
   check(id + ': "' + t + '" gives the same hazards, controls and confirm notes as "' + base + '"',
@@ -390,7 +392,7 @@ function legacyJsa(date){
   check('A3U1-36 upgrade test workers never use the live cache prefix', !!cw && ['sw-p11.js', cw].every(f => /var CACHE_PREFIX = 'jsa-upgtest-';/.test(fs.readFileSync(path.join(out, f), 'utf8'))));
   const id = cp_ ? cp_.slice(5, 15) : 'x';
   check('A3U1-37 candidate page, worker, cache and launcher all carry the candidate id', !!cw && cw.indexOf(id) !== -1 &&
-    fs.readFileSync(path.join(out, cw), 'utf8').indexOf("'jsa-upgtest-p12-" + id + "'") !== -1 && idx.indexOf('./' + cp_) !== -1 &&
+    fs.readFileSync(path.join(out, cw), 'utf8').indexOf("'jsa-upgtest-" + CAND_BUILD + "-" + id + "'") !== -1 && idx.indexOf('./' + cp_) !== -1 &&
     fs.readFileSync(path.join(out, cp_), 'utf8').indexOf("register('./" + cw + "')") !== -1);
   check('A3U1-38 test workers fetch the launcher from the network first', !!cw && ['sw-p11.js', cw].every(f => { const w = fs.readFileSync(path.join(out, f), 'utf8'); return /index\\\.html\)\?\$\/\.test\(url\.pathname\)/.test(w) && /fetch\(event\.request, \{cache: 'no-store'\}\)/.test(w) && w.indexOf("'./index.html'") === -1; }));
   check('A3U1-39 test workers parse', !!cw && ['sw-p11.js', cw].every(f => { try{ new Function(fs.readFileSync(path.join(out, f), 'utf8')); return true; }catch(e){ return false; } }));
@@ -419,7 +421,7 @@ function legacyJsa(date){
     ['p11', 'candidate'].every(st => pg[st].indexOf("var STORAGE_KEY = 'upginst_jsa_current';") !== -1 && pg[st].indexOf("'adena_jsa_current'") === -1));
   const cacheOf = w => (w.match(/var CACHE_NAME = '([^']*)'/) || [])[1];
   check('A3U1-43 stages have different test caches under one test prefix, never the live prefix',
-    /^jsa-upginst-p11$/.test(cacheOf(wk.p11)) && /^jsa-upginst-p12-[0-9a-f]{10}$/.test(cacheOf(wk.candidate)) &&
+    /^jsa-upginst-p11$/.test(cacheOf(wk.p11)) && new RegExp('^jsa-upginst-' + CAND_BUILD + '-[0-9a-f]{10}$').test(cacheOf(wk.candidate)) &&
     ['p11', 'candidate'].every(st => /var CACHE_PREFIX = 'jsa-upginst-';/.test(wk[st])));
   /* a minimal browser: one origin, Cache Storage, a network that can be switched to a stage or cut off */
   const ORIGIN = 'https://aliasase.github.io', DIR = '/Adena---JSA/upgrade-test/installed/';
@@ -511,7 +513,7 @@ function legacyJsa(date){
     check('A3U1-45 the update check sees a changed worker at the same address', r.newWorker === wk.candidate && r.newWorker !== wk.p11);
     check('A3U1-46 the new worker replaces the old test cache and leaves the live cache alone', r.keys.length === 2 && r.keys.indexOf(cacheOf(wk.candidate)) !== -1 && r.keys.indexOf('adena-jsa-v1.4.1-p11') !== -1 && r.keys.indexOf('jsa-upginst-p11') === -1, r.keys.join(','));
     check('A3U1-51 test workers read only their own cache', ['p11', 'candidate'].every(st => wk[st].indexOf('caches.match(') === -1 && wk[st].indexOf('caches.open(CACHE_NAME).then(function(own) { return own.match(event.request); })') !== -1));
-    check('A3U1-47 reopened offline, the installed app is the candidate', /INSTALLED-APP STAGE 2: candidate p12 [0-9a-f]{10}/.test(r.reopened) && r.reopened === pg.candidate);
+    check('A3U1-47 reopened offline, the installed app is the candidate', new RegExp('INSTALLED-APP STAGE 2: candidate ' + CAND_BUILD + ' [0-9a-f]{10}').test(r.reopened) && r.reopened === pg.candidate);
     check('A3U1-48 the update leaves the signed JSA untouched in storage', r.after === r.saved);
     check('A3U1-49 the candidate opens the same signed JSA (same id, signatures and steps)', r.C.state.id === JSON.parse(r.saved).id &&
       r.C.state.supervisor.sig === 'data:image/png;base64,SUP' && r.C.state.crew.length === 1 && r.C.state.steps[0].desc === 'Rig pump');
@@ -800,6 +802,59 @@ T('C68-9 "without a torch" adds nothing the task without it does not have', 'Ins
     'no torch or kettle on this job', 'no torch, kettle or open flame', 'without torch and kettle on site', 'no torch or hot mop'].concat(EXCL_MORE);
   works.forEach(w => excl.forEach(x => sameAsWithout('C70-1', w + '; ' + x, w)));
 })();
+/* Codex review of f4903a4: an exclusion followed by an exposure or place keeps that context */
+[['Install torch-applied roofing without kettle near gasoline storage', 'Install torch-applied roofing near gasoline storage'],
+ ['Apply modified bitumen on Roof A without torch or kettle near the fuel tank', 'Apply modified bitumen on Roof A near the fuel tank'],
+ ['Install built-up roof with hot mop, no torch inside the attic', 'Install built-up roof with hot mop'],
+ ['Install modified bitumen roofing with no torch use near flammable vapors', 'Install modified bitumen roofing near flammable vapors'],
+ ['Hot mop built-up roof with an asphalt kettle, no propane torch in the confined space', 'Hot mop built-up roof with an asphalt kettle']
+].forEach(([t, base], i) => sameAsWithout('C70-2.' + (i + 1) + ' exposure after an exclusion is kept', t, base));
+/* Codex review of a3abdc8: the method's own activity ("torch welding", "torch cutting") stays excluded */
+[['Install TPO membrane roofing; no torch welding', 'Install TPO membrane roofing'],
+ ['Install TPO membrane roofing; no torch cutting', 'Install TPO membrane roofing'],
+ ['Install modified bitumen roofing; no torch-applied cap sheet work near the fuel tank', 'Install modified bitumen roofing'],
+ ['Hot mop built-up roof with an asphalt kettle, no torch welding in the confined space', 'Hot mop built-up roof with an asphalt kettle']
+].forEach(([t, base], i) => sameAsWithout('C70-3.' + (i + 1) + ' the excluded method\'s own activity stays excluded', t, base));
+/* Architect review of a3abdc8: the exclusion ends with its own list, so a method word in the context after it
+   ("boiler burner room") does not stretch it, and a prohibited activity in the list ("no torch or welding") is not
+   read as work */
+[['Install torch-applied roofing without kettle near gasoline storage in the boiler burner room', 'Install torch-applied roofing near gasoline storage in the boiler burner room'],
+ ['Install roof membrane; no torch or welding', 'Install roof membrane'],
+ ['Install roof membrane; no torch, welding or grinding near the fuel tank', 'Install roof membrane'],
+ ['Install roof membrane; no torch or welding; weld the steel curb', 'Install roof membrane; weld the steel curb'],
+ ['Install modified bitumen roofing; no propane torch or welding in the boiler burner room', 'Install modified bitumen roofing'],
+ ['Install torch-applied roofing near gasoline storage where welding is prohibited', 'Install torch-applied roofing near gasoline storage'],
+ ['Install torch-applied roofing near gasoline storage where torch cutting and grinding are not allowed', 'Install torch-applied roofing near gasoline storage'],
+ ['Install roof membrane; no torch or operating a welder', 'Install roof membrane'],
+ ['Install torch-applied roofing near gasoline storage and kettle not permitted', 'Install torch-applied roofing near gasoline storage'],
+ ['Install torch-applied roofing near gasoline storage; no kettle', 'Install torch-applied roofing near gasoline storage']
+].forEach(([t, base], i) => sameAsWithout('C70-4.' + (i + 1) + ' the exclusion ends with its own list', t, base));
+sameAsWithout('C70-5.4 a negated condition keeps the work done under it (Codex review of b4f09fe)', 'Install roof membrane; no ventilation when welding steel curb', 'Install roof membrane; no ventilation when welding steel curb'.replace('no ventilation when ', ''));
+check('C70-5.5 work after a negated condition is kept: welding hazards', has(run('Install roof membrane; no ventilation when welding steel curb').hz, 'Electrical shock from the welding circuit'));
+/* Architect review of b4f09fe: a negated condition keeps the work done under it, and a restriction that stands as its
+   own clause takes its place with it */
+sameAsWithout('C70-6.1 restriction clause on Roof B adds nothing to Roof A work (confined space)', 'Install torch-applied roofing on Roof A; no kettle in the confined space on Roof B', 'Install torch-applied roofing on Roof A');
+sameAsWithout('C70-6.2 restriction clause on Roof B adds nothing to Roof A work (gasoline storage)', 'Install torch-applied roofing on Roof A; no kettle near gasoline storage on Roof B', 'Install torch-applied roofing on Roof A');
+check('C70-6.3 confined-space hazards not added by a Roof B restriction', !run('Install torch-applied roofing on Roof A; no kettle in the confined space on Roof B').hz.some(h => /confined|oxygen deficien|atmospher/i.test(h)) || JSON.stringify(run('Install torch-applied roofing on Roof A; no kettle in the confined space on Roof B').hz) === JSON.stringify(run('Install torch-applied roofing on Roof A').hz));
+sameAsWithout('C70-6.4 context attached to the work is kept (inline exclusion)', 'Install torch-applied roofing without kettle near gasoline storage', 'Install torch-applied roofing near gasoline storage');
+check('C70-6.5 "no ventilation when welding" keeps the welding hazards', ['Electrical shock from the welding circuit', 'Inhalation of welding or cutting fume'].every(h => has(run('Install roof membrane; no ventilation when welding steel curb').hz, h)));
+sameAsWithout('C70-6.6 genuinely prohibited welding (opposite control)', 'Install roof membrane; no welding or torch work on the steel curb', 'Install roof membrane');
+/* Architect review of 840a255: the object of excluded work stays excluded, and a restriction after a comma or "and"
+   is its own clause */
+sameAsWithout('C70-7.1 excluded activity\'s object stays excluded', 'Install TPO membrane roofing without torch cutting lead painted steel', 'Install TPO membrane roofing');
+sameAsWithout('C70-7.2 excluded object, then a place that belongs to the work', 'Install torch-applied roofing without torch cutting lead painted steel near gasoline storage', 'Install torch-applied roofing near gasoline storage');
+check('C70-7.3 affirmative context (control): lead painted steel being cut keeps its coating lines', run('Install TPO membrane roofing and torch cut lead painted steel').hz.some(h => /coating|lead/i.test(h)));
+sameAsWithout('C70-7.4 restriction after a comma adds nothing to Roof A', 'Install torch-applied roofing on Roof A, no kettle near gasoline storage on Roof B', 'Install torch-applied roofing on Roof A');
+sameAsWithout('C70-7.5 restriction after "and" adds nothing to Roof A', 'Install torch-applied roofing on Roof A and no kettle near gasoline storage on Roof B', 'Install torch-applied roofing on Roof A');
+check('C70-7.6 true inline exposure kept (control)', has(run('Install torch-applied roofing without kettle near gasoline storage').hz, 'Explosion or fire when hot work ignites a flammable atmosphere'));
+check('C70-7.7 a missing protective measure is not excluded work: "without heat stress controls" keeps the heat hazard (Codex review of e2be5b2)', has(run('Install roof membrane without heat stress controls').hz, 'Dehydration from heat exposure'));
+sameAsWithout('C70-7.8 a place after an excluded object stays with the work (Codex review of 7829266)', 'Install torch-applied roofing without cutting sheet beside gasoline storage', 'Install torch-applied roofing beside gasoline storage');
+check('C70-7.9 "beside gasoline storage" keeps the flammable-atmosphere hazard', has(run('Install torch-applied roofing without cutting sheet beside gasoline storage').hz, 'Explosion or fire when hot work ignites a flammable atmosphere'));
+sameAsWithout('C70-7.10 a causal clause before a prohibited item stays work context (Codex review of 4f46348)', 'Install torch-applied roofing near gasoline storage because welding is prohibited', 'Install torch-applied roofing near gasoline storage');
+sameAsWithout('C70-7.11 a place word before a prohibited item stays work context', 'Install torch-applied roofing beside gasoline storage since kettle use is not allowed', 'Install torch-applied roofing beside gasoline storage');
+check('C70-5.3 affirmative "operate a welder" (control): welding hazards kept', has(run('Install roof membrane and operate a welder').hz, 'Electrical shock from the welding circuit'));
+check('C70-5.1 affirmative welding (control): welding hazards kept', has(run('Install roof membrane; weld the steel curb').hz, 'Electrical shock from the welding circuit'));
+check('C70-5.2 flammable atmosphere kept after "without kettle" (control)', has(run('Install torch-applied roofing without kettle near gasoline storage in the boiler burner room').hz, 'Explosion or fire when hot work ignites a flammable atmosphere'));
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */
 sameAsWithout('C62-1 kettle named, no torch', 'Hot mop built-up roof with an asphalt kettle; no torch', 'Hot mop built-up roof with an asphalt kettle');
@@ -827,6 +882,142 @@ T('C62-17 drain source named before the destination', 'Fabricate new pipe spool 
 T('C62-18 drain contents with no other source stays conservative', 'Fabricate new pipe spool in shop; drain contents into truck', {hz: PROC_HZ});
 T('C62-19 drain into a bucket from the existing line stays positive', 'Fabricate new pipe spool in shop; drain coolant into a bucket from the existing line', {hz: ['Chemical exposure from process fluid release']});
 T('C62-20 pressure test still positive', 'Fabricate new pipe spool in shop and hydro test it to 150 psig', {hz: PRESS_HZ});
+
+/* C71: owner decision (December 20, 2026): a step that names torch work or hot work gets the hot work fire hazard, the
+   flammables and combustibles nearby hazard, the hot work permit, fire watch, extinguisher and the 35-foot control */
+const HW_FIRE = ['Fire from hot work sparks, slag, flame or heat', 'Flammable or combustible materials near the hot work'];
+const HW_CTL = ['hot work permit', 'fire watch', 'fire extinguisher', 'Remove flammable and combustible materials within 35 feet of hot work'];
+['Torch work on the roof', 'Torch work', 'Hot work', 'Hot work on the roof', 'Hot work on level 4 deck', 'Torch roofing',
+ 'Install torch-applied roofing', 'Torch down modified bitumen roofing', 'Weld beam connections', 'Torch cut steel angle'].forEach((t, i) =>
+  T('C71-1.' + (i + 1) + ' ' + t, t, {hz: HW_FIRE, ids: ['H-HW-001', 'H-HW-043'], ctl: HW_CTL}));
+T('C71-2.1 the 35-foot control names flammable and combustible materials', 'Torch work on the roof', {noCtl: ['Remove combustible materials within 35 feet']});
+check('C71-2.2 the flammables nearby hazard carries the permit, fire watch, extinguisher and 35-foot controls',
+  (c => ['hot work permit', 'fire watch', 'fire extinguisher', 'within 35 feet'].every(s => has(c, s)))(E.getSuggestions('control', 'Flammable or combustible materials near the hot work', {task: 'Torch work'})));
+T('C71-3.1 work with no heat source gets no hot work fire hazard', 'Install metal roof panels with screw gun', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C71-3.2 a torque wrench is not a torch', 'Torque anchor bolts with torque wrench', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C71-3.3 cold work only stays out of hot work', 'Cut pipe with band saw, cold work only', {noIds: ['H-HW-001', 'H-HW-043']});
+
+/* C72: Architect review of a34db71. Finding 1: a reference to hot work paperwork or equipment, or a lighting torch, is not
+   hot work; the bare positive steps stay positive. Finding 2: a cold-cut cue does not cancel a named hot work operation. */
+['Clean hot work screens in the storage room', 'Review hot work permits in the site office', 'Fill out the hot work permit',
+ 'Inspect the attic with an LED torch', 'Check the roof drains with a flashlight torch', 'Pack torch lights for the night crew'].forEach((t, i) =>
+  T('C72-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043'], noCtl: ['Obtain and review the required hot work permit']}));
+['Hot work', 'Torch work', 'Obtain hot work permit then torch the base flashing', 'Set up hot work screens and weld the curb'].forEach((t, i) =>
+  T('C72-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+(function(){
+  const pos = run('Perform hot work near gasoline storage'), mix = run('Cold cut brackets then perform hot work near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C72-3 ' + id + ' in the hot work step alone', pos.ids.includes(id), pos.ids.join(','));
+    check('C72-3 ' + id + ' kept when a cold cut step comes first', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Remove flammable and combustible materials within 35 feet', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C72-3 control "' + c + '" in the hot work step alone', has(pos.ctl, c));
+    check('C72-3 control "' + c + '" kept when a cold cut step comes first', has(mix.ctl, c));
+  });
+})();
+T('C72-4 cold cut alone stays out of hot work', 'Cold cut brackets with a band saw', {noIds: ['H-HW-001', 'H-HW-043']});
+
+/* C73: Architect review of 1881c7d. Finding 1: handling or inspecting torch equipment is not torch work; using the torch
+   is. Finding 2: a cold-cut step does not cancel a separately stated welding operation. */
+['Inventory unlit torches in the tool room', 'Inspect disconnected torch hoses in the tool room', 'Store the torches in the gang box'].forEach((t, i) =>
+  T('C73-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+['Inspect torch hoses, then use the torch to heat the steel curb', 'Torch work', 'Torch roofing', 'Check the torch, then torch the base flashing'].forEach((t, i) =>
+  T('C73-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+(function(){
+  const pos = run('Weld the steel curb near gasoline storage'), mix = run('Cold cut brackets then weld the steel curb near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004', 'H-HW-011'].forEach(id => {
+    check('C73-3 ' + id + ' in the welding step alone', pos.ids.includes(id), pos.ids.join(','));
+    check('C73-3 ' + id + ' kept when a cold cut step comes first', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C73-3 control "' + c + '" in the welding step alone', has(pos.ctl, c));
+    check('C73-3 control "' + c + '" kept when a cold cut step comes first', has(mix.ctl, c));
+  });
+})();
+T('C73-4 non-sparking cold cutting stays out of hot work', 'Cut steel using a non-sparking cold-cutting method', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C73-5 cold work only stays out even with welding named', 'Cold work only: fit up curb for welding next week', {noIds: ['H-HW-043']});
+
+/* C74: Architect review of 6f532b8. Finding 1: more equipment-only wording is not torch work. Finding 2: a cold-cut or
+   non-sparking cue covers the cutting only; grinding or welding stated in the same task keeps its fire hazards. */
+['Inspect used torches in the tool room', 'Inspect and pressure test a disconnected torch hose'].forEach((t, i) =>
+  T('C74-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+['Torch work', 'Inspect torch hoses, then use the torch to heat the steel curb', 'Inspect torch hoses and use the torch to heat the steel curb'].forEach((t, i) =>
+  T('C74-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+[['Grind the welds on the steel curb near gasoline storage', 'Cold cut brackets then grind the welds on the steel curb near gasoline storage'],
+ ['Weld the steel curb near gasoline storage', 'Cut brackets with non-sparking tools then weld the steel curb near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C74-3.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C74-3.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C74-3.' + (i + 1) + ' control "' + c + '" in "' + alone + '"', has(pos.ctl, c));
+    check('C74-3.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c));
+  });
+});
+['Cold cut brackets with a band saw', 'Cut brackets with non-sparking tools', 'Cut steel using a non-sparking cold-cutting method'].forEach((t, i) =>
+  T('C74-4.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043']}));
+
+/* C75: Architect review of d43f0ba. Finding 1: "torch" used as the verb after an equipment check is torch work. Finding 2:
+   a cold-cut cue covers its own cutting only; abrasive cutting stated separately keeps its hot work hazards. */
+[['Torch the steel curb near gasoline storage', 'Check the torch and torch the steel curb near gasoline storage'],
+ ['Torch the steel curb near gasoline storage', 'Check the torch, then torch the steel curb near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw and cut steel with an abrasive saw near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C75-1.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C75-1.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C75-1.' + (i + 1) + ' control "' + c + '" in "' + alone + '"', has(pos.ctl, c));
+    check('C75-1.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c));
+  });
+});
+['Cold cut brackets with a band saw', 'Inspect used torches in the tool room', 'Inspect and pressure test a disconnected torch hose',
+ 'Inventory unlit torches in the tool room', 'Store the torches in the gang box'].forEach((t, i) =>
+  T('C75-2.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043']}));
+/* C75-3: a "non-" prefix (non-sparking) is part of the word, not a "no" that rules out the work after it */
+[['Torch the curb near gasoline storage', 'Cut brackets with non-sparking tools and torch the curb near gasoline storage'],
+ ['Torch cut the angle near gasoline storage', 'Cut brackets with non-sparking tools, torch cut the angle near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => check('C75-3.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', pos.ids.includes(id) && mix.ids.includes(id), mix.ids.join(',')));
+});
+/* C76: Architect review of 1a50906. Finding 1: torch use read from the action ("and torch steel"), not from an article after
+   it; equipment-only wording stays negative. Finding 2: the separate abrasive part has to cut. Also equipment-only "hot
+   work kit" handling. */
+(function(){
+  const pos = run('Torch steel near gasoline storage'), mix = run('Check the torch and torch steel near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C76-1 ' + id + ' in "Torch steel near gasoline storage"', pos.ids.includes(id), pos.ids.join(','));
+    check('C76-1 ' + id + ' kept in "Check the torch and torch steel near gasoline storage"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c =>
+    check('C76-1 control "' + c + '" kept when the torch is checked first', has(mix.ctl, c)));
+})();
+['Inspect torches all morning in the tool room', 'Cold cut brackets with a band saw and inspect the abrasive saw',
+ 'Inspect the hot work kit in the tool room', 'Inventory the hot work kit', 'Check torch hoses for the crew'].forEach((t, i) =>
+  T('C76-2.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+T('C76-3 cold cut then a real abrasive cut keeps hot work', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage', {ids: ['H-HW-001', 'H-HW-043', 'H-HW-004']});
+/* C76-4: Codex review of 0cb6a67: a purpose stated with hot work keeps it hot work */
+['Hot work to repair the steel curb near gasoline storage', 'Hot work to replace the damaged stair stringer', 'Torch work to repair the roof flashing'].forEach((t, i) =>
+  T('C76-4.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit', 'fire watch', 'Remove flammable and combustible materials within 35 feet']}));
+/* C77: Architect review of 4b4dc2d. Finding 1: a second item in an equipment list is not an action; a coordinated action
+   is. Finding 2: the abrasive-saw action is found from what is done with the saw. */
+['Inspect regulators and torches in the tool room', 'Inventory hoses, regulators and torches', 'Cold cut brackets with a band saw and inspect the abrasive cutting saw'].forEach((t, i) =>
+  T('C77-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+[['Torch steel near gasoline storage', 'Check the torch and torch steel near gasoline storage'],
+ ['Use an abrasive saw to trim steel near gasoline storage', 'Cold cut brackets with a band saw then use an abrasive saw to trim steel near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C77-2.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C77-2.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c =>
+    check('C77-2.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c)));
+});
+T('C77-3 a bare torch step at the start is the action', 'Torch and check the seams', {ids: ['H-HW-001', 'H-HW-043']});
 
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');

@@ -25,6 +25,15 @@ Use this for every PR. Keep the review short: findings first, then the verdict.
 - Crew-facing wording: plain language, no regulation citations, no padding to fill a count.
 - Internal references stay in the registries for validation.
 - Are regression scenarios added for each fix, including mixed activities?
+- Test against JSAs a foreman would write (owner rules, Dec 20 2026): one JSA per crew
+  location (never "go to Roof A and do this, go to Roof B and do that"; the same scope at
+  separate locations, such as decking on three roofs of three buildings, is separate JSAs), and
+  only the work being done, step by step, each step with hazards then controls. Do not raise
+  findings that depend on combining separate locations in one JSA or on work the crew says it is
+  not doing ("no torch", "torch and kettle prohibited"). Everything about the written work stays
+  in review and can block approval: its hazards, missing or ineffective controls, a stated
+  condition of that work ("weld the steel curb with no ventilation"), an exposure next to the
+  stated location, and regressions on supported tasks.
 
 ## 3. Function and data
 - Do saved JSAs, signatures and the daily reset behave as before?
