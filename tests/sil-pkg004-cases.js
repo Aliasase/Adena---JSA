@@ -166,5 +166,18 @@ const CASES = [
 ['CX-28','Hoist connectors in crane-suspended platform to make beam connections',{incC:['C-000528'],excC:['C-000504']}],
 ['CX-29','Install counterweights on mobile crane',{first:'H-RH-039',incC:['C-000513']}],
 ['CX-30','Transfer pump between two lever hoists',{inc:['H-RH-056'],incC:['C-000487','C-000488']}],
+// Architect review of c4d1736 on PR #14 (findings 1 to 5) and the open Codex note
+['AR-1a','Walk the crawler crane with the chiller hanging from the hook near overhead power lines',{inc:['H-RH-036','H-BT-014','H-RH-044'],incC:['C-000485','C-000486','C-000529'],excC:['C-000530']}],
+['AR-1b','Travel with a steel beam on the hook with a crawler crane near overhead power lines',{inc:['H-RH-036','H-BT-014'],incC:['C-000485','C-000529'],excC:['C-000530']}],
+['AR-1c','Walk the crawler crane to the next setup location',{inc:['H-RH-036'],exc:['H-BT-014','H-RH-002']}],
+['AR-2a','Install the counterweights and lift the pump with the mobile crane near overhead power lines',{inc:['H-RH-039','H-RH-002','H-RH-044'],incC:['C-000529']}],
+['AR-2b','Install counterweights on mobile crane',{first:'H-RH-039',exc:['H-RH-002']}],
+['AR-3a','Lift the steel beam with straps from the telehandler',{inc:['H-BT-014'],incC:['C-000547']}],
+['AR-3b','Lift steel beam with chains from forklift',{inc:['H-BT-014'],incC:['C-000547']}],
+['AR-3c','Move pallet with forklift',{noRH:true}],
+['AR-3d','Secure load with chains on trailer',{noRH:true}],
+['AR-4a','Hoist electricians in a crane-suspended platform to install lights; steel crew welds the beam connections',{incC:['C-000504'],excC:['C-000528']}],
+['AR-4b','Hoist connectors in crane-suspended platform to make beam connections',{incC:['C-000528'],excC:['C-000504']}],
+['AR-5','Lift pump with hoist',{inc:['H-RH-060'],incC:['C-000489']}],
 ];
 module.exports = CASES;
