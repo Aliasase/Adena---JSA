@@ -4464,7 +4464,7 @@ var SIL_RX4 = {
   mine: /\bmines?\b|\bmining\b|quarr(y|ies)|\bpits?\b|\bplants?\b/,
   constrPit: /(excavation|foundation|elevator|pump|sump|footing|test|valve|meter) pits?/,
   namedPlant: /(chemical|power|process|water|wastewater|waste[- ]water|treatment|asphalt|batch|concrete|desalination|steam|cogen\w*|gas|refining) plants?/,
-  personnel: /crane[- ]suspended (work )?(platforms?|baskets?)|personnel (platforms?|baskets?)|man ?baskets?|work baskets? (on|from|hung)|hoist(s|ed|ing)? (the )?(personnel|workers?|connectors?|electricians?|inspectors?|crews?|people|men|ironworkers?|riggers?|welders?)/,
+  personnel: /crane[- ]suspended (work )?(platforms?|baskets?)|personnel (platforms?|baskets?)|man ?baskets?|work baskets? (on|from|hung)|hoist(s|ed|ing)? (the |a |two |our )?(personnel|workers?|connectors?|electricians?|inspectors?|crews?|people|men|ironworkers?|riggers?|welders?|employees?|painters?|fitters?)\b/,
   steelCovered: /\b(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b|(bolt|connect|make|complete|weld)\w* (the )?(beam |steel |column |structural )?(steel )?connections?/,
   unloaded: /\bunloaded\b|without (a |any |the )?load|no load|empty hook/,
   travelLoad: /pick[- ]?and[- ]?carry|travel\w* with (a |the )?(suspended |rigged )?loads?|(mov\w*|carr\w*|transport\w*|travel\w*|driv\w*|walk\w*) (a |the )?(suspended|rigged|hoisted|hanging) (loads?|beams?|steel|members?)/,
@@ -4574,7 +4574,7 @@ function silConceptsP4(c, t){
   c.p4Suspended = (suspObj.test(tx) || suspAfter || onHook || /\brigged\b|\bhoisted\b|on the hook/.test(tx)) && !/crane[- ]suspended (work )?platform/.test(tx.replace(new RegExp(suspObj.source, 'g'), ''));
   /* an aerial lift named at the same location does not cancel a crane-suspended personnel platform */
   /* lifting, raising or lowering people with a named crane is personnel hoisting (Codex review of 718ce52) */
-  var plVerb = /\b(lift\w*|rais\w*|lower\w*|fly\w*|pick\w*) (the |a |two |our )?(personnel|workers?|connectors?|electricians?|inspectors?|crews?|people|men|ironworkers?|riggers?|welders?|employees?|painters?|fitters?)\b/;
+  var plVerb = /\b(lift\w*|hoist(s|ed|ing)?|rais\w*|lower\w*|fly\w*|pick\w*) (the |a |two |our )?(personnel|workers?|connectors?|electricians?|inspectors?|crews?|people|men|ironworkers?|riggers?|welders?|employees?|painters?|fitters?)\b/;
   c.p4Personnel = (h(X.personnel) || (c.p4Crane && plVerb.test(tx))) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
   c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !c.p4Suspended && !loadedTravel && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
   var landLoad = new RegExp('\\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up)|lower(s|ed|ing)?)\\s+((the|an?|new|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx);
@@ -4596,7 +4596,9 @@ function silConceptsP4(c, t){
   var holdBack = /\bhold\w* (\w+ ){0,2}back\b|\brestrain\w*|\bsnub\w*|\btie[- ]?back\w*|\bback[- ]?stay\w*/.test(tx);
   c.p4Pull = (c.p4Puller && !liftV && !liftN && (h(X.pullVerb) || holdBack || !objs || /\bpull/.test(tx))) || ((c.p4Puller || c.p4HoistDev) && holdBack && !liftV && !liftN) ||
     (c.p4HoistDev && !liftV && !liftN && /\bpull(s|ed|ing)?\b|\bdrag\w*|horizontal\w*/.test(tx));
-  c.p4Inspect = h(X.inspectVerb) && (c.p4Gear || c.p4Crane || c.p4HoistDev) && !liftV && !liftN && !landLoad && !c.p4Personnel;
+  /* inspecting something else while a load is held suspended or hanging is not inspection only (Codex review of 20ab9cb) */
+  var heldSusp = suspAfter || new RegExp('\\b(suspended|hanging)\\s+([\\w-]+\\s+)?' + X.loadObj.source).test(tx.replace(/crane[- ]suspended (work )?(platforms?|baskets?)/g, ' '));
+  c.p4Inspect = h(X.inspectVerb) && (c.p4Gear || c.p4Crane || c.p4HoistDev) && !liftV && !liftN && !landLoad && !c.p4Personnel && !heldSusp;
   /* an active lifting operation (§7.1): lifting activity with lifting equipment, rigging or a lifted object.
      Manual lifting, picking up, forks carrying material and MEWPs are not lifting operations (§7.2). */
   var forkCarry = FTE && !c.p4FTESusp;

@@ -224,5 +224,10 @@ const CASES = [
 ['CX-58','Install pipe suspended from hangers',{exc:['H-RH-002','H-RH-060'],excC:['C-000457']}],
 ['CX-59','Land pump on foundation with mobile crane and tower crane',{inc:['H-RH-056'],incC:['C-000487','C-000488','C-000534']}],
 ['CX-60','Set pump on foundation with crane and remove crane mats',{exc:['H-RH-056'],excC:['C-000534']}],
+// Codex review of 20ab9cb on PR #14
+['CX-61','Hold pump suspended with mobile crane near overhead power lines while inspecting foundation',{inc:['H-BT-014','H-RH-029','H-RH-030'],incC:['C-000529']}],
+['CX-62','Inspect slings on mobile crane near overhead power lines',{exc:['H-BT-014']}],
+['CX-63','Hoist painters in basket with mobile crane',{inc:['H-RH-073','H-RH-074'],incC:['C-000504','C-000505']}],
+['CX-64','Hoist painting supplies with crane',{exc:['H-RH-073','H-RH-074'],excC:['C-000504']}],
 ];
 module.exports = CASES;
