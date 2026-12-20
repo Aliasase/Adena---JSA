@@ -157,7 +157,7 @@ These check the user-facing text of the controls, independent of any task.
 | W-6 | C-000429 | Includes the operator or person handling the load calling for a signal person, and states that a travel or power-line spotter does not replace a required signal person (F6) |
 | W-7 | C-000528 | States that the exception removes only the conventional-access restriction and that the lift is not authorized by recognition (F4) |
 | W-8 | C-000504 | Names the employer as the one who makes the conventional-access determination (F4) |
-| W-9 | All controls | Numbers appear only in C-000522, C-000523 and C-000525, and those three appear only for confirmed structural steel erection (F3; Architect Response 002) |
+| W-9 | Proposed Package 004 controls (C-000419 to C-000544) | Among the new Package 004 controls, numbers appear only in C-000522, C-000523 and C-000525, and those three appear only for confirmed structural steel erection (F3; Architect Response 002). Approved controls from Packages 001 to 003 and later releases keep their numbers unchanged — for example C-000114's 35 feet on hot work |
 
 ## F. Acceptance tracking (r2.2, F17)
 
@@ -189,7 +189,7 @@ Both mandatory Node suites (`tests/sil-regression.js`, `tests/sil-pkg003.js`) an
 ## Common to every scenario
 
 - No regulatory citation in user-facing text. "MSHA" may appear as the name of the jurisdiction in C-000519 and C-000533; section and part numbers may not.
-- Numbers only as W-9 allows.
+- New Package 004 controls carry numbers only as W-9 allows. Numbers in approved existing controls stay as they are.
 - Withheld controls C-000506 to C-000511 in no selectable path.
 - No duplicate suggestions.
 - No padding.
