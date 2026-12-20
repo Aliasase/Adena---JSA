@@ -257,5 +257,14 @@ const CASES = [
 ['CX-84','Lift vessel with two derricks',{inc:['H-RH-056'],incC:['C-000487','C-000488','C-000534']}],
 ['CX-85','Lift vessel with mobile crane and derrick',{inc:['H-RH-056'],incC:['C-000534']}],
 ['CX-86','Lift vessel with derrick',{exc:['H-RH-056'],excC:['C-000534']}],
+// Architect review of e5ccfe3 on PR #14 (VERDICT: CHANGES, three findings)
+['AR3-1a','Move a pallet with a forklift past a suspended load',{inc:['H-BT-014'],incC:['C-000457','C-000469'],excC:['C-000485','C-000547']}],
+['AR3-1b','Travel with pump hanging from telehandler',{inc:['H-BT-014'],incC:['C-000485','C-000547']}],
+['AR3-2a','Lift pallet with forklift with straps holding the boxes to the pallet',{exc:['H-BT-014'],excC:['C-000547']}],
+['AR3-2b','Lift motor with forklift using straps',{inc:['H-BT-014'],incC:['C-000547']}],
+['AR3-3a','Hoist ironworkers in a crane-suspended platform to inspect the roof',{incC:['C-000504'],excC:['C-000528']}],
+['AR3-3b','Hoist ironworkers in a crane-suspended platform to connect beams',{incC:['C-000528'],excC:['C-000504']}],
+// optional Codex note on e5ccfe3
+['CX-87','Travel mobile crane with pump in slings',{inc:['H-RH-036'],incC:['C-000485','C-000486']}],
 ];
 module.exports = CASES;

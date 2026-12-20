@@ -4506,7 +4506,9 @@ function silConceptsP4(c, t){
             .replace(/\blift stations?\b/g, ' zzliftstation ')
             .replace(/\bpick(s|ed|ing)? up\b/g, (X.craneAny.test(t) || X.craneOH.test(t) || X.hoistDev.test(t) || X.puller.test(t) || X.tele.test(t) || X.fork.test(t) || X.excav.test(t)) ? ' pick ' : ' zzpickup ')
             .replace(/\berected (steel|structure|beams?|columns?|frames?)\b/g, ' zzerected ')
-            .replace(/\bwithout (operating|lifting|hoisting|use)\b\s*\w*/g, ' ');
+            .replace(/\bwithout (operating|lifting|hoisting|use)\b\s*\w*/g, ' ')
+            /* a suspended load the crew only passes or works near is not the step's own load (Architect review of e5ccfe3, finding 1) */
+            .replace(/\b(past|near|beside|next to|around|alongside|clear of|away from|outside|avoid(s|ing)?)\s+((the|a|an|any)\s+)?(suspended|hanging|rigged|hoisted)\s+([\w-]+\s+)?(loads?|[\w-]+)\b/g, ' zznearload ');
   c.p4mewp = /zzmewp|\bjlg\b(?! tele)|\bgenie\b|\bmewps?\b/.test(tx) && !X.tele.test(tx);
   c.p4manual = /manual(ly)? lift\w*|lift\w* (by hand|manually)|hand lift\w*|lift\w* (the )?boxes|boxes into|carry\w* by hand/.test(tx);
   /* equipment classes (§7.4) */
@@ -4531,7 +4533,7 @@ function silConceptsP4(c, t){
   var landRigV = /\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up))\b/;
   var landRigOk = landRigV.test(tx) && !/pallets?/.test(tx) && (craneWord || c.p4CraneOH || c.p4HoistDev || h(X.tele) || h(X.fork));
   var rigVerbSrc = landRigOk ? '(?:' + X.liftVerb.source + '|' + landRigV.source + ')' : X.liftVerb.source;
-  var strapRig = (X.liftVerb.test(tx) || landRigOk) && (new RegExp(rigVerbSrc + '((?!\\band\\b|\\bthen\\b|secur|\\btie|fasten|ratchet|lash|bind)[^,;.])*?\\b(with|using|by|in) (the |a |two |nylon |lifting |web |synthetic |chain )*(straps?|chains?)\\b').test(tx) ||
+  var strapRig = (X.liftVerb.test(tx) || landRigOk) && (new RegExp(rigVerbSrc + '((?!\\band\\b|\\bthen\\b|secur|\\btie|fasten|ratchet|lash|bind)[^,;.])*?\\b(with|using|by|in) (the |a |two |nylon |lifting |web |synthetic |chain )*(straps?|chains?)\\b(?!\\s+(holding|hold|securing|retaining|keeping|tying|binding|wrapping|restraining)\\b)').test(tx) ||
     (!tieDown.test(tx) && /\b(straps?|chains?) (around|under|choked)\b/.test(tx)) || /\b(lifting|rigging) (straps?|chains?)\b/.test(tx));
   c.p4Gear = h(X.gear) || strapRig;
   c.p4Slings = h(X.slings) || strapRig;
@@ -4587,6 +4589,8 @@ function silConceptsP4(c, t){
   c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)) ||
     /* moving the machine with a load on or hanging from the hook (Architect review of c4d1736, finding 1) */
     (moveV && c.p4Suspended && !c.p4Personnel && (c.p4CraneMobile || c.p4FTESusp)) || (loadedTravel && !c.p4Personnel && (c.p4CraneMobile || FTE)) ||
+    /* travel with a named load held in slings or rigging (Codex review of e5ccfe3) */
+    ((c.p4CraneMobile || c.p4FTESusp) && /\b(travel\w*|walk\w*|driv\w*)\b/.test(tx) && new RegExp(X.loadObj.source + '\\s+(in|on) (the |its )?(slings?|rigging|chokers?|bridles?|hook)\\b').test(tx)) ||
     /* travel with a named suspended object (pump, tank, spool...) */
     new RegExp('\\b(travel\\w*|mov\\w*|carr\\w*|transport\\w*|driv\\w*|walk\\w*)\\s+(with\\s+)?((the|an?)\\s+)?(suspended|rigged|hoisted|hanging)\\s+([\\w-]+\\s+)?' + X.loadObj.source).test(tx));
   /* crane set-up, assembly, inspection, hoist installation, pulling and releasing rigging */
@@ -4657,13 +4661,15 @@ function silConceptsP4(c, t){
   /* only the clause that hoists the people says what they will do (Architect review of c4d1736, finding 4) */
   var plText = tx.split(/[;.,]|\bwhile\b|\bthen\b|\band\b/).filter(function(x){ return X.personnel.test(x) || plVerb.test(x); }).join(' ; ') || tx;
   /* steel-erection evidence only: connectors or ironworkers, or connection work on steel members, not generic "connections" (Codex review of 558c0cc) */
-  var steelPL = /\b(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b|\b(bolt|connect|make|complete|weld)\w* (the |up )?(beam|steel|column|structural|moment|shear|girder|joist|truss)\w* (steel )?connections?\b|\bconnect\w* (the )?(beams?|steel|columns?|girders?|joists?|trusses)\b/;
+  /* the exception follows the work the people are hoisted to do, not their trade (Architect review of e5ccfe3, finding 3) */
+  var steelPL = /\b(erect\w*|set\w*|land\w*|bolt\w*|connect\w*|weld\w*|plumb\w*) (the |up |in )?(structural steel|steel|beams?|columns?|girders?|joists?|trusses|members?|bracing)\b|\b(bolt|connect|make|complete|weld)\w* (the |up )?(beam|steel|column|structural|moment|shear|girder|joist|truss)\w* (steel )?connections?\b|\bconnect\w* (the )?(beams?|steel|columns?|girders?|joists?|trusses)\b/;
   c.p4SteelCoveredPL = c.p4Personnel && steelPL.test(plText.replace(/\b(beside|near|next to|alongside|around|by|adjacent to|while|with)\s+(the\s+)?([\w-]+\s+)?(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b[^,;.]*/g, ' '));
   /* inspection only (§7.3): no suspended-load, stability, swing or power-line records */
   c.p4InspectOnly = c.p4Inspect && !c.p4Lift;
   /* dragging or pulling a load sideways with a crane is a prohibited crane operation on its own, lifting verb or not (Codex review of a51f9e6) */
   c.p4SidePull = (c.p4Crane || c.p4Derrick) && h(X.loadObj) && /\bdrag\w*|\bpull\w* (\w+ ){0,3}sideways|\bside[- ]?pull\w*|\bside[- ]?load\w*/.test(tx);
-  c.p4Ctx = c.p4SidePull || c.p4Lift || c.p4Release || c.p4Setup || c.p4Assembly || c.p4Inspect || c.p4HoistInstall || c.p4Pull || c.p4Unloaded || c.p4Personnel || c.p4FTEMaybe || c.p4RemoveEquip || (c.p4Gear && c.p4Slings);
+  c.p4NearSusp = /zznearload/.test(tx) && !c.p4Suspended;
+  c.p4Ctx = c.p4NearSusp || c.p4SidePull || c.p4Lift || c.p4Release || c.p4Setup || c.p4Assembly || c.p4Inspect || c.p4HoistInstall || c.p4Pull || c.p4Unloaded || c.p4Personnel || c.p4FTEMaybe || c.p4RemoveEquip || (c.p4Gear && c.p4Slings);
   if(c.p4mewp && !c.p4Crane && !c.p4HoistDev && !c.p4Gear) c.p4Ctx = false;
   /* rigging only, with no other trade activity: the existing wrench, drilling, deburring and hot-work controls keep their own cues (F11) */
   c.p4Only = c.p4Ctx && !c.workAct && !c.drill && !c.hotWork && !c.hotWorkPossible && !c.p3;
@@ -4704,7 +4710,7 @@ function silConceptsP4(c, t){
   var L = function(c){ return c.p4Lift; };
   function lifted(c){ return c.p4Lift || c.p4Personnel; }
   /* T-15: suspended or moving load */
-  add('H-BT-014', function(c){ return lifted(c) ? 'E' : null; });
+  add('H-BT-014', function(c){ return (lifted(c) || c.p4NearSusp) ? 'E' : null; });
   /* T-19: landing, release and slackening */
   add('H-BT-015', function(c){
     if(c.p4Release) return 'E';
