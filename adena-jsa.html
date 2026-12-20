@@ -4554,7 +4554,9 @@ function silConceptsP4(c, t){
   c.p4FTSusp = c.p4FTESusp && (c.p4Tele || c.p4Fork);
   c.p4FTE = FTE;
   var lifter = c.p4Crane || c.p4HoistDev || c.p4Trolley || c.p4LiftClampGrip || c.p4VacMag || c.p4FTESusp || (c.p4Puller && liftV);
-  c.p4Suspended = /suspended (loads?|steel|beams?|members?)|\brigged (loads?|beams?|members?|steel)?\b|\bhoisted\b|on the hook|hanging loads?/.test(tx) && !/crane[- ]suspended (work )?platform/.test(tx.replace(/suspended (loads?|steel|beams?)/g, ''));
+  /* a suspended, rigged or hanging object is any recognized load object (pump, tank, spool, beam...) */
+  var suspObj = new RegExp('\\b(suspended|rigged|hanging|hoisted)\\s+([\\w-]+\\s+)?' + X.loadObj.source);
+  c.p4Suspended = (suspObj.test(tx) || /\brigged\b|\bhoisted\b|on the hook/.test(tx)) && !/crane[- ]suspended (work )?platform/.test(tx.replace(new RegExp(suspObj.source, 'g'), ''));
   /* an aerial lift named at the same location does not cancel a crane-suspended personnel platform */
   c.p4Personnel = h(X.personnel) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
   c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
@@ -4565,7 +4567,7 @@ function silConceptsP4(c, t){
   /* crane set-up, assembly, inspection, hoist installation, pulling and releasing rigging */
   c.p4Assembly = c.p4Crane && h(X.assembly);
   c.p4Setup = (c.p4Crane || c.p4Tele || c.p4Fork) && h(X.setupVerb) && !c.p4Assembly;
-  c.p4Release = h(X.releaseVerb) && (/\brigging\b|\bslings?\b|chokers?|shackles?|come[- ]?alongs?|chain ?falls?|lever hoists?|\bhooks?\b|tag ?lines?/.test(tx)) &&
+  c.p4Release = h(X.releaseVerb) && (/\brigging\b|\bslings?\b|chokers?|shackles?|come[- ]?alongs?|chain ?falls?|lever hoists?|\bhooks?\b|tag ?lines?/.test(tx) || c.p4HoistDev || c.p4Puller) &&
     /* removing the equipment itself is equipment removal; unhooking rigging from landed equipment is a release */
     !new RegExp('\\b(remov(e|es|ed|ing|al)|detach\\w*|disconnect\\w*)\\s+((?!slings?\\b|rigging\\b|chokers?\\b|shackles?\\b|hooks?\\b|from\\b|off\\b)[\\w-]+\\s+){0,3}' + X.equipObj.source).test(tx);
   c.p4HoistInstall = h(X.installVerb) && (c.p4HoistDev || c.p4Trolley || /\bhoists?\b|chain ?falls?/.test(tx)) && !liftV && !c.p4Release && !c.clampHardware;
@@ -4578,7 +4580,7 @@ function silConceptsP4(c, t){
   /* an active lifting operation (§7.1): lifting activity with lifting equipment, rigging or a lifted object.
      Manual lifting, picking up, forks carrying material and MEWPs are not lifting operations (§7.2). */
   var forkCarry = FTE && !c.p4FTESusp;
-  var guide = /\b(guid\w*|steady\w*|control\w*|hold\w*|recover\w*|free\w*)\b/.test(tx) && /\bloads?\b|\bbeams?\b|\bsteel\b/.test(tx);
+  var guide = /\b(guid\w*|steady\w*|control\w*|hold\w*|recover\w*|free\w*)\b/.test(tx) && h(X.loadObj);
   var opCrane = /\b(operat\w*|run\w*|use|using)\b/.test(tx) && c.p4Crane && !c.p4Inspect && !c.p4Festoon;
   /* setting up the crane does not cancel a load that the task also lands or places */
   var L = false;
@@ -4592,8 +4594,8 @@ function silConceptsP4(c, t){
   if(remV && /debris|scrap|material/.test(tx) && c.p4Crane) L = true;
   if(opCrane) L = true;
   if(guide && (c.p4TagLine || c.p4Suspended || c.p4Crane)) L = true;
-  if(c.p4TagLine && /\bloads?\b/.test(tx)) L = true;
-  if(h(X.snag) && /\bloads?\b/.test(tx)) L = true;
+  if(c.p4TagLine && h(X.loadObj)) L = true;
+  if(h(X.snag) && h(X.loadObj)) L = true;
   if(/\b(hang|fly|flies|flown)\b/.test(tx) && (c.p4HoistDev || c.p4Crane)) L = true;
   if(/\b(install\w*|erect\w*)\b/.test(tx) && /structural steel|steel (beams?|members?|columns?)/.test(tx)) L = true;
   if(/\brig(s|ged|ging)?\b/.test(tx) && (steelObj || objs) && !c.p4Release && !c.p4HoistInstall) L = true;
