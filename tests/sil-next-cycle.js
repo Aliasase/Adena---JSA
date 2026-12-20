@@ -388,6 +388,126 @@ function legacyJsa(date){
   check('A3U1-39 test workers parse', !!cw && ['sw-p11.js', cw].every(f => { try{ new Function(fs.readFileSync(path.join(out, f), 'utf8')); return true; }catch(e){ return false; } }));
   fs.rmSync(out, {recursive: true, force: true});
 })();
+/* Architect review of 6226dd5, finding 3: an installed app updates at the same addresses. The two stages of the
+   installed-app test are built, then each stage's real worker is run against a simulated browser: install p11, sign a
+   JSA with p11's own code, publish the candidate at the same page and worker address, let the browser's update check
+   install the new worker, then go offline and reopen. Device results on iPad and phone are still required (gate 3). */
+(function(){
+  const cp = require('child_process'), os = require('os');
+  const dirs = {}, ok = ['p11', 'candidate'].every(st => {
+    dirs[st] = fs.mkdtempSync(path.join(os.tmpdir(), 'upginst-'));
+    try{ cp.execFileSync('python3', [path.join(__dirname, 'build_upgrade_harness.py'), '--out', dirs[st], '--installed', st], {stdio: 'pipe'}); return true; }
+    catch(e){ return false; }
+  });
+  check('A3U1-40 installed-app test builds in both stages', ok);
+  if(!ok) return;
+  const rd = (st, f) => fs.readFileSync(path.join(dirs[st], 'installed', f), 'utf8');
+  const pg = {p11: rd('p11', 'adena-jsa.html'), candidate: rd('candidate', 'adena-jsa.html')};
+  const wk = {p11: rd('p11', 'sw.js'), candidate: rd('candidate', 'sw.js')};
+  const mf = {p11: rd('p11', 'manifest.json'), candidate: rd('candidate', 'manifest.json')};
+  check('A3U1-41 both stages use the same page, worker and launch addresses',
+    ['p11', 'candidate'].every(st => pg[st].indexOf("navigator.serviceWorker.register('./sw.js')") !== -1 && /'\.\/adena-jsa\.html',/.test(wk[st]) && JSON.parse(mf[st]).start_url === './adena-jsa.html') && mf.p11 === mf.candidate);
+  check('A3U1-42 both stages share one test storage key and never the live one',
+    ['p11', 'candidate'].every(st => pg[st].indexOf("var STORAGE_KEY = 'upginst_jsa_current';") !== -1 && pg[st].indexOf("'adena_jsa_current'") === -1));
+  const cacheOf = w => (w.match(/var CACHE_NAME = '([^']*)'/) || [])[1];
+  check('A3U1-43 stages have different test caches under one test prefix, never the live prefix',
+    /^jsa-upginst-p11$/.test(cacheOf(wk.p11)) && /^jsa-upginst-p12-[0-9a-f]{10}$/.test(cacheOf(wk.candidate)) &&
+    ['p11', 'candidate'].every(st => /var CACHE_PREFIX = 'jsa-upginst-';/.test(wk[st])));
+  /* a minimal browser: one origin, Cache Storage, a network that can be switched to a stage or cut off */
+  const ORIGIN = 'https://aliasase.github.io', DIR = '/Adena---JSA/upgrade-test/installed/';
+  const net = {files: null, down: false};
+  const publish = st => { net.files = {}; ['adena-jsa.html', 'sw.js', 'manifest.json'].forEach(f => { net.files[DIR + f] = rd(st, f); });
+    ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png'].forEach(f => { net.files['/Adena---JSA/icons/' + f] = 'png'; }); };
+  class Resp { constructor(body, status){ this.body = body; this.status = status || 200; this.type = 'basic'; } clone(){ return new Resp(this.body, this.status); } text(){ return Promise.resolve(this.body); } }
+  class Req { constructor(u, o){ this.url = new URL(u, ORIGIN + DIR).href; this.method = 'GET'; this.cache = (o || {}).cache; } }
+  const store = new Map();
+  const key = r => (typeof r === 'string' ? new URL(r, ORIGIN + DIR).href : r.url);
+  const cachesApi = {
+    open: n => { if(!store.has(n)) store.set(n, new Map()); const m = store.get(n);
+      return Promise.resolve({put: (r, res) => { m.set(key(r), res); return Promise.resolve(); },
+        addAll: rs => Promise.all(rs.map(r => netFetch(r).then(res => { if(res.status !== 200) throw new Error('404 ' + key(r)); m.set(key(r), res); }))),
+        match: r => Promise.resolve(m.get(key(r)))}); },
+    match: r => { for(const m of store.values()){ if(m.has(key(r))) return Promise.resolve(m.get(key(r)).clone()); } return Promise.resolve(undefined); },
+    keys: () => Promise.resolve([...store.keys()]),
+    delete: n => Promise.resolve(store.delete(n))
+  };
+  function netFetch(r){
+    if(net.down) return Promise.reject(new TypeError('offline'));
+    const u = new URL(key(r)); const b = net.files[u.pathname];
+    return Promise.resolve(b === undefined ? new Resp('not found', 404) : new Resp(b));
+  }
+  function runWorker(code){
+    const L = {};
+    const self = {addEventListener: (t, f) => { L[t] = f; }, skipWaiting: () => Promise.resolve(), clients: {claim: () => Promise.resolve()},
+      registration: {scope: ORIGIN + DIR}};
+    const ctx = {self, caches: cachesApi, fetch: netFetch, Request: Req, Response: Resp, URL, location: {origin: ORIGIN}, console: {log(){}, warn(){}, error(){}},
+      addEventListener: self.addEventListener};
+    vm.createContext(ctx); vm.runInContext(code, ctx);
+    const ev = req => { const e = {request: req, p: null, waitUntil(p){ this.p = p; }, respondWith(p){ this.p = p; }}; return e; };
+    return {
+      install: () => { const e = ev(); L.install(e); return e.p; },
+      activate: () => { const e = ev(); L.activate(e); return e.p; },
+      get: u => { const e = ev(new Req(u)); L.fetch(e); return e.p.then(r => r.text()); }
+    };
+  }
+  const LS = {};
+  function page(st){ /* the app page's own load and save, with the stage's own code */
+    const src = st === 'p11' ? pg.p11 : pg.candidate;
+    const fns = ['pad2', 'toDateStr', 'escapeHtml', 'nl2br', 'createNewState', 'loadState', 'persist', 'snapshotMaterialContent', 'getAckStatus']
+      .concat(st === 'p11' ? [] : ['getLegacySigners', 'getLegacyBaseline', 'establishLegacyBaseline']);
+    const g = name => { const i = src.indexOf('function ' + name + '('); let d = 0, j = src.indexOf('{', i);
+      for(; j < src.length; j++){ if(src[j] === '{') d++; else if(src[j] === '}'){ d--; if(d === 0) break; } } return src.slice(i, j + 1); };
+    const gv = n => src.match(new RegExp('var ' + n + ' *=.*?;'))[0];
+    const ctx = {localStorage: {getItem: k => (k in LS ? LS[k] : null), setItem: (k, v) => { LS[k] = String(v); }},
+      genJsaId: () => 'JSA-INST', fmtDT: x => x, printHeader: () => '', onStateChanged: () => {}, console};
+    vm.createContext(ctx);
+    vm.runInContext([gv('APP_VERSION'), gv('APP_BUILD'), gv('ACK_STATEMENT'), gv('STORAGE_KEY')].concat(fns.map(g)).join('\n') +
+      '\nvar state = loadState();' + (st === 'p11' ? '' : '\nestablishLegacyBaseline();'), ctx);
+    return ctx;
+  }
+  const done = (async () => {
+    /* stage 1: p11 published, installed and used */
+    publish('p11');
+    const w1 = runWorker(wk.p11);
+    await w1.install(); await w1.activate();
+    const first = await w1.get('adena-jsa.html');
+    const P = page('p11');
+    P.state.job.date = today; P.state.job.project = 'Install test';
+    P.state.steps = [{id: 1, desc: 'Rig pump', hazard: 'Suspended load', control: 'Tag lines'}];
+    P.state.supervisor = {name: 'Sup', phone: '', sig: 'data:image/png;base64,SUP', timestamp: new Date().toISOString()};
+    P.state.snapshots.push({event: 'supervisor', signerName: 'Sup', sig: P.state.supervisor.sig, timestamp: P.state.supervisor.timestamp, revIndex: 0, content: P.snapshotMaterialContent()});
+    P.state.crew = [{id: 1, name: 'Crew A', sig: 'data:image/png;base64,AAA', timestamp: new Date().toISOString()}];
+    P.state.snapshots.push({event: 'crew', signerName: 'Crew A', crewMemberId: 1, sig: 'data:image/png;base64,AAA', timestamp: P.state.crew[0].timestamp, revIndex: 1, content: P.snapshotMaterialContent()});
+    P.persist();
+    const saved = LS['upginst_jsa_current'];
+    /* stage 2: the candidate is published at the same addresses; the browser's update check fetches sw.js, finds it
+       changed and installs it; skipWaiting and clients.claim make it take control */
+    publish('candidate');
+    const newWorker = await netFetch(new Req('sw.js')).then(r => r.text());
+    const w2 = runWorker(newWorker);
+    await w2.install(); await w2.activate();
+    const keys = await cachesApi.keys();
+    /* offline reopen from the Home Screen */
+    net.down = true;
+    const reopened = await w2.get('adena-jsa.html');
+    const C = page('candidate');
+    const ack = C.getAckStatus();
+    return {first, newWorker, keys, reopened, saved, after: LS['upginst_jsa_current'], C, ack};
+  })();
+  global.__asyncChecks = (global.__asyncChecks || []).concat([done.then(r => {
+    check('A3U1-44 stage 1 serves production p11 from its cache', /INSTALLED-APP STAGE 1: production p11/.test(r.first));
+    check('A3U1-45 the update check sees a changed worker at the same address', r.newWorker === wk.candidate && r.newWorker !== wk.p11);
+    check('A3U1-46 the new worker replaces the old test cache', r.keys.length === 1 && r.keys[0] === cacheOf(wk.candidate), r.keys.join(','));
+    check('A3U1-47 reopened offline, the installed app is the candidate', /INSTALLED-APP STAGE 2: candidate p12 [0-9a-f]{10}/.test(r.reopened) && r.reopened === pg.candidate);
+    check('A3U1-48 the update leaves the signed JSA untouched in storage', r.after === r.saved);
+    check('A3U1-49 the candidate opens the same signed JSA (same id, signatures and steps)', r.C.state.id === JSON.parse(r.saved).id &&
+      r.C.state.supervisor.sig === 'data:image/png;base64,SUP' && r.C.state.crew.length === 1 && r.C.state.steps[0].desc === 'Rig pump');
+    check('A3U1-50 a JSA signed in p11 needs no re-acknowledgment after the update', !r.ack.anyOutstanding && r.ack.supervisor.current === true &&
+      r.ack.crew.every(m => m.current === true) && !r.C.state.snapshots.some(x => x.event === 'legacy_baseline'), JSON.stringify(r.ack));
+  }).catch(e => check('A3U1-44 installed-app update simulation runs', false, e.stack)).finally(() => {
+    Object.values(dirs).forEach(d => fs.rmSync(d, {recursive: true, force: true}));
+  })]);
+})();
 /* unsigned JSA: no baseline */
 check('A3U1-30 unsigned JSA: no baseline', boot(Object.assign(legacyJsa(today), {supervisor: null, crew: []})).state.snapshots.length === 0);
 /* prior-day legacy JSA is still rejected and gets no baseline */
@@ -453,29 +573,81 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
 })();
 (function(){
   const t = 'Install modified bitumen roofing without torch', r = run(t), cd = COND(t);
-  check('C49-50 torch ruled out, kettle still possible: kettle burn kept with neutral wording, marked to confirm', r.ids.includes('H-HW-008') && has(cd, 'Burns from touching recently heated material'), t);
+  check('C49-50 torch ruled out, kettle still possible: kettle burn kept in kettle wording, marked to confirm', has(r.hz, 'Thermal burns from hot kettle') && has(cd, 'Thermal burns from hot kettle'), t);
+  check('C49-50 torch ruled out, kettle still possible: hot asphalt fume kept, marked to confirm', has(r.hz, 'Fume inhalation from hot asphalt') && has(cd, 'Fume inhalation from hot asphalt'), t);
   check('C49-50 torch ruled out: no line naming a torch', !r.hz.some(h => /torch/i.test(h)), t);
 })();
 /* the drawer itself: the confirm note is drawn under each method-specific suggestion only */
 (function(){
-  const src = ['SIL_METHOD_CONFIRM_NOTE', 'lastConditional'].every(k => html.indexOf(k) !== -1);
+  const src = ['silMethodConfirmNotes', 'lastConditional'].every(k => html.indexOf(k) !== -1);
   check('C49-13 drawer code present', src);
   const a = html.indexOf('function renderDrawerContent('), b = html.indexOf('\nfunction handleDrawerClick(');
   const el = {innerHTML: '', classList: {add(){}}, querySelector(){ return null; }};
   const D = {document: {getElementById: () => el}, escapeHtml: s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'),
-    A2_PAGE_SIZE: 50, drawerShownCount: {}, lastConditional: {}, SIL_METHOD_CONFIRM_NOTE: E.SIL_METHOD_CONFIRM_NOTE};
+    A2_PAGE_SIZE: 50, drawerShownCount: {}, lastConditional: {}};
   vm.createContext(D); vm.runInContext(html.slice(a, b), D);
-  const t = 'Install modified bitumen roofing', hz = run(t).hz;
-  D.lastConditional['1:hazard'] = COND(t);
-  D.renderDrawerContent(1, 'hazard', {hazard: ''}, hz);
-  const items = el.innerHTML.split('<div class="drawer-item').slice(1);
-  const noteOn = h => items.some(x => x.indexOf(D.escapeHtml(h)) !== -1 && x.indexOf(E.SIL_METHOD_CONFIRM_NOTE) !== -1);
-  check('C49-14 drawer shows the confirm note on the torch flame line', noteOn('Burns from direct torch flame'));
-  check('C49-14 drawer shows no confirm note on the fall line', !noteOn('Fall exposure at leading edge and roof perimeter'));
-  check('C49-14 confirm note count matches the conditional set', items.filter(x => x.indexOf(E.SIL_METHOD_CONFIRM_NOTE) !== -1).length === COND(t).length);
+  const draw = t => {
+    D.lastConditional['1:hazard'] = E.silMethodConfirmNotes(t);
+    D.renderDrawerContent(1, 'hazard', {hazard: ''}, run(t).hz);
+    return el.innerHTML.split('<div class="drawer-item').slice(1);
+  };
+  const noteOf = (items, h) => { const x = items.find(i => i.indexOf('>' + D.escapeHtml(h)) !== -1 || i.indexOf('wrap">' + D.escapeHtml(h)) !== -1); const m = x && x.match(/<span class="drawer-cond">([^<]*)<\/span>/); return m ? m[1] : ''; };
+  const TORCH = E.SIL_METHOD_CONFIRM_TORCH, KETTLE = E.SIL_METHOD_CONFIRM_KETTLE, BOTH = E.SIL_METHOD_CONFIRM_NOTE;
+  let items = draw('Install modified bitumen roofing');
+  check('C49-14 drawer: torch flame line asks about a torch only', noteOf(items, 'Burns from direct torch flame') === TORCH);
+  check('C49-14 drawer: shared torch/kettle line asks about either method', noteOf(items, 'Thermal burns from torch and hot kettle') === BOTH);
+  check('C49-14 drawer shows no confirm note on the fall line', noteOf(items, 'Fall exposure at leading edge and roof perimeter') === '');
+  check('C49-14 confirm note count matches the conditional set', items.filter(x => x.indexOf('drawer-cond"') !== -1).length === COND('Install modified bitumen roofing').length);
+  /* Architect review of 6226dd5, finding 1: the visible drawer names only the method still in play */
+  items = draw('Install modified bitumen roofing; no kettle');
+  check('C62-4 drawer, no kettle: no line or note names a kettle', !items.some(x => /kettle/i.test(x)), items.join('|'));
+  check('C62-4 drawer, no kettle: torch burn shown asking about a torch', noteOf(items, 'Burns from direct torch flame') === TORCH);
+  check('C62-4 drawer, no kettle: asphalt fume kept, asking about a torch', noteOf(items, 'Fume inhalation from asphalt and torch') === TORCH);
+  items = draw('Install modified bitumen roofing; no torch');
+  check('C62-5 drawer, no torch: no line or note names a torch', !items.some(x => /torch/i.test(x)), items.join('|'));
+  check('C62-5 drawer, no torch: kettle burn and hot asphalt fume shown asking about a kettle', noteOf(items, 'Thermal burns from hot kettle') === KETTLE && noteOf(items, 'Fume inhalation from hot asphalt') === KETTLE);
+  items = draw('Hot mop built-up roof with an asphalt kettle; no torch');
+  check('C62-6 drawer, kettle named, no torch: nothing names a torch, nothing to confirm', !items.some(x => /torch|drawer-cond"/i.test(x)) && items.some(x => x.indexOf('Thermal burns from hot kettle') !== -1) && items.some(x => x.indexOf('Fume inhalation from hot asphalt') !== -1), items.join('|'));
+  items = draw('Install torch-applied modified bitumen roofing; no kettle');
+  check('C62-7 drawer, torch named, no kettle: nothing names a kettle, nothing to confirm', !items.some(x => /kettle|drawer-cond"/i.test(x)) && items.some(x => x.indexOf('Burns from direct torch flame') !== -1) && items.some(x => x.indexOf('Fume inhalation from asphalt and torch') !== -1), items.join('|'));
 })();
+/* ---------- Architect review of 6226dd5 ---------- */
+/* finding 1: an explicit exclusion is honored even when the other heat method is definite */
+T('C62-1 kettle named, no torch', 'Hot mop built-up roof with an asphalt kettle; no torch',
+  {hz: ['Thermal burns from hot kettle', 'Fume inhalation from hot asphalt', 'Fire from hot work sparks'], noHz: TORCH_HZ, noIds: ['H-HW-007']});
+check('C62-1 kettle named, no torch: nothing to confirm', COND('Hot mop built-up roof with an asphalt kettle; no torch').length === 0);
+T('C62-2 torch named, no kettle', 'Install torch-applied modified bitumen roofing; no kettle',
+  {hz: ['Fume inhalation from asphalt and torch', 'Fire from hot work sparks'], noHz: ['Thermal burns from torch and hot kettle', 'Thermal burns from hot kettle'], ids: ['H-HW-007']});
+T('C62-3 unstated method, no kettle', 'Install modified bitumen roofing; no kettle',
+  {hz: ['Fume inhalation from asphalt and torch'], noHz: ['Thermal burns from torch and hot kettle', 'Thermal burns from hot kettle'], ids: ['H-HW-007']});
+T('C62-8 exclusion stated inside the same step', 'Install built-up roof with hot mop, no torch', {hz: ['Thermal burns from hot kettle', 'Fume inhalation from hot asphalt'], noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('C62-9 kettle on one roof, no torch on the other unstated roof', 'Mop hot asphalt on garage roof; install modified bitumen on shed without torch',
+  {hz: ['Thermal burns from hot kettle', 'Fume inhalation from hot asphalt'], noHz: TORCH_HZ, noIds: ['H-HW-007']});
+T('C62-10 an operation left open keeps the shared lines', 'Hot mop built-up roof; no torch on the shed; install modified bitumen on house',
+  {hz: TORCH_HZ, ids: ['H-HW-007']});
+T('C62-11 no exclusion: a named kettle keeps the shared lines (keep hazards)', 'Mop hot asphalt on roof', {hz: TORCH_HZ});
+T('C62-12 no exclusion: a named torch keeps the shared lines (keep hazards)', 'Install torch-applied modified bitumen roofing', {hz: TORCH_HZ, ids: ['H-HW-007']});
+T('C62-13 mixed hot and cold with a torch keeps the torch lines', 'Install self-adhered base sheet and torch-applied cap sheet; no kettle', {hz: ['Fume inhalation from asphalt and torch'], ids: ['H-HW-007']});
+T('C62-14 both ruled out: no torch or kettle lines', 'Install modified bitumen roofing; no torch or kettle', {noHz: TORCH_HZ.concat(['Thermal burns from hot kettle', 'Fume inhalation from hot asphalt']), noIds: ['H-HW-007', 'H-HW-001']});
+(function(){
+  const r = run('Hot mop built-up roof with an asphalt kettle; no torch');
+  check('C62-15 kettle line keeps the hot-work and fire controls', has(r.ctl, 'hot work permit') && has(r.ctl, 'fire extinguisher'), r.ctl.join('|'));
+})();
+(function(){
+  const t = 'Install modified bitumen roofing; no torch', ctl = h => JSON.stringify(E.getSuggestions('control', h, {task: t}));
+  check('C62-21 kettle burn line keeps every control of the approved line it comes from', ctl('Thermal burns from hot kettle') === ctl('Thermal burns from torch and hot kettle'));
+  check('C62-21 hot asphalt fume line keeps every control of the approved line it comes from', ctl('Fume inhalation from hot asphalt') === ctl('Fume inhalation from asphalt and torch'));
+})();
+/* finding 2: the drain's named source is found in either word order */
+T('C62-16 drain source named after the destination', 'Fabricate new pipe spool in shop; drain coolant into a bucket from portable saw', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('C62-17 drain source named before the destination', 'Fabricate new pipe spool in shop; drain coolant from portable saw into a bucket', {noHz: PROC_HZ.concat(PRESS_HZ), noCtl: LINEBREAK_CTL});
+T('C62-18 drain contents with no other source stays conservative', 'Fabricate new pipe spool in shop; drain contents into truck', {hz: PROC_HZ});
+T('C62-19 drain into a bucket from the existing line stays positive', 'Fabricate new pipe spool in shop; drain coolant into a bucket from the existing line', {hz: ['Chemical exposure from process fluid release']});
+T('C62-20 pressure test still positive', 'Fabricate new pipe spool in shop and hydro test it to 150 psig', {hz: PRESS_HZ});
 
-console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
-if(fails.length) console.log(fails.join('\n'));
-console.log('PASS ' + pass + ' FAIL ' + fail);
-process.exit(fail ? 1 : 0);
+Promise.all(global.__asyncChecks || []).then(() => {
+  console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
+  if(fails.length) console.log(fails.join('\n'));
+  console.log('PASS ' + pass + ' FAIL ' + fail);
+  if(fail) process.exitCode = 1;
+});

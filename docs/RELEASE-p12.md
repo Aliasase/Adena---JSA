@@ -13,8 +13,10 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
      the candidate's `adena-jsa.html` and `sw.js` (after). The copy uses its own storage keys (`upgtest_`), its own
      service workers and cache prefix (`jsa-upgtest-`, which the live worker's cleanup never touches) and a red TEST bar
      on every page. It shares nothing with the live app's saved JSAs, logo or brand color.
-   - **Publish:** the `upgrade-test/` folder only, in a separate test PR that changes no live file, with the Product
+   - **Publish:** the `upgrade-test/` folder only, in separate test PRs that change no live file, each with the Product
      Owner's yes. It is served at `https://aliasase.github.io/Adena---JSA/upgrade-test/` and removed after release.
+     Two publishes are needed for the installed-app check (steps 8 to 10): test PR 1 publishes the folder built with
+     `--installed p11`; test PR 2 changes only `upgrade-test/installed/`, rebuilt with `--installed candidate`.
    - **Check (iPad and phone; add the launcher to the Home Screen on one device so installed-app storage is tested).**
      Upgrade from p11:
      1. Open **Before (p11)**. Fill in a JSA, have the supervisor and one crew member sign it.
@@ -30,11 +32,28 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
      Suggestions (in **After**):
      6. "Fabricate new pipe spool in shop" shows no line-break or process-fluid lines; "Install modified bitumen
         roofing" shows torch and kettle lines marked "Confirm first: only if a torch or kettle is used";
-        "Install torch-applied modified bitumen roofing" shows them with no note; "Install TPO membrane on roof"
-        shows none; "Bolt pre-cut parts" shows no cutting-tool controls.
+        "Install torch-applied modified bitumen roofing" shows them with no note; "Install modified bitumen roofing;
+        no kettle" names no kettle and asks "only if a torch is used"; "Hot mop built-up roof with an asphalt kettle;
+        no torch" names no torch; "Install TPO membrane on roof" shows none; "Bolt pre-cut parts" shows no cutting-tool controls.
      Prior day:
      7. The next day (or with the device date moved forward), open **After** and confirm yesterday's JSA is not
         restored.
+     Installed app updating at the same address (Architect review of 6226dd5, finding 3). The page
+     (`upgrade-test/installed/adena-jsa.html`) and its worker (`upgrade-test/installed/sw.js`) keep the same addresses
+     in both stages, as the live app does for crews; only the build inside them changes:
+     8. With test PR 1 published, open the installed-app test in Safari and add it to the Home Screen. Launch it from
+        the Home Screen; the TEST bar says "INSTALLED-APP STAGE 1: production p11". Fill in a JSA and have the
+        supervisor and one crew member sign it. Turn on Airplane Mode, close and reopen it from the Home Screen, and
+        confirm it opens with the signed JSA. Turn Airplane Mode off.
+     9. After test PR 2 is published, launch the same Home Screen icon while online, wait a few seconds, close it and
+        launch it again. The TEST bar must say "INSTALLED-APP STAGE 2: candidate" with the candidate id and commit, and
+        the footer must show the candidate build: the new worker took control and replaced the p11 copy.
+     10. Turn on Airplane Mode, close the app fully and reopen it from the Home Screen. It must open as the candidate,
+        with the same JSA, signatures and times, and no Re-ack required. Turn Airplane Mode off.
+     The automated suite runs the same sequence with each stage's real worker against a simulated browser
+     (`tests/sil-next-cycle.js`, A3U1-40 to A3U1-50: same addresses, old test cache replaced, offline reopen is the
+     candidate, a JSA signed with p11's own code opens unchanged with no re-acknowledgment). That simulation does not
+     replace the device result.
    - The candidate page's name, worker and cache carry an id made from the candidate's own content, and the TEST bar
      shows that id and the git commit it was built from, so a rebuilt candidate can never be shown under an older
      one's name. Build from a clean checkout of the exact candidate SHA (the bar must not say "uncommitted changes").

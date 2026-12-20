@@ -17,6 +17,12 @@ they will for crews, but with nothing shared with the live app:
                  with no signing records, as v1.2.0-p1 saved them) into test storage, because p11 itself always
                  writes signing records and so cannot produce the legacy case A3-U1 recovers.
   - manifest.json  start_url index.html, scope ./ , name "JSA Upgrade Test"
+  - installed/   the installed-app update test (Architect review of 6226dd5, finding 3): the app at a fixed page
+                 address (installed/adena-jsa.html) with a fixed worker address (installed/sw.js), as crews have it on
+                 the Home Screen. --installed p11 writes production p11 there; --installed candidate writes the
+                 candidate at the same two addresses. Publish the p11 stage first, install it and sign a test JSA, then
+                 publish the candidate stage over it: the installed app must pick up the new build, drop the p11 test
+                 cache, keep the signed JSA and reopen offline. Storage keys 'upginst_', cache prefix 'jsa-upginst-'.
 Storage keys get the prefix 'upgtest_' so the test never reads or writes a live JSA, company logo or brand color.
 A red bar on every page says TEST, NOT FOR FIELD USE. Each edit must match exactly once, so a change in either
 build stops the script instead of producing a broken copy. Publishing the folder is a separate step that needs
@@ -43,19 +49,19 @@ def once(text, old, new, what):
     return text.replace(old, new)
 
 
-def app(html, tag, sw):
+def app(html, tag, sw, key='upgtest_', icons='../icons/'):
     t = html
-    t = once(t, "var STORAGE_KEY = 'adena_jsa_current';", "var STORAGE_KEY = 'upgtest_jsa_current';", 'STORAGE_KEY')
-    t = once(t, "var COMPANY_BRAND_KEY = 'jsa_company_brand';", "var COMPANY_BRAND_KEY = 'upgtest_company_brand';",
+    t = once(t, "var STORAGE_KEY = 'adena_jsa_current';", "var STORAGE_KEY = '%sjsa_current';" % key, 'STORAGE_KEY')
+    t = once(t, "var COMPANY_BRAND_KEY = 'jsa_company_brand';", "var COMPANY_BRAND_KEY = '%scompany_brand';" % key,
              'COMPANY_BRAND_KEY')
     if "var ACCENT_KEY = 'jsa_brand_accent';" in t:
-        t = once(t, "var ACCENT_KEY = 'jsa_brand_accent';", "var ACCENT_KEY = 'upgtest_brand_accent';", 'ACCENT_KEY')
-    t = t.replace("'jsa_splash_seen'", "'upgtest_splash_seen'")
+        t = once(t, "var ACCENT_KEY = 'jsa_brand_accent';", "var ACCENT_KEY = '%sbrand_accent';" % key, 'ACCENT_KEY')
+    t = t.replace("'jsa_splash_seen'", "'%ssplash_seen'" % key)
     t = once(t, "navigator.serviceWorker.register('./sw.js')", "navigator.serviceWorker.register('./%s')" % sw,
              'sw register')
     t = once(t, '<link rel="manifest" href="./manifest.json">', '<link rel="manifest" href="./manifest.json">',
              'manifest link')
-    t = t.replace('href="./icons/', 'href="../icons/')
+    t = t.replace('href="./icons/', 'href="%s' % icons)
     body = t.index('<body')
     body_end = t.index('>', body) + 1
     t = t[:body_end] + BAR % tag + t[body_end:]
@@ -64,13 +70,18 @@ def app(html, tag, sw):
     return t
 
 
-def worker(sw, page, tag):
+def worker(sw, page, tag, prefix='jsa-upgtest-', icons='../icons/', launcher=True):
     t = sw
-    t = once(t, "var CACHE_PREFIX = 'adena-jsa-';", "var CACHE_PREFIX = 'jsa-upgtest-';", 'CACHE_PREFIX ' + tag)
+    t = once(t, "var CACHE_PREFIX = 'adena-jsa-';", "var CACHE_PREFIX = '%s';" % prefix, 'CACHE_PREFIX ' + tag)
     i = t.index("var CACHE_NAME = '") + len("var CACHE_NAME = '")
     j = t.index("'", i)
-    t = t[:i] + 'jsa-upgtest-' + tag + t[j:]
+    t = t[:i] + prefix + tag + t[j:]
     t = once(t, "'./adena-jsa.html',", "'./%s'," % page, 'precache page ' + tag)
+    if not launcher:
+        t = t.replace("'./icons/", "'%s" % icons)
+        if "var CACHE_PREFIX = 'adena-jsa-" in t or "var CACHE_NAME = 'adena-jsa-" in t:
+            sys.exit('build_upgrade_harness: live cache prefix still present in sw ' + tag)
+        return t
     # The launcher is never served from a cache while the network is up, so a rebuilt candidate's new page name is
     # always reached; offline, the last copy is used.
     t = once(t, "  // Only handle same-origin requests\n  var url = new URL(event.request.url);\n  if (url.origin !== location.origin) return;\n",
@@ -106,6 +117,8 @@ signatures, no signing records, as a v1.2.0-p1 JSA was saved; the signature imag
 <b>After</b>.</p>
 <a id="seed" href="#" onclick="seedLegacy();return false;">Load a pre-A-3 signed JSA (test storage only)</a>
 <p id="msg"></p>
+<p>Installed-app update check: open <a id="inst" href="./installed/adena-jsa.html">the installed-app test</a> in Safari
+and add it to the Home Screen. Its page and worker addresses never change between builds.</p>
 <script>
 function setPhase(p){ try{ localStorage.setItem('upgtest_phase', p); }catch(e){} }
 function pad(n){ return (n < 10 ? '0' : '') + n; }
@@ -132,6 +145,21 @@ if(p === 'p12') document.getElementById('a').className = 'on';
 </script></body></html>
 """
 
+INSTALLED_MANIFEST = """{
+  "name": "JSA Install Test",
+  "short_name": "JSA Inst Test",
+  "start_url": "./adena-jsa.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b00020",
+  "icons": [
+    {"src": "../../icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "../../icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
+"""
+
 MANIFEST = """{
   "name": "JSA Upgrade Test",
   "short_name": "JSA Upg Test",
@@ -152,6 +180,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--p11-ref', default='origin/rollback/v1.4.1-p11')
     ap.add_argument('--out', default='upgrade-test')
+    ap.add_argument('--installed', choices=['p11', 'candidate'], default='p11',
+                    help='which build the installed-app test serves at its fixed addresses')
     a = ap.parse_args()
     p11_html = git_show(a.p11_ref, 'adena-jsa.html')
     p11_sw = git_show(a.p11_ref, 'sw.js')
@@ -181,10 +211,20 @@ def main():
         'index.html': LAUNCHER.replace('__CANDPAGE__', page).replace('__CAND__', label),
         'manifest.json': MANIFEST,
     }
+    # installed-app update test: same page and worker address for both stages; only the build inside changes
+    if a.installed == 'p11':
+        inst_tag, inst_html, inst_sw, inst_cache = 'INSTALLED-APP STAGE 1: production p11', p11_html, p11_sw, 'p11'
+    else:
+        inst_tag, inst_html, inst_sw, inst_cache = 'INSTALLED-APP STAGE 2: candidate ' + label, cand_html, cand_sw, cand + '-' + ident
+    files['installed/adena-jsa.html'] = app(inst_html, inst_tag, 'sw.js', key='upginst_', icons='../../icons/')
+    files['installed/sw.js'] = worker(inst_sw, 'adena-jsa.html', inst_cache, prefix='jsa-upginst-',
+                                      icons='../../icons/', launcher=False)
+    files['installed/manifest.json'] = INSTALLED_MANIFEST
+    os.makedirs(os.path.join(out, 'installed'), exist_ok=True)
     for name, text in files.items():
         with open(os.path.join(out, name), 'w', encoding='utf-8') as f:
             f.write(text)
-    print('wrote %s: %s (candidate %s)' % (a.out, ', '.join(sorted(files)), label))
+    print('wrote %s: %s (candidate %s; installed-app stage %s)' % (a.out, ', '.join(sorted(files)), label, a.installed))
 
 
 if __name__ == '__main__':
