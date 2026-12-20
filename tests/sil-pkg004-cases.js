@@ -248,5 +248,9 @@ const CASES = [
 ['CX-77','Drag pump sideways with mobile crane',{inc:['H-RH-035'],incC:['C-000537']}],
 ['CX-78','Pull pump sideways with mobile crane',{inc:['H-RH-035'],incC:['C-000537']}],
 ['CX-79','Drag hose to pump',{exc:['H-RH-035'],excC:['C-000537']}],
+// Codex review of acd2f9a on PR #14
+['CX-80','Hold pump on the hook with mobile crane near overhead power lines while inspecting foundation',{inc:['H-BT-014'],incC:['C-000529']}],
+['CX-81','Set precast concrete beams on columns with mobile crane and connect',{incC:['C-000457','C-000472'],excC:['C-000545']}],
+['CX-82','Set steel beams on precast columns with mobile crane and connect',{incC:['C-000545']}],
 ];
 module.exports = CASES;

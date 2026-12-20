@@ -4558,7 +4558,9 @@ function silConceptsP4(c, t){
   var liftV = X.liftVerb.test(tv), liftN = h(X.liftNoun), setV = h(X.setVerb), moveV = h(X.moveVerb), remV = h(X.removeVerb);
   var objs = h(X.loadObj), steelObj = h(X.steelObj);
   /* "steel" naming the material of a pipe, spool, tank or other equipment is not evidence of structural members (Codex reviews of f3be6f9 and a51f9e6) */
-  var structSteel = X.steelObj.test(tx.replace(/\b(stainless |carbon |galvanized )?steel[\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|spools?|sheets?|stairs?|doors?|frames?|grating|handrails?|ducts?|tub(e|es|ing)|wire|ropes?|cables?)\b/g, ' '));
+  /* beams, columns or girders named as precast, concrete or timber are not structural steel (Codex review of acd2f9a) */
+  var nonSteelMembers = /\b(precast|pre-cast|concrete|wood|wooden|timber|glulam|lumber)\s+(\w+\s+)?(beams?|columns?|girders?|joists?|members?|tees?|double[- ]tees?|panels?)\b/.test(tx) && !/\bsteel\b|ironwork/.test(tx);
+  var structSteel = !nonSteelMembers && X.steelObj.test(tx.replace(/\b(stainless |carbon |galvanized )?steel[\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|spools?|sheets?|stairs?|doors?|frames?|grating|handrails?|ducts?|tub(e|es|ing)|wire|ropes?|cables?)\b/g, ' '));
   var FTE = c.p4Tele || c.p4Fork || c.p4Excav;
   /* a forklift, telehandler or excavator carries a suspended load only with rigging, a hook, winch, jib or approved lifting attachment (§7.4) */
   c.p4FTESusp = FTE && (strapRig || c.p4Slings || /suspended|\b(hanging|hung) (from|off|below|under)\b|\brigged\b|\bslings?\b|winch\w*|\bjib\b|\bhooks?\b|attachments?|lifting (points?|lugs?|eyes?)|chokers?|shackles?|truss boom/.test(tx));
@@ -4599,7 +4601,7 @@ function silConceptsP4(c, t){
   c.p4Pull = (c.p4Puller && !liftV && !liftN && (h(X.pullVerb) || holdBack || !objs || /\bpull/.test(tx))) || ((c.p4Puller || c.p4HoistDev) && holdBack && !liftV && !liftN) ||
     (c.p4HoistDev && !liftV && !liftN && /\bpull(s|ed|ing)?\b|\bdrag\w*|horizontal\w*/.test(tx));
   /* inspecting something else while a load is held suspended or hanging is not inspection only (Codex review of 20ab9cb) */
-  var heldSusp = suspAfter || new RegExp('\\b(suspended|hanging)\\s+([\\w-]+\\s+)?' + X.loadObj.source).test(tx.replace(/crane[- ]suspended (work )?(platforms?|baskets?)/g, ' '));
+  var heldSusp = suspAfter || onHook || new RegExp('\\b(suspended|hanging)\\s+([\\w-]+\\s+)?' + X.loadObj.source).test(tx.replace(/crane[- ]suspended (work )?(platforms?|baskets?)/g, ' '));
   c.p4Inspect = h(X.inspectVerb) && (c.p4Gear || c.p4Crane || c.p4HoistDev) && !liftV && !liftN && !landLoad && !c.p4Personnel && !heldSusp;
   /* an active lifting operation (§7.1): lifting activity with lifting equipment, rigging or a lifted object.
      Manual lifting, picking up, forks carrying material and MEWPs are not lifting operations (§7.2). */
