@@ -34,8 +34,8 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
         roofing" shows torch and kettle lines marked "Confirm first: only if a torch or kettle is used";
         "Install torch-applied modified bitumen roofing" shows them with no note; "Install modified bitumen roofing;
         no kettle" names no kettle and asks "only if a torch is used"; "Hot mop built-up roof with an asphalt kettle;
-        no torch" names no torch; "Apply modified bitumen on upper roof; no torch or kettle on lower roof" keeps the
-        torch and kettle lines marked to confirm; "Install TPO membrane on roof" shows none; "Bolt pre-cut parts" shows no cutting-tool controls.
+        no torch" names no torch; "Apply modified bitumen on Roof A; no torch or kettle on Roof B" keeps the
+        torch and kettle lines marked to confirm, and "…on Roof A; no torch or kettle on Roof A" shows none; "Install TPO membrane on roof" shows none; "Bolt pre-cut parts" shows no cutting-tool controls.
      Prior day:
      7. The next day (or with the device date moved forward), open **After** and confirm yesterday's JSA is not
         restored.

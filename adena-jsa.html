@@ -3442,8 +3442,6 @@ function silConcepts(text){
      same task (P3-U19, Codex reviews of f48fd0c and 033cacd). A non-use statement that names no roofing product of its
      own ("No torch or kettle on this job") covers every operation. */
   var roofOps = silRoofOps(roofText), roofProd = {test: function(x){ return SIL_ROOF_PROD.test(x) || /\broofs?\b/.test(x); }};
-  var allNoTorch = roofOps.some(function(op){ return /zznotorch/.test(op.t) && !roofProd.test(op.t); }),
-      allNoKettle = roofOps.some(function(op){ return /zznokettle/.test(op.t) && !roofProd.test(op.t); });
   /* method certainty is per operation too: a hot-mopped or torch-applied operation does not state the method of a
      separate cap-sheet operation (Codex review of 0f5d1cc) */
   /* a hot asphalt step that follows a built-up or bituminous operation and names no roof or system of its own
@@ -3482,44 +3480,68 @@ function silConcepts(text){
       .replace(/\bshingl\w*|\bemulsions?\b|\bprimers?\b|\bmastics?\b|\bcoatings?\b/g, ' ');
     return new RegExp('\\b' + BIT + '\\b').test(bitText);
   });
-  /* a non-use statement that names a place ("no torch or kettle on lower roof", "no torch on the shed roof") covers
-     only the operation at that place; one that names the whole job ("on this job", "on site", "anywhere") or no place
-     covers as before; a bare "the roof" names no particular roof. An operation whose place is not named keeps its
-     hazards when the statement names a particular place (Architect review of 3d42538, finding 1). */
-  var LOC = /\b(?:on|at|for|in|over|across|to)\s+(?:(?:the|this|that|a|an|our|all|every|each|any|entire|whole)\s+)?((?:[a-z0-9-]+\s+){0,3}?)(roofs?|buildings?|areas?|sides?|wings?|sections?|decks?|sheds?|garages?|houses?|homes?|structures?|units?|levels?|floors?|bays?|blocks?|towers?|annex\w*|canop\w*|porch\w*|jobs?|sites?|projects?|jobsites?|anywhere|everywhere)\b/;
-  function locKey(m){
-    if(!m) return null;
-    var noun = m[2].replace(/(es|s)$/, '').replace(/^jobsite$/, 'job'), q = m[1].trim();
-    if(/^(job|site|project|anywhere|everywhere)$/.test(noun) || /\b(all|every|each|any|entire|whole)\b/.test(m[0])) return 'JOB';
-    return (q ? q + ' ' : '') + noun;
+  /* a non-use statement that names a place ("no torch or kettle on lower roof", "on Roof B", "allowed on the shed
+     roof") covers only an operation done entirely at that place; one that names the whole job ("on this job",
+     "anywhere on site", "on any roof") or no place covers every operation, and a bare "the roof" names no particular
+     roof. A place that cannot be read, or that does not match every place the operation names, covers nothing: that
+     operation keeps its hazards, marked to confirm (Architect reviews of 3d42538 and 1602d05, finding 1). */
+  var PLACE_N = '(roofs?|buildings?|areas?|sides?|wings?|sections?|decks?|sheds?|garages?|houses?|homes?|structures?|units?|levels?|floors?|bays?|blocks?|towers?|annex\\w*|canop\\w*|porch\\w*|zones?|phases?|elevations?|parapets?)';
+  var PLACE_Q = '([a-z]|\\d+|#\\s?\\d+|[ivx]{1,4})';
+  var PREP = '(?:on|at|for|in|over|across|to|onto|atop|upon|near|inside|outside|along|around|by|within|under)';
+  var FILLER = /^(?:\s|,|\bor\b|\band\b|\bnor\b|\/|\ballowed\b|\bpermitted\b|\bused\b|\bin use\b|\bis\b|\bare\b|\bwill\b|\bbe\b|\bshall\b|\bmay\b|\bbeing\b|\bat all\b|\bhere\b|\btoday\b)*/;
+  var ART = /^(?:the|this|that|a|an|our)\s+/;
+  function placeNoun(n){ return n.replace(/(es|s)$/, ''); }
+  function markKey(after){ /* null: names no place; 'JOB'; 'GENERIC'; 'UNRESOLVED'; or a place key */
+    after = after.replace(/zzno(torch|kettle)/g, ' ').replace(FILLER, '').split(/[;.:,]|\b(?:and then|then|while|but|so)\b/)[0];
+    if(/^(anywhere|everywhere|on-?site|site-?wide|job-?wide)\b/.test(after)) return 'JOB';
+    var pm = after.match(new RegExp('^' + PREP + '\\s+(.*)$'));
+    if(!pm) return null;
+    var rest = pm[1].trim();
+    if(/^(?:(?:the|this|that|our|all|every|each|any|entire|whole)\s+)?(?:job|jobsite|job site|site|project|work|premises)\b/.test(rest) ||
+       new RegExp('^(?:all|every|each|any|entire|whole)\\s+(?:[a-z-]+\\s+)?' + PLACE_N + '\\b').test(rest)) return 'JOB';
+    rest = rest.replace(ART, '');
+    var nq = rest.match(new RegExp('^' + PLACE_N + '\\s+' + PLACE_Q + '\\b'));
+    if(nq) return placeNoun(nq[1]) + ' ' + nq[2].replace(/\s/g, '');
+    var qn = rest.match(new RegExp('^((?:[a-z0-9-]+\\s+){0,3})' + PLACE_N + '\\b'));
+    if(qn){ var q = qn[1].trim(), n = placeNoun(qn[2]); return q ? q + ' ' + n : (/^(roof|building|structure)$/.test(n) ? 'GENERIC' : n); }
+    return 'UNRESOLVED';
   }
-  function markLocs(t, which){ /* the place named right after each non-use marker of this kind */
+  function markKeys(t, which){
     var out = [], re = new RegExp('zzno' + which, 'g'), mm;
-    while((mm = re.exec(t))){
-      var after = t.slice(mm.index + mm[0].length).replace(/zzno(torch|kettle)/g, ' ').replace(/^[\s,]*(?:(?:or|and|nor|\/)\s*)?/, ' ').slice(0, 80);
-      var lm = after.match(LOC);
-      out.push((lm && /^\s*$/.test(after.slice(0, lm.index))) ? locKey(lm) : null);
-    }
+    while((mm = re.exec(t))) out.push(markKey(t.slice(mm.index + mm[0].length, mm.index + mm[0].length + 90)));
     return out;
   }
-  function opLoc(t){
-    var bare = t.replace(/zzno(torch|kettle)[\s,]*(?:(?:or|and|nor|\/)\s*)?(?:zzno(torch|kettle)\s*)?(?:\b(?:on|at|for|in|over|across|to)\s+(?:(?:the|this|that|a|an|our|all|every|each|any|entire|whole)\s+)?(?:[a-z0-9-]+\s+){0,3}?[a-z]+)?/g, ' ');
-    return locKey(bare.match(LOC));
+  function opPlaces(t){ /* every particular place the operation names, apart from the places its own non-use statements name */
+    var bare = t.replace(new RegExp('zzno(?:torch|kettle)(?:\\s|,|\\bor\\b|\\band\\b|\\bnor\\b|zzno(?:torch|kettle)|\\ballowed\\b|\\bpermitted\\b|\\bused\\b|\\bis\\b|\\bare\\b|\\bwill\\b|\\bbe\\b)*(?:' + PREP + '\\s+(?:(?:the|this|that|a|an|our)\\s+)?(?:[a-z0-9#-]+\\s*){0,4})?', 'g'), ' ');
+    var out = [], m;
+    var A = new RegExp('\\b' + PREP + '\\s+(?:(?:the|this|that|a|an|our)\\s+)?((?:[a-z0-9-]+\\s+){0,3})' + PLACE_N + '(?:\\s+' + PLACE_Q + '\\b)?', 'g');
+    while((m = A.exec(bare))){
+      var n = placeNoun(m[2]);
+      var k = m[3] ? n + ' ' + m[3].replace(/\s/g, '') : (m[1].trim() ? m[1].trim() + ' ' + n : (/^(roof|building|structure)$/.test(n) ? null : n));
+      if(k && out.indexOf(k) === -1) out.push(k);
+    }
+    var B = new RegExp('\\b' + PLACE_N + '\\s+' + PLACE_Q + '\\b', 'g');
+    while((m = B.exec(bare))){ var k2 = placeNoun(m[1]) + ' ' + m[2].replace(/\s/g, ''); if(out.indexOf(k2) === -1) out.push(k2); }
+    return out;
   }
   function covers(key, op){
-    if(key === null || key === 'JOB') return true;
-    if(/^(roof|building|structure)$/.test(key)) return true;
-    return opLoc(op.t) === key;
+    if(key === null || key === 'JOB' || key === 'GENERIC') return true;
+    if(key === 'UNRESOLVED') return false;
+    var places = opPlaces(op.t);
+    return places.length > 0 && places.every(function(p){ return p === key; });
   }
-  function opNo(op, which, all){
-    if(markLocs(op.t, which).some(function(k){ return covers(k, op); })) return true;
-    if(all && roofOps.some(function(o){ return /zzno/.test(o.t) && !roofProd.test(o.t) && markLocs(o.t, which).some(function(k){ return covers(k, op); }); })) return true;
-    /* a separate statement naming this operation's own place ("No torch on the upper roof.") */
-    var mine = opLoc(op.t);
-    return !!mine && mine !== 'JOB' && roofOps.some(function(o){ return o !== op && markLocs(o.t, which).indexOf(mine) !== -1; });
+  function opNo(op, which){
+    return roofOps.some(function(o){
+      return markKeys(o.t, which).some(function(k){
+        /* a statement in another operation covers this one when it names this operation's place, or, naming no place
+           or the whole job, when it names no roofing product of its own ("No torch or kettle on this job.") */
+        if(o !== op && (k === null || k === 'JOB' || k === 'GENERIC') && roofProd.test(o.t.replace(/zzno(torch|kettle)/g, ' ').replace(/\broofs?\b/g, ' '))) return false;
+        return covers(k, op);
+      });
+    });
   }
-  function opNoTorch(op){ return opNo(op, 'torch', allNoTorch); }
-  function opNoKettle(op){ return opNo(op, 'kettle', allNoKettle); }
+  function opNoTorch(op){ return opNo(op, 'torch'); }
+  function opNoKettle(op){ return opNo(op, 'kettle'); }
   c.roofHotUnspec = unspecOps.some(function(op){ return !(opNoTorch(op) && opNoKettle(op)); });
   /* an unspecified operation where a torch has not been ruled out */
   c.roofUnspecTorch = unspecOps.some(function(op){ return !opNoTorch(op); });

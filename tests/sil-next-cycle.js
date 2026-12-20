@@ -643,6 +643,32 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   check('C63-10 drawer, "any roof" is job-wide', !items.some(x => /torch/i.test(x)), items.join('|'));
   items = draw('Install TPO on upper roof and modified bitumen on lower roof; no torch on the lower roof');
   check('C63-11 drawer, restriction on the roof where the bituminous work is: no torch lines', !items.some(x => /torch/i.test(x)) && noteOf(items, 'Thermal burns from hot kettle') === KETTLE, items.join('|'));
+  /* Architect review of 1602d05, finding 1: a place the parser cannot match never acts job-wide */
+  const keepsAll = items => noteOf(items, 'Burns from direct torch flame') === TORCH && noteOf(items, 'Thermal burns from torch and hot kettle') === BOTH &&
+    noteOf(items, 'Fume inhalation from asphalt and torch') === BOTH && noteOf(items, 'Fire from hot work sparks, slag, flame or heat') === BOTH;
+  const keepsNone = items => !items.some(x => /torch|kettle|asphalt|drawer-cond"/i.test(x));
+  items = draw('Apply modified bitumen on Roof A; no torch or kettle on Roof B');
+  check('C64-1 drawer, Roof B restriction: Roof A keeps every torch, kettle and hot-work fire line, marked to confirm', keepsAll(items), items.join('|'));
+  items = draw('Apply modified bitumen on upper roof; no torch or kettle allowed on lower roof');
+  check('C64-2 drawer, "allowed on lower roof": the upper roof keeps every line, marked to confirm', keepsAll(items), items.join('|'));
+  items = draw('Apply modified bitumen on Roof A and Roof B; no torch or kettle on Roof A');
+  check('C64-3 drawer, work on Roof A and Roof B, restriction on Roof A: Roof B keeps every line, marked to confirm', keepsAll(items), items.join('|'));
+  items = draw('Apply modified bitumen on Roof A; no torch or kettle on Roof A');
+  check('C64-4 drawer, matching Roof A restriction: no torch or kettle lines', keepsNone(items), items.join('|'));
+  items = draw('Apply modified bitumen on Roof A; no torch or kettle anywhere on site');
+  check('C64-5 drawer, explicit site-wide restriction: no torch or kettle lines', keepsNone(items), items.join('|'));
+  items = draw('Apply modified bitumen on Roof A; no torch or kettle on the far side by the vents');
+  check('C64-6 drawer, a place that cannot be read covers nothing: every line kept, marked to confirm', keepsAll(items), items.join('|'));
+  items = draw('Apply modified bitumen on Roof A; no torch or kettle');
+  check('C64-7 drawer, a restriction that names no place covers the job', keepsNone(items), items.join('|'));
+  items = draw('Install modified bitumen roofing on building 2; no torch on building 3');
+  check('C64-8 drawer, numbered building that does not match: torch lines kept', noteOf(items, 'Burns from direct torch flame') === TORCH, items.join('|'));
+  items = draw('Install modified bitumen roofing on building 2; no torch on building 2');
+  check('C64-9 drawer, numbered building that matches: no torch lines', !items.some(x => /torch/i.test(x)) && noteOf(items, 'Thermal burns from hot kettle') === KETTLE, items.join('|'));
+  items = draw('No torch or kettle on the roof. Install modified bitumen roofing');
+  check('C64-10 drawer, "the roof" in a separate sentence covers the job', keepsNone(items), items.join('|'));
+  items = draw('Apply modified bitumen on Roof A; no torch or kettle on the shed');
+  check('C64-11 drawer, a bare named place ("the shed") is particular: Roof A keeps every line', keepsAll(items), items.join('|'));
 })();
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */
