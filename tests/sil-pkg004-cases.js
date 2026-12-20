@@ -179,5 +179,9 @@ const CASES = [
 ['AR-4a','Hoist electricians in a crane-suspended platform to install lights; steel crew welds the beam connections',{incC:['C-000504'],excC:['C-000528']}],
 ['AR-4b','Hoist connectors in crane-suspended platform to make beam connections',{incC:['C-000528'],excC:['C-000504']}],
 ['AR-5','Lift pump with hoist',{inc:['H-RH-060'],incC:['C-000489']}],
+// Codex review of 87ed906 on PR #14
+['CX-31','Lift steel beam with telehandler and lifting straps',{inc:['H-BT-014'],incC:['C-000547']}],
+['CX-32','Land pump on foundation near overhead power lines with mobile crane and unhook slings',{inc:['H-BT-014','H-RH-044'],incC:['C-000529']}],
+['CX-33','Tie down load with straps',{noRH:true}],
 ];
 module.exports = CASES;

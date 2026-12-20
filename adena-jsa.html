@@ -4525,7 +4525,7 @@ function silConceptsP4(c, t){
   c.p4Fork = h(X.fork) && !c.p4Tele;
   c.p4Excav = h(X.excav);
   /* straps or chains used to lift a load are rigging (Architect review of c4d1736, finding 3); tie-downs and pallets are not */
-  var strapRig = X.liftVerb.test(tx) && /\b(with|using|by|in) (the |a |two |nylon |lifting |web |synthetic |chain )*(straps?|chains?)\b|\b(straps?|chains?) (around|under|choked)\b/.test(tx);
+  var strapRig = X.liftVerb.test(tx) && /\b(with|using|by|in) (the |a |two |nylon |lifting |web |synthetic |chain )*(straps?|chains?)\b|\b(straps?|chains?) (around|under|choked)\b|\b(lifting|rigging|nylon|web|synthetic) (straps?|chains?)\b/.test(tx);
   c.p4Gear = h(X.gear) || strapRig;
   c.p4Slings = h(X.slings) || strapRig;
   c.p4Synthetic = h(X.synthetic) && (c.p4Slings || /slings?|rigging/.test(tx));
@@ -4611,7 +4611,8 @@ function silConceptsP4(c, t){
   if(c.p4mewp && !c.p4Crane && !c.p4HoistDev && !c.p4Gear && !c.p4Personnel) L = false;
   /* crane assembly does not cancel a separate lift of another load in the same step (Architect review of c4d1736, finding 2) */
   var liftOther = liftV && new RegExp(X.liftVerb.source + '\\s+((the|an?|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx.replace(/\b(counterweights?|booms?|jibs?|boom sections?)\b/g, ' zzcranepart '));
-  if(c.p4Unloaded || (c.p4Assembly && !liftOther) || c.p4Inspect || c.p4Pull || (c.p4Release && !liftV && !c.p4Suspended) || (c.p4HoistInstall && !liftV && !objs) || (c.p4Setup && !liftV && !objs)) L = L && !(c.p4Unloaded || (c.p4Assembly && !liftOther) || c.p4Inspect || c.p4Pull || c.p4Release || c.p4HoistInstall || c.p4Setup);
+  /* a release named after a landing does not cancel the landing (Codex review of 87ed906) */
+  if(c.p4Unloaded || (c.p4Assembly && !liftOther) || c.p4Inspect || c.p4Pull || ((c.p4Release && !landLoad) && !liftV && !c.p4Suspended) || (c.p4HoistInstall && !liftV && !objs) || (c.p4Setup && !liftV && !objs)) L = L && !(c.p4Unloaded || (c.p4Assembly && !liftOther) || c.p4Inspect || c.p4Pull || (c.p4Release && !landLoad) || c.p4HoistInstall || c.p4Setup);
   if(c.p4Setup && !liftV && !landLoad) L = false;
   if(/zzliftstation/.test(tx) && !lifter) L = false;
   c.p4Lift = L;
