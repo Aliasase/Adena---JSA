@@ -3357,6 +3357,7 @@ function silConcepts(text){
   c.clampAnchor = R.clampAnchor.test(t);
   t = silClampNorm(t);
   t = silNegNorm(t); /* P3-U18 / P3-U19: pre-cut stock and explicit non-use are not cutting or torch work */
+  if(R.roofingAct.test(t)) t = silMethodEvidence(t); /* Architect review of 68b4cac: in roofing work a method counts only where tied to applying it */
   function h(k){ return R[k].test(t); }
   c.text = t;
   c.fastener = h('fastener');
@@ -4074,8 +4075,8 @@ var SIL_LEGACY_METHOD_TEXT = {
    whether the phrase has ended, the method stays ruled out, so its hazards are kept and marked to confirm, never shown
    as certain and never removed (PO decision "Flag, don't remove"). */
 var SIL_HEAT_METHOD = /\b(?:torch\w*|kettles?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot[- ](?:asphalt|tar|pitch|bitumen)|molten (?:asphalt|bitumen|tar|pitch)|melt\w*|heated (?:asphalt|bitumen|tar|pitch)|open[- ]flames?|flames?|burners?)\b/g;
-var SIL_NEGATOR = /\b(?:no|not|without|never|except|excluding|nor|none|non|avoid\w*|instead of|in lieu of|rather than|prohibit\w*|ban|bans|forbid\w*|disallow\w*)\b|n't\b/g;
-var SIL_PROHIBITED = /^\s*(?:(?:is|are|will be|shall be|must be|to be|be|being|strictly|completely|totally|also)\s+){0,3}(?:prohibited|banned|forbidden|disallowed|excluded|not (?:allowed|permitted|approved|authorized|used|to be used|in use|on site|onsite)|(?:are|is|will|shall|must|may|can)(?: not|n't) be (?:used|allowed|permitted)|cannot be used|can't be used)\b/;
+var SIL_NEGATOR = /\b(?:no|not|without|never|except|excluding|nor|none|non|avoid\w*|instead of|in lieu of|rather than|prohibit\w*|ban|bans|banned|forbid\w*|disallow\w*|off[- ]limits?)\b|n't\b/g;
+var SIL_PROHIBITED = /^\s*(?:(?:is|are|will be|shall be|must be|to be|be|being|strictly|completely|totally|also)\s+){0,3}(?:prohibited|banned|forbidden|disallowed|excluded|off[- ]limits?|not (?:allowed|permitted|approved|authorized|used|to be used|in use|on site|onsite)|(?:are|is|will|shall|must|may|can)(?: not|n't) be (?:used|allowed|permitted)|cannot be used|can't be used)\b/;
 function silMethodMark(m){
   return /torch|flame|burner/.test(m) ? ' zznotorch ' : ' zznokettle ';
 }
@@ -4096,10 +4097,13 @@ function silNegScope(t){
     stop.lastIndex = start;
     var s;
     while((s = stop.exec(t))){
+      /* a colon after a short heading ("Prohibited:", "No hot work:", "Not allowed on this job:") introduces the
+         list it governs, so it does not end the phrase */
+      if(s[0] === ':' && t.slice(start, s.index).trim().split(/\s+/).filter(Boolean).length <= 4) continue;
       if(/[;.:!?]|but|however|then/.test(s[0]) && !/^[,]$/.test(s[0]) && !/^(and|while|plus|also|after|before)$/.test(s[0])){ end = s.index; break; }
       if(newAction(t.slice(s.index + s[0].length))){ end = s.index; break; }
     }
-    out += t.slice(i, start) + t.slice(start, end).replace(SIL_HEAT_METHOD, silMethodMark);
+    out += t.slice(i, start) + t.slice(start, end).replace(SIL_HEAT_METHOD, silMethodMark).replace(/\bhot[- ]work\b/g, ' zznohotwork ');
     i = end; SIL_NEGATOR.lastIndex = end;
   }
   t = out + t.slice(i);
@@ -4107,6 +4111,41 @@ function silNegScope(t){
   var ITEM = '(?:(?:the |any |all |a |an |use of |using )?(?:[a-z][a-z-]* ){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + ')(?: use| work| application| operations?)?)';
   var LIST = new RegExp('\\b' + ITEM + '(?:\\s*(?:,|and|or|&|\\/|nor)\\s*' + ITEM + ')*(?=' + SIL_PROHIBITED.source.replace(/^\^/, '') + ')', 'g');
   return t.replace(LIST, function(x){ return x.replace(SIL_HEAT_METHOD, silMethodMark); });
+}
+/* Architect review of 68b4cac: in a roofing task a torch, kettle, hot mop, hot asphalt, open flame or burner counts
+   as in use only where the wording ties it to applying it ("torch-apply", "torch the cap sheet", "with a propane
+   torch", "mop hot asphalt", "hot-mopped", "heat asphalt in the kettle", "install hot asphalt built-up roof"). A method
+   only named (a heading or list such as "Prohibited: torch or kettle", "hot asphalt kettle and propane torch are off
+   limits", a piece of equipment on its own) is not evidence of use: the method stays open, so its hazards are kept
+   and marked to confirm, never shown as certain and never removed (PO decision "Flag, don't remove"). */
+var SIL_METHOD_APPLIED = new RegExp([
+  /* torch or flame named with what it does */
+  '\\b(?:torch|flame)(?:es|ed|ing)?[- ]?(?:appl\\w*|down|on|weld\\w*|seal\\w*|heat\\w*|dry\\w*|dried|cut\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|straighten\\w*|thaw\\w*|fus\\w*)\\b',
+  '\\btorch(?:ed|ing)\\b',
+  '\\btorch(?:es)? (?:in |down )?(?:the |a |an |all |each |new |its |their )?(?:[a-z-]+ ){0,2}(?:cap|base|modified|mod|membranes?|sheets?|seams?|laps?|plies|ply|rolls?|roof\\w*|flashing\\w*|edges?|bitumen|felt|underlayment|details?|penetrations?|joints?)\\b',
+  /* a verb of use before the method */
+  '\\b(?:use|uses|used|using|with|by|via|light|lights|lit|lighting|fire up|fired|operat\\w*|run|runs|running|apply\\w*|heat\\w*|warm\\w*|melt\\w*|hold\\w*|work\\w* with|from|set(?:ting)? up|tend\\w*|fill\\w*|load\\w*)\\s+(?:(?:a|an|the|one|two|\\d+|its|their|our|in|into)\\s+)?(?:[a-z-]+\\s+){0,2}(?:torch\\w*|kettles?|open[- ]flames?|flames?|burners?)\\b',
+  '\\bkettle[- ](?:heated|melted|fired)\\b',
+  /* the method as the subject of its own work ("kettle operator heats asphalt", "roofing torch work on the flashing") */
+  '\\bkettles?\\s+(?:operator\\w*|tender\\w*|heats?|heating|melts?|melting|running|lit|fired|work|use|operations?)\\b',
+  '\\btorch(?:es)?\\s+(?:work|use|application|operations?)\\b',
+  /* hot mopping */
+  '\\bhot[- ]?mop(?:ped|ping)\\b',
+  '\\bhot[- ]?mops?\\s+(?:the |a |an |new |all )?(?:[a-z-]+ ){0,2}(?:roof\\w*|built|bur|felt|plies|ply|base|membranes?|sheets?|asphalt|tar|pitch|bitumen|insulation|deck\\w*)\\b',
+  '\\bmop(?:s|ped|ping)?\\s+(?:in |on |down )?(?:the |a |an )?(?:hot[- ])?(?:asphalt|tar|pitch|bitumen)\\b',
+  /* hot, molten or heated bitumen applied, or named as the roof system's method */
+  '\\b(?:apply\\w*|install\\w*|lay\\w*|laid|pour\\w*|spread\\w*|mop\\w*|roll\\w*|heat\\w*|melt\\w*|use|using|with|set\\w* in|adher\\w* in|embed\\w* in)\\s+(?:(?:the|a|an|in|into)\\s+)?(?:hot[- ]|molten |heated )(?:asphalt|tar|pitch|bitumen)\\b',
+  '\\b(?:hot[- ]|molten |heated )(?:asphalt|tar|pitch|bitumen)[- ](?:roof\\w*|built|bur|system|membranes?|application|plies|ply|felt|base)\\b'
+].join('|'), 'g');
+var SIL_METHOD_WORD = /\b(?:torch\w*|kettles?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot[- ](?:asphalt|tar|pitch|bitumen)|molten (?:asphalt|bitumen|tar|pitch)|heated (?:asphalt|bitumen|tar|pitch)|open[- ]flames?|flames?|burners?)\b/g;
+function silMethodEvidence(t){
+  var keep = [], m;
+  SIL_METHOD_APPLIED.lastIndex = 0;
+  while((m = SIL_METHOD_APPLIED.exec(t))){ keep.push([m.index, m.index + m[0].length]); if(!m[0].length) SIL_METHOD_APPLIED.lastIndex++; }
+  return t.replace(SIL_METHOD_WORD, function(w, off){
+    for(var i = 0; i < keep.length; i++) if(off >= keep[i][0] && off < keep[i][1]) return w;
+    return ' zzmethod ';
+  });
 }
 /* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
    non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
@@ -4195,6 +4234,7 @@ function silLegacyCtlText(entry, t){
 function silLegacyText(entry, t, c){
   /* method words inside a negation or prohibition never match a keyword ("no torch" is not torch work; Architect review of e20c480) */
   t = silNegScope(t).replace(/zzno(torch|kettle)/g, ' ');
+  if(c && c.roofingAct) t = silMethodEvidence(t);
   if(!c) return t;
   t = silClampNorm(t); /* no-op unless a beam clamp / anchor device is named */
   function g(rx){ return new RegExp(rx.source, 'gi'); }
