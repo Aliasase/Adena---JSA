@@ -4645,8 +4645,10 @@ function silConceptsP4(c, t){
   c.p4SteelErect = !shopOnly && ((steelObj && erectV.test(tx) && !/set(ting|s)? ?up|setup/.test(tx.replace(/\bset(s|ting)? (steel|beams?|columns?|members?|girders?)/g, ' zzset '))) || /structural steel/.test(tx) || (c.fastening && c.fitupOK && c.structural) || /\bconnectors\b/.test(tx));
   if(c.p4SteelErect && steelObj && !/structural steel/.test(tx) && !erectV.test(tx) && !(c.fastening && c.fitupOK)) c.p4SteelErect = false;
   /* "set steel tank" is equipment placement, not structural steel erection (Codex review of 800c174) */
+  /* "steel" naming the material of a pipe, spool, tank or other equipment is not evidence of structural members (Codex review of f3be6f9) */
+  var structSteel = X.steelObj.test(tx.replace(/\b(stainless |carbon |galvanized )?steel[\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|spools?|sheets?|stairs?|doors?|frames?|grating|handrails?|ducts?|tub(e|es|ing)|wire|ropes?|cables?)\b/g, ' '));
   c.p4SteelConfirmed = c.p4SteelErect && !c.p4MineCtx && !shopOnly &&
-    ((steelObj && /\berect\w*|\bset(s|ting)? (the |steel |structural )*(beams?|steel|members?|columns?|girders?|joists?)\b(?![\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|sheets?|stairs?|doors?|frames?))|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up/.test(tx)) || /christmas[- ]tree\w* (the )?structural steel|structural steel .*christmas/.test(tx));
+    ((structSteel && /\berect\w*|\bset(s|ting)? (the |steel |structural )*(beams?|steel|members?|columns?|girders?|joists?)\b(?![\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|sheets?|stairs?|doors?|frames?))|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up/.test(tx)) || /christmas[- ]tree\w* (the )?structural steel|structural steel .*christmas/.test(tx));
   /* the exception follows the people being hoisted and their work, not erection crews working nearby (§7.11) */
   /* only the clause that hoists the people says what they will do (Architect review of c4d1736, finding 4) */
   var plText = tx.split(/[;.,]|\bwhile\b|\bthen\b|\band\b/).filter(function(x){ return X.personnel.test(x) || plVerb.test(x); }).join(' ; ') || tx;
@@ -4671,7 +4673,11 @@ function silConceptsP4(c, t){
   c.p4MultiCrane = h(X.multiCrane) || twoCranes;
   var devW = '(cranes?|hoists?|chain ?falls?|come[- ]?alongs?|tuggers?|winch(es)?|trolleys?|telehandlers?|forklifts?|monorails?|derricks?)';
   var fromTo = new RegExp('\\b(transfer\\w*|hand\\w* (off|over)|pass\\w*|switch\\w*|mov\\w*)\\b[^,;.]*\\bfrom (the |a |one |first )?([\\w-]+ ){0,2}' + devW + '\\b[^,;.]*\\bto (the |a |another |second |other )?([\\w-]+ ){0,2}' + devW + '\\b').test(tx);
-  c.p4MultiDevice = (h(X.multiDevice) || fromTo || twoCranes) && (c.p4Lift || c.p4HoistDev);
+  /* a crane and a hoist (or two hoists) named together in the same lift share the load (Codex review of f3be6f9) */
+  var devT = '((the|an?|second|another|mobile|truck|crawler|rough[- ]terrain|all[- ]terrain|hydraulic|tower|overhead|bridge|gantry|jib|tailing|chain|lever|electric|air|manual|wire[- ]rope|\\d+[- ]?ton)[- ])*';
+  var devJ = '(cranes?|boom trucks?|hoists?|chain ?falls?|come[- ]?alongs?|tuggers?|winch(es)?|derricks?)';
+  var twoDevices = (X.liftVerb.test(tx) || landRigV.test(tx)) && new RegExp('\\b(with|using|by|on) ' + devT + devJ + '\\b(?! mats?)\\s*(,\\s*)?(and|plus|together with|along with|assisted by) ' + devT + devJ + '\\b(?! mats?)(?!\\s+(it|them|this|that|up|down|onto|into|over)\\b)').test(tx);
+  c.p4MultiDevice = (h(X.multiDevice) || fromTo || twoCranes || twoDevices) && (c.p4Lift || c.p4HoistDev);
   c.p4MultiLift = h(X.multiLift);
   c.p4Rotation = h(X.rotation);
   c.p4Outdoor = !h(X.indoor) && h(X.outdoor);

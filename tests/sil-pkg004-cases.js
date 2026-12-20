@@ -237,5 +237,11 @@ const CASES = [
 // Codex review of 800c174 on PR #14
 ['CX-69','Set steel tank on foundation with mobile crane',{incC:['C-000457'],excC:['C-000545']}],
 ['CX-70','Set steel beams with mobile crane',{incC:['C-000545']}],
+// Codex review of f3be6f9 on PR #14
+['CX-71','Lift steel pipe spool with mobile crane and connect to flange',{incC:['C-000457'],excC:['C-000545']}],
+['CX-72','Lift steel beam with crane and connect to column',{incC:['C-000545']}],
+['CX-73','Lift pump with mobile crane and chain hoist',{inc:['H-RH-056'],incC:['C-000487','C-000488']}],
+['CX-74','Lift pump with crane and hoist it onto skid',{exc:['H-RH-056']}],
+['CX-75','Lift pump with chain hoist and tag line',{exc:['H-RH-056']}],
 ];
 module.exports = CASES;
