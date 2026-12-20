@@ -4084,7 +4084,7 @@ function silMethodMark(m){
 }
 /* an excluded item: up to three modifiers, then a heat method or another hot activity, then that method's own activity */
 var SIL_EXCL_ACT = '(?:weld\\w*|cut\\w*|saw\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|grind\\w*|hot[- ]work|heat\\w*|melt\\w*|thaw\\w*)';
-var SIL_EXCL_ITEM = '(?:(?:any|the|a|an|all|use of|use|uses|used|using|of|operat\\w*|run|runs|running|do|doing|bring\\w*|set(?:ting)? up)\\s+)*(?:(?!(?:near|in|inside|on|at|for|with|by|from|to|of|the|a|an|around|under|over|during|until|while|and|or|nor)\\b)[a-z][a-z-]*\\s+){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')\\b(?:[\\s-]+(?:' + SIL_EXCL_ACT.slice(3, -1) + '|appl\\w*|down|use|usage|work|application|operations?|equipment)\\b)*';
+var SIL_EXCL_ITEM = '(?:(?:any|the|a|an|all|use of|use|uses|used|using|of|operat\\w*|run|runs|running|do|doing|bring\\w*|set(?:ting)? up)\\s+)*(?:(?!(?:near|where|when|whenever|while|if|unless|because|so|is|are|be|was|were|in|inside|on|at|for|with|without|by|from|to|of|the|a|an|around|under|over|during|until|and|or|nor|then)\\b)[a-z][a-z-]*\\s+){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')\\b(?:[\\s-]+(?:' + SIL_EXCL_ACT.slice(3, -1) + '|appl\\w*|down|use|usage|work|application|operations?|equipment)\\b)*';
 var SIL_EXCL_LIST = new RegExp('^\\s*' + SIL_EXCL_ITEM + '(?:\\s*(?:,|\\bor\\b|\\bnor\\b|\\band\\b|&|\\/)\\s*' + SIL_EXCL_ITEM + ')*');
 function silNegScope(t){
   /* the next phrase starts with its own work action (not a bare torch or kettle noun, which stays in the list) */
@@ -4121,7 +4121,15 @@ function silNegScope(t){
        "Drop the feature"; Codex review of f4903a4, Architect review of a3abdc8). A negated phrase with no such list
        at its start only has its method words turned into markers. */
     var span = t.slice(start, end), lm = SIL_EXCL_LIST.exec(span);
-    if(lm && lm[0].trim()){
+    /* a restriction that stands as its own clause ("…; no kettle in the confined space on Roof B") is not work: when it
+       names a torch or kettle, the whole clause goes, with its place, as the task without it shows (Architect review of
+       b4f09fe, finding 2). Inside a work clause ("…roofing without kettle near gasoline storage"), only the list goes and
+       the context stays with the work. */
+    var standalone = /(^|[;.:!?\n])\s*$/.test(t.slice(0, m.index));
+    if(standalone && SIL_HEAT_METHOD.test(span)){
+      SIL_HEAT_METHOD.lastIndex = 0;
+      span = ' ' + (span.match(SIL_HEAT_METHOD) || []).map(silMethodMark).join(' ') + ' ';
+    } else if(lm && lm[0].trim()){
       var listEnd = lm[0].length;
       /* "and" or a comma that starts a new work action ("without torch and torch apply cap sheet") ends the list */
       var sepRx = /\s*(?:,|\band\b|&)\s*/g, sm;

@@ -812,7 +812,7 @@ T('C68-9 "without a torch" adds nothing the task without it does not have', 'Ins
 /* Codex review of a3abdc8: the method's own activity ("torch welding", "torch cutting") stays excluded */
 [['Install TPO membrane roofing; no torch welding', 'Install TPO membrane roofing'],
  ['Install TPO membrane roofing; no torch cutting', 'Install TPO membrane roofing'],
- ['Install modified bitumen roofing; no torch-applied cap sheet work near the fuel tank', 'Install modified bitumen roofing; near the fuel tank'],
+ ['Install modified bitumen roofing; no torch-applied cap sheet work near the fuel tank', 'Install modified bitumen roofing'],
  ['Hot mop built-up roof with an asphalt kettle, no torch welding in the confined space', 'Hot mop built-up roof with an asphalt kettle, in the confined space']
 ].forEach(([t, base], i) => sameAsWithout('C70-3.' + (i + 1) + ' the excluded method\'s own activity stays excluded', t, base));
 /* Architect review of a3abdc8: the exclusion ends with its own list, so a method word in the context after it
@@ -820,15 +820,25 @@ T('C68-9 "without a torch" adds nothing the task without it does not have', 'Ins
    read as work */
 [['Install torch-applied roofing without kettle near gasoline storage in the boiler burner room', 'Install torch-applied roofing near gasoline storage in the boiler burner room'],
  ['Install roof membrane; no torch or welding', 'Install roof membrane'],
- ['Install roof membrane; no torch, welding or grinding near the fuel tank', 'Install roof membrane; near the fuel tank'],
+ ['Install roof membrane; no torch, welding or grinding near the fuel tank', 'Install roof membrane'],
  ['Install roof membrane; no torch or welding; weld the steel curb', 'Install roof membrane; weld the steel curb'],
- ['Install modified bitumen roofing; no propane torch or welding in the boiler burner room', 'Install modified bitumen roofing; in the boiler burner room'],
+ ['Install modified bitumen roofing; no propane torch or welding in the boiler burner room', 'Install modified bitumen roofing'],
  ['Install torch-applied roofing near gasoline storage where welding is prohibited', 'Install torch-applied roofing near gasoline storage'],
  ['Install torch-applied roofing near gasoline storage where torch cutting and grinding are not allowed', 'Install torch-applied roofing near gasoline storage'],
  ['Install roof membrane; no torch or operating a welder', 'Install roof membrane'],
  ['Install torch-applied roofing near gasoline storage and kettle not permitted', 'Install torch-applied roofing near gasoline storage'],
  ['Install torch-applied roofing near gasoline storage; no kettle', 'Install torch-applied roofing near gasoline storage']
 ].forEach(([t, base], i) => sameAsWithout('C70-4.' + (i + 1) + ' the exclusion ends with its own list', t, base));
+sameAsWithout('C70-5.4 a negated condition keeps the work done under it (Codex review of b4f09fe)', 'Install roof membrane; no ventilation when welding steel curb', 'Install roof membrane; no ventilation when welding steel curb'.replace('no ventilation when ', ''));
+check('C70-5.5 work after a negated condition is kept: welding hazards', has(run('Install roof membrane; no ventilation when welding steel curb').hz, 'Electrical shock from the welding circuit'));
+/* Architect review of b4f09fe: a negated condition keeps the work done under it, and a restriction that stands as its
+   own clause takes its place with it */
+sameAsWithout('C70-6.1 restriction clause on Roof B adds nothing to Roof A work (confined space)', 'Install torch-applied roofing on Roof A; no kettle in the confined space on Roof B', 'Install torch-applied roofing on Roof A');
+sameAsWithout('C70-6.2 restriction clause on Roof B adds nothing to Roof A work (gasoline storage)', 'Install torch-applied roofing on Roof A; no kettle near gasoline storage on Roof B', 'Install torch-applied roofing on Roof A');
+check('C70-6.3 confined-space hazards not added by a Roof B restriction', !run('Install torch-applied roofing on Roof A; no kettle in the confined space on Roof B').hz.some(h => /confined|oxygen deficien|atmospher/i.test(h)) || JSON.stringify(run('Install torch-applied roofing on Roof A; no kettle in the confined space on Roof B').hz) === JSON.stringify(run('Install torch-applied roofing on Roof A').hz));
+sameAsWithout('C70-6.4 context attached to the work is kept (inline exclusion)', 'Install torch-applied roofing without kettle near gasoline storage', 'Install torch-applied roofing near gasoline storage');
+check('C70-6.5 "no ventilation when welding" keeps the welding hazards', ['Electrical shock from the welding circuit', 'Inhalation of welding or cutting fume'].every(h => has(run('Install roof membrane; no ventilation when welding steel curb').hz, h)));
+sameAsWithout('C70-6.6 genuinely prohibited welding (opposite control)', 'Install roof membrane; no welding or torch work on the steel curb', 'Install roof membrane');
 check('C70-5.3 affirmative "operate a welder" (control): welding hazards kept', has(run('Install roof membrane and operate a welder').hz, 'Electrical shock from the welding circuit'));
 check('C70-5.1 affirmative welding (control): welding hazards kept', has(run('Install roof membrane; weld the steel curb').hz, 'Electrical shock from the welding circuit'));
 check('C70-5.2 flammable atmosphere kept after "without kettle" (control)', has(run('Install torch-applied roofing without kettle near gasoline storage in the boiler burner room').hz, 'Explosion or fire when hot work ignites a flammable atmosphere'));
