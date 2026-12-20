@@ -584,6 +584,10 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   check('C49-50 torch ruled out: torch lines kept, every one marked to confirm (flag, do not remove)', r.hz.filter(h => /torch/i.test(h)).length >= 2 && r.hz.filter(h => /torch/i.test(h)).every(h => has(cd, h)), t);
 })();
 /* the drawer itself: the confirm note is drawn under each method-specific suggestion only */
+const EXCL_MORE = ['no propane torch or hot kettle', 'torch and kettle prohibited on this job', 'without any open flame or gas-fired kettle',
+  'instead of a propane torch or kettle', 'propane torches and hot kettles are not allowed', 'the use of torches, kettles or hot mops is strictly prohibited',
+  'do not use a propane torch or hot kettle', 'never use the roofing torch or the asphalt kettle', 'torch use is prohibited; kettle is banned',
+  'no open-flame roofing torch, propane burner or asphalt kettle on Roof B', 'torches and kettles not permitted until the fire watch arrives'];
 (function(){
   const src = ['silMethodConfirmNotes', 'lastConditional'].every(k => html.indexOf(k) !== -1);
   check('C49-13 drawer code present', src);
@@ -729,6 +733,48 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   check('C67-6 drawer, "no torch or hot mop": hot mop not read as in use, every line kept and marked to confirm', flagged(items), items.join('|'));
   items = draw('Apply modified bitumen on Roof A; no torch nor kettle work allowed');
   check('C67-7 drawer, "no torch nor kettle work": every line kept and marked to confirm', flagged(items), items.join('|'));
+  [['C68-1 drawer, "no propane torch or hot kettle" (Architect case 1)', 'Apply modified bitumen on Roof A; no propane torch or hot kettle'],
+   ['C68-2 drawer, "torch and kettle prohibited on this job" (Architect case 2)', 'Apply modified bitumen on Roof A; torch and kettle prohibited on this job']
+  ].forEach(([id, t]) => {
+    items = draw(t);
+    check(id + ': every line kept and marked to confirm', flagged(items) &&
+      noteOf(items, 'Thermal burns from torch and hot kettle') === BOTH && noteOf(items, 'Fume inhalation from asphalt and torch') === BOTH &&
+      noteOf(items, 'Burns from direct torch flame') === TORCH && noteOf(items, 'Fire from hot work sparks') === BOTH, items.join('|'));
+  });
+  EXCL_MORE.forEach((x, i) => {
+    items = draw('Apply modified bitumen on Roof A; ' + x);
+    check('C68-3.' + (i + 1) + ' drawer, "' + x + '": every line kept and marked to confirm', flagged(items), items.join('|'));
+  });
+  /* positive controls: a method named outside the negation stays certain */
+  items = draw('Torch-apply modified bitumen cap sheet on Roof A; no hot kettle');
+  check('C68-4 named torch with "no hot kettle" (control): torch flame burn stays certain', items.some(x => x.indexOf('Burns from direct torch flame') !== -1) && noteOf(items, 'Burns from direct torch flame') === '', items.join('|'));
+  items = draw('Mop hot asphalt on Roof A; propane torches are not allowed');
+  check('C68-5 named kettle with "propane torches are not allowed" (control): kettle burn stays certain', items.some(x => x.indexOf('Thermal burns from hot kettle') !== -1) && noteOf(items, 'Thermal burns from hot kettle') === '', items.join('|'));
+  items = draw('No smoking on the roof, torch-apply modified bitumen cap sheet on Roof A');
+  check('C68-6 a negation that ends before a named torch (control): torch flame burn stays certain', noteOf(items, 'Burns from direct torch flame') === '' && items.some(x => x.indexOf('Burns from direct torch flame') !== -1), items.join('|'));
+})();
+/* Architect review of e20c480: a method is certain only where the task names it outside any negation; modifiers and
+   lists between the negation and the method, and prohibitions stated after the method, never count as evidence of use */
+/* the general hot-work entry is matched only by a method named outside the exclusion: "no torch" alone no longer adds
+   its lines, and a named torch still does */
+T('C68-8 named torch keeps the general hot-work noise line (control)', 'Torch-apply modified bitumen cap sheet on Roof A; no kettle', {hz: ['Noise exposure']});
+T('C68-9 "without a torch" adds nothing the task without it does not have', 'Install modified bitumen roofing without a torch', {noHz: ['Noise exposure']});
+/* invariant: adding an exclusion alone never makes a line certain that was not certain without it */
+(function(){
+  const SIB = {'Thermal burns from hot kettle': 'Thermal burns from torch and hot kettle', 'Fume inhalation from hot asphalt': 'Fume inhalation from asphalt and torch'};
+  const norm = h => SIB[h] || h;
+  const certain = t => { const cd = new Set(E.silMethodConditionalHazards(t)); return new Set(run(t).hz.filter(h => !cd.has(h)).map(norm)); };
+  const works = ['Apply modified bitumen on Roof A', 'Install modified bitumen roofing on the garage roof', 'Install built-up roof',
+    'Apply modified bitumen on Roof A and Roof B', 'Install modified bitumen roofing near gasoline storage', 'Hot mop built-up roof with an asphalt kettle',
+    'Install torch-applied modified bitumen roofing'];
+  const excl = ['no torch', 'no kettle', 'no torch or kettle', 'no torch or kettle use on Roof B', 'no torch, kettle or open flame', 'no torch or hot mop'].concat(EXCL_MORE);
+  works.forEach(w => {
+    const base = certain(w);
+    excl.forEach(x => {
+      const t = w + '; ' + x, added = [...certain(t)].filter(h => !base.has(h));
+      check('C68-7 "' + t + '" makes no line certain that "' + w + '" leaves to confirm', added.length === 0, added.join('|'));
+    });
+  });
 })();
 /* PO decision of December 20, 2026, "Flag, don't remove": for every wording, place and time limit, adding a "no torch"
    or "no kettle" statement never removes a hazard (a method-worded line counts as the line it comes from) */
@@ -740,7 +786,7 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
     'Install torch-applied modified bitumen roofing'];
   const excl = ['no torch', 'no kettle', 'no torch or kettle', 'no torch or kettle use on Roof B', 'no torch or kettle until the fire watch arrives',
     'no torch or kettle on this job', 'no torch or kettle on all roofs of Building B', 'no torch or kettle on all roofs except Roof A',
-    'no torch, kettle or open flame', 'without torch and kettle on site', 'no torch or hot mop', 'no torch or kettle allowed on lower roof'];
+    'no torch, kettle or open flame', 'without torch and kettle on site', 'no torch or hot mop', 'no torch or kettle allowed on lower roof'].concat(EXCL_MORE);
   works.forEach(w => {
     const base = new Set(run(w).hz.map(norm));
     excl.forEach(x => {

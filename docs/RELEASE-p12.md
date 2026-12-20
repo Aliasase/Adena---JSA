@@ -7,7 +7,9 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
 1. Architect `VERDICT: APPROVE` on the PR's exact head SHA.
 2. Product Owner authorization of that same SHA, recorded in the PR.
 3. **Device evidence before merge, on the exact candidate SHA (iPad and phone, Safari), recorded in the PR.** Merging
-   to `main` publishes the app, so the upgrade is never tested by publishing to crews first. It is tested in an
+   to `main` publishes the app, so the upgrade is never tested by publishing to crews first. The iPad and iPhone
+   install, offline and save checks that passed on December 20, 2026 at jsa.sentriqsi.com were run on production p11
+   and do not count for this gate: the p12 upgrade is tested separately, on the candidate SHA. It is tested in an
    isolated copy on the same origin:
    - **Build:** `python3 tests/build_upgrade_harness.py` writes `upgrade-test/` from `rollback/v1.4.1-p11` (before) and
      the candidate's `adena-jsa.html` and `sw.js` (after). The copy uses its own storage keys (`upgtest_`), its own

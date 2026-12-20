@@ -4065,6 +4065,49 @@ var SIL_LEGACY_METHOD_TEXT = {
     return undefined;
   }
 };
+/* Architect review of e20c480: a torch or kettle hazard is certain only where the task names the method outside any
+   negation. Method words inside a negated or prohibited phrase are never evidence that the method is used, whatever
+   modifiers or lists stand between the negation and the method ("no propane torch or hot kettle", "without any open
+   flame", "instead of a gas-fired kettle", "torch and kettle prohibited on this job", "propane torches are not
+   allowed"). A negation reaches to the end of its phrase: a full stop, semicolon or colon, "but", "however" or "then",
+   or a comma or "and" that starts a new work action ("no smoking, torch-apply the cap sheet"). Where it is unclear
+   whether the phrase has ended, the method stays ruled out, so its hazards are kept and marked to confirm, never shown
+   as certain and never removed (PO decision "Flag, don't remove"). */
+var SIL_HEAT_METHOD = /\b(?:torch\w*|kettles?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot[- ](?:asphalt|tar|pitch|bitumen)|molten (?:asphalt|bitumen|tar|pitch)|melt\w*|heated (?:asphalt|bitumen|tar|pitch)|open[- ]flames?|flames?|burners?)\b/g;
+var SIL_NEGATOR = /\b(?:no|not|without|never|except|excluding|nor|none|non|avoid\w*|instead of|in lieu of|rather than|prohibit\w*|ban|bans|forbid\w*|disallow\w*)\b|n't\b/g;
+var SIL_PROHIBITED = /^\s*(?:(?:is|are|will be|shall be|must be|to be|be|being|strictly|completely|totally|also)\s+){0,3}(?:prohibited|banned|forbidden|disallowed|excluded|not (?:allowed|permitted|approved|authorized|used|to be used|in use|on site|onsite)|(?:are|is|will|shall|must|may|can)(?: not|n't) be (?:used|allowed|permitted)|cannot be used|can't be used)\b/;
+function silMethodMark(m){
+  return /torch|flame|burner/.test(m) ? ' zznotorch ' : ' zznokettle ';
+}
+function silNegScope(t){
+  /* the next phrase starts with its own work action (not a bare torch or kettle noun, which stays in the list) */
+  function newAction(rest){
+    rest = rest.replace(/^\s+/, '');
+    if(/^(torch(es)?|kettles?|mops?|flames?|burners?)\b(?![- ]?(appl\w*|down|weld\w*)\b)/.test(rest)) return false;
+    return SIL_RX.clauseAction.test(rest);
+  }
+  /* prefix negation: from the negator to the end of its phrase */
+  var out = '', i = 0, m;
+  SIL_NEGATOR.lastIndex = 0;
+  while((m = SIL_NEGATOR.exec(t))){
+    if(m.index < i) continue;
+    var start = m.index + m[0].length, j = start, end = t.length;
+    var stop = /[;.:!?]|\b(?:but|however|then)\b|,|\b(?:and|while|plus|also|after|before)\b/g;
+    stop.lastIndex = start;
+    var s;
+    while((s = stop.exec(t))){
+      if(/[;.:!?]|but|however|then/.test(s[0]) && !/^[,]$/.test(s[0]) && !/^(and|while|plus|also|after|before)$/.test(s[0])){ end = s.index; break; }
+      if(newAction(t.slice(s.index + s[0].length))){ end = s.index; break; }
+    }
+    out += t.slice(i, start) + t.slice(start, end).replace(SIL_HEAT_METHOD, silMethodMark);
+    i = end; SIL_NEGATOR.lastIndex = end;
+  }
+  t = out + t.slice(i);
+  /* postfix prohibition: a list of methods, with any modifiers, followed by "prohibited", "not allowed" and the like */
+  var ITEM = '(?:(?:the |any |all |a |an |use of |using )?(?:[a-z][a-z-]* ){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + ')(?: use| work| application| operations?)?)';
+  var LIST = new RegExp('\\b' + ITEM + '(?:\\s*(?:,|and|or|&|\\/|nor)\\s*' + ITEM + ')*(?=' + SIL_PROHIBITED.source.replace(/^\^/, '') + ')', 'g');
+  return t.replace(LIST, function(x){ return x.replace(SIL_HEAT_METHOD, silMethodMark); });
+}
 /* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
    non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
 function silNegNorm(t){
@@ -4074,6 +4117,7 @@ function silNegNorm(t){
      there ("without torch and kettle", "no torch or kettle on site", "no cutting, sawing"); "without cutting and cut
      steel plate", "without cutting, cut steel plate" or "without torch and torch apply cap sheet" starts a separate,
      affirmative action, so its hazards are kept (Codex reviews of 45fe6ec and 7e1e35d) */
+  t = silNegScope(t);
   return t.replace(/\bpre-?cut\w*/g, ' precut stock ')
     .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))((?:\s*(?:or|\/|nor)\s*(?:a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch)))|(?:\s*(?:,|and)\s*(?:a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b))))*/g, function(m){
       /* leave markers so the roofing rules know which methods were ruled out */
@@ -4149,6 +4193,8 @@ function silLegacyCtlText(entry, t){
   return t;
 }
 function silLegacyText(entry, t, c){
+  /* method words inside a negation or prohibition never match a keyword ("no torch" is not torch work; Architect review of e20c480) */
+  t = silNegScope(t).replace(/zzno(torch|kettle)/g, ' ');
   if(!c) return t;
   t = silClampNorm(t); /* no-op unless a beam clamp / anchor device is named */
   function g(rx){ return new RegExp(rx.source, 'gi'); }
