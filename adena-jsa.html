@@ -4558,7 +4558,10 @@ function silConceptsP4(c, t){
   /* an aerial lift named at the same location does not cancel a crane-suspended personnel platform */
   c.p4Personnel = h(X.personnel) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
   c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
-  c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)));
+  var landLoad = new RegExp('\\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up)|lower(s|ed|ing)?)\\s+((the|an?|new|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx);
+  c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)) ||
+    /* travel with a named suspended object (pump, tank, spool...) */
+    new RegExp('\\b(travel\\w*|mov\\w*|carr\\w*|transport\\w*|driv\\w*|walk\\w*)\\s+(with\\s+)?((the|an?)\\s+)?(suspended|rigged|hoisted|hanging)\\s+([\\w-]+\\s+)?' + X.loadObj.source).test(tx));
   /* crane set-up, assembly, inspection, hoist installation, pulling and releasing rigging */
   c.p4Assembly = c.p4Crane && h(X.assembly);
   c.p4Setup = (c.p4Crane || c.p4Tele || c.p4Fork) && h(X.setupVerb) && !c.p4Assembly;
@@ -4571,14 +4574,13 @@ function silConceptsP4(c, t){
   c.p4HoistInstall = c.p4HoistInstall || (c.p4HoistDev && /\b(install\w*|hang(s|ing)?|hung|mount\w*|attach\w*|put up)\s+((the|an?|new|temporary)\s+)?(zzclampfixed|beam clamps?|beam trolleys?|trolleys?|(chain |lever |electric |air )?hoists?|chain ?falls?|monorails?)\b/.test(tx));
   c.p4Pull = (c.p4Puller && !liftV && !liftN && (h(X.pullVerb) || !objs || /\bpull/.test(tx))) ||
     (c.p4HoistDev && !liftV && !liftN && /\bpull(s|ed|ing)?\b|\bdrag\w*|horizontal\w*/.test(tx));
-  c.p4Inspect = h(X.inspectVerb) && (c.p4Gear || c.p4Crane || c.p4HoistDev) && !liftV && !liftN && !c.p4Personnel;
+  c.p4Inspect = h(X.inspectVerb) && (c.p4Gear || c.p4Crane || c.p4HoistDev) && !liftV && !liftN && !landLoad && !c.p4Personnel;
   /* an active lifting operation (§7.1): lifting activity with lifting equipment, rigging or a lifted object.
      Manual lifting, picking up, forks carrying material and MEWPs are not lifting operations (§7.2). */
   var forkCarry = FTE && !c.p4FTESusp;
   var guide = /\b(guid\w*|steady\w*|control\w*|hold\w*|recover\w*|free\w*)\b/.test(tx) && /\bloads?\b|\bbeams?\b|\bsteel\b/.test(tx);
   var opCrane = /\b(operat\w*|run\w*|use|using)\b/.test(tx) && c.p4Crane && !c.p4Inspect && !c.p4Festoon;
   /* setting up the crane does not cancel a load that the task also lands or places */
-  var landLoad = new RegExp('\\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up)|lower(s|ed|ing)?)\\s+((the|an?|new|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx);
   var L = false;
   if(liftV && (lifter || c.p4Gear || objs || c.p4Lines)) L = true;
   if(liftN) L = true;

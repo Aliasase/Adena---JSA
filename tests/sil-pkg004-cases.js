@@ -155,5 +155,8 @@ const CASES = [
 ['CX-20','Move unloaded crane to next pick location',{inc:['H-RH-036'],exc:['H-RH-002']}],
 ['CX-21','Unhook slings after pump is on dunnage',{inc:['H-BT-015','H-RH-016'],incC:['C-000472','C-000473','C-000474']}],
 ['CX-22','Remove pump and detach slings',{inc:['H-RH-071']}],
+// Codex review of 7fd9559 on PR #14
+['CX-23','Travel with suspended pump on mobile crane',{inc:['H-RH-036'],incC:['C-000485','C-000486']}],
+['CX-24','Inspect slings and land pump on foundation with mobile crane',{inc:['H-BT-015','H-RH-018'],incC:['C-000472','C-000473','C-000474']}],
 ];
 module.exports = CASES;
