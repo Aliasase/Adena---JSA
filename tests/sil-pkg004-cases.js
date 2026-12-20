@@ -161,5 +161,10 @@ const CASES = [
 // Codex review of 03172f5 on PR #14
 ['CX-25','Unhook chain hoist after pump is on dunnage',{inc:['H-BT-015','H-RH-016'],incC:['C-000472','C-000473','C-000474']}],
 ['CX-26','Guide suspended pump with tag line',{inc:['H-BT-014','H-RH-022'],incC:['C-000459','C-000520']}],
+// Codex review of 970d709 on PR #14
+['CX-27','Hoist electricians in crane-suspended platform to install lights beside ironworkers',{incC:['C-000504'],excC:['C-000528']}],
+['CX-28','Hoist connectors in crane-suspended platform to make beam connections',{incC:['C-000528'],excC:['C-000504']}],
+['CX-29','Install counterweights on mobile crane',{first:'H-RH-039',incC:['C-000513']}],
+['CX-30','Transfer pump between two lever hoists',{inc:['H-RH-056'],incC:['C-000487','C-000488']}],
 ];
 module.exports = CASES;
