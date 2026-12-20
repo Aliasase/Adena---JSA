@@ -669,6 +669,14 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   check('C64-10 drawer, "the roof" in a separate sentence covers the job', keepsNone(items), items.join('|'));
   items = draw('Apply modified bitumen on Roof A; no torch or kettle on the shed');
   check('C64-11 drawer, a bare named place ("the shed") is particular: Roof A keeps every line', keepsAll(items), items.join('|'));
+  /* Codex review of ff524c1: a list of identifiers after one place name names each of them */
+  items = draw('Apply modified bitumen on Roof A and B near gasoline storage; no torch or kettle on Roof A');
+  check('C64-12 drawer, work on "Roof A and B", restriction on Roof A: every line kept, marked to confirm', keepsAll(items) &&
+    noteOf(items, 'Explosion or fire when hot work ignites a flammable atmosphere') !== '', items.join('|'));
+  items = draw('Apply modified bitumen on Roof A and B; no torch or kettle on Roof A and B');
+  check('C64-13 drawer, restriction on "Roof A and B" covers work on both', keepsNone(items), items.join('|'));
+  items = draw('Apply modified bitumen on buildings 2, 3 or 4; no torch on building 2');
+  check('C64-14 drawer, work on buildings 2, 3 or 4, restriction on building 2: torch lines kept', noteOf(items, 'Burns from direct torch flame') === TORCH, items.join('|'));
 })();
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */

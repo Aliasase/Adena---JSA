@@ -3487,6 +3487,15 @@ function silConcepts(text){
      operation keeps its hazards, marked to confirm (Architect reviews of 3d42538 and 1602d05, finding 1). */
   var PLACE_N = '(roofs?|buildings?|areas?|sides?|wings?|sections?|decks?|sheds?|garages?|houses?|homes?|structures?|units?|levels?|floors?|bays?|blocks?|towers?|annex\\w*|canop\\w*|porch\\w*|zones?|phases?|elevations?|parapets?)';
   var PLACE_Q = '([a-z]|\\d+|#\\s?\\d+|[ivx]{1,4})';
+  /* a list of identifiers after one place name ("Roof A and B", "buildings 2, 3 or 4") names each of them; the
+     operation text may have lost the "and" or comma where the operations were split (Codex review of ff524c1) */
+  var PLACE_QL = '((?:\\s*(?:,|\\band\\b|\\bor\\b|&|\\/|\\s)\\s*(?:' + PLACE_N + '\\s+)?(?:[a-z]|\\d+|#\\s?\\d+|[ivx]{1,4})\\b)*)';
+  function placeList(noun, first, tail){
+    var n = placeNoun(noun), out = [n + ' ' + first.replace(/\s/g, '')];
+    (tail || '').replace(new RegExp('(?:,|\\band\\b|\\bor\\b|&|\\/|\\s)\\s*(?:' + PLACE_N + '\\s+)?([a-z]|\\d+|#\\s?\\d+|[ivx]{1,4})\\b', 'g'),
+      function(m, n2, q){ out.push(n + ' ' + q.replace(/\s/g, '')); return m; });
+    return out;
+  }
   var PREP = '(?:on|at|for|in|over|across|to|onto|atop|upon|near|inside|outside|along|around|by|within|under)';
   var FILLER = /^(?:\s|,|\bor\b|\band\b|\bnor\b|\/|\ballowed\b|\bpermitted\b|\bused\b|\bin use\b|\bis\b|\bare\b|\bwill\b|\bbe\b|\bshall\b|\bmay\b|\bbeing\b|\bat all\b|\bhere\b|\btoday\b)*/;
   var ART = /^(?:the|this|that|a|an|our)\s+/;
@@ -3500,8 +3509,8 @@ function silConcepts(text){
     if(/^(?:(?:the|this|that|our|all|every|each|any|entire|whole)\s+)?(?:job|jobsite|job site|site|project|work|premises)\b/.test(rest) ||
        new RegExp('^(?:all|every|each|any|entire|whole)\\s+(?:[a-z-]+\\s+)?' + PLACE_N + '\\b').test(rest)) return 'JOB';
     rest = rest.replace(ART, '');
-    var nq = rest.match(new RegExp('^' + PLACE_N + '\\s+' + PLACE_Q + '\\b'));
-    if(nq) return placeNoun(nq[1]) + ' ' + nq[2].replace(/\s/g, '');
+    var nq = rest.match(new RegExp('^' + PLACE_N + '\\s+' + PLACE_Q + '\\b' + PLACE_QL));
+    if(nq) return placeList(nq[1], nq[2], nq[3]).join('|');
     var qn = rest.match(new RegExp('^((?:[a-z0-9-]+\\s+){0,3})' + PLACE_N + '\\b'));
     if(qn){ var q = qn[1].trim(), n = placeNoun(qn[2]); return q ? q + ' ' + n : (/^(roof|building|structure)$/.test(n) ? 'GENERIC' : n); }
     return 'UNRESOLVED';
@@ -3514,21 +3523,21 @@ function silConcepts(text){
   function opPlaces(t){ /* every particular place the operation names, apart from the places its own non-use statements name */
     var bare = t.replace(new RegExp('zzno(?:torch|kettle)(?:\\s|,|\\bor\\b|\\band\\b|\\bnor\\b|zzno(?:torch|kettle)|\\ballowed\\b|\\bpermitted\\b|\\bused\\b|\\bis\\b|\\bare\\b|\\bwill\\b|\\bbe\\b)*(?:' + PREP + '\\s+(?:(?:the|this|that|a|an|our)\\s+)?(?:[a-z0-9#-]+\\s*){0,4})?', 'g'), ' ');
     var out = [], m;
-    var A = new RegExp('\\b' + PREP + '\\s+(?:(?:the|this|that|a|an|our)\\s+)?((?:[a-z0-9-]+\\s+){0,3})' + PLACE_N + '(?:\\s+' + PLACE_Q + '\\b)?', 'g');
+    function add(k){ if(k && out.indexOf(k) === -1) out.push(k); }
+    var B = new RegExp('\\b' + PLACE_N + '\\s+' + PLACE_Q + '\\b' + PLACE_QL, 'g');
+    while((m = B.exec(bare))) placeList(m[1], m[2], m[3]).forEach(add);
+    var A = new RegExp('\\b' + PREP + '\\s+(?:(?:the|this|that|a|an|our)\\s+)?((?:[a-z0-9-]+\\s+){0,3})' + PLACE_N + '(?!\\s+' + PLACE_Q + '\\b)', 'g');
     while((m = A.exec(bare))){
       var n = placeNoun(m[2]);
-      var k = m[3] ? n + ' ' + m[3].replace(/\s/g, '') : (m[1].trim() ? m[1].trim() + ' ' + n : (/^(roof|building|structure)$/.test(n) ? null : n));
-      if(k && out.indexOf(k) === -1) out.push(k);
+      add(m[1].trim() ? m[1].trim() + ' ' + n : (/^(roof|building|structure)$/.test(n) ? null : n));
     }
-    var B = new RegExp('\\b' + PLACE_N + '\\s+' + PLACE_Q + '\\b', 'g');
-    while((m = B.exec(bare))){ var k2 = placeNoun(m[1]) + ' ' + m[2].replace(/\s/g, ''); if(out.indexOf(k2) === -1) out.push(k2); }
     return out;
   }
   function covers(key, op){
     if(key === null || key === 'JOB' || key === 'GENERIC') return true;
     if(key === 'UNRESOLVED') return false;
-    var places = opPlaces(op.t);
-    return places.length > 0 && places.every(function(p){ return p === key; });
+    var places = opPlaces(op.t), named = key.split('|');
+    return places.length > 0 && places.every(function(p){ return named.indexOf(p) !== -1; });
   }
   function opNo(op, which){
     return roofOps.some(function(o){
