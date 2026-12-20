@@ -1002,6 +1002,22 @@ T('C76-3 cold cut then a real abrasive cut keeps hot work', 'Cold cut brackets w
 /* C76-4: Codex review of 0cb6a67: a purpose stated with hot work keeps it hot work */
 ['Hot work to repair the steel curb near gasoline storage', 'Hot work to replace the damaged stair stringer', 'Torch work to repair the roof flashing'].forEach((t, i) =>
   T('C76-4.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit', 'fire watch', 'Remove flammable and combustible materials within 35 feet']}));
+/* C77: Architect review of 4b4dc2d. Finding 1: a second item in an equipment list is not an action; a coordinated action
+   is. Finding 2: the abrasive-saw action is found from what is done with the saw. */
+['Inspect regulators and torches in the tool room', 'Inventory hoses, regulators and torches', 'Cold cut brackets with a band saw and inspect the abrasive cutting saw'].forEach((t, i) =>
+  T('C77-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+[['Torch steel near gasoline storage', 'Check the torch and torch steel near gasoline storage'],
+ ['Use an abrasive saw to trim steel near gasoline storage', 'Cold cut brackets with a band saw then use an abrasive saw to trim steel near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C77-2.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C77-2.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c =>
+    check('C77-2.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c)));
+});
+T('C77-3 a bare torch step at the start is the action', 'Torch and check the seams', {ids: ['H-HW-001', 'H-HW-043']});
 
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');

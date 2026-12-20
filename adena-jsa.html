@@ -3565,14 +3565,16 @@ function silConcepts(text){
   /* a clause that only handles, inspects or stores equipment is not the work itself, unless it also uses it */
   var HW_HANDLING = /\b(inventor\w*|inspect\w*|check\w*|stor(e|es|ed|ing)|stock\w*|clean\w*|pack\w*|stag(e|es|ed|ing)|carr(y|ies|ied|ying)|mov(e|es|ed|ing)|deliver\w*|unload\w*|load\w*|count\w*|repair\w*|servic\w*|replac\w*|organiz\w*|order\w*|label\w*|tag\w*|review\w*)\b/;
   var HW_USE = /\b(use|uses|using|light(s|ing)?|heat(s|ing)?|cut(s|ting)?|torch work|torching|perform\w*|conduct\w*|do|doing|start\w*|begin\w*)\b/;
-  var hwClauses = tHW.split(/[;,.:]|\bthen\b/);
+  var hwClauses = tHW.split(/[;.:]|\bthen\b/); /* commas join list items, so they do not start a new step here */
   /* Architect review of 1881c7d: torch equipment handled or inspected ("inventory unlit torches") is not torch work */
   var torchWork = hwClauses.some(function(cl){
     return /\btorch(es|ed)?\b/.test(cl) && (!HW_HANDLING.test(cl) || HW_USE.test(cl));
   }) ||
   /* Architect review of 1a50906: "torch" as the action, read from where it stands: at the start of a step or after "and",
      "then", "to" or a break ("check the torch and torch steel"), and not naming a piece of torch equipment ("torch hose") */
-  /(^|[;,.:&]|\band\b|\bthen\b|\bto\b)\s*torch(es|ed|ing)?\b(?!\s*(hoses?|tips?|carts?|kits?|heads?|handles?|lighters?|strikers?|regulators?|bottles?|cylinders?|lights?|sets?|bodies|body)\b)/.test(tHW);
+  /* (Architect review of 4b4dc2d) only the verb forms "torch" and "torching", followed by what is torched, not a place or
+     another item: "inspect regulators and torches in the tool room" lists equipment */
+  /(^|[;,.:&]|\band\b|\bthen\b|\bto\b)\s*torch(ing)?\b(?!\s*(hoses?|tips?|carts?|kits?|heads?|handles?|lighters?|strikers?|regulators?|bottles?|cylinders?|lights?|sets?|bodies|body|in|on|at|from|for|with|is|are)\b)(?=\s*\S)/.test(tHW);
   /* "hot work" as the work, not its paperwork or equipment ("review hot work permits", "inspect the hot work kit"); a
      purpose stated with it ("hot work to repair the curb") is still hot work (Codex review of 0cb6a67) */
   var hotWorkPhrase = /\bhot[- ]?work\b(?!\s+(permits?|screens?|blankets?|curtains?|shields?|signs?|signage|logs?|paperwork|training|programs?|procedures?|polic(y|ies)|forms?|checklists?|records?|plans?|kits?|equipment|tools?|gear|carts?|supplies|boxes?|bags?)\b)/.test(tHW);
@@ -3601,7 +3603,10 @@ function silConcepts(text){
      part of the task ("cold cut brackets then cut steel with an abrasive saw") keeps its hot work cue */
   var abrasiveElsewhere = c.cutAbrasive && !c.concrete && t.split(/[;,.:]|\bthen\b|\band\b/).some(function(cl){
     /* Architect review of 1a50906: the separate part has to cut, not just name the saw ("inspect the abrasive saw") */
-    return R.cutAbrasive.test(cl) && !R.exclHotWork.test(cl) && /\b(cut|cuts|cutting|chop|chops|chopping)\b/.test(cl);
+    /* (Architect review of 4b4dc2d) an action with the saw: "use an abrasive saw to trim steel" is; "inspect the abrasive
+       cutting saw" is not, since "cutting" there names the saw */
+    var act = cl.replace(/\bcutting\s+(saws?|wheels?|discs?|disks?|tools?|blades?|torch\w*)\b/g, ' tool ');
+    return R.cutAbrasive.test(cl) && !R.exclHotWork.test(cl) && /\b(use|uses|using|cut|cuts|cutting|chop\w*|trim\w*|sever\w*|notch\w*)\b/.test(act);
   });
   var hwNoCut = c.hotWorkNamed || c.weld || c.braze || c.cutThermal || c.gouge || c.heatFlame || c.roofTorch || c.roofHeatSource ||
                 c.grindMetal || c.hotRivet || c.hotTap || abrasiveElsewhere;
