@@ -4569,7 +4569,9 @@ function silConceptsP4(c, t){
   var onHook = /\b(on|from|off|under) (the |its )?hook\b|\bhanging (from|on|off)\b/.test(tx);
   /* a crane move with a load described as suspended or hanging is loaded travel, however the load is worded (Architect review of 41adb6d, finding 1) */
   var loadedTravel = (c.p4Crane || FTE) && moveV && !h(X.unloaded) && (onHook || /\b(suspended|hanging|on the hook)\b/.test(tx.replace(/crane[- ]suspended (work )?(platforms?|baskets?)|suspended (ceilings?|scaffold\w*|access|platforms?|work platforms?|grid)/g, ' ')));
-  c.p4Suspended = (suspObj.test(tx) || onHook || /\brigged\b|\bhoisted\b|on the hook/.test(tx)) && !/crane[- ]suspended (work )?platform/.test(tx.replace(new RegExp(suspObj.source, 'g'), ''));
+  /* a load described as suspended or hanging after its name ("hold pump suspended with chain hoist") is suspended too, when a lifting device holds it (Codex review of 3e2200e) */
+  var suspAfter = new RegExp(X.loadObj.source + '\\s+(still\\s+)?(suspended|hanging)\\b').test(tx.replace(/\b(platforms?|personnel|scaffold\w*|ceilings?)\s+(suspended|hanging)\b/g, ' ')) && (c.p4HoistDev || craneWord || c.p4CraneOH || FTE);
+  c.p4Suspended = (suspObj.test(tx) || suspAfter || onHook || /\brigged\b|\bhoisted\b|on the hook/.test(tx)) && !/crane[- ]suspended (work )?platform/.test(tx.replace(new RegExp(suspObj.source, 'g'), ''));
   /* an aerial lift named at the same location does not cancel a crane-suspended personnel platform */
   /* lifting, raising or lowering people with a named crane is personnel hoisting (Codex review of 718ce52) */
   var plVerb = /\b(lift\w*|rais\w*|lower\w*|fly\w*|pick\w*) (the |a |two |our )?(personnel|workers?|connectors?|electricians?|inspectors?|crews?|people|men|ironworkers?|riggers?|welders?|employees?|painters?|fitters?)\b/;
@@ -4661,7 +4663,7 @@ function silConceptsP4(c, t){
   c.p4Critical = h(X.critical) || (c.p4Lift && c.p4Lines);
   /* two cranes named separately in the same lift share the load (Codex review of d0e8573); a crane only mentioned nearby does not */
   var craneT = '((the|an?|second|another|mobile|truck|crawler|rough[- ]terrain|all[- ]terrain|hydraulic|lattice[- ]boom|carry[- ]?deck|rt|at|tower|overhead|bridge|gantry|jib|tailing|assist|helper|\\d+[- ]?ton)[- ])*';
-  var twoCranes = X.liftVerb.test(tx) && new RegExp('\\b(with|using|by|on) ' + craneT + '(cranes?|boom trucks?)\\b(?! mats?)\\s*(,\\s*)?(and|plus|together with|along with|assisted by) ' + craneT + '(cranes?|boom trucks?)\\b(?! mats?)').test(tx);
+  var twoCranes = (X.liftVerb.test(tx) || landRigV.test(tx)) && new RegExp('\\b(with|using|by|on) ' + craneT + '(cranes?|boom trucks?)\\b(?! mats?)\\s*(,\\s*)?(and|plus|together with|along with|assisted by) ' + craneT + '(cranes?|boom trucks?)\\b(?! mats?)').test(tx);
   c.p4MultiCrane = h(X.multiCrane) || twoCranes;
   var devW = '(cranes?|hoists?|chain ?falls?|come[- ]?alongs?|tuggers?|winch(es)?|trolleys?|telehandlers?|forklifts?|monorails?|derricks?)';
   var fromTo = new RegExp('\\b(transfer\\w*|hand\\w* (off|over)|pass\\w*|switch\\w*|mov\\w*)\\b[^,;.]*\\bfrom (the |a |one |first )?([\\w-]+ ){0,2}' + devW + '\\b[^,;.]*\\bto (the |a |another |second |other )?([\\w-]+ ){0,2}' + devW + '\\b').test(tx);

@@ -219,5 +219,10 @@ const CASES = [
 ['CX-54','Lift vessel with 200-ton crawler crane and 90-ton tailing crane',{inc:['H-RH-056'],incC:['C-000534']}],
 ['CX-55','Lift pump with crane and move crane to next pick',{exc:['H-RH-056'],excC:['C-000534']}],
 ['CX-56','Lift pump with mobile crane near tower crane',{exc:['H-RH-056'],excC:['C-000534']}],
+// Codex review of 3e2200e on PR #14
+['CX-57','Hold pump suspended with chain hoist while unbolting base',{inc:['H-BT-014','H-RH-002','H-RH-060'],incC:['C-000457','C-000489']}],
+['CX-58','Install pipe suspended from hangers',{exc:['H-RH-002','H-RH-060'],excC:['C-000457']}],
+['CX-59','Land pump on foundation with mobile crane and tower crane',{inc:['H-RH-056'],incC:['C-000487','C-000488','C-000534']}],
+['CX-60','Set pump on foundation with crane and remove crane mats',{exc:['H-RH-056'],excC:['C-000534']}],
 ];
 module.exports = CASES;
