@@ -4508,7 +4508,9 @@ function silConceptsP4(c, t){
             .replace(/\berected (steel|structure|beams?|columns?|frames?)\b/g, ' zzerected ')
             .replace(/\bwithout (operating|lifting|hoisting|use)\b\s*\w*/g, ' ')
             /* a suspended load the crew only passes or works near is not the step's own load (Architect review of e5ccfe3, finding 1) */
-            .replace(/\b(past|near|beside|next to|around|alongside|clear of|away from|outside|avoid(s|ing)?)\s+((the|a|an|any)\s+)?(suspended|hanging|rigged|hoisted)\s+([\w-]+\s+)?(loads?|[\w-]+)\b/g, ' zznearload ');
+            .replace(/\b(past|near|beside|next to|around|alongside|clear of|away from|outside|avoid(s|ing)?)\s+((the|a|an|any)\s+)?(suspended|hanging|rigged|hoisted)\s+([\w-]+\s+)?(loads?|[\w-]+)\b/g, ' zznearload ')
+            /* ...also when the load is named first: "near a load hanging from the crane" (Architect review of 5c474c1, finding 1) */
+            .replace(/\b(past|near|beside|next to|around|alongside|clear of|away from|outside|avoid(s|ing)?)\s+((the|a|an|any)\s+)?([\w-]+\s+)?[\w-]+\s+(that is\s+|still\s+)?(suspended|hanging|rigged|hoisted)\b(\s+(from|on|off|under|below)\s+((the|a|an|another)\s+)?([\w-]+\s+)?(cranes?|hooks?|hoists?|derricks?|[\w-]+))?/g, ' zznearload ');
   c.p4mewp = /zzmewp|\bjlg\b(?! tele)|\bgenie\b|\bmewps?\b/.test(tx) && !X.tele.test(tx);
   c.p4manual = /manual(ly)? lift\w*|lift\w* (by hand|manually)|hand lift\w*|lift\w* (the )?boxes|boxes into|carry\w* by hand/.test(tx);
   /* equipment classes (§7.4) */
@@ -4564,7 +4566,10 @@ function silConceptsP4(c, t){
   var nonSteelMembers = (/\b(precast|pre-cast|concrete|wood|wooden|timber|glulam|lumber)\s+(\w+\s+)?(beams?|columns?|girders?|joists?|members?|tees?|double[- ]tees?|panels?)\b/.test(tx) && !/\bsteel\b|ironwork/.test(tx)) ||
     /* the load itself is named as precast, concrete or timber, whatever its supports are made of (Codex review of a3bee84) */
     /\b(set|lift|land|plac|hoist|rais|fly|flies|flew|pick|erect|lower)\w*\s+((the|two|a|an|three|four|\d+)\s+)?(precast|pre-cast|concrete|wood|wooden|timber|glulam)\s+(\w+\s+)?(beams?|columns?|girders?|joists?|members?|tees?|double[- ]tees?|panels?)\b/.test(tx);
-  var structSteel = !nonSteelMembers && X.steelObj.test(tx.replace(/\b(stainless |carbon |galvanized )?steel[\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|spools?|sheets?|stairs?|doors?|frames?|grating|handrails?|ducts?|tub(e|es|ing)|wire|ropes?|cables?)\b/g, ' '));
+  /* steel named as the material of equipment or fittings (conduit, handrails, pipe...) is not structural steel (Architect review of 5c474c1, finding 2) */
+  var steelEqRe = /\b(stainless |carbon |galvanized )?steel[\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|spools?|sheets?|stairs?|doors?|frames?|grating|handrails?|hand rails?|railings?|guardrails?|ladders?|ducts?|ductwork|conduits?|tub(e|es|ing)|wire|ropes?|cables?|brackets?|hangers?|struts?|unistrut|cable trays?|trays?|enclosures?|panels?)\b/g;
+  var txNoSteelEq = tx.replace(steelEqRe, ' zzsteeleq ');
+  var structSteel = !nonSteelMembers && X.steelObj.test(txNoSteelEq);
   var FTE = c.p4Tele || c.p4Fork || c.p4Excav;
   /* a forklift, telehandler or excavator carries a suspended load only with rigging, a hook, winch, jib or approved lifting attachment (§7.4) */
   c.p4FTESusp = FTE && (strapRig || c.p4Slings || /suspended|\b(hanging|hung) (from|off|below|under)\b|\brigged\b|\bslings?\b|winch\w*|\bjib\b|\bhooks?\b|attachments?|lifting (points?|lugs?|eyes?)|chokers?|shackles?|truss boom/.test(tx));
@@ -4663,7 +4668,7 @@ function silConceptsP4(c, t){
   /* steel-erection evidence only: connectors or ironworkers, or connection work on steel members, not generic "connections" (Codex review of 558c0cc) */
   /* the exception follows the work the people are hoisted to do, not their trade (Architect review of e5ccfe3, finding 3) */
   var steelPL = /\b(erect\w*|set\w*|land\w*|bolt\w*|connect\w*|weld\w*|plumb\w*) (the |up |in )?(structural steel|steel|beams?|columns?|girders?|joists?|trusses|members?|bracing)\b|\b(bolt|connect|make|complete|weld)\w* (the |up )?(beam|steel|column|structural|moment|shear|girder|joist|truss)\w* (steel )?connections?\b|\bconnect\w* (the )?(beams?|steel|columns?|girders?|joists?|trusses)\b/;
-  c.p4SteelCoveredPL = c.p4Personnel && steelPL.test(plText.replace(/\b(beside|near|next to|alongside|around|by|adjacent to|while|with)\s+(the\s+)?([\w-]+\s+)?(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b[^,;.]*/g, ' '));
+  c.p4SteelCoveredPL = c.p4Personnel && !nonSteelMembers && steelPL.test(plText.replace(steelEqRe, ' zzsteeleq ').replace(/\b(beside|near|next to|alongside|around|by|adjacent to|while|with)\s+(the\s+)?([\w-]+\s+)?(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b[^,;.]*/g, ' '));
   /* inspection only (§7.3): no suspended-load, stability, swing or power-line records */
   c.p4InspectOnly = c.p4Inspect && !c.p4Lift;
   /* dragging or pulling a load sideways with a crane is a prohibited crane operation on its own, lifting verb or not (Codex review of a51f9e6) */

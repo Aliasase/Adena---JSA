@@ -266,5 +266,11 @@ const CASES = [
 ['AR3-3b','Hoist ironworkers in a crane-suspended platform to connect beams',{incC:['C-000528'],excC:['C-000504']}],
 // optional Codex note on e5ccfe3
 ['CX-87','Travel mobile crane with pump in slings',{inc:['H-RH-036'],incC:['C-000485','C-000486']}],
+// Architect review of 5c474c1 on PR #14 (VERDICT: CHANGES, two findings)
+['AR4-1a','Move a pallet with a forklift near a load hanging from the crane',{inc:['H-BT-014'],incC:['C-000457','C-000469'],excC:['C-000485','C-000547']}],
+['AR4-1b','Travel with pump hanging from telehandler',{inc:['H-BT-014'],incC:['C-000485','C-000547']}],
+['AR4-2a','Hoist electricians in a crane-suspended platform to connect steel conduit',{incC:['C-000504'],excC:['C-000528']}],
+['AR4-2b','Hoist welders in a crane-suspended platform to weld steel handrails',{incC:['C-000504'],excC:['C-000528']}],
+['AR4-2c','Hoist ironworkers in a crane-suspended platform to connect beams',{incC:['C-000528'],excC:['C-000504']}],
 ];
 module.exports = CASES;
