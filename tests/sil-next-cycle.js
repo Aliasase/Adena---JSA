@@ -917,6 +917,26 @@ T('C71-3.3 cold work only stays out of hot work', 'Cut pipe with band saw, cold 
 })();
 T('C72-4 cold cut alone stays out of hot work', 'Cold cut brackets with a band saw', {noIds: ['H-HW-001', 'H-HW-043']});
 
+/* C73: Architect review of 1881c7d. Finding 1: handling or inspecting torch equipment is not torch work; using the torch
+   is. Finding 2: a cold-cut step does not cancel a separately stated welding operation. */
+['Inventory unlit torches in the tool room', 'Inspect disconnected torch hoses in the tool room', 'Store the torches in the gang box'].forEach((t, i) =>
+  T('C73-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+['Inspect torch hoses, then use the torch to heat the steel curb', 'Torch work', 'Torch roofing', 'Check the torch, then torch the base flashing'].forEach((t, i) =>
+  T('C73-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+(function(){
+  const pos = run('Weld the steel curb near gasoline storage'), mix = run('Cold cut brackets then weld the steel curb near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004', 'H-HW-011'].forEach(id => {
+    check('C73-3 ' + id + ' in the welding step alone', pos.ids.includes(id), pos.ids.join(','));
+    check('C73-3 ' + id + ' kept when a cold cut step comes first', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C73-3 control "' + c + '" in the welding step alone', has(pos.ctl, c));
+    check('C73-3 control "' + c + '" kept when a cold cut step comes first', has(mix.ctl, c));
+  });
+})();
+T('C73-4 non-sparking cold cutting stays out of hot work', 'Cut steel using a non-sparking cold-cutting method', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C73-5 cold work only stays out even with welding named', 'Cold work only: fit up curb for welding next week', {noIds: ['H-HW-043']});
+
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
   if(fails.length) console.log(fails.join('\n'));
