@@ -2,8 +2,8 @@
 
 # SIL-PKG-004 — Regression Library (r2.2)
 
-**121 task scenarios and 18 wording assertions** (r2.1 had 80 scenarios; its summary said 79 because D-13 was left out of the count):
-- **§A:** A-1 to A-50, the 50 required by candidate §10, plus A-13a, A-30a, A-44a and A-48a (r2.2) — 54.
+**122 task scenarios and 18 wording assertions** (r2.1 had 80 scenarios; its summary said 79 because D-13 was left out of the count):
+- **§A:** A-1 to A-50, the 50 required by candidate §10, plus A-13a, A-30a, A-44a and A-48a (r2.2) and A-44b (round 4) — 55.
 - **§B:** N-1 to N-9, negative applicability — 9.
 - **§C:** M-1 to M-19 and M-5a, mixed operations — 20 (M-5a and M-9 to M-19 added in r2.2).
 - **§D:** D-1 to D-38 — 38 (D-14 to D-25 added in r2.2 for the Architect; D-26 to D-33 and D-35 to D-37 for the reviews of r2.2 on PR #12; D-34 for the PO rule on rigging and forks; D-38 for the Codex review of 372d563).
@@ -66,7 +66,8 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | A-42 | Remove rigging from unstable load | H-BT-015 **first**; H-RH-069; C-000472 | Demolition hazards (CD-5) |
 | A-43 | Inspect crane without operating it | Inspection and access records only (H-BT-017 where climbing is described) | H-BT-014, H-RH-002 active, H-RH-020, H-RH-029, H-RH-044 (CD-14) |
 | A-44 | Move unloaded crane through site | H-RH-036; C-000486 (route); H-RH-044 *Conditional* with C-000476 (set-up, lift and route assessment) | H-BT-014, H-RH-002 (no load — CD-14); C-000485, C-000464 (pick-and-carry and load swing — F8); C-000477, C-000529, C-000530 (no lines identified) |
-| A-44a | Move unloaded crane under overhead power lines | H-RH-044 **Explicit, first**; C-000530 (route clear of the line, boom or mast lowered, spotter when the clearance is hard to judge — W-10); C-000476; H-RH-036 with C-000486 | H-BT-014, H-RH-002; C-000485, C-000464; C-000529 (the lifting rule does not apply to unloaded travel) |
+| A-44a | Move unloaded crane under overhead power lines | H-RH-044 **Explicit, first**; C-000530 (confirm route, clearance and whether a spotter is needed; stop if the clearance can't be confirmed — W-10); C-000476; H-RH-036 with C-000486 | H-BT-014, H-RH-002; C-000485, C-000464; C-000529 (the lifting rule does not apply to unloaded travel) |
+| A-44b | Move unloaded crane near power lines on a clear day with a spotter required | H-RH-044 **Explicit, first**; C-000530 — the spotter is still required in good visibility, and the crew does not move without one in constant contact with the operator (round 4) | Wording that makes the spotter depend on visibility or on how hard the clearance looks to judge; any distance or trigger figure (W-9) |
 | A-45 | Lift steel while welding occurs nearby | H-BT-014; H-RH-002; hot work records; H-HW-037 (T-16) | Empty lifting set (CD-15) |
 | A-46 | Lift ride component through restricted opening | H-RH-038 **first**; H-BT-014; H-RH-049 *Conditional* | Empty result (CD-1) |
 | A-47 | Lift load with changing center of gravity | H-RH-006 **first**; C-000420, C-000455 | Empty result (CD-1) |
@@ -145,7 +146,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | D-24 | Raise motor to the mezzanine with overhead hoist | H-RH-060; H-BT-014; H-RH-042 with C-000491 (hoist pre-use check) and C-000455; C-000539 on H-RH-041 (stop the hook before the top) | Any brake-test threshold or limit-test procedure *(field-level trim)*; C-000515; C-000521 presented as the upper-travel protection |
 | D-25 | Replace festoon cable on overhead bridge crane | The existing electrical records for work on crane circuits (equipment-specific exposure kept — F1) | H-RH-044; C-000476 to C-000480, C-000529, C-000530 |
 | D-26 | Perform blind lift near overhead power lines | H-RH-044 **Explicit, first**; C-000529 with the dedicated spotter required in addition because the operator cannot see the boundary, plus another protection (W-4); C-000477, C-000478, C-000479, C-000480; H-RH-049 with C-000429 | The spotter counted as the other protection |
-| D-27 | Tilt up precast wall panel with crane | H-BT-014 with C-000033 and C-000457 (tilt-up: go in only if the job can't be done from outside; no one directly beneath); H-RH-006; H-RH-010 with C-000498 | C-000545 (not steel erection); electrical-panel hazards (CD-7) |
+| D-27 | Tilt up precast wall panel with crane | H-BT-014 with C-000033 and C-000457 (tilt-up: stay out unless assigned an essential part of the lift that can't be done from outside; nobody directly under the load; an unassigned worker stays out — round 4); H-RH-006; H-RH-010 with C-000498 | C-000545 (not steel erection); wording that lets a worker decide for themselves to go in; electrical-panel hazards (CD-7) |
 | D-28 | Lift heavy valve on a single-part line with mobile crane | H-RH-042 with C-000455 (raise a few inches, check balance, rigging and brakes); C-000535; H-RH-029; H-BT-014 | Any brake-test threshold, line-pull figure or repetition rule *(field-level trim)* |
 | D-29 | Move suspended load with telehandler winch | H-RH-066 with C-000499, C-000500; H-RH-036 with C-000485; H-RH-029; C-000547; H-BT-014 | C-000454, C-000453, C-000451 (none named); C-000535 (crane only *(field-level trim)*) |
 | D-30 | Carry pallets on telehandler forks | Existing powered-industrial-truck and material-handling coverage | H-BT-014, H-RH-002, H-RH-066, C-000535 (no suspended load — round 2) |
@@ -165,7 +166,7 @@ These check the user-facing text of the controls, independent of any task.
 | # | Control | Assertion |
 |---|---|---|
 | W-1 | C-000523 | States the manufacturer basis and that **each attachment point** stays within its own certified rating, not only the total (attachment-overload case — F3) |
-| W-2 | C-000457 | States that no one goes under a **moving** load, and that guiding is permitted only for a stationary load (F2); for tilt-up and tilt-down, allows entry only when the job can't be done from outside and states that no one goes directly beneath. Short, plain wording *(field-level trim)* |
+| W-2 | C-000457 | States that no one goes under a **moving** load, and that guiding is permitted only for a stationary load (F2); for tilt-up and tilt-down, entry only for a worker assigned an essential part of the lift that can't be done from outside, and nobody directly under the load (round 4). Short, plain wording |
 | W-3 | C-000457 | Limits entry at the landing to receiving the load, so a worker not needed at the landing is not permitted (F2); requires a qualified rigger, a secured load and a closed hook latch |
 | W-4 | C-000529 | Requires the briefing, a visible boundary **and** one more protection; when the operator cannot see the boundary, requires a dedicated spotter in contact with the operator in addition to that protection; C-000477 does not name a boundary as a way to keep clearance (F1). Short, plain wording *(field-level trim)* |
 | W-5 | C-000478 | Names the utility owner or operator as the one who confirms de-energizing, and visible grounding at the worksite (F1) |
@@ -173,7 +174,7 @@ These check the user-facing text of the controls, independent of any task.
 | W-7 | C-000528 | States that the exception removes only the conventional-access restriction and that the lift is not authorized by recognition (F4) |
 | W-8 | C-000504 | Names the employer as the one who makes the conventional-access determination (F4) |
 | W-9 | Proposed Package 004 controls (C-000419 to C-000548) | Among the new Package 004 controls, numbers appear only in C-000522, C-000523 and C-000525, and those three appear only for confirmed structural steel erection (F3; Architect Response 002). Approved controls from Packages 001 to 003 and later releases keep their numbers unchanged — for example C-000114's 35 feet on hot work |
-| W-10 | C-000530 | Requires a route clear of the line, the boom or mast lowered, a spotter in contact with the operator when the clearance is hard to judge, and in poor visibility no move until the line is located and the route checked; does not refer to the lifting rule; carries no number *(field-level trim)* |
+| W-10 | C-000530 | Requires confirming the route, the clearance it needs and whether a dedicated spotter is needed; no move without a required spotter in constant contact, in any visibility; stop if the clearance can't be confirmed; in poor visibility no move until the line is located and the route checked; does not refer to the lifting rule; carries no number (round 4) |
 | W-11 | C-000432 | Names the employer's designated competent person for the daily sling and attachment inspection, and keeps the shift and as-needed checks and removal of defective rigging (round 2) |
 | W-12 | C-000534 | Names the lift director's qualifications: competent and qualified, or competent with qualified assistance (round 2) |
 | W-13 | C-000455 | Raise the load a few inches and hold it to check balance, rigging and that the brakes hold; carries no brake-test threshold, line-pull figure or repetition rule (C-000536 withdrawn *(field-level trim)*) |
