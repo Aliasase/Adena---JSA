@@ -1,5 +1,11 @@
 # Release plan — build p12 (PR #4: A3-U1, P3-U17 to P3-U19)
 
+**Build p12b (PR #8).** PR #4 merged as 4010bc8 on December 20, 2026 with build p12, which GitHub Pages then served.
+PR #8 corrects a defect in it (a torch or kettle exclusion could drop the work context after it, such as a
+flammable-atmosphere hazard) and bumps `APP_BUILD` and `CACHE_NAME` together to **p12b**, so a device that loaded p12
+receives the correction. Every gate and step below applies to p12b: the candidate is PR #8's merge commit, and the
+footer to look for on the devices is `v1.4.1-p12b`. Commit 4010bc8 is never deployed to jsa.sentriqsi.com.
+
 Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-012).
 
 ## 1. Before production (gates)
