@@ -4600,7 +4600,7 @@ function silConceptsP4(c, t){
   if(liftV && (lifter || c.p4Gear || objs || c.p4Lines)) L = true;
   if(liftN) L = true;
   if(c.p4Suspended || c.p4Personnel) L = true;
-  if(setV && (c.p4Crane || c.p4HoistDev || (steelObj && /\b(on|onto|to|into)\b|\bconnect/.test(tx)) || /machinery|\bloads?\b|panels?|units?/.test(tx)) && (!c.p4Setup || landLoad)) L = true;
+  if(setV && (c.p4Crane || c.p4HoistDev || c.p4FTESusp || (steelObj && /\b(on|onto|to|into)\b|\bconnect/.test(tx)) || /machinery|\bloads?\b|panels?|units?/.test(tx)) && (!c.p4Setup || landLoad)) L = true;
   if(setV && /receiv\w*/.test(tx) && (objs || steelObj)) L = true;
   if(moveV && (c.p4Crane || c.p4HoistDev || c.p4Trolley) && !c.p4Unloaded && objs) L = true;
   if(remV && h(X.equipObj) && (c.p4Crane || c.p4HoistDev)) L = true;
@@ -4638,7 +4638,9 @@ function silConceptsP4(c, t){
   /* the exception follows the people being hoisted and their work, not erection crews working nearby (§7.11) */
   /* only the clause that hoists the people says what they will do (Architect review of c4d1736, finding 4) */
   var plText = tx.split(/[;.,]|\bwhile\b|\bthen\b|\band\b/).filter(function(x){ return X.personnel.test(x); }).join(' ; ') || tx;
-  c.p4SteelCoveredPL = c.p4Personnel && X.steelCovered.test(plText.replace(/\b(beside|near|next to|alongside|around|by|adjacent to|while|with)\s+(the\s+)?([\w-]+\s+)?(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b[^,;.]*/g, ' '));
+  /* steel-erection evidence only: connectors or ironworkers, or connection work on steel members, not generic "connections" (Codex review of 558c0cc) */
+  var steelPL = /\b(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b|\b(bolt|connect|make|complete|weld)\w* (the |up )?(beam|steel|column|structural|moment|shear|girder|joist|truss)\w* (steel )?connections?\b|\bconnect\w* (the )?(beams?|steel|columns?|girders?|joists?|trusses)\b/;
+  c.p4SteelCoveredPL = c.p4Personnel && steelPL.test(plText.replace(/\b(beside|near|next to|alongside|around|by|adjacent to|while|with)\s+(the\s+)?([\w-]+\s+)?(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b[^,;.]*/g, ' '));
   /* inspection only (§7.3): no suspended-load, stability, swing or power-line records */
   c.p4InspectOnly = c.p4Inspect && !c.p4Lift;
   c.p4Ctx = c.p4Lift || c.p4Release || c.p4Setup || c.p4Assembly || c.p4Inspect || c.p4HoistInstall || c.p4Pull || c.p4Unloaded || c.p4Personnel || c.p4FTEMaybe || c.p4RemoveEquip || (c.p4Gear && c.p4Slings);
