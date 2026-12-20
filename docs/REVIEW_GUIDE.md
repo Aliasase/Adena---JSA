@@ -35,15 +35,18 @@ Use this for every PR. Keep the review short: findings first, then the verdict.
   condition of that work ("weld the steel curb with no ventilation"), an exposure next to the
   stated location, and regressions on supported tasks.
 - Keep it at field level (owner rule, Dec 20 2026). A JSA is a crew brief for the work at one
-  location, not a crane inspection checklist or a regulatory classification exercise. Judge only
-  whether the app gives the right hazards and controls for steps a foreman would write. Leave
+  location, not a crane inspection checklist or a regulatory classification exercise. For
+  crew-facing safety suggestions, judge whether a realistic work step gets the right hazards and
+  controls. Leave
   equipment inspection programs, test procedures and their timing (brake tests, limit tests,
   thresholds, repetition rules), operator and rigger qualification programs, and which rules
   cover a machine to equipment guidance and the registries; do not ask for that detail in
   crew-facing wording. Power lines and fall zones stay in the JSA, short and specific to the
-  task: where the crew can travel or stand, when to stop, when a spotter is needed. Block only
-  for a missing, misleading or unsafe suggestion. Technical references stay in the background;
-  the protected baseline and the Lane 2 gates are unchanged.
+  task: where the crew can travel or stand, when to stop, when a spotter is needed. Don't block
+  on the absence of equipment-program detail; block a suggestion only when it is missing,
+  misleading or unsafe. All other baseline and governance checks in this guide still apply
+  (§0, §1, §3 to §5). Technical references stay in the background; the protected baseline and
+  the Lane 2 gates are unchanged.
 
 ## 3. Function and data
 - Do saved JSAs, signatures and the daily reset behave as before?
