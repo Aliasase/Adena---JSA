@@ -883,6 +883,20 @@ T('C62-18 drain contents with no other source stays conservative', 'Fabricate ne
 T('C62-19 drain into a bucket from the existing line stays positive', 'Fabricate new pipe spool in shop; drain coolant into a bucket from the existing line', {hz: ['Chemical exposure from process fluid release']});
 T('C62-20 pressure test still positive', 'Fabricate new pipe spool in shop and hydro test it to 150 psig', {hz: PRESS_HZ});
 
+/* C71: owner decision (December 20, 2026): a step that names torch work or hot work gets the hot work fire hazard, the
+   flammables and combustibles nearby hazard, the hot work permit, fire watch, extinguisher and the 35-foot control */
+const HW_FIRE = ['Fire from hot work sparks, slag, flame or heat', 'Flammable or combustible materials near the hot work'];
+const HW_CTL = ['hot work permit', 'fire watch', 'fire extinguisher', 'Remove flammable and combustible materials within 35 feet of hot work'];
+['Torch work on the roof', 'Torch work', 'Hot work', 'Hot work on the roof', 'Hot work on level 4 deck', 'Torch roofing',
+ 'Install torch-applied roofing', 'Torch down modified bitumen roofing', 'Weld beam connections', 'Torch cut steel angle'].forEach((t, i) =>
+  T('C71-1.' + (i + 1) + ' ' + t, t, {hz: HW_FIRE, ids: ['H-HW-001', 'H-HW-043'], ctl: HW_CTL}));
+T('C71-2.1 the 35-foot control names flammable and combustible materials', 'Torch work on the roof', {noCtl: ['Remove combustible materials within 35 feet']});
+check('C71-2.2 the flammables nearby hazard carries the permit, fire watch, extinguisher and 35-foot controls',
+  (c => ['hot work permit', 'fire watch', 'fire extinguisher', 'within 35 feet'].every(s => has(c, s)))(E.getSuggestions('control', 'Flammable or combustible materials near the hot work', {task: 'Torch work'})));
+T('C71-3.1 work with no heat source gets no hot work fire hazard', 'Install metal roof panels with screw gun', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C71-3.2 a torque wrench is not a torch', 'Torque anchor bolts with torque wrench', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C71-3.3 cold work only stays out of hot work', 'Cut pipe with band saw, cold work only', {noIds: ['H-HW-001', 'H-HW-043']});
+
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
   if(fails.length) console.log(fails.join('\n'));

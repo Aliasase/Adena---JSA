@@ -10,6 +10,13 @@ receives the correction. Every gate and step below applies to p12b, with two dif
   the separate Cloudflare release record (`deploy/RELEASE_AUTHORIZATION`).
 Commit 4010bc8 is never deployed to jsa.sentriqsi.com.
 
+**Build p12c (PR #10, stacked on PR #8).** By the Product Owner's decision of December 20, 2026, a step that names
+torch work or hot work ("torch work on the roof", "hot work") is hot work: it gets the hot work fire hazard, a new
+hazard "Flammable or combustible materials near the hot work" (H-HW-043), and the hot work permit, fire watch,
+extinguisher and 35-foot controls, with the 35-foot control worded "Remove flammable and combustible materials within
+35 feet of hot work". `APP_BUILD` and `CACHE_NAME` move together to **p12c**. If PR #10 merges after PR #8, the device
+evidence and the Cloudflare release record apply to p12c and its merge commit instead (footer `v1.4.1-p12c`).
+
 Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-012).
 
 ## 1. Before production (gates)
