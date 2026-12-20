@@ -2,12 +2,12 @@
 
 # SIL-PKG-004 — Regression Library (r2.2)
 
-**116 task scenarios and 15 wording assertions** (r2.1 had 80 scenarios; its summary said 79 because D-13 was left out of the count):
+**117 task scenarios and 16 wording assertions** (r2.1 had 80 scenarios; its summary said 79 because D-13 was left out of the count):
 - **§A:** A-1 to A-50, the 50 required by candidate §10, plus A-13a, A-30a, A-44a and A-48a (r2.2) — 54.
 - **§B:** N-1 to N-9, negative applicability — 9.
 - **§C:** M-1 to M-19 and M-5a, mixed operations — 20 (M-5a and M-9 to M-19 added in r2.2).
-- **§D:** D-1 to D-33, required by the Architect — 33 (D-14 to D-25 added in r2.2; D-26 to D-33 added for the reviews of r2.2 on PR #12).
-- **§E:** W-1 to W-15, wording assertions on the control text — 15 (W-10 to W-15 added for the reviews of r2.2).
+- **§D:** D-1 to D-34 — 34 (D-14 to D-25 added in r2.2 for the Architect; D-26 to D-33 for the reviews of r2.2 on PR #12; D-34 for the PO rule on rigging and forks).
+- **§E:** W-1 to W-16, wording assertions on the control text — 16 (W-10 to W-15 for the reviews of r2.2; W-16 for the PO rule).
 - **§F:** acceptance tracking — the corrections already implemented, and the approved assertions that change under P-1 to P-5.
 
 **Identifiers.** r2.1 numbered §A as 1 to 50; r2.2 calls them A-1 to A-50, the form the Architect used. The production-crosswalk defects are CD-1 to CD-20 (r2.1: D-1 to D-20), so D-*n* here always means a regression scenario. F1 to F17 are the findings of Architect Response 003.
@@ -46,7 +46,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | A-25 | Lift precast panel using embedded lifting inserts | H-RH-010 **first**; C-000498 | Electrical-panel hazards (CD-7) |
 | A-26 | Lift sheet material using vacuum lifter | H-RH-063 **first**; C-000497 | Empty result (CD-1) |
 | A-27 | Lift steel plate with magnetic lifter | H-RH-063 **first**; C-000497 | Empty result (CD-1) |
-| A-28 | Travel with suspended load on telehandler | H-RH-036 **first**; H-RH-066; H-RH-029; C-000485, C-000499, C-000500; C-000535 and C-000538 *Conditional* (configuration not stated — §7.4, round 2) | H-RH-020; C-000454, C-000453, C-000451 (no rotation, counterweight or stabilizer named — F10) |
+| A-28 | Travel with suspended load on telehandler | H-RH-036 **first**; H-RH-066; H-RH-029; C-000485, C-000499, C-000500, C-000547; C-000535 and C-000538 *Conditional* (configuration not stated — §7.4, round 2) | H-RH-020; C-000454, C-000453, C-000451 (no rotation, counterweight or stabilizer named — F10) |
 | A-29 | Lift equipment using approved excavator lifting point | H-RH-066; H-BT-014; H-RH-029; C-000499; H-RH-044 *Conditional* with C-000476 | H-DF-026 (CD-16, P-5); C-000451, C-000454, C-000453 (no outrigger, swing or counterweight named — F10) |
 | A-30 | Guide suspended load with tag line | H-RH-022 **first**; H-BT-014; C-000459, C-000520, C-000457 | H-RH-023 and C-000460 (no tension stated — F12); C-000519 (no MSHA operation established) |
 | A-30a | Hold load back with tag line while lowering it | H-RH-022; H-RH-023 with C-000460 (tensioned line — F12); C-000459, C-000520 | — |
@@ -150,6 +150,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | D-31 | Unhook slings after beam is on dunnage | H-BT-015 with C-000473, C-000474; H-RH-016 | H-RH-023 and C-000460 (slack rigging, no stored tension — §7.25); demolition hazards |
 | D-32 | Release come-along holding the load | H-RH-023 **first** with C-000460 (release under load — §7.25); H-BT-015; H-RH-060 | H-BT-014 and suspended-load records unless a lift is named |
 | D-33 | Lift transformer near rated load with overhead bridge crane | H-BT-014; H-RH-042 with C-000546 (brake test each time a load approaching the rated load is handled — W-15) | C-000536 (construction-crane line-pull test); H-RH-044, H-RH-029, H-RH-030 |
+| D-34 | Lift pipe bundle with slings from telehandler | H-RH-066 **first** with C-000547 (no rigging on the forks; lifting lug or approved attachment only — PO rule), C-000499, C-000500; H-BT-014; H-RH-029 | — |
 
 ## E. Wording assertions (r2.2)
 
@@ -165,13 +166,14 @@ These check the user-facing text of the controls, independent of any task.
 | W-6 | C-000429 | Includes the operator or person handling the load calling for a signal person, and states that a travel or power-line spotter does not replace a required signal person (F6) |
 | W-7 | C-000528 | States that the exception removes only the conventional-access restriction and that the lift is not authorized by recognition (F4) |
 | W-8 | C-000504 | Names the employer as the one who makes the conventional-access determination (F4) |
-| W-9 | Proposed Package 004 controls (C-000419 to C-000546) | Among the new Package 004 controls, numbers appear only in C-000522, C-000523 and C-000525, and those three appear only for confirmed structural steel erection (F3; Architect Response 002). Approved controls from Packages 001 to 003 and later releases keep their numbers unchanged — for example C-000114's 35 feet on hot work |
+| W-9 | Proposed Package 004 controls (C-000419 to C-000547) | Among the new Package 004 controls, numbers appear only in C-000522, C-000523 and C-000525, and those three appear only for confirmed structural steel erection (F3; Architect Response 002). Approved controls from Packages 001 to 003 and later releases keep their numbers unchanged — for example C-000114's 35 feet on hot work |
 | W-10 | C-000530 | Requires a verified route, a travel clearance decided for it, and a dedicated spotter in continuous contact with the operator where required; does not refer to the lifting encroachment rule (round 2) |
 | W-11 | C-000432 | Names the employer's designated competent person for the daily sling and attachment inspection, and keeps the shift and as-needed checks and removal of defective rigging (round 2) |
 | W-12 | C-000534 | Names the lift director's qualifications: competent and qualified, or competent with qualified assistance (round 2) |
 | W-13 | C-000536 | Ties the brake test to maximum line pull, not chart capacity; requires repetition as required; states that the balance lift is not a brake test; carries no number (round 2) |
 | W-14 | C-000539 | A no-load test at the start of each operator's shift, and more often where the manufacturer requires, by the manufacturer's procedure; states that the upper limit is not a routine stop (round 2) |
 | W-15 | C-000546 | Ties the overhead or gantry crane brake test to handling a load approaching the rated load, each time; carries no number (round 2) |
+| W-16 | C-000547 | Prohibits wrapping, choking or hanging slings, straps, chains or other rigging on or around the forks, and requires attachment to the lifting lug or approved lifting attachment; presented on every forklift or telehandler suspended-load lift (PO rule, December 20, 2026) |
 
 ## F. Acceptance tracking (r2.2, F17)
 
