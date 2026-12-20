@@ -847,6 +847,7 @@ check('C70-7.3 affirmative context (control): lead painted steel being cut keeps
 sameAsWithout('C70-7.4 restriction after a comma adds nothing to Roof A', 'Install torch-applied roofing on Roof A, no kettle near gasoline storage on Roof B', 'Install torch-applied roofing on Roof A');
 sameAsWithout('C70-7.5 restriction after "and" adds nothing to Roof A', 'Install torch-applied roofing on Roof A and no kettle near gasoline storage on Roof B', 'Install torch-applied roofing on Roof A');
 check('C70-7.6 true inline exposure kept (control)', has(run('Install torch-applied roofing without kettle near gasoline storage').hz, 'Explosion or fire when hot work ignites a flammable atmosphere'));
+check('C70-7.7 a missing protective measure is not excluded work: "without heat stress controls" keeps the heat hazard (Codex review of e2be5b2)', has(run('Install roof membrane without heat stress controls').hz, 'Dehydration from heat exposure'));
 check('C70-5.3 affirmative "operate a welder" (control): welding hazards kept', has(run('Install roof membrane and operate a welder').hz, 'Electrical shock from the welding circuit'));
 check('C70-5.1 affirmative welding (control): welding hazards kept', has(run('Install roof membrane; weld the steel curb').hz, 'Electrical shock from the welding circuit'));
 check('C70-5.2 flammable atmosphere kept after "without kettle" (control)', has(run('Install torch-applied roofing without kettle near gasoline storage in the boiler burner room').hz, 'Explosion or fire when hot work ignites a flammable atmosphere'));

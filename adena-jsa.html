@@ -4083,8 +4083,11 @@ function silMethodMark(m){
   return /torch|flame|burner/.test(m) ? ' zznotorch ' : ' zznokettle ';
 }
 /* an excluded item: up to three modifiers, then a heat method or another hot activity, then that method's own activity */
-var SIL_EXCL_ACT = '(?:weld\\w*|cut\\w*|saw\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|grind\\w*|hot[- ]work|heat\\w*|melt\\w*|thaw\\w*)';
-var SIL_EXCL_ITEM = '(?:(?:any|the|a|an|all|use of|use|uses|used|using|of|operat\\w*|run|runs|running|do|doing|bring\\w*|set(?:ting)? up)\\s+)*(?:(?!(?:near|where|when|whenever|while|if|unless|because|so|is|are|be|was|were|in|inside|on|at|for|with|without|by|from|to|of|the|a|an|around|under|over|during|until|and|or|nor|then)\\b)[a-z][a-z-]*\\s+){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')\\b(?:[\\s-]+(?:' + SIL_EXCL_ACT.slice(3, -1) + '|appl\\w*|down|use|usage|work|application|operations?|equipment)\\b)*';
+/* heating, melting and thawing count only as a method's own activity ("kettle heating"), never alone: "without heat
+   stress controls" is a missing protective measure, not excluded work (Codex review of e2be5b2) */
+var SIL_EXCL_ACT = '(?:weld\\w*|cut\\w*|saw\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|grind\\w*|hot[- ]work)';
+var SIL_EXCL_SUFFIX = '(?:weld\\w*|cut\\w*|saw\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|grind\\w*|hot[- ]work|heat\\w*|melt\\w*|thaw\\w*)';
+var SIL_EXCL_ITEM = '(?:(?:any|the|a|an|all|use of|use|uses|used|using|of|operat\\w*|run|runs|running|do|doing|bring\\w*|set(?:ting)? up)\\s+)*(?:(?!(?:near|where|when|whenever|while|if|unless|because|so|is|are|be|was|were|in|inside|on|at|for|with|without|by|from|to|of|the|a|an|around|under|over|during|until|and|or|nor|then)\\b)[a-z][a-z-]*\\s+){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')\\b(?:[\\s-]+(?:' + SIL_EXCL_SUFFIX.slice(3, -1) + '|appl\\w*|down|use|usage|work|application|operations?|equipment)\\b)*';
 var SIL_EXCL_LIST = new RegExp('^\\s*' + SIL_EXCL_ITEM + '(?:\\s*(?:,|\\bor\\b|\\bnor\\b|\\band\\b|&|\\/)\\s*' + SIL_EXCL_ITEM + ')*');
 function silNegScope(t){
   /* the next phrase starts with its own work action (not a bare torch or kettle noun, which stays in the list) */
