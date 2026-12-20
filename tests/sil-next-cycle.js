@@ -695,6 +695,19 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
     ['C65-13 three buildings, restriction on one', 'Apply modified bitumen on buildings 1, 2 and 3; no torch or kettle on building 2', keepsAll]
   ];
   C65.forEach(([id, t, f]) => { items = draw(t); check(id, f(items), items.join('|')); });
+  /* Architect review of 7b1646c: the whole work location and the whole restriction must be read in full */
+  [
+    ['C66-1 Roof A and across the breezeway, restriction on Roof A', 'Apply modified bitumen on Roof A and across the breezeway; no torch or kettle on Roof A', keepsAll],
+    ['C66-2 Roof A and the walkway, restriction on Roof A', 'Apply modified bitumen on Roof A and the walkway; no torch or kettle on Roof A', keepsAll],
+    ['C66-3 a time limit is not a blanket exclusion', 'Apply modified bitumen on Roof A; no torch or kettle until the fire watch arrives', keepsAll],
+    ['C66-4 an unknown second location without a preposition', 'Apply modified bitumen on Roof A, then the gatehouse; no torch or kettle on Roof A', keepsAll],
+    ['C66-5 a condition after the restriction', 'Apply modified bitumen on Roof A; no torch or kettle during high winds', keepsAll],
+    ['C66-6 a place and a time after the restriction', 'Apply modified bitumen on Roof A; no torch or kettle on Roof A after 3 PM', keepsAll],
+    ['C66-7 single place read in full, same place: still removed', 'Apply modified bitumen on the Building A roof; no torch or kettle on the Building A roof', keepsNone],
+    ['C66-8 restriction with nothing after it: still job-wide', 'Apply modified bitumen on Roof A and the walkway; no torch or kettle', keepsNone],
+    ['C66-9 restriction followed by a separate step: still covers', 'Apply modified bitumen on Roof A. No torch or kettle, use self-adhered flashing only.', keepsNone],
+    ['C66-10 explicitly job-wide with an unknown second location', 'Apply modified bitumen on Roof A and the walkway; no torch or kettle on this job', keepsNone]
+  ].forEach(([id, t, f]) => { items = draw(t); check(id, f(items), items.join('|')); });
 })();
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */

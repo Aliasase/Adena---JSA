@@ -3488,7 +3488,7 @@ function silConcepts(text){
        names that same place (or just "the roof"). When the task names more than one place, or either place cannot be
        read in full ("all roofs of Building B", "all roofs except Roof A", "Roof A and loading dock canopy"), it removes
        nothing, and the hazards stay marked to confirm. */
-  var PLACE_N = /^(roofs?|buildings?|areas?|sides?|wings?|sections?|decks?|sheds?|garages?|houses?|homes?|structures?|units?|levels?|floors?|bays?|blocks?|towers?|annex\w*|canop\w*|porch\w*|zones?|phases?|elevations?|parapets?|docks?|penthouses?|mezzanines?|additions?|hangars?|warehouses?|halls?|gyms?|schools?|offices?|stores?|plants?|facilit\w*|barns?|carports?|awnings?|dormers?|towers?|stairwells?|lobb\w*|entr\w*)$/;
+  var PLACE_N = /^(roofs?|buildings?|areas?|sides?|wings?|sections?|decks?|sheds?|garages?|houses?|homes?|structures?|units?|levels?|floors?|bays?|blocks?|towers?|annex\w*|canop\w*|porch\w*|zones?|phases?|elevations?|parapets?|docks?|penthouses?|mezzanines?|additions?|hangars?|warehouses?|halls?|gyms?|schools?|offices?|stores?|plants?|facilit\w*|barns?|carports?|awnings?|dormers?|towers?|stairwells?|lobb\w*|entr\w*|walkways?|breezeways?|corridors?|ramps?|platforms?|catwalks?|landings?|stairs?|patios?|terraces?|balcon\w*|courtyards?|garden\w*|pavilions?|kiosks?|sheds?)$/;
   var PLACE_ID = /^([a-z]|\d+|#\d+|[ivx]{1,4})$/;
   var PLACE_STOP = /^(on|at|for|in|over|across|to|onto|atop|upon|near|inside|outside|along|around|by|within|under|of|from|with|using|except|and|or|nor|but|the|this|that|a|an|our|all|every|each|any|entire|whole|install\w*|apply\w*|replac\w*|repair\w*|torch\w*|mop\w*|modified|bitumen|roofing|membrane|cap|base|sheet|sheets|zznotorch|zznokettle|,|;|\.)$/;
   var JOB_WIDE = /^(?:(?:on|at|for|in|across|throughout)\s+)?(?:(?:the|this|our|that)\s+)?(?:job|jobsite|job site|site|project|premises)$|^(?:anywhere|everywhere)(?:\s+(?:on|at)\s+(?:(?:the|this|our)\s+)?(?:site|job|jobsite|project))?$|^on-?site$|^(?:site|job|project)[- ]?wide$|^(?:on|at|for|to)\s+(?:all|any|every|each)\s+(?:of\s+the\s+)?roofs?$|^(?:on|for|across)\s+(?:the\s+)?(?:entire|whole)\s+(?:job|site|project)$/;
@@ -3501,7 +3501,10 @@ function silConcepts(text){
       if(!PLACE_N.test(words[i])) continue;
       var nx = i + 1; if(nx < words.length && PLACE_ID.test(words[nx])) nx++;
       if(nx < words.length && PLACE_N.test(words[nx])) continue; /* "garage roof", "building a roof": the last noun heads it */
-      for(j = i; j > 0 && j > i - 4 && !PLACE_STOP.test(words[j - 1]); j--);
+      for(j = i; j > 0 && j > i - 4; j--){
+        if(j > 1 && PLACE_ID.test(words[j - 1]) && PLACE_N.test(words[j - 2])){ j--; continue; } /* "building a roof" */
+        if(PLACE_STOP.test(words[j - 1])) break;
+      }
       var head = placeNoun(words[i]), id = (i + 1 < words.length && PLACE_ID.test(words[i + 1])) ? words[i + 1] : '';
       var q = words.slice(j, i).map(function(w){ return PLACE_N.test(w) ? placeNoun(w) : w; }).join(' ');
       out.push(((q ? q + ' ' : '') + head + (id ? ' ' + id : '')).trim());
@@ -3511,19 +3514,43 @@ function silConcepts(text){
     return out;
   }
   function wordsOf(x){ return x.replace(/([,;.])/g, ' $1 ').split(/\s+/).filter(Boolean); }
-  /* the places the work names: the task with every non-use statement taken out */
-  var workPlaces = [];
-  placesIn(wordsOf(roofText.replace(/zzno(torch|kettle)[^;.]*/g, ' ; '))).forEach(function(p){ if(workPlaces.indexOf(p) === -1) workPlaces.push(p); });
-  function markKey(after){ /* null: names no place; 'JOB'; or the places it names, joined with '|', or 'UNRESOLVED' */
+  /* a place read in full: only a preposition, articles and one place's own words ("on the Building A roof"); anything
+     else ("Roof A and the walkway", "all roofs of Building B", "until the fire watch arrives") is not one place */
+  var LOC_PREP = /^(on|at|across|over|in|onto|atop|upon|along|around|inside|outside|under|within|throughout|near|by|between|beside|behind|above|below|to|from|off)$/;
+  function onePlace(words){
+    var w = words.filter(function(x){ return !/^(the|this|that|our)$/.test(x); });
+    var ps = placesIn(w);
+    if(ps.length !== 1) return null;
+    var own = ps[0].split(' ');
+    var rest = w.map(function(x){ return PLACE_N.test(x) ? placeNoun(x) : x; });
+    return (rest.length === own.length && rest.every(function(x, i){ return x === own[i]; })) ? ps[0] : null;
+  }
+  /* the work's location phrases: the task with every non-use statement taken out, each phrase running from a place
+     preposition to the next preposition or punctuation; a phrase that is not one place in full still counts, so
+     "on Roof A and the walkway" or "on Roof A and across the breezeway" is never read as a single place */
+  var workWords = wordsOf(roofText.replace(/zzno(torch|kettle)[^;.]*/g, ' ; '));
+  var workLocs = [], wi;
+  for(wi = 0; wi < workWords.length; wi++){
+    if(!LOC_PREP.test(workWords[wi])) continue;
+    var ph = [];
+    /* a comma does not end it: the task's "and" may have become a comma when its steps were read */
+    for(var wj = wi + 1; wj < workWords.length && !LOC_PREP.test(workWords[wj]) && !/^(with|using|via|for|[;.])$/.test(workWords[wj]); wj++) ph.push(workWords[wj]);
+    while(ph.length && ph[ph.length - 1] === ',') ph.pop();
+    workLocs.push(onePlace(ph) || 'UNRESOLVED');
+    wi = wj - 1;
+  }
+  /* every place the work names, with or without a preposition ("…on Roof A; loading dock canopy"), must be that one place */
+  var workHeads = []; placesIn(workWords).forEach(function(p){ if(workHeads.indexOf(p) === -1) workHeads.push(p); });
+  var workPlace = workLocs.length === 1 ? workLocs[0] : (workLocs.length ? 'UNRESOLVED' : null);
+  if(workHeads.length > 1 || (workHeads.length === 1 && workPlace !== workHeads[0] && !(workPlace === null && workHeads[0] === 'roof'))) workPlace = 'UNRESOLVED';
+  function markKey(after){ /* null: the statement ends with nothing after it; 'JOB'; one place; or 'UNRESOLVED' */
     var rest = after.split(/[;.]/)[0].replace(MARK_FILLER, '').replace(/[\s,]+$/, '').trim();
-    if(!rest || !/^(on|at|for|in|over|across|to|onto|atop|upon|near|inside|outside|along|around|by|within|under|throughout|anywhere|everywhere)\b/.test(rest)) return null;
+    if(!rest) return null;
+    if(SIL_RX.clauseAction.test(rest)) return null; /* the next words start a separate step */
     if(JOB_WIDE.test(rest)) return 'JOB';
-    var w = wordsOf(rest), ps = placesIn(w);
-    /* the statement must be nothing but a preposition, an article and its places */
-    var leftover = w.filter(function(x){ return !/^(on|at|for|in|over|across|to|onto|atop|upon|the|this|that|our|and|or|,|&|\/)$/.test(x) && !PLACE_N.test(x) && !PLACE_ID.test(x); });
-    var named = ps.join(' ').split(' ');
-    if(!ps.length || leftover.some(function(x){ return named.indexOf(x) === -1; }) || /\b(all|every|each|any|except|other|but)\b/.test(rest)) return 'UNRESOLVED';
-    return ps.join('|');
+    var w = wordsOf(rest);
+    if(!LOC_PREP.test(w[0])) return 'UNRESOLVED'; /* "until the fire watch arrives", "during the day": not a blanket exclusion */
+    return onePlace(w.slice(1)) || 'UNRESOLVED';
   }
   function markKeys(t, which){
     var out = [], re = new RegExp('zzno' + which, 'g'), mm;
@@ -3532,11 +3559,9 @@ function silConcepts(text){
   }
   function covers(key){
     if(key === null || key === 'JOB') return true;
-    if(key === 'UNRESOLVED') return false;
-    var named = key.split('|');
-    if(named.length !== 1 || workPlaces.length > 1) return false; /* more than one place: never removed */
-    if(named[0] === 'roof') return true; /* "the roof", with one place or none named for the work */
-    return workPlaces.length === 1 && workPlaces[0] === named[0];
+    if(key === 'UNRESOLVED' || workPlace === 'UNRESOLVED') return false;
+    if(key === 'roof') return true; /* "the roof", with one place read in full, or none, for the work */
+    return workPlace !== null && workPlace === key;
   }
   function opNo(op, which){
     return roofOps.some(function(o){
