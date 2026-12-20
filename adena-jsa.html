@@ -1799,7 +1799,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'p12';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'p12b';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without
@@ -4110,7 +4110,9 @@ function silNegScope(t){
        f4903a4: a hazard such as a flammable atmosphere must not be lost to an exclusion) */
     var span = t.slice(start, end), marks = span.match(SIL_HEAT_METHOD);
     if(marks){
-      var lastRx = new RegExp(SIL_HEAT_METHOD.source + '(?:\\s+(?:use|usage|work|application|operations?|equipment))?', 'g'), mm, cut = 0;
+      /* the method's own activity ("torch welding", "torch cutting", "kettle heating") is part of the excluded phrase
+         (Codex review of a3abdc8) */
+      var lastRx = new RegExp(SIL_HEAT_METHOD.source + '(?:[\\s-]+(?:weld\\w*|cut\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|heat\\w*|melt\\w*|thaw\\w*|appl\\w*|down|use|usage|work|application|operations?|equipment))*', 'g'), mm, cut = 0;
       while((mm = lastRx.exec(span))) cut = mm.index + mm[0].length;
       span = ' ' + marks.map(silMethodMark).join(' ') + ' ' + span.slice(cut);
     }

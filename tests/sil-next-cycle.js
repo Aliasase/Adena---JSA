@@ -23,6 +23,8 @@ function run(task){
 }
 function has(list, s){ return list.some(x => x.toLowerCase().indexOf(s.toLowerCase()) !== -1); }
 /* PO decision of December 20, 2026, "Drop the feature": a torch or kettle exclusion has no effect on the suggestions */
+/* the candidate's build tag (p12, or p12b after the PR #8 fix), as the harness reads it */
+const CAND_BUILD = (fs.readFileSync(path.join(__dirname, '..', 'adena-jsa.html'), 'utf8').match(/var APP_BUILD\s*=\s*'([^']+)'/) || [])[1];
 function sameAsWithout(id, t, base){
   const a = run(t), b = run(base), ca = JSON.stringify(E.silMethodConfirmNotes(t)), cb = JSON.stringify(E.silMethodConfirmNotes(base));
   check(id + ': "' + t + '" gives the same hazards, controls and confirm notes as "' + base + '"',
@@ -390,7 +392,7 @@ function legacyJsa(date){
   check('A3U1-36 upgrade test workers never use the live cache prefix', !!cw && ['sw-p11.js', cw].every(f => /var CACHE_PREFIX = 'jsa-upgtest-';/.test(fs.readFileSync(path.join(out, f), 'utf8'))));
   const id = cp_ ? cp_.slice(5, 15) : 'x';
   check('A3U1-37 candidate page, worker, cache and launcher all carry the candidate id', !!cw && cw.indexOf(id) !== -1 &&
-    fs.readFileSync(path.join(out, cw), 'utf8').indexOf("'jsa-upgtest-p12-" + id + "'") !== -1 && idx.indexOf('./' + cp_) !== -1 &&
+    fs.readFileSync(path.join(out, cw), 'utf8').indexOf("'jsa-upgtest-" + CAND_BUILD + "-" + id + "'") !== -1 && idx.indexOf('./' + cp_) !== -1 &&
     fs.readFileSync(path.join(out, cp_), 'utf8').indexOf("register('./" + cw + "')") !== -1);
   check('A3U1-38 test workers fetch the launcher from the network first', !!cw && ['sw-p11.js', cw].every(f => { const w = fs.readFileSync(path.join(out, f), 'utf8'); return /index\\\.html\)\?\$\/\.test\(url\.pathname\)/.test(w) && /fetch\(event\.request, \{cache: 'no-store'\}\)/.test(w) && w.indexOf("'./index.html'") === -1; }));
   check('A3U1-39 test workers parse', !!cw && ['sw-p11.js', cw].every(f => { try{ new Function(fs.readFileSync(path.join(out, f), 'utf8')); return true; }catch(e){ return false; } }));
@@ -419,7 +421,7 @@ function legacyJsa(date){
     ['p11', 'candidate'].every(st => pg[st].indexOf("var STORAGE_KEY = 'upginst_jsa_current';") !== -1 && pg[st].indexOf("'adena_jsa_current'") === -1));
   const cacheOf = w => (w.match(/var CACHE_NAME = '([^']*)'/) || [])[1];
   check('A3U1-43 stages have different test caches under one test prefix, never the live prefix',
-    /^jsa-upginst-p11$/.test(cacheOf(wk.p11)) && /^jsa-upginst-p12-[0-9a-f]{10}$/.test(cacheOf(wk.candidate)) &&
+    /^jsa-upginst-p11$/.test(cacheOf(wk.p11)) && new RegExp('^jsa-upginst-' + CAND_BUILD + '-[0-9a-f]{10}$').test(cacheOf(wk.candidate)) &&
     ['p11', 'candidate'].every(st => /var CACHE_PREFIX = 'jsa-upginst-';/.test(wk[st])));
   /* a minimal browser: one origin, Cache Storage, a network that can be switched to a stage or cut off */
   const ORIGIN = 'https://aliasase.github.io', DIR = '/Adena---JSA/upgrade-test/installed/';
@@ -511,7 +513,7 @@ function legacyJsa(date){
     check('A3U1-45 the update check sees a changed worker at the same address', r.newWorker === wk.candidate && r.newWorker !== wk.p11);
     check('A3U1-46 the new worker replaces the old test cache and leaves the live cache alone', r.keys.length === 2 && r.keys.indexOf(cacheOf(wk.candidate)) !== -1 && r.keys.indexOf('adena-jsa-v1.4.1-p11') !== -1 && r.keys.indexOf('jsa-upginst-p11') === -1, r.keys.join(','));
     check('A3U1-51 test workers read only their own cache', ['p11', 'candidate'].every(st => wk[st].indexOf('caches.match(') === -1 && wk[st].indexOf('caches.open(CACHE_NAME).then(function(own) { return own.match(event.request); })') !== -1));
-    check('A3U1-47 reopened offline, the installed app is the candidate', /INSTALLED-APP STAGE 2: candidate p12 [0-9a-f]{10}/.test(r.reopened) && r.reopened === pg.candidate);
+    check('A3U1-47 reopened offline, the installed app is the candidate', new RegExp('INSTALLED-APP STAGE 2: candidate ' + CAND_BUILD + ' [0-9a-f]{10}').test(r.reopened) && r.reopened === pg.candidate);
     check('A3U1-48 the update leaves the signed JSA untouched in storage', r.after === r.saved);
     check('A3U1-49 the candidate opens the same signed JSA (same id, signatures and steps)', r.C.state.id === JSON.parse(r.saved).id &&
       r.C.state.supervisor.sig === 'data:image/png;base64,SUP' && r.C.state.crew.length === 1 && r.C.state.steps[0].desc === 'Rig pump');
@@ -807,6 +809,12 @@ T('C68-9 "without a torch" adds nothing the task without it does not have', 'Ins
  ['Install modified bitumen roofing with no torch use near flammable vapors', 'Install modified bitumen roofing near flammable vapors'],
  ['Hot mop built-up roof with an asphalt kettle, no propane torch in the confined space', 'Hot mop built-up roof with an asphalt kettle, in the confined space']
 ].forEach(([t, base], i) => sameAsWithout('C70-2.' + (i + 1) + ' exposure after an exclusion is kept', t, base));
+/* Codex review of a3abdc8: the method's own activity ("torch welding", "torch cutting") stays excluded */
+[['Install TPO membrane roofing; no torch welding', 'Install TPO membrane roofing'],
+ ['Install TPO membrane roofing; no torch cutting', 'Install TPO membrane roofing'],
+ ['Install modified bitumen roofing; no torch-applied cap sheet work near the fuel tank', 'Install modified bitumen roofing; near the fuel tank'],
+ ['Hot mop built-up roof with an asphalt kettle, no torch welding in the confined space', 'Hot mop built-up roof with an asphalt kettle, in the confined space']
+].forEach(([t, base], i) => sameAsWithout('C70-3.' + (i + 1) + ' the excluded method\'s own activity stays excluded', t, base));
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */
 sameAsWithout('C62-1 kettle named, no torch', 'Hot mop built-up roof with an asphalt kettle; no torch', 'Hot mop built-up roof with an asphalt kettle');
