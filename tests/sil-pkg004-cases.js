@@ -234,5 +234,8 @@ const CASES = [
 ['CX-66','Set up mobile crane on outriggers',{exc:['H-RH-002'],excC:['C-000457']}],
 ['CX-67','Travel with pump hanging from telehandler',{inc:['H-BT-014','H-RH-066'],incC:['C-000457','C-000499','C-000547']}],
 ['CX-68','Travel with pallet on telehandler forks',{exc:['H-RH-066'],excC:['C-000547']}],
+// Codex review of 800c174 on PR #14
+['CX-69','Set steel tank on foundation with mobile crane',{incC:['C-000457'],excC:['C-000545']}],
+['CX-70','Set steel beams with mobile crane',{incC:['C-000545']}],
 ];
 module.exports = CASES;

@@ -4644,8 +4644,9 @@ function silConceptsP4(c, t){
   var shopOnly = c.p4Shop && !/\berect\w*|\bconnect\w*|raising gang/.test(tx);
   c.p4SteelErect = !shopOnly && ((steelObj && erectV.test(tx) && !/set(ting|s)? ?up|setup/.test(tx.replace(/\bset(s|ting)? (steel|beams?|columns?|members?|girders?)/g, ' zzset '))) || /structural steel/.test(tx) || (c.fastening && c.fitupOK && c.structural) || /\bconnectors\b/.test(tx));
   if(c.p4SteelErect && steelObj && !/structural steel/.test(tx) && !erectV.test(tx) && !(c.fastening && c.fitupOK)) c.p4SteelErect = false;
+  /* "set steel tank" is equipment placement, not structural steel erection (Codex review of 800c174) */
   c.p4SteelConfirmed = c.p4SteelErect && !c.p4MineCtx && !shopOnly &&
-    ((steelObj && /\berect\w*|\bset(s|ting)? (the |steel |structural )*(beams?|steel|members?|columns?|girders?|joists?)|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up/.test(tx)) || /christmas[- ]tree\w* (the )?structural steel|structural steel .*christmas/.test(tx));
+    ((steelObj && /\berect\w*|\bset(s|ting)? (the |steel |structural )*(beams?|steel|members?|columns?|girders?|joists?)\b(?![\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|sheets?|stairs?|doors?|frames?))|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up/.test(tx)) || /christmas[- ]tree\w* (the )?structural steel|structural steel .*christmas/.test(tx));
   /* the exception follows the people being hoisted and their work, not erection crews working nearby (§7.11) */
   /* only the clause that hoists the people says what they will do (Architect review of c4d1736, finding 4) */
   var plText = tx.split(/[;.,]|\bwhile\b|\bthen\b|\band\b/).filter(function(x){ return X.personnel.test(x) || plVerb.test(x); }).join(' ; ') || tx;
