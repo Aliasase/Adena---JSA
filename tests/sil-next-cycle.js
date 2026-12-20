@@ -958,6 +958,32 @@ T('C73-5 cold work only stays out even with welding named', 'Cold work only: fit
 ['Cold cut brackets with a band saw', 'Cut brackets with non-sparking tools', 'Cut steel using a non-sparking cold-cutting method'].forEach((t, i) =>
   T('C74-4.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043']}));
 
+/* C75: Architect review of d43f0ba. Finding 1: "torch" used as the verb after an equipment check is torch work. Finding 2:
+   a cold-cut cue covers its own cutting only; abrasive cutting stated separately keeps its hot work hazards. */
+[['Torch the steel curb near gasoline storage', 'Check the torch and torch the steel curb near gasoline storage'],
+ ['Torch the steel curb near gasoline storage', 'Check the torch, then torch the steel curb near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw and cut steel with an abrasive saw near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C75-1.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C75-1.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C75-1.' + (i + 1) + ' control "' + c + '" in "' + alone + '"', has(pos.ctl, c));
+    check('C75-1.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c));
+  });
+});
+['Cold cut brackets with a band saw', 'Inspect used torches in the tool room', 'Inspect and pressure test a disconnected torch hose',
+ 'Inventory unlit torches in the tool room', 'Store the torches in the gang box'].forEach((t, i) =>
+  T('C75-2.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043']}));
+/* C75-3: a "non-" prefix (non-sparking) is part of the word, not a "no" that rules out the work after it */
+[['Torch the curb near gasoline storage', 'Cut brackets with non-sparking tools and torch the curb near gasoline storage'],
+ ['Torch cut the angle near gasoline storage', 'Cut brackets with non-sparking tools, torch cut the angle near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => check('C75-3.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', pos.ids.includes(id) && mix.ids.includes(id), mix.ids.join(',')));
+});
+
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
   if(fails.length) console.log(fails.join('\n'));

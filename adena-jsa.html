@@ -3565,7 +3565,9 @@ function silConcepts(text){
   var torchWork = tHW.split(/[;,.:]|\bthen\b/).some(function(cl){
     if(!/\btorch(es|ed)?\b/.test(cl)) return false;
     var handling = /\b(inventor\w*|inspect\w*|check\w*|stor(e|es|ed|ing)|stock\w*|clean\w*|pack\w*|stag(e|es|ed|ing)|carr(y|ies|ied|ying)|mov(e|es|ed|ing)|deliver\w*|unload\w*|load\w*|count\w*|repair\w*|servic\w*|replac\w*|organiz\w*|order\w*|label\w*)\b/.test(cl);
-    var use = /\b(use|uses|using|light(s|ing)?|heat(s|ing)?|cut(s|ting)?|torch work|torching)\b/.test(cl);
+    /* "torch" as the verb ("check the torch and torch the curb") is use; "torches in the tool room" is not */
+    var use = /\b(use|uses|using|light(s|ing)?|heat(s|ing)?|cut(s|ting)?|torch work|torching)\b/.test(cl) ||
+              /\btorch(es|ed)?\s+(the|a|an|all|down|it|them|each|both)\b/.test(cl);
     return !handling || use;
   });
   c.hotWorkNamed = /\bhot[- ]?work\b(?!\s+(permits?|screens?|blankets?|curtains?|shields?|signs?|signage|logs?|paperwork|training|programs?|procedures?|polic(y|ies)|forms?|checklists?|records?|plans?)\b)/.test(tHW) ||
@@ -3590,8 +3592,13 @@ function silConcepts(text){
      abrasive-cutting cue; welding, grinding or any other stated hot operation keeps its fire hazards */
   var exclAll = /no hot work|cold work only/.test(t);
   var coldCue = c.exclHotWork && !exclAll;
+  /* Architect review of d43f0ba: the cold cue covers its own cutting operation only; abrasive cutting stated in another
+     part of the task ("cold cut brackets then cut steel with an abrasive saw") keeps its hot work cue */
+  var abrasiveElsewhere = c.cutAbrasive && !c.concrete && t.split(/[;,.:]|\bthen\b|\band\b/).some(function(cl){
+    return R.cutAbrasive.test(cl) && !R.exclHotWork.test(cl);
+  });
   var hwNoCut = c.hotWorkNamed || c.weld || c.braze || c.cutThermal || c.gouge || c.heatFlame || c.roofTorch || c.roofHeatSource ||
-                c.grindMetal || c.hotRivet || c.hotTap;
+                c.grindMetal || c.hotRivet || c.hotTap || abrasiveElsewhere;
   c.hotWork = ((!exclAll || c.hotWorkNamed) && (coldCue ? hwNoCut : hwDefinite)) || c.irHot;
   c.hotWorkPossible = !c.hotWork && ((!c.exclHotWork && hwPossible) || irPossible);
   /* P3-U19: when an unspecified roofing method is the only possible heat source, the possible exposures are those of
@@ -4103,7 +4110,7 @@ var SIL_LEGACY_METHOD_TEXT = {
    whether the phrase has ended, the method stays ruled out, so its hazards are kept and marked to confirm, never shown
    as certain and never removed (PO decision "Flag, don't remove"). */
 var SIL_HEAT_METHOD = /\b(?:torch\w*|kettles?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot[- ](?:asphalt|tar|pitch|bitumen)|molten (?:asphalt|bitumen|tar|pitch)|melt\w*|heated (?:asphalt|bitumen|tar|pitch)|open[- ]flames?|flames?|burners?)\b/g;
-var SIL_NEGATOR = /\b(?:no|not|without|never|except|excluding|nor|none|non|avoid\w*|instead of|in lieu of|rather than|prohibit\w*|ban|bans|forbid\w*|disallow\w*)\b|n't\b/g;
+var SIL_NEGATOR = /\b(?:no|not|without|never|except|excluding|nor|none|non(?!-)|avoid\w*|instead of|in lieu of|rather than|prohibit\w*|ban|bans|forbid\w*|disallow\w*)\b|n't\b/g;
 var SIL_PROHIBITED = /^\s*(?:(?:is|are|will be|shall be|must be|to be|be|being|strictly|completely|totally|also)\s+){0,3}(?:prohibited|banned|forbidden|disallowed|excluded|not (?:allowed|permitted|approved|authorized|used|to be used|in use|on site|onsite)|(?:are|is|will|shall|must|may|can)(?: not|n't) be (?:used|allowed|permitted)|cannot be used|can't be used)\b/;
 function silMethodMark(m){
   return /torch|flame|burner/.test(m) ? ' zznotorch ' : ' zznokettle ';
