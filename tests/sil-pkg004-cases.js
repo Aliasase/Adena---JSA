@@ -196,5 +196,8 @@ const CASES = [
 // Codex review of 6efae64 on PR #14
 ['CX-37','Land pump on foundation near overhead power lines with mobile crane and pull it into position with come-along',{inc:['H-BT-015','H-RH-018','H-RH-023'],incC:['C-000472','C-000474','C-000529','C-000460']}],
 ['CX-38','Pull pump into position with come-along',{first:'H-RH-023',exc:['H-BT-014']}],
+// Codex review of fcc332a on PR #14
+['CX-39','Lift pipe bundle with telehandler using roundslings',{inc:['H-BT-014','H-RH-002'],incC:['C-000547']}],
+['CX-40','Lift pipe bundle with telehandler using a choker',{inc:['H-BT-014'],incC:['C-000547']}],
 ];
 module.exports = CASES;

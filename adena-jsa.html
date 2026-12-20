@@ -4555,7 +4555,7 @@ function silConceptsP4(c, t){
   var objs = h(X.loadObj), steelObj = h(X.steelObj);
   var FTE = c.p4Tele || c.p4Fork || c.p4Excav;
   /* a forklift, telehandler or excavator carries a suspended load only with rigging, a hook, winch, jib or approved lifting attachment (§7.4) */
-  c.p4FTESusp = FTE && (strapRig || /suspended|\brigged\b|\bslings?\b|winch\w*|\bjib\b|\bhooks?\b|attachments?|lifting (points?|lugs?|eyes?)|chokers?|shackles?|truss boom/.test(tx));
+  c.p4FTESusp = FTE && (strapRig || c.p4Slings || /suspended|\brigged\b|\bslings?\b|winch\w*|\bjib\b|\bhooks?\b|attachments?|lifting (points?|lugs?|eyes?)|chokers?|shackles?|truss boom/.test(tx));
   c.p4FTSusp = c.p4FTESusp && (c.p4Tele || c.p4Fork);
   c.p4FTE = FTE;
   var lifter = c.p4Crane || c.p4HoistDev || c.p4Trolley || c.p4LiftClampGrip || c.p4VacMag || c.p4FTESusp || (c.p4Puller && liftV);
