@@ -1,6 +1,7 @@
 # Cloudflare Worker settings for serving the JSA app at jsa.sentriqsi.com (Dec 19, 2026).
-# Production deploys are by hand only, from a clean checkout at the exact authorized commit:
+# Production deploys are on purpose only, from a clean checkout at the exact authorized commit:
 #   bash scripts/cf-deploy-pinned.sh <AUTHORIZED_FULL_SHA>
+# (from an iPad: GitHub Actions > "Deploy pinned commit to Cloudflare" > Run workflow)
 # (refuses any other commit; uses wrangler 4.176.0). Merging to main publishes nothing here.
 # Git-connected builds are off unless separately authorized; see CLOUDFLARE.md Steps A to C.
 # Hosting only: the app files are served exactly as they are on GitHub Pages; nothing in the app

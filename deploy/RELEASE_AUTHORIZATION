@@ -1,0 +1,11 @@
+# Release authorization record for the Cloudflare deploy (jsa.sentriqsi.com). See CLOUDFLARE.md.
+#
+# The GitHub deploy workflow will only publish the commit named on the "sha=" line below, as this
+# file reads on main. Changing this file is a Lane 2 pull request: it needs the Architect's APPROVE
+# and Andrew's own authorization of that exact SHA, recorded in the PR (GOVERNANCE.md section 4).
+#
+# "sha=none" means no deploy is authorized.
+sha=none
+authorized_by=
+date=
+record=
