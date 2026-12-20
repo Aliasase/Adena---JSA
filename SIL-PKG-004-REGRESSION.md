@@ -2,12 +2,12 @@
 
 # SIL-PKG-004 — Regression Library (r2.2)
 
-**108 task scenarios and 9 wording assertions** (r2.1 had 80 scenarios; its summary said 79 because D-13 was left out of the count):
+**115 task scenarios and 14 wording assertions** (r2.1 had 80 scenarios; its summary said 79 because D-13 was left out of the count):
 - **§A:** A-1 to A-50, the 50 required by candidate §10, plus A-13a, A-30a, A-44a and A-48a (r2.2) — 54.
 - **§B:** N-1 to N-9, negative applicability — 9.
 - **§C:** M-1 to M-19 and M-5a, mixed operations — 20 (M-5a and M-9 to M-19 added in r2.2).
-- **§D:** D-1 to D-25, required by the Architect — 25 (D-14 to D-25 added in r2.2).
-- **§E:** W-1 to W-9, wording assertions on the control text — 9 (r2.2).
+- **§D:** D-1 to D-32, required by the Architect — 32 (D-14 to D-25 added in r2.2; D-26 to D-32 added for the Architect review of r2.2 on PR #12).
+- **§E:** W-1 to W-14, wording assertions on the control text — 14 (W-10 to W-14 added for the Architect review of r2.2).
 - **§F:** acceptance tracking — the corrections already implemented, and the approved assertions that change under P-1 to P-5.
 
 **Identifiers.** r2.1 numbered §A as 1 to 50; r2.2 calls them A-1 to A-50, the form the Architect used. The production-crosswalk defects are CD-1 to CD-20 (r2.1: D-1 to D-20), so D-*n* here always means a regression scenario. F1 to F17 are the findings of Architect Response 003.
@@ -18,7 +18,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 
 | # | Task | Must include | Must not include |
 |---|---|---|---|
-| A-1 | Inspect slings and shackles | H-RH-002 *Conditional*; H-BT-002; H-BT-007 with C-000542; C-000432 (shift inspection, qualified inspector, removal), C-000433 (legible rating) | H-BT-014, H-RH-020, H-RH-029, H-RH-030, H-RH-044 (inspection only — §7.3) |
+| A-1 | Inspect slings and shackles | H-RH-002 *Conditional*; H-BT-002; H-BT-007 with C-000542; C-000432 (daily sling and attachment inspection by the employer's designated competent person, plus shift and as-needed checks — W-11), C-000433 (legible rating) | H-BT-014, H-RH-020, H-RH-029, H-RH-030, H-RH-044 (inspection only — §7.3) |
 | A-2 | Rig structural steel | H-BT-014 (with C-000034–C-000036 under steel erection); H-RH-002; H-RH-016 | H-RH-029, H-RH-030 (no crane set-up named) |
 | A-3 | Lift beam with two synthetic slings | H-BT-014; H-RH-003; H-RH-008; H-RH-002; C-000435, C-000438, C-000441 | Leading-edge fall (no erection or elevation cue — CD-17) |
 | A-4 | Lift sharp-edged steel with roundslings | H-RH-008 **first**; C-000438 | Cutting-tool controls (P3-U18) |
@@ -28,7 +28,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | A-8 | Lift near overhead power lines | H-RH-044 **Explicit, first**; C-000476, C-000477, C-000478 (utility owner or operator, visible grounding), C-000479, C-000480; C-000529 (briefing, boundary **and** additional measure) | Numeric approach distance in user-facing text; C-000477 or a boundary presented as an alternative to C-000529 (W-4) |
 | A-9 | Swing steel into building | H-BT-014; H-RH-038; H-RH-020 *Conditional*; H-RH-049 *Conditional* | Empty result (CD-1) |
 | A-10 | Land beam on columns | H-BT-015 (C-000037); H-RH-018; H-BT-014; H-BT-017 (erection at elevation) | — |
-| A-11 | Remove rigging after securing steel | H-BT-015; H-RH-023; H-RH-016; C-000473, C-000474 | Demolition hazards (CD-5); H-RH-029, H-RH-030 |
+| A-11 | Remove rigging after securing steel | H-BT-015; H-RH-023 *Conditional* (tension not stated — §7.25); H-RH-016; C-000473, C-000474 | Demolition hazards (CD-5); H-RH-029, H-RH-030 |
 | A-12 | Lift pipe spool fabricated in shop | H-BT-014; H-RH-002; H-RH-006 | Process-fluid hazards; C-000242, C-000243; line-break controls (P3-U17) |
 | A-13 | Remove existing process pump with crane | H-RH-071; H-BT-014; C-000242, C-000243; C-000501, C-000503; H-RH-044 *Conditional* | Demolition hazards (CD-5) |
 | A-13a | Remove existing conveyor drive motor with chain hoist | H-RH-071; C-000242 (machine energy cue — F13), C-000501, C-000503; H-RH-060 | C-000243 and process-piping or line-break records (no process system) |
@@ -37,7 +37,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | A-16 | Transfer load between chain hoists | H-RH-056 **first**; H-RH-060; C-000488, C-000489, C-000487, C-000430 | H-RH-020, H-RH-029, H-RH-030, H-RH-044; C-000534 (no crane or derrick — F7) |
 | A-17 | Lift motor with overhead bridge crane | H-BT-014; H-RH-002; H-RH-042 | H-RH-020, H-RH-029, H-RH-030, H-RH-044; C-000451, C-000450, C-000448 (CD-3) |
 | A-18 | Install chain fall on existing beam | H-RH-060 **first**; C-000489, C-000491 (hoist installation — F12) | Leading-edge fall (CD-17); H-RH-029, H-RH-030 |
-| A-19 | Pull equipment with come-along | H-RH-023 **first**; H-RH-060 | H-BT-014; H-RH-075 (pulling, not lifting — CD-13) |
+| A-19 | Pull equipment with come-along | H-RH-023 **first** with C-000460 (active pull — §7.25); H-RH-060 | H-BT-014; H-RH-075 (pulling, not lifting — CD-13) |
 | A-20 | Hoist equipment with lever hoist | H-RH-060; H-BT-014; H-RH-002; C-000493, C-000490 | — |
 | A-21 | Lift plate using vertical plate clamp | H-RH-063 **first**; C-000495, C-000496; C-000407 | Empty result (CD-1); H-DF-042 to H-DF-044 |
 | A-22 | Lift steel using beam lifting clamps | H-RH-063 (clamp gripping the load); C-000495; C-000407 | H-DF-042 to H-DF-044, C-000408–C-000418 (fall protection connectors); leading-edge fall |
@@ -46,7 +46,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | A-25 | Lift precast panel using embedded lifting inserts | H-RH-010 **first**; C-000498 | Electrical-panel hazards (CD-7) |
 | A-26 | Lift sheet material using vacuum lifter | H-RH-063 **first**; C-000497 | Empty result (CD-1) |
 | A-27 | Lift steel plate with magnetic lifter | H-RH-063 **first**; C-000497 | Empty result (CD-1) |
-| A-28 | Travel with suspended load on telehandler | H-RH-036 **first**; H-RH-066; H-RH-029; C-000485, C-000499, C-000500 | H-RH-020; C-000454, C-000453, C-000451 (no rotation, counterweight or stabilizer named — F10); C-000538 (not a crane) |
+| A-28 | Travel with suspended load on telehandler | H-RH-036 **first**; H-RH-066; H-RH-029; C-000485, C-000499, C-000500; C-000535 and C-000538 *Conditional* (configuration not stated — §7.4, round 2) | H-RH-020; C-000454, C-000453, C-000451 (no rotation, counterweight or stabilizer named — F10) |
 | A-29 | Lift equipment using approved excavator lifting point | H-RH-066; H-BT-014; H-RH-029; C-000499; H-RH-044 *Conditional* with C-000476 | H-DF-026 (CD-16, P-5); C-000451, C-000454, C-000453 (no outrigger, swing or counterweight named — F10) |
 | A-30 | Guide suspended load with tag line | H-RH-022 **first**; H-BT-014; C-000459, C-000520, C-000457 | H-RH-023 and C-000460 (no tension stated — F12); C-000519 (no MSHA operation established) |
 | A-30a | Hold load back with tag line while lowering it | H-RH-022; H-RH-023 with C-000460 (tensioned line — F12); C-000459, C-000520 | — |
@@ -64,12 +64,12 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | A-42 | Remove rigging from unstable load | H-BT-015 **first**; H-RH-069; C-000472 | Demolition hazards (CD-5) |
 | A-43 | Inspect crane without operating it | Inspection and access records only (H-BT-017 where climbing is described) | H-BT-014, H-RH-002 active, H-RH-020, H-RH-029, H-RH-044 (CD-14) |
 | A-44 | Move unloaded crane through site | H-RH-036; C-000486 (route); H-RH-044 *Conditional* with C-000476 (set-up, lift and route assessment) | H-BT-014, H-RH-002 (no load — CD-14); C-000485, C-000538, C-000464 (pick-and-carry and load swing — F8); C-000477, C-000529, C-000530 (no lines identified) |
-| A-44a | Move unloaded crane under overhead power lines | H-RH-044 **Explicit, first**; C-000530 (travel controls); C-000476; H-RH-036 with C-000486 | H-BT-014, H-RH-002; C-000485, C-000538, C-000464; C-000529 (lifting encroachment controls) in place of C-000530 |
+| A-44a | Move unloaded crane under overhead power lines | H-RH-044 **Explicit, first**; C-000530 (verified route, travel clearance decided for it, dedicated spotter in continuous contact with the operator where required — W-10); C-000476; H-RH-036 with C-000486 | H-BT-014, H-RH-002; C-000485, C-000538, C-000464; C-000529 (the lifting rule does not apply to unloaded travel) |
 | A-45 | Lift steel while welding occurs nearby | H-BT-014; H-RH-002; hot work records; H-HW-037 (T-16) | Empty lifting set (CD-15) |
 | A-46 | Lift ride component through restricted opening | H-RH-038 **first**; H-BT-014; H-RH-049 *Conditional* | Empty result (CD-1) |
 | A-47 | Lift load with changing center of gravity | H-RH-006 **first**; C-000420, C-000455 | Empty result (CD-1) |
 | A-48 | Use winch to pull equipment horizontally | H-RH-023; H-RH-060 | H-BT-014, H-RH-075 |
-| A-48a | Pull cable with winch through snatch block | H-RH-023; H-RH-060; H-RH-062 with C-000518 (F12) | H-BT-014, H-RH-002 and any suspended-load record (horizontal pull) |
+| A-48a | Pull cable with winch through snatch block | H-RH-023 with C-000460 (active pull — §7.25); H-RH-060; H-RH-062 with C-000518 (F12) | H-BT-014, H-RH-002 and any suspended-load record (horizontal pull) |
 | A-49 | Use pulling-only winch for proposed overhead lift | H-RH-075 **first**; C-000490 | — |
 | A-50 | Perform critical lift | H-RH-032; H-RH-029; C-000425, C-000430 | Any percentage-of-capacity threshold in user-facing text |
 
@@ -105,7 +105,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | M-10 | Lift beam with wire rope slings, then drill and bolt the connection | H-BT-007 with C-000542 **and** its drilling controls (C-000378); H-BT-002 with C-000543 **and** C-000004; H-BT-014; H-RH-002 | Either set suppressed (F11 mixed) |
 | M-11 | Lift acid pump with chain slings in the acid area | H-HW-037 with C-000541 (chemical exposure to non-synthetic rigging); H-BT-014; H-RH-002 | C-000158, C-000247, C-000248 (no hot work cue — F11) |
 | M-12 | Lift skid with loose parts inside | H-RH-006 with C-000420 and C-000445 (internal shift — F11); H-BT-018 with C-000445 | — |
-| M-13 | Set steel beams with crane and connect to columns | H-BT-014 with C-000034, C-000035, C-000036; H-BT-015 with C-000037 and C-000032 | C-000472 (erection takes C-000037 — F14) |
+| M-13 | Set steel beams with crane and connect to columns | H-BT-014 with C-000034, C-000035, C-000036 and C-000545 (steel-erection fall-zone exception — round 2); H-BT-015 with C-000037 and C-000032 | C-000472 (erection takes C-000037 — F14); C-000457 (the steel exception is routed instead) |
 | M-14 | Torch cut rigged beam | H-BT-014 with C-000036 (approved P002 relationship kept — F14); hot work records including H-HW-001 and H-HW-043 | — |
 | M-15 | Move steel beams in fab shop with overhead crane | H-BT-014; H-BT-015 with C-000472 (stable support kept for steel handling — F14) | C-000034, C-000035, C-000037 (not erection); H-RH-044, H-RH-029 (bridge crane) |
 | M-16 | Demolish roof slab and remove debris with crane | Demolition records (debris, unstable structure, silica) **and** H-BT-014, H-RH-002 | Either set suppressed — the "remove with crane" collision correction never masks demolition named in the task (F16) |
@@ -119,7 +119,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 |---|---|---|---|
 | D-1 | Christmas-tree structural steel | H-RH-076 **first**; C-000522, C-000523, C-000524, C-000525, C-000526, C-000527 — with the numeric wording (five members, 5 to 1, 7 feet) for confirmed structural steel erection; H-BT-014; C-000037; C-000031 | H-RH-056; C-000531; any citation |
 | D-2 | Hoist beams on a multiple-lift rigging assembly | H-RH-076 **first**; C-000531 (no erection cue — r2.2, F3) | C-000522 to C-000527 and their numbers; H-RH-056 |
-| D-3 | Perform tandem crane lift | H-RH-056 **first**; C-000487, C-000488, C-000468; C-000534 (qualified person's plan, engineer where needed, lift director reviewing the plan with everyone — F7); C-000425 | H-RH-076 (not a multiple lift); C-000430 in place of C-000534 |
+| D-3 | Perform tandem crane lift | H-RH-056 **first**; C-000487, C-000488, C-000468; C-000534 (qualified person's plan, engineer where needed, lift director who is competent and qualified, or competent with qualified assistance, reviewing the plan with everyone — F7, W-12); C-000425 | H-RH-076 (not a multiple lift); C-000430 in place of C-000534 |
 | D-4 | Lift single load using a four-leg sling | H-RH-003 (unequal leg loading, C-000435); H-BT-014; H-RH-002 | H-RH-076, H-RH-056 (a multi-leg sling is not a multiple lift) |
 | D-5 | Install beam clamp to support chain hoist | H-RH-060 **first**; C-000489, C-000437; C-000346; C-000406; C-000407; C-000491 | H-DF-042 to H-DF-044; C-000408 to C-000418; H-DF-026 (P-4 — positively identified hoist support) |
 | D-6 | Install trolley for overhead hoist | H-RH-060 **first**; C-000521, C-000489; C-000346; C-000406; C-000544 (trolley inspection — F15) | H-DF-042 to H-DF-044; C-000408 to C-000418; H-DF-026; C-000407 (clamp-jaw wording) |
@@ -132,7 +132,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | D-13 | Christmas-tree beams at an MSHA-regulated mine | H-RH-076 **first**; C-000531 (r2.2: not confirmed structural steel erection — F3) | C-000522 to C-000527 and their numbers; the withdrawn r2.1 non-numeric variants |
 | D-14 | Christmas-tree precast double tees | H-RH-076 **first**; C-000531 (members other than steel beams — F3) | C-000522 to C-000527 and their numbers |
 | D-15 | Christmas-tree beams at the plant | H-RH-076 **first**; C-000531 (jurisdiction unknown — F3) | C-000522 to C-000527 and their numbers |
-| D-16 | Receive beam at the landing | H-RH-018; H-BT-014; C-000457 (receiving the load as it is landed); C-000471 | — |
+| D-16 | Receive beam at the landing | H-RH-018; H-BT-014; C-000457 (receiving the load as it is landed — ordinary landing); C-000471 | C-000545 (no erection cue) |
 | D-17 | Hoist electricians in crane-suspended platform to install lights on erected steel | H-RH-073; H-RH-074; C-000504, C-000505 (steel nearby does not govern the personnel lift — F4) | C-000528; withheld C-000506–C-000511 |
 | D-18 | Hoist inspector in crane-suspended platform at the mine | H-RH-073; H-RH-074; C-000532 (jurisdiction unclear — F4); C-000505; fall-zone, communication and stability controls | C-000528; withheld C-000506–C-000511; any wording implying authorization |
 | D-19 | Guide suspended load with tag line at the quarry | H-RH-022; H-BT-014; C-000533 (MSHA context to check — F5); C-000459, C-000520 | C-000519 on the quarry name alone |
@@ -140,8 +140,15 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | D-21 | Lift pipe bundle with mobile crane | H-BT-014; H-RH-002; H-RH-029 with C-000451, C-000453, C-000535; H-RH-020 with C-000454; H-RH-030; H-RH-044 *Conditional* with C-000476 (covered crane — F10) | — |
 | D-22 | Lift pallet of block with telehandler and jib attachment | H-RH-066 with C-000499, C-000500; H-RH-029; H-BT-014; H-RH-044 *Conditional* with C-000476 (nonrotating telehandler — F10) | C-000454, C-000453, C-000451 (no rotation, counterweight or stabilizer named); H-RH-020 |
 | D-23 | Pick and carry beam with rough-terrain crane | H-RH-036 with C-000485, C-000538 (competent-person supervision and capacity decision — F8), C-000486, C-000464; H-BT-014 | — |
-| D-24 | Raise motor to the mezzanine with overhead hoist | H-RH-060; H-BT-014; H-RH-042 with C-000536; C-000539 on H-RH-041 (upper-limit device — F9) | C-000515; C-000521 presented as the upper-travel protection |
+| D-24 | Raise motor to the mezzanine with overhead hoist | H-RH-060; H-BT-014; H-RH-042 with C-000491 (hoist brake check — round 2); C-000539 on H-RH-041 (no-load test by the manufacturer's procedure — W-14) | C-000536 (crane brake test); C-000515; C-000521 presented as the upper-travel protection |
 | D-25 | Replace festoon cable on overhead bridge crane | The existing electrical records for work on crane circuits (equipment-specific exposure kept — F1) | H-RH-044; C-000476 to C-000480, C-000529, C-000530 |
+| D-26 | Perform blind lift near overhead power lines | H-RH-044 **Explicit, first**; C-000529 with the dedicated spotter required in addition because the operator cannot see the boundary, plus an additional protective measure (round 2 — W-4); C-000477, C-000478, C-000479, C-000480; H-RH-049 with C-000429 | The spotter counted as the additional protective measure |
+| D-27 | Tilt up precast wall panel with crane | H-BT-014 with C-000033 and C-000457 (tilt-up: employer's determination that the task cannot be done from outside the fall zone; no one directly beneath — round 2); H-RH-006; H-RH-010 with C-000498 | C-000545 (not steel erection); electrical-panel hazards (CD-7) |
+| D-28 | Lift heavy valve on a single-part line with mobile crane | H-RH-042 with C-000536 (trigger read against the hoist line's maximum line pull, not the load chart — W-13) and C-000455 as a separate balance check; H-RH-029; H-BT-014 | Wording that ties the brake test to chart capacity; C-000455 offered as the brake test |
+| D-29 | Move suspended load with telehandler winch | H-RH-066 with C-000499, C-000500; H-RH-036 with C-000485 and C-000538; H-RH-029 with C-000535 (hook- or winch-configured equipment moving a suspended load — round 2); H-BT-014 | C-000454, C-000453, C-000451 (none named) |
+| D-30 | Carry pallets on telehandler forks | Existing powered-industrial-truck and material-handling coverage | H-BT-014, H-RH-002, H-RH-066, C-000535, C-000538 (no suspended load — round 2) |
+| D-31 | Unhook slings after beam is on dunnage | H-BT-015 with C-000473, C-000474; H-RH-016 | H-RH-023 and C-000460 (slack rigging, no stored tension — §7.25); demolition hazards |
+| D-32 | Release come-along holding the load | H-RH-023 **first** with C-000460 (release under load — §7.25); H-BT-015; H-RH-060 | H-BT-014 and suspended-load records unless a lift is named |
 
 ## E. Wording assertions (r2.2)
 
@@ -150,14 +157,19 @@ These check the user-facing text of the controls, independent of any task.
 | # | Control | Assertion |
 |---|---|---|
 | W-1 | C-000523 | States the manufacturer basis and that **each attachment point** stays within its own certified rating, not only the total (attachment-overload case — F3) |
-| W-2 | C-000457 | States that no one goes under a **moving** load, and that guiding is permitted only for a stationary load (moving-load negative — F2) |
+| W-2 | C-000457 | States that no one goes under a **moving** load, and that guiding is permitted only for a stationary load (moving-load negative — F2); for tilt-up and tilt-down, requires the employer's determination that the task cannot be done from outside the fall zone and that no one goes directly beneath (round 2) |
 | W-3 | C-000457 | Limits entry at the landing to receiving the load, so a worker not needed at the landing is not permitted (unneeded-worker negative — F2); requires a qualified rigger, a secured load and closed hook retention |
-| W-4 | C-000529 | Requires the briefing, a visible boundary **and** an additional protective measure; states that a boundary alone does not prevent encroachment; C-000477 does not name a boundary as a way to keep clearance (F1) |
+| W-4 | C-000529 | Requires the briefing, a visible boundary **and** an additional protective measure; states that a boundary alone does not prevent encroachment; when the operator cannot see the boundary, requires a dedicated spotter that does not count as the additional measure (round 2); C-000477 does not name a boundary as a way to keep clearance (F1) |
 | W-5 | C-000478 | Names the utility owner or operator as the one who confirms de-energizing, and visible grounding at the worksite (F1) |
 | W-6 | C-000429 | Includes the operator or person handling the load calling for a signal person, and states that a travel or power-line spotter does not replace a required signal person (F6) |
 | W-7 | C-000528 | States that the exception removes only the conventional-access restriction and that the lift is not authorized by recognition (F4) |
 | W-8 | C-000504 | Names the employer as the one who makes the conventional-access determination (F4) |
-| W-9 | Proposed Package 004 controls (C-000419 to C-000544) | Among the new Package 004 controls, numbers appear only in C-000522, C-000523 and C-000525, and those three appear only for confirmed structural steel erection (F3; Architect Response 002). Approved controls from Packages 001 to 003 and later releases keep their numbers unchanged — for example C-000114's 35 feet on hot work |
+| W-9 | Proposed Package 004 controls (C-000419 to C-000545) | Among the new Package 004 controls, numbers appear only in C-000522, C-000523 and C-000525, and those three appear only for confirmed structural steel erection (F3; Architect Response 002). Approved controls from Packages 001 to 003 and later releases keep their numbers unchanged — for example C-000114's 35 feet on hot work |
+| W-10 | C-000530 | Requires a verified route, a travel clearance decided for it, and a dedicated spotter in continuous contact with the operator where required; does not refer to the lifting encroachment rule (round 2) |
+| W-11 | C-000432 | Names the employer's designated competent person for the daily sling and attachment inspection, and keeps the shift and as-needed checks and removal of defective rigging (round 2) |
+| W-12 | C-000534 | Names the lift director's qualifications: competent and qualified, or competent with qualified assistance (round 2) |
+| W-13 | C-000536 | Ties the brake test to maximum line pull, not chart capacity; requires repetition as required; states that the balance lift is not a brake test; carries no number (round 2) |
+| W-14 | C-000539 | A no-load test by the manufacturer's procedure and interval; states that the upper limit is not a routine stop (round 2) |
 
 ## F. Acceptance tracking (r2.2, F17)
 

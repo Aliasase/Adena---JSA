@@ -7,7 +7,7 @@
 **Companion records:**
 - `SIL-PKG-004-RECONCILED.md` — dispositions, records, controls, rules
 - `SIL-PKG-004-PRODUCTION-CROSSWALK.md` — v1.4.1-p1 baseline and defects
-- `SIL-PKG-004-REGRESSION.md` — 108 task scenarios and 9 wording assertions (r2.2; r1 had 67)
+- `SIL-PKG-004-REGRESSION.md` — 115 task scenarios and 14 wording assertions (r2.2; r1 had 67)
 
 ## 1. Result
 
@@ -212,7 +212,9 @@ No implementation or deployment is authorized.
 | 1926.1411 — unloaded travel under or near lines | C-000530 | (a) verified in r1; other paragraphs not verified |
 | 1926.1403 — assembly and disassembly procedures | C-000513 | Not verified |
 | 1926.1412 — inspections (shift inspection) | C-000535 | Not verified |
-| 1926.1416 — operational aids | C-000515, C-000539 | Not verified |
+| 1926.1416 — operational aids | C-000515 | Not verified |
+| 1910.179 and 1926.554 — overhead and gantry cranes; construction overhead hoists *(cited on PR #12)* | C-000539 | Not verified |
+| 1926.753(d) — working under loads in steel erection *(cited on PR #12)* | C-000545 | Not verified |
 | 1926.1417 — operation (brake test, dragging and side pulling, pick and carry) | C-000536, C-000537, C-000538 | Not verified |
 | 1926.1419 — signals | C-000429, C-000466, C-000468 | Not verified (already P4-U5) |
 | 1926.1432 — multiple-crane/derrick lifts | C-000534 | Not verified |
@@ -221,4 +223,6 @@ No implementation or deployment is authorized.
 | 1926.1425 and 1926.753 — keeping clear of the load; steel erection | C-000457, §7.19 | Verified in r1 (1926.1425(a)–(e); 1926.753(a), (c)(2), (e)); 1926.753(d) not verified |
 | 30 CFR 56.16007 | C-000519, C-000533 | Verified in r1 |
 
-**10.5 Status.** Record-level acceptance of the reconciled records and of P-1 to P-5 remains pending Architect review (P4-U2, P4-U3). P4-U4, P4-U5, P4-U8 and P4-U9 stay open. No implementation or deployment is authorized.
+**10.5 Round 2 — Architect review of r2.2 on PR #12.** The Architect reviewed `77b9580` with VERDICT: CHANGES (eight findings). The changes are in Reconciled §14: C-000529, C-000530, C-000432, C-000457, C-000534, C-000536, C-000539 reworded; C-000535, C-000538 and C-000539 conditions revised; C-000545 added for the steel-erection fall-zone exception; one stored-tension rule (§7.25); the §3 paragraph reconciled. Proposed controls now total 127 (121 selectable, 6 withheld), next available C-000546. Regression: 115 task scenarios and 14 wording assertions. The crane brake-test line-pull threshold is recorded as a P4-U5 validation item and kept out of user-facing text.
+
+**10.6 Status.** Record-level acceptance of the reconciled records and of P-1 to P-5 remains pending Architect review (P4-U2, P4-U3). P4-U4, P4-U5, P4-U8 and P4-U9 stay open. No implementation or deployment is authorized.
