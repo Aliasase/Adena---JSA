@@ -193,5 +193,8 @@ const CASES = [
 ['CX-34','Hold load back with come-along',{inc:['H-RH-023','H-RH-060'],incC:['C-000460','C-000489'],exc:['H-BT-014']}],
 ['CX-35','Transfer pump from mobile crane to chain hoist',{inc:['H-RH-056'],incC:['C-000487','C-000488']}],
 ['CX-36','Transfer pump from one chain hoist to another chain hoist',{inc:['H-RH-056'],incC:['C-000487','C-000488']}],
+// Codex review of 6efae64 on PR #14
+['CX-37','Land pump on foundation near overhead power lines with mobile crane and pull it into position with come-along',{inc:['H-BT-015','H-RH-018','H-RH-023'],incC:['C-000472','C-000474','C-000529','C-000460']}],
+['CX-38','Pull pump into position with come-along',{first:'H-RH-023',exc:['H-BT-014']}],
 ];
 module.exports = CASES;

@@ -4619,7 +4619,8 @@ function silConceptsP4(c, t){
   /* crane assembly does not cancel a separate lift of another load in the same step (Architect review of c4d1736, finding 2) */
   var liftOther = liftV && new RegExp(X.liftVerb.source + '\\s+((the|an?|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx.replace(/\b(counterweights?|booms?|jibs?|boom sections?)\b/g, ' zzcranepart '));
   /* a release named after a landing does not cancel the landing (Codex review of 87ed906) */
-  if(c.p4Unloaded || (c.p4Assembly && !liftOther) || c.p4Inspect || c.p4Pull || ((c.p4Release && !landLoad) && !liftV && !c.p4Suspended) || (c.p4HoistInstall && !liftV && !objs) || (c.p4Setup && !liftV && !objs)) L = L && !(c.p4Unloaded || (c.p4Assembly && !liftOther) || c.p4Inspect || c.p4Pull || (c.p4Release && !landLoad) || c.p4HoistInstall || c.p4Setup);
+  /* none of these other activities cancels a load the step also lands or places (Codex review of 6efae64) */
+  if(!landLoad && (c.p4Unloaded || (c.p4Assembly && !liftOther) || c.p4Inspect || c.p4Pull || ((c.p4Release && !landLoad) && !liftV && !c.p4Suspended) || (c.p4HoistInstall && !liftV && !objs) || (c.p4Setup && !liftV && !objs))) L = L && !(c.p4Unloaded || (c.p4Assembly && !liftOther) || c.p4Inspect || c.p4Pull || (c.p4Release && !landLoad) || c.p4HoistInstall || c.p4Setup);
   if(c.p4Setup && !liftV && !landLoad) L = false;
   if(/zzliftstation/.test(tx) && !lifter) L = false;
   c.p4Lift = L;
