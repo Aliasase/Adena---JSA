@@ -12,7 +12,11 @@
   Build p11 (December 19, 2026): High-risk banner: striped edges replaced by translucent red bands with DANGER, STAY ALERT
     scrolling (top right to left, bottom left to right), each phrase led by the triangle and a spinning
     beacon. Still with Reduce Motion. Fatal-four item tape unchanged. Screen only.
-  Branding/UI only — no library data or engine logic changed.
+  Builds p2 to p11: branding/UI only — no library data or engine logic changed.
+  Build p12 (December 19, 2026, pending Architect review and PO authorization): next-cycle corrections.
+    P3-U17 new pipe-spool fabrication vs. in-service process piping; P3-U18 sharp metal no longer triggers
+    cutting-tool controls without a cutting activity; P3-U19 non-torch roofing no longer triggers torch/kettle
+    hazards; A3-U1 prospective document baseline for JSAs signed before Revision A-3. No library records changed.
   Development branch: revision-a4
   Production merge requires separate Product Owner authorization.
   See BASELINE.md in the project root for revision history.
@@ -138,6 +142,8 @@ h1,h2,h3,h4{margin:0;font-family:Georgia,serif;}
 .drawer-list{max-height:200px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .drawer-item{padding:12px 10px;font-size:12.5px;color:var(--gray9);border-bottom:1px solid rgba(10,132,255,0.12);cursor:pointer;line-height:1.35;min-height:44px;display:flex;align-items:center;}
 .drawer-item:active{background:rgba(10,132,255,0.12);}
+.drawer-cond-wrap{display:flex;flex-direction:column;}
+.drawer-cond{display:block;margin-top:3px;font-size:11px;font-weight:bold;color:#9a5b00;}
 .drawer-item.added{background:rgba(52,199,89,0.12);color:#1c7a34;font-weight:bold;cursor:default;}
 .drawer-empty{padding:12px 10px;font-size:12.5px;color:var(--gray5);font-style:italic;}
 .drawer-show-more{padding:12px 10px;font-size:12px;color:var(--blue);font-weight:bold;cursor:pointer;text-align:center;border-top:1px solid rgba(10,132,255,0.2);min-height:44px;display:flex;align-items:center;justify-content:center;}
@@ -1793,7 +1799,7 @@ var HI_PERMIT_KEYS = PERMITS.filter(function(p){return p.hi;}).map(function(p){r
    STORAGE / STATE
    ============================================================ */
 var APP_VERSION = '1.4.1'; /* Phase A-4 — Safety Intelligence Library Packages 001–003 (AD-010) */
-var APP_BUILD   = 'p11';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
+var APP_BUILD   = 'p12';      /* Build tag — must match sw.js CACHE_NAME suffix on every deploy */
 
 /* dev3: Acknowledgment statement displayed in tap-to-confirm re-acknowledgment modal.
    Stored verbatim in every supervisor_reack / crew_reack snapshot — do not change without
@@ -2074,6 +2080,7 @@ function loadState(){
 }
 
 var state = loadState();
+establishLegacyBaseline(); /* A3-U1: legacy signed JSA recovered on this device */
 
 function persist(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){ /* storage full/unavailable */ }
@@ -2429,29 +2436,34 @@ function renderSupervisor(){
     var revCount = (state.snapshots||[]).filter(function(sn){ return sn.event==='supervisor'; }).length;
     var revLabel = revCount > 1 ? ' — Acknowledgment #'+revCount : '';
     var reackSection = '';
+    var supLegacyNote = (supSt && supSt.legacy)
+      ? '<div style="margin-top:8px;font-size:11px;color:#888;font-style:italic;">' + escapeHtml(legacyBaselineText(ackSt.baseline)) + '</div>'
+      : ''; /* A3-U1 */
     if(supSt && supSt.current === false){
       /* dev4: ACK statement prominently at top of tab; inline I Acknowledge button — no modal */
       topAckStatement =
         '<div class="reack-statement" style="margin:0 0 12px 0;">' +
           escapeHtml(ACK_STATEMENT) +
         '</div>';
-      reackSection =
+      reackSection = supLegacyNote +
         '<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(245,159,0,0.3);">' +
-          '<div style="font-size:12px;color:#7d5c00;font-weight:600;margin-bottom:6px;">&#9888;&#xFE0E; JSA content has been revised since this acknowledgment. Renewed supervisor acknowledgment required before work continues.</div>' +
+          '<div style="font-size:12px;color:#7d5c00;font-weight:600;margin-bottom:6px;">&#9888;&#xFE0E; JSA content has been revised since ' + ((supSt.legacy && !supSt.snap) ? 'the document baseline was recorded' : 'this acknowledgment') + '. Renewed supervisor acknowledgment required before work continues.</div>' +
           '<button type="button" class="btn-reack" onclick="doSupervisorReack()">&#10003;&nbsp; I Acknowledge</button>' +
         '</div>';
     } else if(supSt && supSt.current === true && supSt.snap && supSt.snap.event === 'supervisor_reack'){
       /* dev3: last acknowledgment was electronic tap-to-confirm — show green ack box */
-      reackSection =
+      reackSection = supLegacyNote +
         '<div style="margin-top:10px;padding:10px;background:#eafaf1;border:1px solid #27ae60;border-radius:8px;">' +
           '<div style="font-size:11px;font-weight:700;color:#1e8449;margin-bottom:4px;">&#10003; ELECTRONIC ACKNOWLEDGMENT</div>' +
           '<div style="font-size:11px;color:#2d6a4f;margin-bottom:6px;line-height:1.4;">"'+escapeHtml(supSt.snap.ackStatement || ACK_STATEMENT)+'"</div>' +
           '<div style="font-size:11px;color:#555;">'+escapeHtml(supSt.snap.signerName)+' &mdash; '+fmtDT(supSt.snap.timestamp)+'</div>' +
         '</div>';
     } else if(supSt && supSt.current === null){
-      /* Legacy signature: acknowledged pre-A3, content not on record */
+      /* Legacy signature: acknowledged pre-A3, content not on record (A3-U1: no material change since the baseline) */
       reackSection =
-        '<div style="margin-top:8px;font-size:11px;color:#888;font-style:italic;">Acknowledged prior to Revision A-3 — original acknowledged content not on record.</div>';
+        '<div style="margin-top:8px;font-size:11px;color:#888;font-style:italic;">Acknowledged prior to Revision A-3 — original acknowledged content not on record.' +
+          (ackSt.baseline ? ' ' + escapeHtml(legacyBaselineText(ackSt.baseline).replace(/^Signed before Revision A-3, when the signed JSA content was not recorded\. /, '')) + ' No material change since the baseline.' : '') +
+        '</div>';
     }
     /* dev3: label initial sig explicitly when electronic reack also present */
     var sigLabel = (supSt && supSt.snap && supSt.snap.event === 'supervisor_reack')
@@ -2529,8 +2541,12 @@ function renderCrew(){
             '<button type="button" class="btn-reack" style="font-size:11px;padding:6px 10px;" onclick="doCrewReack('+c.id+')">&#10003;&nbsp; I Acknowledge</button>' +
           '</div>';
       } else {
-        /* null = legacy / no A3 snapshot */
+        /* null = legacy / no A3 snapshot (A3-U1: no material change since the recovered baseline) */
         statusHtml = '<span style="font-size:10px;color:#aaa;font-style:italic;">Pre-A3</span>';
+      }
+      /* A3-U1: the initial signature of a legacy signer stays marked as made before Revision A-3 */
+      if(st && st.legacy && current !== null){
+        statusHtml += '<div style="font-size:9px;color:#888;font-style:italic;text-align:right;margin-top:2px;">Initial sig pre-A3</div>';
       }
       /* dev3: label initial sig when electronic reack is also present */
       var sigLabel = (st && st.snap && st.snap.event === 'crew_reack')
@@ -2549,6 +2565,8 @@ function renderCrew(){
     '<div class="card">' +
       '<div class="card-header"><span class="card-icon">&#128100;</span><h2>Crew Signatures</h2></div>' +
       topAckStatement + note + rowsHtml + /* dev4: topAckStatement shown before note when any reack required */
+      (getAckStatus().crew.some(function(e){ return e.legacy; })
+        ? '<div style="margin-top:8px;font-size:11px;color:#888;font-style:italic;">Pre-A3: ' + escapeHtml(legacyBaselineText(getLegacyBaseline())) + '</div>' : '') + /* A3-U1 */
       '<div style="margin-top:12px;"><button type="button" class="btn-dashed-red" onclick="openCrewModal()">+ Add Crew Member</button></div>' +
     '</div>';
 }
@@ -2758,24 +2776,33 @@ function snapshotMaterialContent(){
      { supervisor: { current: bool|null, snap }, crew: [{ member, current: bool|null, snap }], anyOutstanding: bool }
    current === true  → signer's last snapshot matches current material content
    current === false → material has changed since signer's last acknowledgment (re-ack required)
-   current === null  → legacy signature (pre-A3, content not on record — not treated as outstanding)
+   current === null  → legacy signature (pre-A3, content not on record), and no material change since the
+                       recovered document baseline (A3-U1) — not treated as outstanding
+   legacy === true   → the signer's initial signature was made before Revision A-3 (no signing snapshot)
+   baseline          → the recovered document baseline (A3-U1), or null
 */
 function getAckStatus(){
   var currentContent = JSON.stringify(snapshotMaterialContent());
   var snaps = state.snapshots || [];
-  var status = { supervisor: null, crew: [], anyOutstanding: false };
+  var baseline = getLegacyBaseline();
+  var baselineCurrent = baseline ? JSON.stringify(baseline.content) === currentContent : true;
+  var status = { supervisor: null, crew: [], anyOutstanding: false, baseline: baseline };
 
   if(state.supervisor){
     /* dev3: include supervisor_reack (tap-to-confirm) alongside initial handwritten sig */
     var supSnaps = snaps.filter(function(s){ return s.event === 'supervisor' || s.event === 'supervisor_reack'; });
+    var supLegacy = !snaps.some(function(s){ return s.event === 'supervisor'; });
     if(supSnaps.length > 0){
       var lastSup = supSnaps[supSnaps.length - 1];
       var supCurrent = JSON.stringify(lastSup.content) === currentContent;
-      status.supervisor = { current: supCurrent, snap: lastSup };
+      status.supervisor = { current: supCurrent, snap: lastSup, legacy: supLegacy };
       if(!supCurrent) status.anyOutstanding = true;
     } else {
-      /* Legacy supervisor: signed pre-A3, original content not on record */
-      status.supervisor = { current: null, snap: null };
+      /* Legacy supervisor: signed pre-A3, original content not on record. A3-U1: a material change after the
+         recovered document baseline requires renewed acknowledgment. */
+      var supBase = baselineCurrent ? null : false;
+      status.supervisor = { current: supBase, snap: null, legacy: true };
+      if(supBase === false) status.anyOutstanding = true;
     }
   }
 
@@ -2784,17 +2811,69 @@ function getAckStatus(){
       return (s.event === 'crew' || s.event === 'crew_reack') && s.crewMemberId === member.id;
     });
     var lastSnap = memberSnaps.length > 0 ? memberSnaps[memberSnaps.length - 1] : null;
+    var legacy = !memberSnaps.some(function(s){ return s.event === 'crew'; });
     var isCurrent;
     if(!lastSnap){
-      isCurrent = null; /* Legacy crew member: signed pre-A3, content not on record */
+      /* Legacy crew member: signed pre-A3, content not on record. A3-U1: compared with the recovered baseline. */
+      isCurrent = baselineCurrent ? null : false;
     } else {
       isCurrent = JSON.stringify(lastSnap.content) === currentContent;
     }
-    status.crew.push({ member: member, current: isCurrent, snap: lastSnap });
+    status.crew.push({ member: member, current: isCurrent, snap: lastSnap, legacy: legacy });
     if(isCurrent === false) status.anyOutstanding = true;
   });
 
   return status;
+}
+
+/* ============================================================
+   A3-U1 — LEGACY SIGNED JSA DOCUMENT INTEGRITY (Architect disposition of PO-010 closure)
+   A JSA signed before Revision A-3 (v1.2.0-p1 or earlier) has no signing snapshot for those signatures.
+   When such a JSA is opened in this build, a prospective document baseline is recorded once, before any
+   further edit. The baseline:
+     - is not an acknowledgment and names no signer (no historical acknowledgment is created);
+     - is marked recovered and not verified: it is the content found on the device, not the content that was
+       originally signed, and it was not checked against it;
+     - lets a later material change (same material / administrative split as A-3) require individual
+       re-acknowledgment from each legacy signer.
+   Original signatures, names and timestamps are not touched. Prior-day JSAs are still rejected by loadState().
+   ============================================================ */
+function getLegacySigners(){
+  var snaps = state.snapshots || [];
+  var sup = !!state.supervisor && !snaps.some(function(s){ return s.event === 'supervisor' || s.event === 'supervisor_reack'; });
+  var crewIds = (state.crew || []).filter(function(m){
+    return !snaps.some(function(s){ return (s.event === 'crew' || s.event === 'crew_reack') && s.crewMemberId === m.id; });
+  }).map(function(m){ return m.id; });
+  return { supervisor: sup, crewIds: crewIds };
+}
+function getLegacyBaseline(){
+  var snaps = state.snapshots || [];
+  for(var i = snaps.length - 1; i >= 0; i--){ if(snaps[i].event === 'legacy_baseline') return snaps[i]; }
+  return null;
+}
+function establishLegacyBaseline(){
+  if(!state || !state.snapshots) return;
+  if(getLegacyBaseline()) return; /* recorded once */
+  var ls = getLegacySigners();
+  if(!ls.supervisor && ls.crewIds.length === 0) return;
+  state.snapshots.push({
+    event:            'legacy_baseline',
+    recovered:        true,
+    verified:         false,  /* not the originally signed content; never checked against it */
+    timestamp:        new Date().toISOString(),
+    appBuild:         APP_VERSION + '-' + APP_BUILD,
+    legacySupervisor: ls.supervisor,
+    legacyCrewIds:    ls.crewIds,
+    revIndex:         state.snapshots.length,
+    content:          snapshotMaterialContent()
+  });
+  persist(); /* revised timestamp unchanged: recording the baseline is not an edit */
+}
+/* Plain-language legacy notes, screen and PDF */
+function legacyBaselineText(baseline){
+  return 'Signed before Revision A-3, when the signed JSA content was not recorded. ' +
+    (baseline ? 'A document baseline was recorded on ' + fmtDT(baseline.timestamp) + ' when this JSA was opened in the updated app. ' +
+      'The baseline is not the originally signed content and was not verified against it.' : 'Original signed content not on record.');
 }
 
 function checkMaterialChangeSinceLastSig(){
@@ -3195,6 +3274,25 @@ var SIL_RX = {
   roofLoc: silRx("\\broof\\w*|rooftops?|parapets?"),
   roofEdge: silRx("roof (edges?|perimeters?|openings?|hatch\\w*)|edge of (the )?roof|parapets?|skylights?|unprotected (roof|side|edge)s?"),
   processCtx: silRx("\\bprocess\\b|line break\\w*|break(ing|s)? (a |the |into )?(process )?(line|flange|pip\\w*)|open(ing|s)? (a |the |up )?(process )?(line|flange|pip\\w*)|hot[- ]?tap\\w*|cold[- ]?tap\\w*|tie[- ]?ins?\\b|in[- ]service (line|pip\\w*|system|equipment)|\\blive (line|pip\\w*)|pressuri[sz]ed (line|pip\\w*|system|equipment)|(chemical|acid|ammonia|caustic|slurry|steam|gas|fuel|h2s|condensate|oil) (line|pip\\w*|header|system)s?|\\b(vessels?|reactors?|tanks?|heat exchangers?|exchangers?)\\b|\\b(chemical|process|processing|refinery|phosphate) plant|\\bplant (piping|line|system|equipment)|drain line|vent line|\\bline (blind|blank)"),
+  /* P3-U17 / P3-U19: a clause that opens with its own work action (used to keep cues with the item they describe) */
+  /* work objects that are plainly not piping (P3-U17 clause scoping): a clause about one of these, naming no piping,
+     does not carry existing-line or contents cues to the spool */
+  nonPipeObject: silRx("\\b(saws?|grinders?|tools?|tables?|benches|bench|carts?|washers?|forklifts?|trucks?|trailers?|cranes?|man ?lifts?|aerial lifts?|scissor lifts?|motors?|conveyors?|machines?|welders?|generators?|compressors?|light(s|ing)?|panels?|doors?|walls?|floors?|roofs?|concrete|debris|trash|dumpsters?|scaffold\\w*|ladders?|cords?|brackets?|beams?|columns?|steel|rebar|frames?|braces?|slings?|shackles?|tarps?|barricades?|signs?|cones?|forms?|ductwork|ducts?|conduit|cable trays?|wiring|fixtures?|desks?|chairs?|furniture|shelv\\w*|racks?|pallets?|boxes|crates?|vehicles?|equipment yard)\\b"),
+  /* work actions that open their own clause, in any form (cut, cuts, cutting, cut; remove, removing) */
+  clauseAction: silRx("^(please )?(go |to )?(prefabricating|disconnecting|prefabricated|prefabricates|disconnected|disconnectes|prefabricate|reconnecting|barricading|deliverring|demolishing|disconnects|fabricating|reconnected|reconnectes|tightenning|assembling|barricaded|barricades|connecting|delivering|deliverred|demolished|demolishes|disconnect|excavating|fabricated|fabricates|fastenning|inspecting|installing|insulating|loosenning|protecting|reconnects|relocating|solderring|supporting|tightening|tightenned|adjusting|assembled|assembles|attaching|barricade|connected|connectes|coverring|delivered|deliveres|demolishs|excavated|excavates|fabricate|fastening|fastenned|inspected|inspectes|installed|installes|insulated|insulates|isolating|loosening|loosenned|measuring|operating|preparing|protected|protectes|reconnect|refueling|relocated|relocates|repairing|replacing|returning|servicing|soldering|solderred|supported|supportes|surveying|threading|tightened|tightenes|unbolting|unloading|unrolling|verifying|adhering|adjusted|adjustes|aligning|applying|assemble|attached|attaches|beveling|bringing|building|carrying|caulking|changing|checking|cleaning|connects|covering|coverred|cribbing|delivers|demolish|draining|drilling|erecting|excavate|fastened|fastenes|flushing|grinding|hoisting|inspects|installs|insulate|isolated|isolates|labeling|leveling|loosened|loosenes|measured|measures|mounting|openning|operated|operates|painting|plumbing|prepared|prepares|prepping|protects|refueled|refueles|relocate|removing|repaired|repaires|replaced|replaces|returned|returnes|screwing|securing|serviced|services|shearing|snipping|soldered|solderes|spraying|stacking|starting|stopping|supports|surveyed|surveyes|swapping|sweeping|threaded|threades|tightens|torching|trimming|unbolted|unboltes|unloaded|unloades|unrolled|unrolles|verified|verifies|verifyed|verifyes|wrapping|adhered|adheres|adjusts|aligned|alignes|applied|applies|applyed|applyes|attachs|beveled|beveles|blowing|bolting|bracing|brazing|bringed|bringes|builded|buildes|carried|carries|carryed|carryes|caulked|caulkes|changed|changes|checked|checkes|cleaned|cleanes|closing|coating|connect|covered|coveres|cribbed|cribing|cutting|deliver|digging|drained|draines|drilled|drilles|erected|erectes|fastens|fitting|flushed|flushes|forming|framing|fueling|grinded|grindes|hanging|hauling|heating|hoisted|hoistes|inspect|install|isolate|jacking|labeled|labeles|leveled|leveles|lifting|loading|locking|loosens|marking|measure|melting|mopping|mounted|mountes|nailing|opening|openned|operate|painted|paintes|picking|placing|plumbed|plumbes|pouring|prepare|preping|prepped|priming|protect|purging|putting|refuels|removed|removes|repairs|replace|returns|rigging|rolling|sanding|screwed|screwes|sealing|secured|secures|service|setting|shaking|sheared|sheares|shoring|sniping|snipped|solders|sorting|sprayed|sprayes|stacked|stackes|staging|started|startes|stoping|stopped|storing|support|surveys|swaping|swapped|sweeped|sweepes|tagging|tearing|testing|threads|tighten|torched|torches|triming|trimmed|unbolts|unloads|unrolls|verifys|walking|washing|welding|wraping|wrapped|adhere|adjust|aligns|applys|attach|bevels|blowed|blowes|bolted|boltes|braced|braces|brazed|brazes|brings|builds|carrys|caulks|change|checks|cleans|closed|closes|coated|coates|covers|cribed|cribes|cuting|cutted|digged|diging|drains|drills|erects|fasten|fiting|fitted|fixing|flushs|formed|formes|framed|frames|fueled|fueles|gluing|grinds|hanged|hanges|hauled|haules|heated|heates|hoists|jacked|jackes|labels|laying|levels|lifted|liftes|loaded|loades|locked|lockes|loosen|marked|markes|melted|meltes|mixing|moping|mopped|mounts|moving|nailed|nailes|opened|openes|paints|picked|pickes|placed|places|plumbs|poured|poures|preped|prepes|primed|primes|purged|purges|puting|putted|refuel|remove|repair|return|rigged|riging|rolled|rolles|sanded|sandes|sawing|screws|sealed|seales|secure|seting|setted|shaked|shakes|shears|shored|shores|sniped|snipes|solder|sorted|sortes|sprays|stacks|staged|stages|starts|stoped|stopes|stored|stores|survey|swaped|swapes|sweeps|tagged|taging|taking|teared|teares|tested|testes|thread|torchs|trimed|trimes|unbolt|unload|unroll|verify|walked|walkes|washed|washes|welded|weldes|wiring|wraped|wrapes|align|apply|bevel|blows|bolts|brace|braze|bring|build|carry|caulk|check|clean|close|coats|cover|cribs|cuted|cutes|diged|diges|drain|drill|erect|fited|fites|fixed|fixes|flush|forms|frame|fuels|glued|glues|grind|hangs|hauls|heats|hoist|jacks|label|layed|layes|level|lifts|loads|locks|marks|melts|mixed|mixes|moped|mopes|mount|moved|moves|nails|opens|paint|picks|place|plumb|pours|preps|prime|purge|puted|putes|riged|riges|rolls|sands|sawed|sawes|screw|seals|seted|setes|shake|shear|shore|snips|sorts|spray|stack|stage|start|stops|store|swaps|sweep|taged|tages|taked|takes|tears|tests|tiing|torch|trims|using|walks|washs|welds|wired|wires|wraps|blow|bolt|coat|crib|cuts|digs|fits|fixs|form|fuel|glue|hang|haul|heat|jack|lays|lift|load|lock|mark|melt|mixs|mops|move|nail|open|pick|pour|prep|puts|rigs|roll|sand|saws|seal|sets|snip|sort|stop|swap|tags|take|tear|test|tied|ties|trim|used|uses|walk|wash|weld|wire|wrap|cut|dig|fit|fix|lay|mix|mop|put|rig|saw|set|tag|tie|use)\\b"),
+  /* P3-U17: fabrication of new pipe spools / new piping, and in-service work cues that override it */
+  spoolFab: silRx("\\bspools?\\b|fabricat\\w*|prefab\\w*|\\bfit[- ]?up\\b|\\bnew (pipe|piping|pipe ?lines?|flanges?|spools?)\\b"),
+  existingLine: silRx("\\b(existing|in[- ]service|operating|live)\\b|\\b(remov|replac|repair|demo(lish)?|disconnect|leak|weep|corro[ds]|damag|crack|patch|plug)\\w*|\\b(worn|old|used|spent)\\b|in (place|situ)|\\bservice\\b|\\bhot\\b(?![- ]dip)|\\b(running|energi[sz]ed|active|refiner\\w*|pipelines?|terminal|tank farm|(pump|compressor|meter\\w*) stations?)\\b|pull(s|ing)? (the |a |out (the |a )?)?(pipe ?)?spools?|pump (suction|discharge)|\\b(suction|discharge) (flanges?|nozzles?|lines?|side)|\\b(to|into|onto) (the |an? )?(pump|header|valve|nozzle|vessel|tank|line|system|unit|manifold)s?\\b"),
+  /* any named pressurization of the spool keeps the stored-pressure hazards (tests, pressurizing, nitrogen or air charge) */
+  /* any pressure wording keeps the stored-pressure hazards on new piping (PO decision: keep hazards when unclear) */
+  pressureTest: silRx("\\btest\\w*|\\bpneumat\\w*|\\bhydro\\w*|\\bcompress\\w*|\\brated\\b|\\bmawp\\b|hydro(static)?[- ]?test\\w*|\\bpressur\\w*|pneumatic (pressure )?test\\w*|(leak|air)[- ]?test\\w*|charg\\w* ([a-z-]+ ){0,4}with (compressed )?(air|nitrogen|gas|inert gas)|\\bcompressed air\\b|\\bnitrogen\\b|\\bpsi[ag]?\\b|\\b\\d+ ?(bar[ag]?|kpa|mpa)\\b|\\bflush\\w*|\\bpurg\\w*|blow(s|ing)?[- ]?(down|out)"),
+  /* P3-U19: hot roofing methods (torch-applied, hot-mopped, built-up, kettle); modified bitumen counts unless named cold or self-adhered */
+  roofHot: silRx("\\btorch\\w*|\\bkettles?\\b|hot[- ]?(mop\\w*|asphalt|tar|pitch|bitumen|applied)|\\bmop(s|ped|ping)?\\b|molten|\\bmelt\\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\\bflame\\b|propane burner|\\bburner\\b"),
+  roofBitumen: silRx("\\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\\b"),
+  roofModBit: silRx("modified bitumen|\\bmod[- ]?bit\\b"),
+  roofCold: silRx("self[- ]?adher\\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick"),
+  /* P3-U18: a cutting activity named in the task */
+  cutTaskExtra: silRx("[a-z]*saw(s|ed|ing)?\\b|\\b(chop|rip|score|slice|chisel)(s|ped|ping|ed|ing)?\\b|\\bshear(s|ed|ing)?\\b|\\bsnip(s|ped|ping)?\\b|\\bslit(s|ting)?\\b|\\btrim(s|med|ming)?\\b|\\bcutters?\\b|\\bbevel(s|ing|ling)?\\b"),
   clampAnchor: silRx("pivot(ing)? d-?ring (sliding )?beam (clamp |anchor )*(anchors?|clamps?)|fall (protection|arrest) beam (clamps?|anchors?)|sliding beam clamp anchors?|sliding beam (clamps?|anchors?)|sliding anchors?|beam[- ]?glide( anchors?)?|(temporary )?beam anchorage connectors?|temporary beam (anchors?|clamps?)|anchorage connectors?|beam[- ]?straps?( anchors?)?|\\bbeamers?\\b|trolley anchors?|clamp[- ]?(on )?anchor(s|age)?|(lifting )?beam[- ]?clamps?|girder clamps?|beam anchors?|beam trolle(y|ys)"),
   fpCtx: silRx("fall (protection|arrest)|tie[- ]?off|tied off|tying off|lanyards?|\\bsrls?\\b|self[- ]retract\\w*|harness\\w*|lifelines?|personal fall|100 ?% tie|anchorage"),
   liftCtx: silRx("\\blift(s|ing)?\\b|rigging|\\brig\\b|\\bhoists?\\b|hoisting|chain ?falls?|come[- ]?alongs?|lever hoists?|material[- ]handling|monorail|\\bloads?\\b|\\bpick(s|ing)?\\b"),
@@ -3258,6 +3356,7 @@ function silConcepts(text){
   /* clamp-type anchor phrases are one device: "beam", "clamp" and "anchor" inside them establish no other activity (ED-1) */
   c.clampAnchor = R.clampAnchor.test(t);
   t = silClampNorm(t);
+  t = silNegNorm(t); /* P3-U18 / P3-U19: pre-cut stock and explicit non-use are not cutting or torch work */
   function h(k){ return R[k].test(t); }
   c.text = t;
   c.fastener = h('fastener');
@@ -3323,8 +3422,100 @@ function silConcepts(text){
   c.knife = h('knife');
   c.plasma = h('plasma');
   c.gouge = h('gouge');
-  c.roofTorch = h('roofTorch');
-  c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && !c.roofTorch);
+  /* P3-U19: modified bitumen named as self-adhered or cold-applied is not torch work, unless a torch is named anywhere
+     in the task (mixed cold and torch-applied layers keep the torch hazards) */
+  /* P3-U19: definite roofing torch work only where the roofing operation names a torch (not a bare modified bitumen,
+     not a torch used for cutting or other trades, not "no torch") */
+  c.roofTorch = /roofing torch|torch[- ]?(down|applied)|\btorch\w*/.test(silRoofHeatText(t)) && h('roofingAct');
+  /* P3-U19 (Architect disposition, PO-009 closure; Architect review of 59b0ec4, finding 3): torch and kettle hazards need a
+     hot roofing method in the roofing operation itself. A torch used for something else (torch-cutting, or a clause about
+     steel or pipe with no roofing words) and explicit non-use ("no torch or kettle") do not count. A bituminous system
+     named with no application method (modified bitumen, asphalt, tar, pitch) is not assumed to be torch work: its
+     torch/kettle hazards are offered as conditional, to confirm (c.roofHotUnspec), only in a roofing operation: asphalt
+     paving is not roofing. Classified here, before the hot-work flags, so every hot-work rule sees it. */
+  var roofText = silRoofHeatText(t);
+  c.roofHot = R.roofHot.test(roofText);
+  c.roofHeatSource = h('roofingAct') && /\btorch\w*|\bkettles?\b|hot[- ]?(mop\w*|asphalt|tar|pitch|bitumen|applied)|\bmop(s|ped|ping)?\b|molten|\bmelt\w*|heated (asphalt|bitumen|tar|pitch)|open flame|\bflame\b|\bburners?\b/.test(roofText);
+  c.noTorch = /zznotorch/.test(t);
+  /* each roofing operation is judged on its own method and its own stated non-use: a cold (self-adhered) operation, or
+     "no torch or kettle" said of one operation, does not settle the method of a separate bituminous operation in the
+     same task (P3-U19, Codex reviews of f48fd0c and 033cacd). A non-use statement that names no roofing product of its
+     own ("No torch or kettle on this job") covers every operation. */
+  var roofOps = silRoofOps(roofText), roofProd = {test: function(x){ return SIL_ROOF_PROD.test(x) || /\broofs?\b/.test(x); }};
+  /* method certainty is per operation too: a hot-mopped or torch-applied operation does not state the method of a
+     separate cap-sheet operation (Codex review of 0f5d1cc) */
+  /* a hot asphalt step that follows a built-up or bituminous operation and names no roof or system of its own
+     ("…, mop asphalt", "… with hot mop asphalt") is that operation's method; it settles only the operation right
+     before it, never a separate operation elsewhere in the task or a modified bitumen cap sheet (Codex review of 9c09f63) */
+  function hotAsphaltStep(op){
+    return !!op && R.roofHot.test(op.t) && R.roofBitumen.test(op.t) && !R.roofModBit.test(op.t) &&
+      !/built[- ]?up roof\w*|\bbur\b|\broofs?\b|\broofing\b|\b(tpo|epdm|pvc)\b|\b(base|cap) sheets?\b|membranes?/.test(op.t);
+  }
+  var unspecOps = roofOps.filter(function(op, i){
+    /* an existing or old roof named as the substrate is not being applied */
+    /* only the product being applied decides: an existing roof or substrate named "over old shingles", "on top of the
+       existing TPO" or "existing built-up roof" says nothing about the new product's method (Codex review of 6318780) */
+    var SUB = '(shingl\\w*|roof\\w*|deck\\w*|tpo|epdm|pvc|membranes?|built[- ]?up roof\\w*|bur|modified bitumen|mod[- ]?bit|asphalt|tar|pitch|bitumen|coating|felt)';
+    var ot = op.t.replace(new RegExp('\\b(existing|old|underlying|current)( [a-z-]+){0,2} ' + SUB + '\\b', 'g'), ' ')
+      .replace(new RegExp('\\b(over|on top of|onto|atop)( the| an?)?( [a-z-]+){0,2} ' + SUB + '\\b', 'g'), ' ');
+    if(hotAsphaltStep(roofOps[i + 1]) && !R.roofModBit.test(ot)) return false;
+    op = {t: ot, roofing: op.roofing};
+    /* removal or inspection counts only as the operation's own action ("tear off …", "strip the old roof"), not as a
+       word describing the substrate ("on stripped roof deck") (Codex review of f50fa47) */
+    /* a heat cue on an ancillary material ("hot-applied primer", "heated mastic") does not state the roofing product's
+       method, as a cold cue on one does not (Codex review of ddaae3e) */
+    if(!op.roofing || R.roofHot.test(op.t.replace(/\b(hot[- ]?applied|hot|heated|molten|warm\w*)( [a-z-]+){0,2} (primers?|mastics?|adhesives?|emulsions?|coatings?|cements?|sealants?|caulk\w*|tapes?)\b/g, ' ')) || /^(please )?(go |to )?(demo\w*|tear\w*|remov\w*|strip\w*|dispos\w*|haul\w*|rip\w*|inspect\w*|survey\w*)\b/.test(op.t)) return false;
+    /* a bituminous product's method is settled as cold only by a cold cue stated on that product itself
+       ("self-adhered modified bitumen", "modified bitumen roofing, self-adhered"); a bituminous word that names an
+       ancillary material ("asphalt primer", "asphalt shingles", "bitumen mastic") is not a sheet product. Any
+       bituminous product left after that has an unstated method, whatever else the step names (flashing, underlayment,
+       primer): its hazards are kept and marked to confirm (PO decision; Codex reviews of f012f46 to f991baf). */
+    var COLD = '(self[- ]?adher\\w*|cold[- ]?(applied|process|adhesive)|peel[- ]and[- ]stick)';
+    var BIT = '(modified bitumen|mod[- ]?bit|built[- ]?up roof\\w*|bur|bitumen|bituminous|asphalt|coal[- ]?tar|tar|pitch)';
+    var FORM = '( (roofing|membranes?|cap sheets?|base sheets?|sheets?|roll roofing|systems?|plies|ply))?';
+    var bitText = op.t
+      .replace(new RegExp('\\b' + COLD + '( [a-z-]+)? ' + BIT + FORM + '\\b', 'g'), ' ')
+      .replace(new RegExp('\\b' + BIT + FORM + ' ?,? (that is |which is |is |are )?' + COLD + '(?!( [a-z-]+)? (flashings?|underlayments?|membranes?|sheets?|tapes?|primers?|boards?|insulation|vapou?r|barriers?|layers?|plies|ply|cants?|strips?)\\b)', 'g'), ' ')
+      .replace(new RegExp('\\b' + BIT + ' (primers?|shingl\\w*|emulsions?|mastics?|coatings?|cements?|sealants?|adhesives?|paving|pavement|driveways?)\\b', 'g'), ' ')
+      .replace(/\bshingl\w*|\bemulsions?\b|\bprimers?\b|\bmastics?\b|\bcoatings?\b/g, ' ');
+    return new RegExp('\\b' + BIT + '\\b').test(bitText);
+  });
+  /* PO decision of December 20, 2026, "Flag, don't remove" (PO-012 addendum; Architect reviews of 3d42538 to
+     0f9c0eb): a stated "no torch" or "no kettle" never removes a hazard, whatever its wording, place or time limit.
+     The method of an operation that does not state one stays open, so its torch and kettle hazards stay, marked to
+     confirm; the foreman deletes a line by hand if it does not apply. */
+  function opNoTorch(op){ return false; }
+  function opNoKettle(op){ return false; }
+  c.roofHotUnspec = unspecOps.some(function(op){ return !(opNoTorch(op) && opNoKettle(op)); });
+  /* an unspecified operation where a torch has not been ruled out */
+  c.roofUnspecTorch = unspecOps.some(function(op){ return !opNoTorch(op); });
+  /* an unspecified operation where a kettle has not been ruled out */
+  c.roofUnspecKettle = unspecOps.some(function(op){ return !opNoKettle(op); });
+  /* a method the task rules out (Architect review of 6226dd5, finding 1; PO decision "Flag, don't remove"): the lines
+     of the method still in play carry that method's wording, and the ruled-out method's own lines stay, marked to
+     confirm; nothing is removed */
+  var KETTLE_CUE = /\bkettles?\b|hot[- ]?(mop\w*|asphalt|tar|pitch|bitumen)|\bmop(s|ped|ping)?\b|molten|\bmelt\w*|heated (asphalt|bitumen|tar|pitch)/,
+      TORCH_CUE = /\btorch\w*/;
+  var heatOps = roofOps.filter(function(op){ return op.roofing && R.roofHot.test(op.t); }).concat(unspecOps);
+  c.roofKettle = h('roofingAct') && KETTLE_CUE.test(roofText);
+  /* a method that the task rules out and no roofing operation names: its own lines are flagged to confirm, never
+     removed, and the lines of the method still in play carry that method's wording */
+  /* PO decision of December 20, 2026, "Drop the feature" (PO-012 addendum; replaces "Flag, don't remove"): a torch or
+     kettle exclusion has no effect on the suggestions. It removes nothing, rewords nothing and adds no note; the
+     hazards are those of the same task without the exclusion, and the foreman deletes any line that does not apply.
+     The words inside an exclusion are still never evidence that a method is used (silNegScope, silNegNorm). */
+  c.roofTorchOut = false; c.roofKettleOut = false;
+  c.roofTorchFlag = false; c.roofKettleFlag = false;
+  /* silMethodConditionalHazards() re-runs the engine with the unstated method treated as absent, to learn which
+     suggestions exist only because the method is unstated; the app labels those as needing confirmation */
+  if(SIL_ASSUME_METHOD_ABSENT){ c.roofHotUnspec = false; c.roofUnspecTorch = false; c.roofUnspecKettle = false; c.roofTorchFlag = false; c.roofKettleFlag = false; }
+
+  /* a torch tied to cutting by the wording is a cutting torch even in a roofing task (Codex reviews of 09cedc1, 6318780) */
+  /* when a torch and cutting share a step and no other cutting tool is named there, the torch may be doing the cutting:
+     the thermal-cutting hazards are kept (PO decision: keep hazards when the wording is unclear) */
+  c.cutThermal = h('cutThermal') || (h('torch') && c.cutGeneric && (!c.roofTorch || SIL_TORCH_TIED_CUT.test(t) ||
+    silClauses(t).some(function(cl){ return /\btorch\w*/.test(cl) && /\b(cut|cuts|cutting)\b/.test(cl) &&
+      !/\b(knife|knives|blade|razor|hook ?blade|saw\w*|shears?|snips?|cutters?|nibbler|scissors)\b/.test(cl); })));
   c.cutAbrasive = h('cutAbrasive');
   c.grind = h('grind');
   c.grinderFixed = h('grinderFixed');
@@ -3362,7 +3553,9 @@ function silConcepts(text){
   c.hotTapAny = /\bhot[- ]?tap\w*/.test(t);
   c.hotTapMech = /mechanical (hot[- ]?tap\w* |tapping )?(saddles?|fittings?|sleeves?|machines?)|bolt[- ]?on (saddles?|fittings?|sleeves?)|\b(no|without) (any )?weld\w*|cold[- ]?tap\w*/.test(t);
   c.hotTap = c.hotTapAny && !c.hotTapMech;
-  var hwDefinite = c.weld || c.braze || c.cutThermal || c.gouge || c.heatFlame || c.roofTorch ||
+  /* P3-U19: a named roofing heat source (torch, kettle, hot mop or hot asphalt, molten or heated bitumen, open flame,
+     burner) is hot work; the system name alone (built-up roof, BUR) is not, since tear-off or re-cover is not heating */
+  var hwDefinite = c.weld || c.braze || c.cutThermal || c.gouge || c.heatFlame || c.roofTorch || c.roofHeatSource ||
                    c.grindMetal || (c.cutAbrasive && !c.concrete) || c.hotRivet || c.hotTap;
   /* induction and resistance heating (SIL PO Decision 005 §2; AR-005 §10; AD-010 §3.3): hot work where an ignition
      cue is present — a "no ignition hazard" statement never overrides a contradictory cue, and combustible
@@ -3373,9 +3566,12 @@ function silConcepts(text){
   c.noIgnition = R.noIgnition.test(t);
   var irPossible = heatIR && !c.irHot && !c.noIgnition && !c.exclHotWork;
   var genericHeat = h('heatGeneric') && !heatIR && !c.heatFlame;
-  var hwPossible = (c.grindUnknown) || (c.cutGeneric && c.metal && !c.coldCut && !c.knife && !c.cutAbrasive && !c.cutThermal) || genericHeat || (c.hotTapAny && c.hotTapMech && !c.weld);
+  var hwPossible = (c.grindUnknown) || c.roofHotUnspec || (c.cutGeneric && c.metal && !c.coldCut && !c.knife && !c.cutAbrasive && !c.cutThermal) || genericHeat || (c.hotTapAny && c.hotTapMech && !c.weld);
   c.hotWork = (!c.exclHotWork && hwDefinite) || c.irHot;
   c.hotWorkPossible = !c.hotWork && ((!c.exclHotWork && hwPossible) || irPossible);
+  /* P3-U19: when an unspecified roofing method is the only possible heat source, the possible exposures are those of
+     torch or kettle roofing (fire, flammable atmosphere, fall protection), not sparks, molten metal or slag */
+  c.hwPossibleRoofOnly = c.hotWorkPossible && c.roofHotUnspec && !irPossible && !(c.grindUnknown || (c.cutGeneric && c.metal && !c.coldCut && !c.knife && !c.cutAbrasive && !c.cutThermal) || genericHeat || (c.hotTapAny && c.hotTapMech && !c.weld));
   c.cutUndetermined = c.cutGeneric && !c.cutThermal && !c.cutAbrasive && !c.coldCut && !c.knife;
   /* policy triggers */
   c.demo = h('demo'); c.ssLath = h('ssLath'); c.remove = h('remove');
@@ -3508,6 +3704,48 @@ function silConceptsP3(c, t){
   if(c.roofLoc) c.elevated = true;
   /* process-system context: an in-service process line, system or plant equipment named in the task */
   c.processCtx = h('processCtx');
+  /* P3-U17 (Architect disposition, PO-009 closure): fabricating or setting a new spool / new piping is not in-service
+     process work. Without process-system context or an existing-line cue it establishes no process-fluid hazards and
+     no line-break controls. Any process-system cue in the same task restores them (cumulative applicability). */
+  c.pressureTest = h('pressureTest');
+  /* the task must positively identify new work (new, shop, fabrication, fit-up, laydown); a bare "spool" may be an
+     existing one, and named residual contents always keep the process-fluid hazards */
+  /* the new-work cue must belong to the piping itself (not to brackets, a crane or other items in the same task) */
+  var PIPE = '(pipe ?spools?|spools?|piping|pipes?|pipe ?lines?|flanges?)';
+  /* "new" describes the piping only across describing words, never across another object's phrase ("new supports
+     for pipe spool" makes the supports new, not the spool) (Codex review of d9ef61c) */
+  var NEAR = '(?:(?!(?:and|then|with|for|of|on|at|to|from|in|into|onto|under|over|near|by|beside|behind|between|around|across|through|via|plus|or|nor|supports?|hangers?|brackets?|clamps?|shoes?|guides?|saddles?|stands?|racks?|frames?|bases?|skids?)\\b)[a-z0-9-]+ ){0,2}';
+  /* every piping item named in the task must carry its own new-work cue: one new spool does not make an old one new */
+  var NEWB = '\\b(new|shop[- ]?(built|made|fabricated)?|prefab\\w*|fabricat\\w*|prefabricat\\w*|fit(s|ting)?[- ]?up) ' + NEAR + '$';
+  var NEWA = '^ (that (was|were) )?(fabricated|prefabricated|shop[- ]built)\\b|^ (in|at|from) (the )?(fab(rication)? )?(shop|laydown( yard| area)?|fab yard)\\b';
+  var pipeRx = new RegExp('\\b' + PIPE + '\\b', 'g'), pm, pipeSeen = 0, pipeNew = 0;
+  while((pm = pipeRx.exec(t))){
+    pipeSeen++;
+    var before = t.slice(Math.max(0, pm.index - 60), pm.index), after = t.slice(pm.index + pm[0].length, pm.index + pm[0].length + 60);
+    if(new RegExp(NEWB).test(before) || new RegExp(NEWA).test(after)) pipeNew++;
+  }
+  var spoolNewCue = pipeSeen > 0 && pipeNew === pipeSeen;
+  /* existing-line, in-service, contents and opening cues count in every clause except one whose work is plainly on a
+     different, non-piping object (the object the step works on, not where things go): "disconnect the portable saw" or "repair the shop table" in the same task says nothing
+     about the spool (Architect review of 59b0ec4, finding 1), but a follow-up step that names no object of its own
+     ("drain contents", "vent and drain") is about the piping item before it and keeps its cues. Unknown wording stays
+     with the piping, so the process-fluid hazards are kept when in doubt. */
+  var pipeObj = new RegExp('\\b' + PIPE + '\\b|\\b(headers?|lines?|valves?|pumps?|nozzles?|vessels?|tanks?|manifolds?|systems?|units?|it|them|its)\\b');
+  var pipeClauses = silClauses(t).filter(function(cl){
+    /* the object a step works on comes before its first preposition: "drain contents into truck" works on the contents,
+       the truck is only where they go; a source named with "from" is what is being worked on ("drain water from the
+       parts washer" drains the washer), so it stays in the object (Architect review of c49ea49, finding 1) */
+    var PREP = /\b(?:into|onto|to|in|at|on|near|with|using|by|for|under|over|inside|beside|behind|toward|towards|via|through|across|around)\b/;
+    var head = cl.split(PREP)[0];
+    /* the named source is part of the object in either word order: "drain coolant into a bucket from portable saw"
+       drains the saw, as "drain coolant from portable saw into a bucket" does (Architect review of 6226dd5, finding 2) */
+    var src = (cl.match(/\bfrom\b[^;]*/g) || []).map(function(f){ return f.replace(/^from\b/, ' ').split(PREP)[0]; }).join(' ');
+    return pipeObj.test(cl) || !SIL_RX.nonPipeObject.test(head + ' ' + src);
+  }).join(' ; ');
+  var residualCue = /residu\w*|\bcontents?\b|\bcontain(s|ing|ed)?\b|\b(filled|charg\w*|full|holding|carrying|wet)\b|\bproduct\b|gasoline|diesel|\bfuel\b|hydrocarbon\w*|\boil\b|sludge|\bsour\b|\bgas\b|propane|butane|methane|steam|condensate|ammonia|\bacid\w*|caustic|chemical\w*|solvent\w*|slurry|process fluid|liquids?\b|vapou?rs?\b|hydrogen|chlorine|\bh2s\b/.test(pipeClauses);
+  c.newSpoolOnly = spoolNewCue && !residualCue && h('spoolFab') && !c.processCtx &&
+    !R.existingLine.test(pipeClauses) && !R.inService.test(pipeClauses) &&
+    !R.opening.test(pipeClauses.replace(/\b(pipe ?)?spools?\b|\bgaskets?\b/g, ' '));
   c.dustyOp = c.drill || c.coreDrill || c.cutGeneric || c.cutAbrasive || c.grind || c.chip || /\bsand(ing|er|ed)?\b|jack ?hammer|chipping|scarif\w*|break(ing)? (up|out) concrete/.test(t) || (c.anchorInstallAct && !c.patTool);
   c.wood = h('woodMat');
   c.drywallComp = h('dustMaterial');
@@ -3588,7 +3826,7 @@ var SIL_RULES = {
   'H-HW-004': function(c){ if(!(c.hotWork || c.hotWorkPossible)) return null; if(c.flammable) return 'E'; return (c.confined || c.container) ? 'C' : null; },
   'H-HW-005': function(c){ return ((c.hotWork || c.hotWorkPossible) && c.combDust) ? 'E' : null; },
   'H-HW-006': function(c){ if(c.weld || c.cutThermal || c.gouge || c.grindMetal || c.braze) return 'E'; return (c.grindUnknown || c.hotWorkPossible) ? 'C' : null; },
-  'H-HW-007': function(c){ return (c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) ? 'E' : null; },
+  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return (c.roofUnspecTorch || c.roofTorchFlag) ? 'C' : null; },
   'H-HW-008': function(c){ if(c.weld || c.cutThermal || c.braze || c.heatGeneric || c.gouge) return 'E'; return c.grindMetal ? 'C' : null; },
   'H-HW-009': function(c){ return (c.arcProcess || c.oxyfuel && (c.cutThermal || c.braze || c.heatFlame)) ? 'E' : null; },
   'H-HW-010': function(c){ if(!c.arcProcess) return null; return c.othersNear ? 'E' : 'C'; },
@@ -3704,6 +3942,11 @@ function silBest(a, b){ var r = {E:0, I:1, C:3}; if(!a) return b || null; if(!b)
   add('H-BT-029', function(c){ return (c.hammerSet || c.hotRivet) ? 'E' : null; });
   add('H-BT-030', function(c){ return (c.hammerSet || c.hotRivet) ? 'E' : null; });
   add('H-HW-008', function(c){ if(c.hotRivet) return 'E'; return (c.drill && c.metal) ? 'C' : null; });
+  /* P3-U19: a bituminous roofing system with no named method may be torch-applied or hot-mopped: the hot-work fire
+     hazards are offered as conditional, to confirm (Architect review of 59b0ec4, finding 3) */
+  ['H-HW-001', 'H-HW-002', 'H-HW-003', 'H-HW-036'].forEach(function(id){ add(id, function(c){ return c.roofHotUnspec ? 'C' : null; }); });
+  /* P3-U19: hot-air / heat seam welding of roofing membranes is not torch work but still burns (heated nozzle and seam) */
+  add('H-HW-008', function(c){ return /hot[- ]air (weld\w*|gun)|heat gun|heat[- ]?weld\w*|seam weld\w*|induction (weld\w*|plates?)|automatic (roof(ing)? )?welder|robotic welder/.test(c.text) && (c.roofingAct || /\b(tpo|pvc|epdm|membrane)s?\b/.test(c.text)) ? 'E' : null; });
   add('H-HW-029', function(c){ return (c.drill || c.fastenTool || c.anchorInstallAct || c.coreDrill) ? 'E' : null; });
   add('H-HW-030', function(c){ var change = /(chang\w*|replac\w*|swap\w*|install\w*) (the |a )?(drill )?(bits?|cutters?|blades?|chucks?|hole ?saws?|attachments?)|\bjam\w*|clear(ing)? (a |the )?jam/.test(c.text);
                                if(change && (c.drill || c.fastenTool)) return 'E'; return null; });
@@ -3743,7 +3986,9 @@ function silBest(a, b){ var r = {E:0, I:1, C:3}; if(!a) return b || null; if(!b)
   add('H-DF-041', function(c){ return c.emfHeat ? 'E' : null; });
   /* induction and resistance heating do not establish sparks, molten metal or slag (AR-005 §10; F-11) */
   var hw006 = SIL_RULES['H-HW-006'];
-  SIL_RULES['H-HW-006'] = function(c){ var r = hw006(c); if(r === 'C' && c.hotWorkPossible && !c.grindUnknown && (c.heatInduction || c.heatResistance || c.heatGeneric)) return null; return r; };
+  SIL_RULES['H-HW-006'] = function(c){ var r = hw006(c); if(r === 'C' && c.hotWorkPossible && !c.grindUnknown && (c.heatInduction || c.heatResistance || c.heatGeneric)) return null; if(r === 'C' && c.hwPossibleRoofOnly) return null; return r; };
+  var hw038 = SIL_RULES['H-HW-038'];
+  SIL_RULES['H-HW-038'] = function(c){ var r = hw038(c); return (r === 'C' && c.hwPossibleRoofOnly) ? null : r; };
 })();
 ['H-DF-012','H-DF-013','H-DF-014','H-DF-015','H-DF-010','H-DF-011','H-DF-027','H-DF-028','H-DF-029','H-DF-030','H-DF-031','H-DF-026','H-DF-017','H-DF-024','H-DF-040','H-DF-039']
   .forEach(function(id){ SIL_CONSEQ[id] = 3; });
@@ -3783,8 +4028,158 @@ var SIL_LEGACY_DROP = {
   '11|Struck-by from concrete pump hose': function(c){ return !c.placement; },
   '11|Fall into form or excavation': function(c){ return !c.placement; },
   '23|Injection injury from high-pressure fluid': function(c){ return !c.hydraulicCue; },
-  '23|Eye injury from pressure spray': function(c){ return !c.hydraulicCue; }
+  '23|Eye injury from pressure spray': function(c){ return !c.hydraulicCue; },
+  /* P3-U17: new spool / new piping fabrication without process-system context establishes no in-service process
+     hazards; stored-pressure lines stay when the task names a pressure test */
+  '31|Chemical exposure from process fluid release (phosphoric acid, sulfuric acid, ammonia, fluoride, slurry)': function(c){ return c.newSpoolOnly; },
+  '31|Thermal burns from hot process piping or steam': function(c){ return c.newSpoolOnly; },
+  '31|Toxic atmosphere from process fluid vapor': function(c){ return c.newSpoolOnly; },
+  '31|Fire from flammable process fluids': function(c){ return c.newSpoolOnly; },
+  '31|Stored pressure release injury': function(c){ return c.newSpoolOnly && !c.pressureTest; },
+  '31|Struck-by from pressurized line failure': function(c){ return c.newSpoolOnly && !c.pressureTest; },
+  /* P3-U19: torch and kettle hazards need torch-applied, hot-mopped, built-up or kettle work in the task */
+  '35|Thermal burns from torch and hot kettle': function(c){ return !c.roofHot && !c.roofHotUnspec; },
+  '35|Fume inhalation from asphalt and torch': function(c){ return !c.roofHot && !c.roofHotUnspec; },
+  '35|Fire from torch application near combustibles': function(c){ return !c.roofHot && !c.roofHotUnspec; }
 };
+var SIL_LEGACY_CONFIRM = {
+  '35|Thermal burns from torch and hot kettle': function(c){ return c.roofHotUnspec && !c.roofHot; },
+  '35|Fume inhalation from asphalt and torch': function(c){ return c.roofHotUnspec && !c.roofHot; }
+};
+/* P3-U19: where the task rules a roofing heat method out, the approved line is shown in the wording of the method still
+   in play ("Thermal burns from hot kettle", "Fume inhalation from hot asphalt"), and the ruled-out method's exposure is
+   kept, marked to confirm (Architect review of 6226dd5, finding 1; PO decision of December 20, 2026, "Flag, don't
+   remove"). With no kettle, the torch burn is the library's own H-HW-007 and the kettle burn is kept to confirm. */
+/* a method-worded line keeps every control relationship of the approved line it comes from */
+var SIL_METHOD_TEXT_ORIGIN = {
+  'thermal burns from hot kettle': 'Thermal burns from torch and hot kettle',
+  'fume inhalation from hot asphalt': 'Fume inhalation from asphalt and torch'
+};
+var SIL_LEGACY_METHOD_TEXT = {
+  /* each entry: the lines shown in place of the approved line; confirm: true flags a line of a ruled-out method */
+  '35|Thermal burns from torch and hot kettle': function(c){
+    if(c.roofTorchOut && c.roofKettleOut) return undefined;
+    if(c.roofTorchOut) return [{text: 'Thermal burns from hot kettle'}];
+    if(c.roofKettleOut) return c.roofKettleFlag ? [{text: 'Thermal burns from hot kettle', confirm: true}] : [];
+    return undefined;
+  },
+  '35|Fume inhalation from asphalt and torch': function(c){
+    if(c.roofTorchOut && !c.roofKettleOut) return [{text: 'Fume inhalation from hot asphalt'}].concat(c.roofTorchFlag ? [{text: 'Fume inhalation from asphalt and torch', confirm: true}] : []);
+    return undefined;
+  }
+};
+/* Architect review of e20c480: a torch or kettle hazard is certain only where the task names the method outside any
+   negation. Method words inside a negated or prohibited phrase are never evidence that the method is used, whatever
+   modifiers or lists stand between the negation and the method ("no propane torch or hot kettle", "without any open
+   flame", "instead of a gas-fired kettle", "torch and kettle prohibited on this job", "propane torches are not
+   allowed"). A negation reaches to the end of its phrase: a full stop, semicolon or colon, "but", "however" or "then",
+   or a comma or "and" that starts a new work action ("no smoking, torch-apply the cap sheet"). Where it is unclear
+   whether the phrase has ended, the method stays ruled out, so its hazards are kept and marked to confirm, never shown
+   as certain and never removed (PO decision "Flag, don't remove"). */
+var SIL_HEAT_METHOD = /\b(?:torch\w*|kettles?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot[- ](?:asphalt|tar|pitch|bitumen)|molten (?:asphalt|bitumen|tar|pitch)|melt\w*|heated (?:asphalt|bitumen|tar|pitch)|open[- ]flames?|flames?|burners?)\b/g;
+var SIL_NEGATOR = /\b(?:no|not|without|never|except|excluding|nor|none|non|avoid\w*|instead of|in lieu of|rather than|prohibit\w*|ban|bans|forbid\w*|disallow\w*)\b|n't\b/g;
+var SIL_PROHIBITED = /^\s*(?:(?:is|are|will be|shall be|must be|to be|be|being|strictly|completely|totally|also)\s+){0,3}(?:prohibited|banned|forbidden|disallowed|excluded|not (?:allowed|permitted|approved|authorized|used|to be used|in use|on site|onsite)|(?:are|is|will|shall|must|may|can)(?: not|n't) be (?:used|allowed|permitted)|cannot be used|can't be used)\b/;
+function silMethodMark(m){
+  return /torch|flame|burner/.test(m) ? ' zznotorch ' : ' zznokettle ';
+}
+function silNegScope(t){
+  /* the next phrase starts with its own work action (not a bare torch or kettle noun, which stays in the list) */
+  function newAction(rest){
+    rest = rest.replace(/^\s+/, '');
+    if(/^(torch(es)?|kettles?|mops?|flames?|burners?)\b(?![- ]?(appl\w*|down|weld\w*)\b)/.test(rest)) return false;
+    return SIL_RX.clauseAction.test(rest);
+  }
+  /* prefix negation: from the negator to the end of its phrase */
+  var out = '', i = 0, m;
+  SIL_NEGATOR.lastIndex = 0;
+  while((m = SIL_NEGATOR.exec(t))){
+    if(m.index < i) continue;
+    var start = m.index + m[0].length, j = start, end = t.length;
+    var stop = /[;.:!?]|\b(?:but|however|then)\b|,|\b(?:and|while|plus|also|after|before)\b/g;
+    stop.lastIndex = start;
+    var s;
+    while((s = stop.exec(t))){
+      if(/[;.:!?]|but|however|then/.test(s[0]) && !/^[,]$/.test(s[0]) && !/^(and|while|plus|also|after|before)$/.test(s[0])){ end = s.index; break; }
+      if(newAction(t.slice(s.index + s[0].length))){ end = s.index; break; }
+    }
+    /* a negated phrase that names a torch or kettle is replaced whole by its markers, so none of its other words
+       ("propane", "asphalt", "roofing", "on Roof B") reads as work either: the exclusion has no effect ("Drop the
+       feature", PO-012) */
+    var span = t.slice(start, end), marks = span.match(SIL_HEAT_METHOD);
+    out += t.slice(i, start) + (marks ? ' ' + marks.map(silMethodMark).join(' ') + ' ' : span);
+    i = end; SIL_NEGATOR.lastIndex = end;
+  }
+  t = out + t.slice(i);
+  /* postfix prohibition: a list of methods, with any modifiers, followed by "prohibited", "not allowed" and the like */
+  var ITEM = '(?:(?:the |any |all |a |an |use of |using )?(?:[a-z][a-z-]* ){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + ')(?: use| work| application| operations?)?)';
+  var LIST = new RegExp('\\b' + ITEM + '(?:\\s*(?:,|and|or|&|\\/|nor)\\s*' + ITEM + ')*(?=' + SIL_PROHIBITED.source.replace(/^\^/, '') + ')', 'g');
+  return t.replace(LIST, function(x){ return ' ' + (x.match(SIL_HEAT_METHOD) || []).map(silMethodMark).join(' ') + ' '; });
+}
+/* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
+   non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
+function silNegNorm(t){
+  /* a method joined to a negation by "or", "nor" or a slash is always negated, whatever follows it ("no torch or kettle
+     use on Roof B": words inside an exclusion are never evidence that a method is used; Architect review of 0f9c0eb).
+     A method joined to a negation by "and" or a comma stays negated only where the negated phrase ends
+     there ("without torch and kettle", "no torch or kettle on site", "no cutting, sawing"); "without cutting and cut
+     steel plate", "without cutting, cut steel plate" or "without torch and torch apply cap sheet" starts a separate,
+     affirmative action, so its hazards are kept (Codex reviews of 45fe6ec and 7e1e35d) */
+  t = silNegScope(t);
+  return t.replace(/\bpre-?cut\w*/g, ' precut stock ')
+    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))((?:\s*(?:or|\/|nor)\s*(?:a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch)))|(?:\s*(?:,|and)\s*(?:a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b))))*/g, function(m){
+      /* leave markers so the roofing rules know which methods were ruled out */
+      return ' ' + (/torch|flame|burner/.test(m) ? 'zznotorch ' : '') + (/kettle|mop|asphalt|tar\b|pitch/.test(m) ? 'zznokettle ' : '');
+    });
+}
+/* split a task into clauses (P3-U17, P3-U19): cues that belong to one item or operation are read in its own clause */
+function silClauses(t){
+  var parts = t.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before)\b/).map(function(x){ return (x || '').trim(); }).filter(Boolean);
+  /* a phrase that only describes the item before it ("…spool, filled with natural gas", "…, still under pressure",
+     "…, which held acid") stays with that item's clause */
+  var out = [];
+  parts.forEach(function(p){
+    /* only a clause that opens with its own work action stands alone; anything else ("leaking gasoline",
+       "filled with gas", "still under pressure") describes the item before it, so unknown wording stays attached */
+    if(out.length && !SIL_RX.clauseAction.test(p)) out[out.length - 1] += ' , ' + p;
+    else out.push(p);
+  });
+  return out;
+}
+/* the roofing operation's text for heat-source cues (P3-U19): drop torch-cutting phrases, explicit non-use, and clauses
+   that are about steel, pipe or other trades with no roofing words */
+/* a torch tied to cutting, brazing, soldering, sweating or gouging by the wording itself is that trade's torch, whatever
+   it is called or where it stands in the sentence ("cut scrap with a propane torch", "use a propane torch to cut
+   scrap", "torch braze copper"); a torch not tied that way stays with the roofing work, even when another tool does
+   the cutting ("torch-applied roofing, using a knife to cut the sheets") (Codex reviews of c40d731 to 6318780) */
+var SIL_TORCH_TIED_CUT = /\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|\bcut\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\w*|\btorch\w*( [a-z0-9-]+){0,3} (to|for) cut\w*/;
+var SIL_TORCH_TIED = new RegExp(SIL_TORCH_TIED_CUT.source + '|\\btorch[- ]?(braz|solder|sweat|goug)\\w*|\\b(braz|solder|sweat|goug)\\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\\w*|\\btorch\\w*( [a-z0-9-]+){0,3} (to|for) (braz|solder|sweat|goug)\\w*', 'g');
+function silRoofHeatText(t){
+  var x = t.replace(SIL_TORCH_TIED, ' ')
+           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))((?:\s*(?:or|\/|nor)\s*(?:a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|hot work|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch)))|(?:\s*(?:,|and)\s*(?:a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|hot work|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b))))*/g, ' ');
+  return silClauses(x).filter(function(cl){
+    return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
+  }).join(' ; ');
+}
+/* roofing products and components, one list for splitting operations and for scoping stated non-use to them */
+var SIL_ROOF_PROD = /modified bitumen|\bmod[- ]?bit\b|\b(asphalt|bitumen|bituminous|coal[- ]?tar|tar|pitch)\b|\b(base|cap|ply|felt|underlayment|membrane|sheet|flashing|board|barrier|cant)s?\b|\btpo\b|\bepdm\b|\bpvc\b|shingl\w*|insulation|roofing\b/;
+/* split roofing text into operations (P3-U19): a new operation starts at a part with its own work action or its own
+   roofing product; a part with neither ("self-adhered", "fully adhered") describes the operation before it. Each
+   operation is roofing when it names roofing work or a roof itself, or, with no work action of its own, continues a
+   roofing operation ("roof repair with asphalt"); "install asphalt driveway" is not roofing. */
+function silRoofOps(x){
+  var prod = SIL_ROOF_PROD;
+  var out = [];
+  x.split(/[;,.:]|\b(?:and|then|plus|also|while|separately|after|before|with)\b/).forEach(function(p){
+    p = (p || '').trim(); if(!p) return;
+    /* a method description ("torch-applied", "hot-mopped", "self-adhered") is not a new operation */
+    var act = SIL_RX.clauseAction.test(p) && !/^(torch|hot|heat|cold|self)[- ]?(applied|mopped|down|adhered|welded|process)\b/.test(p);
+    if(out.length && !act && !prod.test(p)){ out[out.length - 1].t += ' ' + p; return; }
+    var own = SIL_RX.roofingAct.test(p) || /\broofs?\b|\broof ?tops?\b/.test(p);
+    out.push({t: p, act: act, roofing: own || (!act && out.length > 0 && out[out.length - 1].roofing)});
+  });
+  out.forEach(function(op){ if(!op.roofing) op.roofing = SIL_RX.roofingAct.test(op.t) || /\broofs?\b/.test(op.t); });
+  return out;
+}
 /* phrase-scoped legacy key masks per entry (defects F-3 to F-7, F-10, F-12, F-14, F-15) */
 function silClampNorm(t){
   if(!SIL_RX.clampAnchor.test(t)) return t;
@@ -3805,6 +4200,8 @@ function silLegacyCtlText(entry, t){
   return t;
 }
 function silLegacyText(entry, t, c){
+  /* method words inside a negation or prohibition never match a keyword ("no torch" is not torch work; Architect review of e20c480) */
+  t = silNegScope(t).replace(/zzno(torch|kettle)/g, ' ');
   if(!c) return t;
   t = silClampNorm(t); /* no-op unless a beam clamp / anchor device is named */
   function g(rx){ return new RegExp(rx.source, 'gi'); }
@@ -3903,6 +4300,12 @@ function silP3Cond(label, c){
 /* legacy library entries that describe process systems (hazard side: 30 vessels/process equipment, 31 process piping, 34 chemical/process plant; control side: 22 process piping/line break, 23 vessel entry, 24 chemical plant) */
 var SIL_PROC_HZ_ENTRY = {30: 1, 31: 1, 34: 1};
 var SIL_PROC_CTL_ENTRY = {22: 1, 23: 1, 24: 1};
+/* legacy control entry 3 (cutting tools): lines about the cutting operation itself (P3-U18). The cut-resistant glove
+   line is hand protection for handling and is not gated. */
+var SIL_CUT_CTL_ENTRY = 3;
+var SIL_CUT_TOOL_CTL = {'Keep hands out of line of cut at all times': 1, 'Use all tool guards as designed — never remove or bypass': 1,
+  'Secure material before cutting to prevent movement': 1, 'Maintain sharp and properly seated blades': 1,
+  'Do not bypass or defeat safety devices on cutting tools': 1, 'Keep bystanders out of the cutting zone': 1};
 
 /* legacy control lines with an equivalent canonical control (SIL-CONTROL-REGISTRY.md) */
 var SIL_CTRL_EQ = {"Never work under a suspended load": "C-000033", "Use tag lines to control load swing where practical": "C-000035", "Verify support is stable before releasing rigging or mechanical hold": "C-000037", "Maintain 100% tie-off when exposed to fall hazards at 6 feet or greater": "C-000039", "Use approved anchorage points rated for fall arrest forces": "C-000042", "Inspect harness, lanyard, SRL, and all connectors before each use": "C-000043", "Review fall rescue plan before work begins": "C-000044", "Barricade area below or around work if debris may affect others": "C-000047", "Wear hearing protection when noise levels exceed 85 dBA": "C-000049", "Wear approved safety glasses at all times in work area": "C-000054", "Remove or protect all combustibles within 35 feet of hot work": "C-000114", "Assign fire watch during and for minimum 30 minutes after hot work": "C-000115", "Complete hot work permit before beginning any hot work operations": "C-000116", "Maintain charged fire extinguisher in the work area at all times": "C-000118", "Use fire blankets and screens to contain sparks and slag": "C-000119", "Control all sparks and slag direction away from personnel and materials": "C-000120", "Monitor workers for signs of heat illness (confusion, nausea, stopping sweating)": "C-000184", "Know site first aid response for heat stroke — cool rapidly and call 911": "C-000185", "Use buddy system in high-heat conditions": "C-000263", "Follow site silica exposure control plan": "C-000319", "Avoid dry sweeping — use wet methods or HEPA vacuum": "C-000318"};
@@ -4054,6 +4457,37 @@ var SIL_VARIANT = {};
 SIL_DATA.hazards.forEach(function(h){ if(h.tc) SIL_VARIANT[silNorm(h.tc)] = h; });
 
 /* ---------- hazard suggestions ---------- */
+/* Hazards suggested only because a roofing method is unstated (P3-U19; Architect review of c49ea49, finding 2; PO
+   decision of December 19, 2026: when task wording is unclear, keep the hazards). They stay in the drawer with a
+   confirmation note so the foreman adds them only if that method is used. */
+var SIL_ASSUME_METHOD_ABSENT = false;
+var SIL_METHOD_CONFIRM_NOTE = 'Confirm first: only if a torch or kettle is used';
+function silMethodConditionalHazards(text){
+  if(!(text || '').trim()) return [];
+  var all = silHazards(text), base;
+  SIL_ASSUME_METHOD_ABSENT = true;
+  try{ base = silHazards(text); } finally { SIL_ASSUME_METHOD_ABSENT = false; }
+  return all.filter(function(h){ return base.indexOf(h) === -1; });
+}
+/* the note names only the method still possible (Architect review of 6226dd5, finding 1): a line about a torch alone
+   asks about a torch, a kettle or hot asphalt line about a kettle, and a line shared by both methods asks about the
+   methods the task leaves open. Returns {suggestion: note} for the conditional suggestions. */
+var SIL_METHOD_CONFIRM_TORCH = 'Confirm first: only if a torch is used';
+var SIL_METHOD_CONFIRM_KETTLE = 'Confirm first: only if a kettle is used';
+function silMethodConfirmNotes(text){
+  var out = {}, cond = silMethodConditionalHazards(text);
+  if(!cond.length) return out;
+  var c = silConcepts(text);
+  var open = (c.roofUnspecTorch && !c.roofUnspecKettle) ? SIL_METHOD_CONFIRM_TORCH :
+    (c.roofUnspecKettle && !c.roofUnspecTorch) ? SIL_METHOD_CONFIRM_KETTLE : SIL_METHOD_CONFIRM_NOTE;
+  cond.forEach(function(h){
+    var torch = /torch/i.test(h), kettle = /kettle|asphalt/i.test(h);
+    out[h] = (torch && !kettle) ? SIL_METHOD_CONFIRM_TORCH : (kettle && !torch) ? SIL_METHOD_CONFIRM_KETTLE :
+      (torch && kettle && c.roofTorchFlag && !c.roofUnspecKettle) ? SIL_METHOD_CONFIRM_TORCH :
+      (torch && kettle && c.roofKettleFlag && !c.roofUnspecTorch) ? SIL_METHOD_CONFIRM_KETTLE : open;
+  });
+  return out;
+}
 function silHazards(text){
   var c = silConcepts(text);
   var t = c.text;
@@ -4074,6 +4508,18 @@ function silHazards(text){
   legacy.forEach(function(o, pos){
     var key = o.entry + '|' + o.text;
     if(SIL_LEGACY_DROP[key] && SIL_LEGACY_DROP[key](c)) return;
+    if(SIL_LEGACY_METHOD_TEXT[key]){
+      var mt = SIL_LEGACY_METHOD_TEXT[key](c);
+      if(mt){
+        mt.forEach(function(x){
+          var r = (x.confirm || (SIL_LEGACY_CONFIRM[key] && SIL_LEGACY_CONFIRM[key](c))) ? 3 : 2;
+          legacyOut.push({text: x.text, rank: r, pos: pos});
+        });
+        return;
+      }
+    }
+    /* P3-U19: roofing torch/kettle lines for a bituminous system with no named method are conditional (to confirm) */
+    if(SIL_LEGACY_CONFIRM[key] && SIL_LEGACY_CONFIRM[key](c)){ legacyOut.push({text: o.text, rank: 3, pos: pos}); return; }
     var sup = SIL_SUPERSEDE[key];
     if(sup){
       var anyRule = sup.some(function(id){ return SIL_RULES[id] && SIL_RULES[id](c); });
@@ -4142,13 +4588,32 @@ function silControls(hazardText, taskText){
   var hw = cTask.hotWork || cTask.hotWorkPossible || canonHW || (!(taskText && taskText.trim()) && (c.hotWork || c.hotWorkPossible));
   /* Package 003 records are new canonical text with no legacy relationship to preserve: legacy keyword
      matching runs only on the other hazard lines */
-  var legacyText = lines.filter(function(line){ var n = silNorm(line); var x = SIL_HZ_BY_TEXT[n]; return !SIL_VARIANT[n] && !(x && x.id.indexOf('H-DF') === 0); }).join('\n');
+  var legacyText = lines.filter(function(line){ var n = silNorm(line); var x = SIL_HZ_BY_TEXT[n]; return !SIL_VARIANT[n] && !(x && x.id.indexOf('H-DF') === 0); })
+    .map(function(line){ return SIL_METHOD_TEXT_ORIGIN[silNorm(line)] || line; }).join('\n');
   /* process-system legacy controls (process piping / line break, vessel entry, chemical plant) need process-system
      context in the task; hazard wording such as "pipe ends and flanges" never establishes it (Architect disposition of dev2) */
-  var procTask = !(taskText && taskText.trim()) || cTask.processCtx ||
-    silLegacy('hazard', taskText.toLowerCase(), cTask).some(function(o){ return SIL_PROC_HZ_ENTRY[o.entry]; });
+  var hasTask = !!(taskText && taskText.trim());
+  /* P3-U17: a new spool / new piping fabrication task does not establish process-system context through the
+     process-piping keywords alone */
+  var procTask = !hasTask || cTask.processCtx ||
+    (!cTask.newSpoolOnly && silLegacy('hazard', taskText.toLowerCase(), cTask).some(function(o){ return SIL_PROC_HZ_ENTRY[o.entry]; }));
+  /* P3-U18: sharp-metal exposure (H-BT-002) does not independently trigger cutting-tool controls; they need a cutting
+     activity in the task, or another hazard line that calls for them (cumulative applicability) */
+  /* actual cutting work in the task (Architect review of 59b0ec4, finding 2): pre-cut stock and explicit non-use
+     ("no cutting", "without cutting") are not cutting; generic fabrication is not a cutting method */
+  var cutText = cTask.text.replace(/\bpre-?cut\w*/g, ' ')
+    .replace(/\b(no|not|without|never)\s+((any|field|on-?site)\s+)?(cut\w*|saw\w*|torch\w*)/g, ' ');
+  var cutTask = !hasTask || ['cutGeneric', 'cutThermal', 'cutAbrasive', 'coldCut', 'knife', 'cutTaskExtra'].some(function(k){ return SIL_RX[k].test(cutText); });
+  var cutFromOther = cutTask || silLegacy('control', lines.filter(function(line){
+    var n = silNorm(line); var x = SIL_HZ_BY_TEXT[n];
+    if(SIL_VARIANT[n] || (x && x.id.indexOf('H-DF') === 0)) return false; /* not in legacy matching (above) */
+    if(x && x.id === 'H-BT-002') return false;
+    if(!x && (SIL_SUPERSEDED_TEXT[n] || []).indexOf('H-BT-002') !== -1) return false; /* saved pre-v1.4.0 wording of H-BT-002 */
+    return true;
+  }).join('\n').toLowerCase()).some(function(o){ return o.entry === SIL_CUT_CTL_ENTRY && SIL_CUT_TOOL_CTL[o.text]; });
   silLegacy('control', legacyText.toLowerCase()).forEach(function(o){
     if(SIL_PROC_CTL_ENTRY[o.entry] && !procTask) return;
+    if(o.entry === SIL_CUT_CTL_ENTRY && SIL_CUT_TOOL_CTL[o.text] && !cutFromOther) return;
     if(o.text === SIL_RESP_LEGACY){ add('C-000164'); add('C-000271'); return; }
     if(hzSeen['H-DF-023'] && SIL_P3_C6EQ[o.text]){ add(SIL_P3_C6EQ[o.text]); return; } /* C6 lines equivalent for anchor adhesives only */
     if(hzSeen['H-DF-017'] && (cTask.drill || cTask.coreDrill) && SIL_P3_SILICA_DROP[o.text]) return; /* weaker C5 lines not shown beside the prescribed drilling method (AR-005 §3) */
@@ -4218,6 +4683,7 @@ function getSuggestions(kind, text, context){
 
 /* Track how many suggestions are currently visible per drawer (A-2 Show More) */
 var drawerShownCount = {};
+var lastConditional = {}; /* per drawer: suggestions that need the foreman to confirm the method first */
 
 function closeAllDrawers(){
   if(!openDrawer) return;
@@ -4244,6 +4710,7 @@ function toggleDrawer(stepId, type){
   var sourceText = type === 'hazard' ? step.desc : step.hazard;
   var suggestions = getSuggestions(type, sourceText, {task: step.desc});
   lastSuggestions[stepId+':'+type] = suggestions;
+  lastConditional[stepId+':'+type] = type === 'hazard' ? silMethodConfirmNotes(sourceText) : {};
   drawerShownCount[stepId+':'+type] = A2_PAGE_SIZE; /* reset to first page */
   openDrawer = {stepId: stepId, type: type};
   renderDrawerContent(stepId, type, step, suggestions);
@@ -4275,10 +4742,11 @@ function renderDrawerContent(stepId, type, step, suggestions){
   } else {
     listHtml = visible.map(function(s, idx){
       var added = currentVal.indexOf(s.toLowerCase()) !== -1;
+      var cond = Object.prototype.hasOwnProperty.call(lastConditional[key] || {}, s) ? lastConditional[key][s] : '';
       /* Always include data attributes so added items are tappable for removal */
       return '<div class="drawer-item'+(added?' added':'')+'" '+
         'data-stepid="'+stepId+'" data-type="'+type+'" data-idx="'+idx+'"'+
-        '>'+(added?'&#10003; ':'')+escapeHtml(s)+'</div>';
+        '>'+(added?'&#10003; ':'')+(cond ? '<span class="drawer-cond-wrap">'+escapeHtml(s)+'<span class="drawer-cond">'+escapeHtml(cond)+'</span></span>' : escapeHtml(s))+'</div>';
     }).join('');
     if(remaining > 0){
       var nextBatch = Math.min(remaining, A2_PAGE_SIZE);
@@ -4454,13 +4922,17 @@ function printPageConditionsSupervisor(){
     var pdfSupStatusNote = '';
     var pdfElecAckSection = '';
     var isElecAck = pdfSupSt && pdfSupSt.current === true && pdfSupSt.snap && pdfSupSt.snap.event === 'supervisor_reack';
+    /* A3-U1: legacy signature status stated on the PDF */
+    var pdfLegacyNote = (pdfSupSt && pdfSupSt.legacy)
+      ? '<div style="color:#888;font-style:italic;font-size:11px;margin:4px 0 2px;">' + escapeHtml(legacyBaselineText(getLegacyBaseline())) + '</div>' : '';
     if(pdfSupSt && pdfSupSt.current === false){
-      pdfSupStatusNote = '<div style="color:#b7791f;font-weight:600;font-size:11px;margin:4px 0 2px;">&#9888; ACKNOWLEDGMENT SUPERSEDED — JSA content revised after this signature. Renewed acknowledgment required.</div>';
+      pdfSupStatusNote = pdfLegacyNote + '<div style="color:#b7791f;font-weight:600;font-size:11px;margin:4px 0 2px;">&#9888; ACKNOWLEDGMENT SUPERSEDED — JSA content revised after ' + ((pdfSupSt.legacy && !pdfSupSt.snap) ? 'the document baseline was recorded' : 'this signature') + '. Renewed acknowledgment required.</div>';
     } else if(pdfSupSt && pdfSupSt.current === null){
-      pdfSupStatusNote = '<div style="color:#888;font-style:italic;font-size:11px;margin:4px 0 2px;">Acknowledged prior to Revision A-3 — original acknowledged content not on record.</div>';
+      pdfSupStatusNote = '<div style="color:#888;font-style:italic;font-size:11px;margin:4px 0 2px;">Acknowledged prior to Revision A-3 — original acknowledged content not on record.</div>' +
+        (getLegacyBaseline() ? pdfLegacyNote + '<div style="color:#888;font-style:italic;font-size:11px;margin:2px 0;">No material change since the document baseline.</div>' : '');
     } else if(isElecAck){
       /* dev3: electronic tap-to-confirm current — note appears after sig; green ack box below */
-      pdfSupStatusNote = '<div style="color:#276749;font-size:11px;margin:4px 0 2px;">&#10003; Initial handwritten signature on record (see above).</div>';
+      pdfSupStatusNote = '<div style="color:#276749;font-size:11px;margin:4px 0 2px;">&#10003; Initial handwritten signature on record (see above).</div>' + pdfLegacyNote;
       pdfElecAckSection =
         '<div style="margin-top:10px;padding:8px 10px;border:1px solid #27ae60;border-radius:6px;background:#eafaf1;">' +
           '<div style="font-size:10px;font-weight:700;color:#1e8449;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Electronic Acknowledgment (Revised JSA)</div>' +
@@ -4530,6 +5002,8 @@ function printPagesCrew(){
         } else {
           statusCell = '<span style="color:#888;font-style:italic;">Pre-A3</span>';
         }
+        /* A3-U1: the initial signature of a legacy signer stays marked as made before Revision A-3 */
+        if(cSt && cSt.legacy && cCurrent !== null) statusCell += '<br><span style="color:#888;font-style:italic;font-size:9px;">Initial sig pre-A3</span>';
         trs += '<tr><td>'+rowNum+'</td><td>'+escapeHtml(c.name)+'</td><td>'+fmtDT(c.timestamp)+'</td><td><img class="sig-img" src="'+c.sig+'" alt="signature"></td><td>'+statusCell+'</td></tr>';
       } else {
         trs += '<tr><td>'+rowNum+'</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>';
@@ -4538,6 +5012,8 @@ function printPagesCrew(){
     out += '<div class="print-page">' + printHeader() +
       '<h2 class="pp-title">Crew Attendance / Signatures'+(totalPages>1?' (Page '+(p+1)+' of '+totalPages+')':'')+'</h2>' +
       '<table class="pp-table"><thead><tr><th>#</th><th>Employee Name</th><th>Timestamp</th><th>Signature</th><th>Status</th></tr></thead><tbody>'+trs+'</tbody></table>' +
+      (crewAckSt.some(function(e){ return e.legacy; })
+        ? '<div style="color:#888;font-style:italic;font-size:10px;margin-top:6px;">Pre-A3: ' + escapeHtml(legacyBaselineText(getLegacyBaseline())) + '</div>' : '') + /* A3-U1 */
     '</div>';
   }
   return out;
