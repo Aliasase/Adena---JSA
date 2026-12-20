@@ -4559,7 +4559,9 @@ function silConceptsP4(c, t){
   var objs = h(X.loadObj), steelObj = h(X.steelObj);
   /* "steel" naming the material of a pipe, spool, tank or other equipment is not evidence of structural members (Codex reviews of f3be6f9 and a51f9e6) */
   /* beams, columns or girders named as precast, concrete or timber are not structural steel (Codex review of acd2f9a) */
-  var nonSteelMembers = /\b(precast|pre-cast|concrete|wood|wooden|timber|glulam|lumber)\s+(\w+\s+)?(beams?|columns?|girders?|joists?|members?|tees?|double[- ]tees?|panels?)\b/.test(tx) && !/\bsteel\b|ironwork/.test(tx);
+  var nonSteelMembers = (/\b(precast|pre-cast|concrete|wood|wooden|timber|glulam|lumber)\s+(\w+\s+)?(beams?|columns?|girders?|joists?|members?|tees?|double[- ]tees?|panels?)\b/.test(tx) && !/\bsteel\b|ironwork/.test(tx)) ||
+    /* the load itself is named as precast, concrete or timber, whatever its supports are made of (Codex review of a3bee84) */
+    /\b(set|lift|land|plac|hoist|rais|fly|flies|flew|pick|erect|lower)\w*\s+((the|two|a|an|three|four|\d+)\s+)?(precast|pre-cast|concrete|wood|wooden|timber|glulam)\s+(\w+\s+)?(beams?|columns?|girders?|joists?|members?|tees?|double[- ]tees?|panels?)\b/.test(tx);
   var structSteel = !nonSteelMembers && X.steelObj.test(tx.replace(/\b(stainless |carbon |galvanized )?steel[\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|spools?|sheets?|stairs?|doors?|frames?|grating|handrails?|ducts?|tub(e|es|ing)|wire|ropes?|cables?)\b/g, ' '));
   var FTE = c.p4Tele || c.p4Fork || c.p4Excav;
   /* a forklift, telehandler or excavator carries a suspended load only with rigging, a hook, winch, jib or approved lifting attachment (§7.4) */
@@ -4673,15 +4675,17 @@ function silConceptsP4(c, t){
   c.p4Critical = h(X.critical) || (c.p4Lift && c.p4Lines);
   /* two cranes named separately in the same lift share the load (Codex review of d0e8573); a crane only mentioned nearby does not */
   var craneT = '((the|an?|second|another|mobile|truck|crawler|rough[- ]terrain|all[- ]terrain|hydraulic|lattice[- ]boom|carry[- ]?deck|rt|at|tower|overhead|bridge|gantry|jib|tailing|assist|helper|\\d+[- ]?ton)[- ])*';
-  var twoCranes = (X.liftVerb.test(tx) || landRigV.test(tx)) && new RegExp('\\b(with|using|by|on) ' + craneT + '(cranes?|boom trucks?)\\b(?! mats?)\\s*(,\\s*)?(and|plus|together with|along with|assisted by) ' + craneT + '(cranes?|boom trucks?)\\b(?! mats?)').test(tx);
-  c.p4MultiCrane = h(X.multiCrane) || twoCranes;
+  var twoCranes = (X.liftVerb.test(tx) || landRigV.test(tx)) && new RegExp('\\b(with|using|by|on) ' + craneT + '(cranes?|boom trucks?|derricks?)\\b(?! mats?)\\s*(,\\s*)?(and|plus|together with|along with|assisted by) ' + craneT + '(cranes?|boom trucks?|derricks?)\\b(?! mats?)').test(tx);
+  /* derricks share a load the same way cranes do (Codex review of a3bee84) */
+  var multiDerrick = /\b(two|both|dual|multiple|2)[- ]derricks?\b|\bsecond derrick\b/.test(tx);
+  c.p4MultiCrane = h(X.multiCrane) || twoCranes || multiDerrick;
   var devW = '(cranes?|hoists?|chain ?falls?|come[- ]?alongs?|tuggers?|winch(es)?|trolleys?|telehandlers?|forklifts?|monorails?|derricks?)';
   var fromTo = new RegExp('\\b(transfer\\w*|hand\\w* (off|over)|pass\\w*|switch\\w*|mov\\w*)\\b[^,;.]*\\bfrom (the |a |one |first )?([\\w-]+ ){0,2}' + devW + '\\b[^,;.]*\\bto (the |a |another |second |other )?([\\w-]+ ){0,2}' + devW + '\\b').test(tx);
   /* a crane and a hoist (or two hoists) named together in the same lift share the load (Codex review of f3be6f9) */
   var devT = '((the|an?|second|another|mobile|truck|crawler|rough[- ]terrain|all[- ]terrain|hydraulic|tower|overhead|bridge|gantry|jib|tailing|chain|lever|electric|air|manual|wire[- ]rope|\\d+[- ]?ton)[- ])*';
   var devJ = '(cranes?|boom trucks?|hoists?|chain ?falls?|come[- ]?alongs?|tuggers?|winch(es)?|derricks?)';
   var twoDevices = (X.liftVerb.test(tx) || landRigV.test(tx)) && new RegExp('\\b(with|using|by|on) ' + devT + devJ + '\\b(?! mats?)\\s*(,\\s*)?(and|plus|together with|along with|assisted by) ' + devT + devJ + '\\b(?! mats?)(?!\\s+(it|them|this|that|up|down|onto|into|over)\\b)').test(tx);
-  c.p4MultiDevice = (h(X.multiDevice) || fromTo || twoCranes || twoDevices) && (c.p4Lift || c.p4HoistDev);
+  c.p4MultiDevice = (h(X.multiDevice) || fromTo || twoCranes || twoDevices || multiDerrick) && (c.p4Lift || c.p4HoistDev);
   c.p4MultiLift = h(X.multiLift);
   c.p4Rotation = h(X.rotation);
   c.p4Outdoor = !h(X.indoor) && h(X.outdoor);

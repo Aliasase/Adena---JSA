@@ -252,5 +252,10 @@ const CASES = [
 ['CX-80','Hold pump on the hook with mobile crane near overhead power lines while inspecting foundation',{inc:['H-BT-014'],incC:['C-000529']}],
 ['CX-81','Set precast concrete beams on columns with mobile crane and connect',{incC:['C-000457','C-000472'],excC:['C-000545']}],
 ['CX-82','Set steel beams on precast columns with mobile crane and connect',{incC:['C-000545']}],
+// Codex review of a3bee84 on PR #14
+['CX-83','Set precast concrete beams on steel columns with mobile crane and connect',{incC:['C-000457','C-000472'],excC:['C-000545']}],
+['CX-84','Lift vessel with two derricks',{inc:['H-RH-056'],incC:['C-000487','C-000488','C-000534']}],
+['CX-85','Lift vessel with mobile crane and derrick',{inc:['H-RH-056'],incC:['C-000534']}],
+['CX-86','Lift vessel with derrick',{exc:['H-RH-056'],excC:['C-000534']}],
 ];
 module.exports = CASES;
