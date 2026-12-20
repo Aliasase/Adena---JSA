@@ -4,7 +4,9 @@
 
 **Rules** (Response 001 Decision 2; Response 004 §2): identifiers are permanent and never reused. A consolidated or retired identifier stays listed. Canonical records are generalized rather than duplicated. User-facing hazard text may be revised by an approved decision without changing the identifier.
 
-**Register status (P003 r2.1 and supplemental directive — implemented in production v1.4.1-p1, PO-009):** 123 identifiers — H-BT-001 to H-BT-036 (36), H-HW-001 to H-HW-043 (43), H-DF-001 to H-DF-044 (44). Next available: **H-HW-044**, **H-DF-045**. H-HW-043 added by PO decision of December 20, 2026 (PR #10, build p12c; pending Architect review and PO authorization).
+**Package 004 (Rigging and Hoisting, r2.2 field level — Architect review of `804f686` APPROVE; merged by the PO as 3ea4048, December 20, 2026; implemented in build v1.4.2-p1, `SIL-ENGINE-v1.4.2.md`):** 76 identifiers H-RH-001 to H-RH-076 — **39 active**, **37 retired** (consolidated: 12 into existing records H-BT-002, H-BT-007, H-BT-014, H-BT-015, H-BT-018, H-HW-037 and others, 25 into a retained H-RH record). Text revisions T-15 to T-19 (marked ‡) widen five approved records; the prior wording stays an alias of the same ID so saved JSAs keep their text. Totals with Package 004: **199 identifiers, 140 active, 59 retired.**
+
+**Register status (P003 r2.1 and supplemental directive — implemented in production v1.4.1-p1, PO-009):** 123 identifiers — H-BT-001 to H-BT-036 (36), H-HW-001 to H-HW-043 (43), H-DF-001 to H-DF-044 (44). Next available: **H-HW-044**, **H-DF-045**, **H-RH-077**. H-HW-043 added by PO decision of December 20, 2026 (PR #10, build p12c; pending Architect review and PO authorization).
 - **Active:** 101 with H-HW-043 (PR #10, p12c); 100 before it = 74 in production v1.4.0-p1 + 26 Package 003 records implemented in the v1.4.1 test builds (H-DF-041 added by Architect Response 005 §9; H-DF-042 to H-DF-044 added in v1.4.1-dev4 by the Architect supplemental directive on temporary fall protection anchorage connectors). H-DF-017 has an assessment form for unconfirmed material (AD-010 §3.2).
 - **Retired:** 22 = 4 (Packages 001–002) + 18 Package 003 consolidations (accepted by Architect Response 005 §2; take effect at implementation).
 - **Text revisions (Architect Response 005 §1):** 8 approved records, marked † below, show the revised wording implemented in v1.4.1-dev1 (AD-010). Production v1.4.0-p1 keeps the prior wording, shown in Notes.
@@ -12,20 +14,20 @@
 | Hazard ID | Status | Package | Hazard (current user-facing text) | Notes |
 |---|---|---|---|---|
 | H-BT-001 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Pinch points while fitting, bolting, anchoring or fastening † | v1.4.0-p1 wording: "Pinch points while fitting and bolting connections". Absorbs P003 H-DF-035 |
-| H-BT-002 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges † | v1.4.0-p1 wording: "Cuts from sharp metal surfaces, burrs, pipe ends and flanges". Absorbs P003 H-DF-007 |
+| H-BT-002 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges † ‡ | T-18 (P004, v1.4.2-p1): v1.4.1 wording "Cuts and punctures from sharp metal surfaces, burrs, swarf, pipe ends and flanges"; absorbs H-RH-028. v1.4.0-p1 wording: "Cuts from sharp metal surfaces, burrs, pipe ends and flanges". Absorbs P003 H-DF-007 |
 | H-BT-003 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Wrench or socket slipping off the fastener, striking hands against steel | — |
 | H-BT-004 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Sudden tool movement from torque reaction, kickback or binding | Absorbs P003 H-DF-003 |
 | H-BT-005 | Retired | P001 | — | Consolidated into H-BT-003 (Response 001 Decision 5). Never reused. |
 | H-BT-006 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Wrench, socket, extension, multiplier or tensioner component failing under load | — |
-| H-BT-007 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Strain from applying force or from handling heavy torque, tensioning, drilling or fastening equipment † | v1.4.0-p1 wording: "Strain from applying force or from handling heavy torque or tensioning equipment". Absorbs P003 H-DF-037 |
+| H-BT-007 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Strain from applying force or from handling heavy torque, tensioning, drilling, fastening or rigging equipment † ‡ | T-17 (P004, v1.4.2-p1): v1.4.1 wording "Strain from applying force or from handling heavy torque, tensioning, drilling or fastening equipment"; absorbs H-RH-027. v1.4.0-p1 wording: "Strain from applying force or from handling heavy torque or tensioning equipment". Absorbs P003 H-DF-037 |
 | H-BT-008 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Repetitive hand and wrist strain | Absorbs P003 H-DF-037 |
 | H-BT-009 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Loss of balance when a fastener breaks free or a tool slips | — |
 | H-BT-010 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Contact with or entanglement in rotating tools, bits, cutters, chucks, sockets or extensions † | v1.4.0-p1 wording: "Fingers, gloves, clothing or lanyards caught in a rotating tool, bit, socket or extension". Absorbs P003 H-DF-001, H-DF-002 |
 | H-BT-011 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Bolt snapping, or a seized nut breaking loose suddenly under applied force | — |
 | H-BT-012 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Caught between or crushed by shifting steel members | — |
 | H-BT-013 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Structural instability or collapse during erection, modification or removal | Absorbs P003 H-DF-016 |
-| H-BT-014 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Struck by or caught between suspended structural steel | — |
-| H-BT-015 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Structural member moving or collapsing when the hoisting line is released | — |
+| H-BT-014 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Struck by, or caught between, a suspended or moving load ‡ | T-15 (P004, v1.4.2-p1): v1.4.1 wording "Struck by or caught between suspended structural steel"; absorbs H-RH-001, H-RH-017, H-RH-019, H-RH-052. C-000034, C-000035 and C-000036 now apply to structural steel erection (C-000036 also to cutting a rigged or suspended member). |
+| H-BT-015 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Load or structural member moving, tipping or collapsing when the rigging is slackened or released ‡ | T-19 (P004, v1.4.2-p1): v1.4.1 wording "Structural member moving or collapsing when the hoisting line is released"; absorbs H-RH-068, H-RH-070. C-000037 now applies to structural steel erection; C-000032 to erection or fit-up. |
 | H-BT-016 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | First member falling when shared bolts are removed to make a double connection | — |
 | H-BT-017 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Fall from an elevated work position | — |
 | H-BT-018 | Active (v1.4.0-p1; v1.4.1-p1) | P001 | Dropped tools, equipment, hardware or materials striking personnel below | — |
@@ -83,7 +85,7 @@
 | H-HW-034 | Active (v1.4.0-p1; v1.4.1-p1) | P002 | Explosion when heating, cutting or welding a container or equipment with residual contents | — |
 | H-HW-035 | Active (v1.4.0-p1; v1.4.1-p1) | P002 | Release of process contents or stored energy during hot work | — |
 | H-HW-036 | Active (v1.4.0-p1; v1.4.1-p1) | P002 | Fall protection equipment burned, melted or weakened by hot work | — |
-| H-HW-037 | Active (v1.4.0-p1; v1.4.1-p1) | P002 | Rigging or lifting equipment weakened by heat or welding current | — |
+| H-HW-037 | Active (v1.4.0-p1; v1.4.1-p1) | P002 | Rigging or lifting equipment weakened by heat, welding current, chemicals or environmental exposure ‡ | T-16 (P004, v1.4.2-p1): v1.4.1 wording "Rigging or lifting equipment weakened by heat or welding current"; absorbs H-RH-015. C-000158, C-000247 and C-000248 now apply only when hot work is part of the task. |
 | H-HW-038 | Active (v1.4.0-p1; v1.4.1-p1) | P002 | Clothing or protective equipment catching fire | — |
 | H-HW-039 | Retired | P002 | — | Consolidated into H-BT-031 (Response 004 §2). Never reused. |
 | H-HW-040 | Retired | P002 | — | Consolidated into H-BT-036 (Response 004 §2). Never reused. |
@@ -134,3 +136,79 @@
 | H-DF-042 | Active — production v1.4.1-p1 (Architect supplemental directive — temporary fall protection anchorage connectors; PO-009) | P003 | Beam anchorage connector traveling off the beam end or through a flange gap or discontinuity, or disengaging from the flange | — |
 | H-DF-043 | Active — production v1.4.1-p1 (Architect supplemental directive — temporary fall protection anchorage connectors; PO-009) | P003 | Swing fall — striking structure or a lower level after a fall from an offset anchorage | — |
 | H-DF-044 | Active — production v1.4.1-p1 (Architect supplemental directive — temporary fall protection anchorage connectors; PO-009) | P003 | Insufficient fall clearance — striking a lower level or obstruction before the fall is arrested | — |
+| H-RH-001 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-014. Never reused. |
+| H-RH-002 | Active — implemented v1.4.2-p1 | P004 | Load falling from rigging, hardware or lifting-equipment failure | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-003 | Active — implemented v1.4.2-p1 | P004 | Rigging overload from load weight, sling angle, hitch or unequal leg loading | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-004 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-003. Never reused. |
+| H-RH-005 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-003. Never reused. |
+| H-RH-006 | Active — implemented v1.4.2-p1 | P004 | Load shifting, tipping or rotating from an unknown or changing center of gravity, including during tailing, upending or turning | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-007 | Active — implemented v1.4.2-p1 | P004 | Load slipping, or rigging disengaging, as the load changes orientation, is landed or the rigging slackens | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-008 | Active — implemented v1.4.2-p1 | P004 | Sling cut or damaged by sharp edges, abrasion or inadequate bearing surfaces | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-009 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-002. Never reused. |
+| H-RH-010 | Active — implemented v1.4.2-p1 | P004 | Lifting point, lug, eye bolt or lifting insert failure from inadequate capacity, wrong loading direction or insufficient concrete strength | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-011 | Active — implemented v1.4.2-p1 | P004 | Shock loading from sudden movement, snagging or abrupt release | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-012 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-002. Never reused. |
+| H-RH-013 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-018. Never reused. |
+| H-RH-014 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-007. Never reused. |
+| H-RH-015 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-HW-037. Never reused. |
+| H-RH-016 | Active — implemented v1.4.2-p1 | P004 | Hands or fingers caught between rigging, hardware and the load | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-017 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-014. Never reused. |
+| H-RH-018 | Active — implemented v1.4.2-p1 | P004 | Hands or feet caught between the load and its landing surface or supports | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-019 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-014. Never reused. |
+| H-RH-020 | Active — implemented v1.4.2-p1 | P004 | Struck or caught by the crane's rotating superstructure, counterweight or other moving crane components | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-021 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-020. Never reused. |
+| H-RH-022 | Active — implemented v1.4.2-p1 | P004 | Entangled in, or pulled off balance by, tag lines, ropes or a moving load | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-023 | Active — implemented v1.4.2-p1 | P004 | Struck by tensioned rigging, rope or a pulling device releasing its energy | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-024 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-022. Never reused. |
+| H-RH-025 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-017. Never reused. |
+| H-RH-026 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-018. Never reused. |
+| H-RH-027 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-007. Never reused. |
+| H-RH-028 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-002. Never reused. |
+| H-RH-029 | Active — implemented v1.4.2-p1 | P004 | Crane or lifting equipment overturning from overload, inadequate support, improper set-up or loss of stability | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-030 | Active — implemented v1.4.2-p1 | P004 | Outrigger, track or support failure from inadequate ground bearing, voids, vaults, utilities or nearby excavations | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-031 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-030. Never reused. |
+| H-RH-032 | Active — implemented v1.4.2-p1 | P004 | Equipment overload from incorrect load weight, radius, configuration or attachment capacity | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-033 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-032. Never reused. |
+| H-RH-034 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-029. Never reused. |
+| H-RH-035 | Active — implemented v1.4.2-p1 | P004 | Side loading of the boom, hook, hoist or lifting hardware | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-036 | Active — implemented v1.4.2-p1 | P004 | Lifting equipment unstable or out of control while traveling with a load, on slopes or on poor surfaces | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-037 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-036. Never reused. |
+| H-RH-038 | Active — implemented v1.4.2-p1 | P004 | Load, boom or crane colliding with structures, other equipment or adjacent operations | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-039 | Active — implemented v1.4.2-p1 | P004 | Boom, jib, counterweight or outrigger components moving, falling or becoming unstable during crane assembly or disassembly | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-040 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-039. Never reused. |
+| H-RH-041 | Active — implemented v1.4.2-p1 | P004 | Two-blocking — the load block contacting the boom tip or upper boom components | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-042 | Active — implemented v1.4.2-p1 | P004 | Uncontrolled load descent or loss of load control from hoist, brake, hydraulic or power failure | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-043 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-042. Never reused. |
+| H-RH-044 | Active — implemented v1.4.2-p1 | P004 | Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-045 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-044. Never reused. |
+| H-RH-046 | Active — implemented v1.4.2-p1 | P004 | Wind or gusts moving the load or reducing crane stability and capacity | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-047 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-046. Never reused. |
+| H-RH-048 | Active — implemented v1.4.2-p1 | P004 | Lightning strike exposure | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-049 | Active — implemented v1.4.2-p1 | P004 | Operator or signal person unable to see the load, personnel, landing area or obstructions | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-050 | Active — implemented v1.4.2-p1 | P004 | Loss of communication, or conflicting or misunderstood signals, between the operator, signal person and riggers | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-051 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-050. Never reused. |
+| H-RH-052 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-014. Never reused. |
+| H-RH-053 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-038. Never reused. |
+| H-RH-054 | Active — implemented v1.4.2-p1 | P004 | Snagged or obstructed load moving unexpectedly | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-055 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-036. Never reused. |
+| H-RH-056 | Active — implemented v1.4.2-p1 | P004 | Unequal or shifting load share between cranes, or uncontrolled transfer between lifting devices | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-057 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-056. Never reused. |
+| H-RH-058 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-006. Never reused. |
+| H-RH-059 | Active — implemented v1.4.2-p1 | P004 | Load buckling, bending or breaking from inadequate stiffness or temporary bracing | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-060 | Active — implemented v1.4.2-p1 | P004 | Failure, displacement or unintended travel of the beam clamp, trolley, structure or anchorage supporting a hoist, winch or pulling device | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-061 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-060. Never reused. |
+| H-RH-062 | Active — implemented v1.4.2-p1 | P004 | Rope, block or sheave failure from improper reeving, bending or block loading | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-063 | Active — implemented v1.4.2-p1 | P004 | Load released or slipping from a lifting clamp, vacuum lifter or lifting magnet | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-064 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-063. Never reused. |
+| H-RH-065 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-010. Never reused. |
+| H-RH-066 | Active — implemented v1.4.2-p1 | P004 | Load falling or equipment tipping from an unapproved or misapplied forklift, telehandler or excavator lifting attachment | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-067 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-032. Never reused. |
+| H-RH-068 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-015. Never reused. |
+| H-RH-069 | Active — implemented v1.4.2-p1 | P004 | Load shifting or collapsing off blocking, cribbing or temporary supports, or displaced cribbing striking personnel | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-070 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-BT-015. Never reused. |
+| H-RH-071 | Active — implemented v1.4.2-p1 | P004 | Load held or released unexpectedly by residual fasteners, connections, attachments or process lines during equipment removal | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-072 | Retired — consolidation (P004 r2.2) | P004 | — | Consolidated into H-RH-069. Never reused. |
+| H-RH-073 | Active — implemented v1.4.2-p1 | P004 | Personnel platform, suspension system or supporting equipment failure | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-074 | Active — implemented v1.4.2-p1 | P004 | Personnel trapped, stranded or suspended in a crane-suspended platform | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-075 | Active — implemented v1.4.2-p1 | P004 | Load falling from a pulling-only device used for overhead lifting | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |
+| H-RH-076 | Active — implemented v1.4.2-p1 | P004 | Multiple suspended members in a multiple lift colliding, falling or overloading the rigging assembly or an attachment point | approved r2.2 (Architect review of `804f686`; PO merge 3ea4048, Dec 20 2026) |

@@ -1650,20 +1650,24 @@ const CASES = [
 "ED-1-9",
 "Hang chain hoist from beam clamp and rig the load",
 {
+"_p4": "SIL-PKG-004-REGRESSION.md §F: P-4 (H-RH-060 first, H-DF-026 excluded for positively identified hoist support) and P-3 (legacy suspended-load and swinging-load lines replaced by H-RH-002 and H-BT-014, which are presented)",
+"first": "H-RH-060",
 "inc": [
-"H-DF-026",
-"H-BT-001"
+"H-BT-001",
+"H-RH-002",
+"H-BT-014"
 ],
 "incC": [
 "C-000406"
 ],
-"incT": [
+"excT": [
 "Suspended load / dropped load",
 "Struck-by from swinging load"
 ],
 "exc": [
 "H-BT-010",
-"H-DF-024"
+"H-DF-024",
+"H-DF-026"
 ]
 }
 ],
@@ -2403,13 +2407,16 @@ const CASES = [
 "FP-18",
 "Install beam clamp to hang chain hoist",
 {
+"_p4": "SIL-PKG-004-REGRESSION.md §F P-4: H-RH-060 first, H-DF-026 excluded (positively identified hoist support)",
+"first": "H-RH-060",
 "inc": [
-"H-DF-026"
+"H-RH-060"
 ],
 "incT": [
 "Suspended load / dropped load"
 ],
 "exc": [
+"H-DF-026",
 "H-DF-042",
 "H-DF-043",
 "H-DF-044"
@@ -2433,10 +2440,13 @@ const CASES = [
 "FP-19",
 "Install beam trolley for monorail hoist",
 {
+"_p4": "SIL-PKG-004-REGRESSION.md §F P-4: H-RH-060 first, H-DF-026 excluded (positively identified hoist support)",
+"first": "H-RH-060",
 "inc": [
-"H-DF-026"
+"H-RH-060"
 ],
 "exc": [
+"H-DF-026",
 "H-DF-042",
 "H-DF-043",
 "H-DF-044"
@@ -2618,12 +2628,16 @@ check('C-000395 states 99% and separates HEPA hole cleaning', /99% or greater/.t
 ['Ramset gun on steel track', 'Hilti gun to shoot pins'].forEach(t => check('PAT from field term: ' + t, E.silConcepts(t).patTool));
 // §4 no user-facing regulatory citations
 { const rx = /\b19(26|10)\.\d|\bCFR\b|\bOSHA\b|\bMSHA\b|\bTable 1\b/;
-  const bad = E.SIL_DATA.hazards.map(h => h.t).concat(Object.values(E.SIL_DATA.controls)).filter(s => rx.test(s));
+  /* "MSHA" may name the jurisdiction in C-000519 and C-000533 only, never with a section or part number
+     (SIL-PKG-004-REGRESSION.md, rules common to every scenario) */
+  const jur = {'C-000519': 1, 'C-000533': 1}, rxJur = /\b19(26|10)\.\d|\bCFR\b|\bOSHA\b|\bTable 1\b|\b(5[67]|77)\.\d/;
+  const texts = E.SIL_DATA.hazards.map(h => h.t).concat(Object.keys(E.SIL_DATA.controls).filter(k => !jur[k]).map(k => E.SIL_DATA.controls[k]));
+  const bad = texts.filter(s => rx.test(s)).concat(Object.keys(jur).map(k => E.SIL_DATA.controls[k]).filter(s => rxJur.test(s)));
   check('no regulatory citation in user-facing text', bad.length === 0, bad.slice(0, 2).join(' | ')); }
 // §5 withheld RCSC controls remain withheld; registry counts implemented
 ['C-000081','C-000082','C-000083','C-000085','C-000086','C-000087'].forEach(x => check('withheld ' + x, !E.SIL_DATA.controls[x]));
-check('101 active hazards implemented (97 + H-DF-042 to H-DF-044 + H-HW-043)', E.SIL_DATA.hazards.length === 101, String(E.SIL_DATA.hazards.length));
-check('412 controls implemented (418 − 6 withheld)', Object.keys(E.SIL_DATA.controls).length === 412, String(Object.keys(E.SIL_DATA.controls).length));
+check('140 active hazards implemented (101 through Package 003 + 39 Package 004 H-RH records)', E.SIL_DATA.hazards.length === 140, String(E.SIL_DATA.hazards.length));
+check('532 controls implemented (418 − 6 withheld RCSC, + 120 selectable Package 004 controls)', Object.keys(E.SIL_DATA.controls).length === 532, String(Object.keys(E.SIL_DATA.controls).length));
 // semantic deduplication: the AD-009 near-duplicate flying-debris line is gone where H-HW-029 applies; jackhammer coverage kept
 { const r = run('Break out slab with jackhammer');
   check('jackhammer keeps flying-particle coverage', r.ids.includes('H-HW-029'));
