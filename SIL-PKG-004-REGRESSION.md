@@ -92,7 +92,7 @@ IDs are the reconciled records (`SIL-PKG-004-RECONCILED.md`). "First" uses the v
 | # | Task | Must include | Must not include |
 |---|---|---|---|
 | M-1 | Rig chain fall from beam clamp and install beamers for fall protection | H-RH-060 (C-000406, C-000407) **and** H-DF-042 to H-DF-044 (C-000408 to C-000418) | Either set suppressed |
-| M-2 | Lift new pump off skid, then break existing process flange | H-BT-014; H-RH-002; C-000242, C-000243 and process-piping controls from the flange break | Process records attributed to the new pump lift alone |
+| M-2 | Lift new pump off skid, then break existing process flange | H-BT-014; H-RH-002; the existing process-piping and line-break coverage from the flange break ("Depressurize, drain, and verify zero pressure before breaking any flange or fitting", "Obtain line break permit as required by site procedure", energy isolation) — r2.2: r2.1 named C-000242 and C-000243, which reach this task only through H-HW-035 or H-RH-071, neither of which applies | Process records attributed to the new pump lift alone; H-RH-071 (no equipment is removed) |
 | M-3 | Hoist load with chain hoist while welding overhead | H-RH-060; H-BT-014; H-HW-037 with C-000247, C-000248, C-000158; hot work records | — |
 | M-4 | Guide load with tag line near overhead power lines | H-RH-044 **first**; H-RH-022; C-000516 | — |
 | M-5 | Lift conveyor pulley with crane at phosphate mine | H-BT-014; H-RH-002; C-000533 (confirm whether MSHA requirements apply — F5) | C-000519 on the mine name alone |

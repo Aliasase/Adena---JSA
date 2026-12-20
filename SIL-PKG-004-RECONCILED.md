@@ -182,6 +182,7 @@ Relationship conditions are evaluated on the task description (Package 001–003
 **H-RH-008 — Sling cut or damaged by sharp edges, abrasion or inadequate bearing surfaces**
 
 - `C-000438` Protect slings from sharp edges and damaging bearing surfaces with suitable softeners or edge protection.
+- `C-000441` `[if synthetic slings]` Protect synthetic slings from chemicals and temperatures they are not rated for. *(r2.2: linked here so an ordinary synthetic-sling lift offers it without a heat or chemical cue)*
 - `C-000432` Inspect rigging before use on each shift and as needed during use, by a person qualified for that inspection, and remove defective rigging from service.
 - `C-000434` Select rigging suited to the load weight, configuration, material and environmental conditions.
 - `C-000446` Do not twist, kink or bend slings or rigging hardware in ways they are not designed for.
@@ -259,6 +260,7 @@ H-RH-030 is presented for a mobile crane, or when outriggers, stabilizers, track
 - `C-000453` `[if a crane]` Verify the counterweight, boom, jib and reeving configuration matches the lift plan and load chart before lifting.
 - `C-000499` `[if forklift, telehandler or excavator]` Lift a suspended load with a forklift, telehandler or excavator only with an attachment or lifting point approved for that equipment, using the capacity information for that configuration — standard fork or bucket capacity does not apply.
 - `C-000425` `[if critical or complex lift]` Confirm the lift classification, lift-plan and approval requirements that apply — regulatory, manufacturer, project or client — and have any required plan approved before lifting.
+- `C-000430` `[if critical or complex lift, other than a multiple-crane lift]` Assign lift supervision suited to the complexity of the operation, meeting any applicable regulatory, project or client Lift Director requirement. *(r2.2: relationship made explicit for A-50; multiple-crane lifts take C-000534)*
 
 **H-RH-035 — Side loading of the boom, hook, hoist or lifting hardware**
 
@@ -425,7 +427,7 @@ Recognizing a forklift, telehandler or excavator lift does not bring in the mobi
 **H-RH-069 — Load shifting or collapsing off blocking, cribbing or temporary supports, or displaced cribbing striking personnel**
 
 - `C-000470` Prepare a stable landing area with suitable blocking, cribbing or dunnage before moving the load into position.
-- `C-000472` Before slackening the rigging, verify the load is on adequate supports, required connections or temporary supports are in place, and it cannot roll, tip, slide or collapse.
+- `C-000472` `[if not structural steel erection]` Before slackening the rigging, verify the load is on adequate supports, required connections or temporary supports are in place, and it cannot roll, tip, slide or collapse. *(r2.2: same condition as on H-BT-015; erection takes C-000037)*
 - `C-000471` Keep hands and feet out from under and beside the load at the landing — use push-pull or other positioning tools.
 
 **H-RH-071 — Load held or released unexpectedly by residual fasteners, connections, attachments or process lines during equipment removal**
