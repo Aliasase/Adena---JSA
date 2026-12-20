@@ -4125,7 +4125,9 @@ function silNegScope(t){
        names a torch or kettle, the whole clause goes, with its place, as the task without it shows (Architect review of
        b4f09fe, finding 2). Inside a work clause ("…roofing without kettle near gasoline storage"), only the list goes and
        the context stays with the work. */
-    var standalone = /(^|[;.:!?\n])\s*$/.test(t.slice(0, m.index));
+    /* a restriction opens its own clause after a semicolon, full stop, colon, comma or "and"/"but" ("…on Roof A, no kettle
+       near gasoline storage on Roof B"; Architect review of 840a255, finding 2) */
+    var standalone = /(^|[;.:!?,\n]|\b(?:and|but|plus|also|then)\b)\s*$/.test(t.slice(0, m.index));
     if(standalone && SIL_HEAT_METHOD.test(span)){
       SIL_HEAT_METHOD.lastIndex = 0;
       span = ' ' + (span.match(SIL_HEAT_METHOD) || []).map(silMethodMark).join(' ') + ' ';
@@ -4134,6 +4136,12 @@ function silNegScope(t){
       /* "and" or a comma that starts a new work action ("without torch and torch apply cap sheet") ends the list */
       var sepRx = /\s*(?:,|\band\b|&)\s*/g, sm;
       while((sm = sepRx.exec(lm[0]))){ if(newAction(span.slice(sm.index + sm[0].length))){ listEnd = sm.index; break; } }
+      /* the object of an excluded activity ("without torch cutting lead painted steel") is part of the exclusion, up to
+         the first place, exposure or condition word (Architect review of 840a255, finding 1) */
+      if(new RegExp(SIL_EXCL_ACT + '\\s*$').test(span.slice(0, listEnd))){
+        var obj = /^(?:\s+(?!(?:near|where|when|whenever|while|if|unless|because|so|in|inside|on|at|for|with|without|by|from|to|around|under|over|during|until|and|or|nor|but|then|is|are)\b)[a-z][a-z0-9-]*)*/.exec(span.slice(listEnd));
+        if(obj) listEnd += obj[0].length;
+      }
       span = ' ' + (span.slice(0, listEnd).match(SIL_HEAT_METHOD) || []).map(silMethodMark).join(' ') + ' ' + span.slice(listEnd);
     } else {
       span = span.replace(SIL_HEAT_METHOD, silMethodMark);
