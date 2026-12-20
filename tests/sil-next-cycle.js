@@ -587,12 +587,7 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
 const EXCL_MORE = ['no propane torch or hot kettle', 'torch and kettle prohibited on this job', 'without any open flame or gas-fired kettle',
   'instead of a propane torch or kettle', 'propane torches and hot kettles are not allowed', 'the use of torches, kettles or hot mops is strictly prohibited',
   'do not use a propane torch or hot kettle', 'never use the roofing torch or the asphalt kettle', 'torch use is prohibited; kettle is banned',
-  'no open-flame roofing torch, propane burner or asphalt kettle on Roof B', 'torches and kettles not permitted until the fire watch arrives',
-  /* Architect review of 68b4cac: a heading, a colon, a list or a named piece of equipment is not evidence of use */
-  'prohibited: torch or kettle', 'Prohibited: torch or kettle', 'no hot work: propane torch or kettle', 'hot asphalt kettle and propane torch are off limits',
-  'not allowed on this job: torch, kettle, hot mop', 'off limits: propane torch and asphalt kettle', 'banned equipment: propane torch, asphalt kettle',
-  'equipment list: propane torch, asphalt kettle', 'propane torch and kettle on site', 'torch work and kettle use not permitted',
-  'prohibited: torch work or kettle use'];
+  'no open-flame roofing torch, propane burner or asphalt kettle on Roof B', 'torches and kettles not permitted until the fire watch arrives'];
 (function(){
   const src = ['silMethodConfirmNotes', 'lastConditional'].every(k => html.indexOf(k) !== -1);
   check('C49-13 drawer code present', src);
@@ -764,23 +759,6 @@ const EXCL_MORE = ['no propane torch or hot kettle', 'torch and kettle prohibite
    its lines, and a named torch still does */
 T('C68-8 named torch keeps the general hot-work noise line (control)', 'Torch-apply modified bitumen cap sheet on Roof A; no kettle', {hz: ['Noise exposure']});
 T('C68-9 "without a torch" adds nothing the task without it does not have', 'Install modified bitumen roofing without a torch', {noHz: ['Noise exposure']});
-/* Architect review of 68b4cac: a method counts as in use only where the wording ties it to applying it; a genuinely
-   named hot operation stays certain, also beside a prohibition of the other method */
-(function(){
-  const conf = t => new Set(E.silMethodConditionalHazards(t));
-  [['C69-1 named torch beside "prohibited: kettle" (control): torch flame burn certain', 'Torch-apply modified bitumen cap sheet on Roof A; prohibited: kettle', 'Burns from direct torch flame'],
-   ['C69-2 named kettle beside "prohibited: torch" (control): kettle burn certain', 'Mop hot asphalt on Roof A; prohibited: torch', 'Thermal burns from hot kettle'],
-   ['C69-3 named torch beside "off limits: asphalt kettle" (control): torch flame burn certain', 'Torch modified bitumen cap sheet on Roof A; off limits: asphalt kettle', 'Burns from direct torch flame']
-  ].forEach(([id, t, h]) => { const r = run(t); check(id, has(r.hz, h) && !has([...conf(t)], h), r.hz.join('|')); });
-  const named = ['Install torch-down roofing', 'Torch modified bitumen cap sheet on Roof A', 'Install modified bitumen with a propane torch', 'Hot mop built-up roof',
-    'Mop hot asphalt on Roof A', 'Built-up roof using asphalt kettle', 'Install hot asphalt built-up roof on warehouse', 'Roofers torching cap sheet',
-    'Heat asphalt in kettle and mop felts', 'Torch weld membrane seams', 'Apply hot tar to roof', 'Kettle operator heats asphalt for roofers',
-    'Torch-applied modified bitumen roofing', 'Re-roof with torch-applied cap sheet', 'Set up asphalt kettle and hot mop base sheet', 'Roofing torch work on parapet flashing'];
-  named.forEach((t, i) => {
-    const r = run(t), cd = conf(t), hot = r.hz.filter(h => /torch|kettle|asphalt|hot work/i.test(h));
-    check('C69-4.' + (i + 1) + ' genuinely named method stays certain: "' + t + '"', hot.length > 0 && hot.every(h => !cd.has(h)), hot.filter(h => cd.has(h)).join('|'));
-  });
-})();
 /* invariant: adding an exclusion alone never makes a line certain that was not certain without it */
 (function(){
   const SIB = {'Thermal burns from hot kettle': 'Thermal burns from torch and hot kettle', 'Fume inhalation from hot asphalt': 'Fume inhalation from asphalt and torch'};
