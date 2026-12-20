@@ -30,6 +30,7 @@ CASES.forEach(([id, task, s]) => {
   (s.exc || []).forEach(h => check(L + ' excludes ' + h, !r.ids.includes(h), r.ids.join(',')));
   (s.incC || []).forEach(x => check(L + ' control ' + x, r.cids.includes(x), r.cids.join(',')));
   (s.excC || []).forEach(x => check(L + ' no control ' + x, !r.cids.includes(x), r.cids.join(',')));
+  if(s.firstC) check(L + ' first control ' + s.firstC, r.cids[0] === s.firstC, r.cids.slice(0, 3).join(','));
   if(s.first){ const f = [].concat(s.first); check(L + ' first ' + f.join('+'), f.every(x => r.ids.indexOf(x) > -1 && r.ids.indexOf(x) < f.length), r.ids.slice(0, 4).join(',')); }
   Object.keys(s.cls || {}).forEach(h => check(L + ' ' + h + ' class ' + s.cls[h], E.SIL_RULES[h](r.c) === s.cls[h], String(E.SIL_RULES[h](r.c))));
   (s.notE || []).forEach(h => check(L + ' ' + h + ' not explicit', E.SIL_RULES[h](r.c) !== 'E', String(E.SIL_RULES[h](r.c))));
