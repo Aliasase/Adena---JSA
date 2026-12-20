@@ -17,3 +17,9 @@ PO-012 — Advance the next-cycle corrections separately from Package 004
 
 Product Owner decision, in his words when asked whether the app should keep hazards when task wording is unclear: "Yes, keep hazards". Applied in PR #4: where a roofing method is not stated, the method-specific hazards stay in the drawer, marked "Confirm first: only if a torch or kettle is used" (proposed wording, for Architect review); stated methods and stated exclusions are followed as written. This is a scope decision, not release authorization.
 
+
+## Addendum, December 20, 2026: method wording and place-named restrictions
+
+Method wording. Asked whether to change the method-worded roofing lines ("Thermal burns from hot kettle", "Fume inhalation from hot asphalt"), the Product Owner wrote: "I would not change wording."
+
+Place-named restrictions. After the Architect's review of 8343dd3, the Product Owner agreed ("Sounds good") to this rule: when a job names more than one roof or area, a "no torch" or "no kettle" note removes no hazard and the hazards stay marked to confirm; a note removes hazards only when the job names a single place and the note names that place, or when the note clearly covers the whole job. Applied in PR #4. Scope decisions, not release authorization.

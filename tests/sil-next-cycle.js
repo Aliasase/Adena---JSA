@@ -642,7 +642,7 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   items = draw('Install modified bitumen roofing on all roofs; no torch on any roof');
   check('C63-10 drawer, "any roof" is job-wide', !items.some(x => /torch/i.test(x)), items.join('|'));
   items = draw('Install TPO on upper roof and modified bitumen on lower roof; no torch on the lower roof');
-  check('C63-11 drawer, restriction on the roof where the bituminous work is: no torch lines', !items.some(x => /torch/i.test(x)) && noteOf(items, 'Thermal burns from hot kettle') === KETTLE, items.join('|'));
+  check('C63-11 drawer, two places in the job: a restriction on one removes nothing, torch lines kept to confirm (PO decision Dec 20)', noteOf(items, 'Burns from direct torch flame') === TORCH, items.join('|'));
   /* Architect review of 1602d05, finding 1: a place the parser cannot match never acts job-wide */
   const keepsAll = items => noteOf(items, 'Burns from direct torch flame') === TORCH && noteOf(items, 'Thermal burns from torch and hot kettle') === BOTH &&
     noteOf(items, 'Fume inhalation from asphalt and torch') === BOTH && noteOf(items, 'Fire from hot work sparks, slag, flame or heat') === BOTH;
@@ -674,9 +674,27 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   check('C64-12 drawer, work on "Roof A and B", restriction on Roof A: every line kept, marked to confirm', keepsAll(items) &&
     noteOf(items, 'Explosion or fire when hot work ignites a flammable atmosphere') !== '', items.join('|'));
   items = draw('Apply modified bitumen on Roof A and B; no torch or kettle on Roof A and B');
-  check('C64-13 drawer, restriction on "Roof A and B" covers work on both', keepsNone(items), items.join('|'));
+  check('C64-13 drawer, two places in the job: a restriction naming both removes nothing, every line kept to confirm', keepsAll(items), items.join('|'));
   items = draw('Apply modified bitumen on buildings 2, 3 or 4; no torch on building 2');
   check('C64-14 drawer, work on buildings 2, 3 or 4, restriction on building 2: torch lines kept', noteOf(items, 'Burns from direct torch flame') === TORCH, items.join('|'));
+  /* Architect review of 8343dd3, finding 1, and the PO's rule of Dec 20, 2026: a restriction that names a place removes
+     hazards only when the job names one place and the restriction names that same place; otherwise it removes nothing */
+  const C65 = [
+    ['C65-1 "all roofs of Building B" with work on Building A roof', 'Apply modified bitumen on Building A roof; no torch or kettle on all roofs of Building B', keepsAll],
+    ['C65-2 "all roofs except Roof A" with work on Roof A', 'Apply modified bitumen on Roof A; no torch or kettle on all roofs except Roof A', keepsAll],
+    ['C65-3 work on Roof A and loading dock canopy, restriction on Roof A', 'Apply modified bitumen on Roof A and loading dock canopy; no torch or kettle on Roof A', keepsAll],
+    ['C65-4 one place, the same place: Building A roof', 'Apply modified bitumen on Building A roof; no torch or kettle on Building A roof', keepsNone],
+    ['C65-5 one place, the same place: Roof A', 'Apply modified bitumen on Roof A; no torch or kettle on Roof A', keepsNone],
+    ['C65-6 genuinely job-wide: "on all roofs"', 'Apply modified bitumen on Roof A; no torch or kettle on all roofs', keepsNone],
+    ['C65-7 genuinely job-wide: "on this job"', 'Apply modified bitumen on Roof A and Roof B; no torch or kettle on this job', keepsNone],
+    ['C65-8 genuinely job-wide: "anywhere on site" with two roofs', 'Apply modified bitumen on Roof A and loading dock canopy. No torch or kettle anywhere on site.', keepsNone],
+    ['C65-9 two roofs, restriction on one in a separate sentence', 'Apply modified bitumen on north roof and south roof. No torch or kettle on north roof.', keepsAll],
+    ['C65-10 one place, a different place named', 'Apply modified bitumen on Building 3 roof; no torch or kettle on Building 4 roof', keepsAll],
+    ['C65-11 a restriction with more than a place after it', 'Apply modified bitumen on Roof A; no torch or kettle on Roof A until the fire watch arrives', keepsAll],
+    ['C65-12 a place the reader does not know', 'Apply modified bitumen on Roof A; no torch or kettle near the east stair', keepsAll],
+    ['C65-13 three buildings, restriction on one', 'Apply modified bitumen on buildings 1, 2 and 3; no torch or kettle on building 2', keepsAll]
+  ];
+  C65.forEach(([id, t, f]) => { items = draw(t); check(id, f(items), items.join('|')); });
 })();
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */
