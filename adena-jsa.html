@@ -4557,12 +4557,14 @@ function silConceptsP4(c, t){
   c.p4Suspended = /suspended (loads?|steel|beams?|members?)|\brigged (loads?|beams?|members?|steel)?\b|\bhoisted\b|on the hook|hanging loads?/.test(tx) && !/crane[- ]suspended (work )?platform/.test(tx.replace(/suspended (loads?|steel|beams?)/g, ''));
   /* an aerial lift named at the same location does not cancel a crane-suspended personnel platform */
   c.p4Personnel = h(X.personnel) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
-  c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !/\b(loads?|beams?|steel|material\w*|equipment|units?|pipe)\b/.test(tx.replace(/\bcranes?\b/g, ' '))));
+  c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
   c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)));
   /* crane set-up, assembly, inspection, hoist installation, pulling and releasing rigging */
   c.p4Assembly = c.p4Crane && h(X.assembly);
   c.p4Setup = (c.p4Crane || c.p4Tele || c.p4Fork) && h(X.setupVerb) && !c.p4Assembly;
-  c.p4Release = h(X.releaseVerb) && (/\brigging\b|\bslings?\b|chokers?|shackles?|come[- ]?alongs?|chain ?falls?|lever hoists?|\bhooks?\b|tag ?lines?/.test(tx)) && !h(X.equipObj);
+  c.p4Release = h(X.releaseVerb) && (/\brigging\b|\bslings?\b|chokers?|shackles?|come[- ]?alongs?|chain ?falls?|lever hoists?|\bhooks?\b|tag ?lines?/.test(tx)) &&
+    /* removing the equipment itself is equipment removal; unhooking rigging from landed equipment is a release */
+    !new RegExp('\\b(remov(e|es|ed|ing|al)|detach\\w*|disconnect\\w*)\\s+((?!slings?\\b|rigging\\b|chokers?\\b|shackles?\\b|hooks?\\b|from\\b|off\\b)[\\w-]+\\s+){0,3}' + X.equipObj.source).test(tx);
   c.p4HoistInstall = h(X.installVerb) && (c.p4HoistDev || c.p4Trolley || /\bhoists?\b|chain ?falls?/.test(tx)) && !liftV && !c.p4Release && !c.clampHardware;
   c.p4HoistInstall = c.p4HoistInstall || (/\brig(s|ged|ging)?\b/.test(tx) && c.p4HoistDev && /\bfrom\b/.test(tx));
   /* installing the hoist support is its own step, even when the lift follows in the same task */
@@ -4575,11 +4577,13 @@ function silConceptsP4(c, t){
   var forkCarry = FTE && !c.p4FTESusp;
   var guide = /\b(guid\w*|steady\w*|control\w*|hold\w*|recover\w*|free\w*)\b/.test(tx) && /\bloads?\b|\bbeams?\b|\bsteel\b/.test(tx);
   var opCrane = /\b(operat\w*|run\w*|use|using)\b/.test(tx) && c.p4Crane && !c.p4Inspect && !c.p4Festoon;
+  /* setting up the crane does not cancel a load that the task also lands or places */
+  var landLoad = new RegExp('\\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up)|lower(s|ed|ing)?)\\s+((the|an?|new|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx);
   var L = false;
   if(liftV && (lifter || c.p4Gear || objs || c.p4Lines)) L = true;
   if(liftN) L = true;
   if(c.p4Suspended || c.p4Personnel) L = true;
-  if(setV && (c.p4Crane || c.p4HoistDev || (steelObj && /\b(on|onto|to|into)\b|\bconnect/.test(tx)) || /machinery|\bloads?\b|panels?|units?/.test(tx)) && !c.p4Setup) L = true;
+  if(setV && (c.p4Crane || c.p4HoistDev || (steelObj && /\b(on|onto|to|into)\b|\bconnect/.test(tx)) || /machinery|\bloads?\b|panels?|units?/.test(tx)) && (!c.p4Setup || landLoad)) L = true;
   if(setV && /receiv\w*/.test(tx) && (objs || steelObj)) L = true;
   if(moveV && (c.p4Crane || c.p4HoistDev || c.p4Trolley) && !c.p4Unloaded && objs) L = true;
   if(remV && h(X.equipObj) && (c.p4Crane || c.p4HoistDev)) L = true;
@@ -4596,7 +4600,7 @@ function silConceptsP4(c, t){
   if(c.p4manual && !lifter && !c.p4Gear) L = false;
   if(c.p4mewp && !c.p4Crane && !c.p4HoistDev && !c.p4Gear && !c.p4Personnel) L = false;
   if(c.p4Unloaded || c.p4Assembly || c.p4Inspect || c.p4Pull || (c.p4Release && !liftV && !c.p4Suspended) || (c.p4HoistInstall && !liftV && !objs) || (c.p4Setup && !liftV && !objs)) L = L && !(c.p4Unloaded || c.p4Assembly || c.p4Inspect || c.p4Pull || c.p4Release || c.p4HoistInstall || c.p4Setup);
-  if(c.p4Setup && !liftV) L = false;
+  if(c.p4Setup && !liftV && !landLoad) L = false;
   if(/zzliftstation/.test(tx) && !lifter) L = false;
   c.p4Lift = L;
   c.p4FTEMaybe = FTE && !c.p4FTESusp && (liftV || c.p4Setup) && !/\bforks?\b|pallets?/.test(tx.replace(/before lift\w*/g, ''));

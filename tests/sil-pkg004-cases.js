@@ -148,5 +148,12 @@ const CASES = [
 ['CX-14','Hoist personnel in crane-suspended platform alongside boom lift',{inc:['H-RH-073','H-RH-074'],incC:['C-000504']}],
 ['CX-15','Install beam clamp and lift pump with chain hoist',{inc:['H-RH-060'],incC:['C-000346'],excC:['C-000403','C-000404']}],
 ['CX-16','Work from boom lift man basket',{noRH:true}],
+// Codex review of 8d6ff5f on PR #14
+['CX-17','Set up mobile crane and land pump on foundation',{inc:['H-BT-014','H-BT-015','H-RH-018','H-RH-029'],incC:['C-000472','C-000473','C-000474']}],
+['CX-18','Set up mobile crane',{inc:['H-RH-029','H-RH-030'],exc:['H-BT-014','H-RH-002']}],
+['CX-19','Move pump with mobile crane',{inc:['H-RH-002','H-RH-029','H-RH-030'],incC:['C-000455'],excC:['C-000486']}],
+['CX-20','Move unloaded crane to next pick location',{inc:['H-RH-036'],exc:['H-RH-002']}],
+['CX-21','Unhook slings after pump is on dunnage',{inc:['H-BT-015','H-RH-016'],incC:['C-000472','C-000473','C-000474']}],
+['CX-22','Remove pump and detach slings',{inc:['H-RH-071']}],
 ];
 module.exports = CASES;
