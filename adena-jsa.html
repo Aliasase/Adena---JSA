@@ -4453,7 +4453,7 @@ var SIL_RX4 = {
   inspectVerb: /\b(inspect\w*|check\w*|examin\w*)\b/,
   pullVerb: /\bpull(s|ed|ing)?\b|\bdrag\w*|\btension\w*|horizontal\w*|snatch/,
   setupVerb: /set(ting|s)? ?up|setup|outriggers?|stabili[sz]ers?|crane mats?|\bmats\b|\blevel(l?ing)?\b|mobili[sz]\w*/,
-  assembly: /\b(assembl\w*|disassembl\w*|dismantl\w*|erect\w* (the |a )?crane|rig(ging)? up (the |a )?crane|boom (sections?|pins?)|lay ?down (the )?boom)\b/,
+  assembly: /\b(assembl(e|es|ed|ing)|disassembl(e|es|ed|ing)|dismantl\w*|erect(s|ed|ing)?|rig(s|ged|ging)? up|tear(s|ing)? down|break(s|ing)? down)( (the|a|an))?( (?!with\b|using\b|by\b|from\b|on\b|to\b|for\b|near\b|at\b|in\b)[\w-]+){0,2} (cranes?|booms?|jibs?|counterweights?|derricks?|masts?)\b|\b(crane|boom|jib|derrick|mast) (assembly|disassembly|erection|dismantl\w*|teardown|tear-down)\b|boom (sections?|pins?)|lay ?down (the )?boom/,
   /* objects that are lifted */
   loadObj: /\b(loads?|beams?|steel|members?|columns?|girders?|joists?|truss(es)?|panels?|plates?|vessels?|tanks?|pumps?|motors?|spools?|bundles?|pipes?|valves?|units?|equipment|machinery|machines?|assembl(y|ies)|skids?|sections?|transformers?|switchgear|pulleys?|agitators?|component\w*|counterweights?|material\w*|sheets?|pallets?|blocks?|double[- ]tees?|precast|platforms?|personnel|connectors|electricians|inspectors?|ride|structures?|frames?|gearbox\w*|fans?|compressors?|drives?|generators?|rockwork)\b/,
   equipObj: /\b(pumps?|motors?|agitators?|drives?|compressors?|gearbox\w*|fans?|units?|machinery|machines?|equipment|valves?|vessels?|tanks?|transformers?|switchgear|conveyors?|generators?|skids?|exchangers?|blowers?|mixers?)\b/,
@@ -4534,7 +4534,9 @@ function silConceptsP4(c, t){
   c.p4ClampSupport = /zzclampfixed/.test(tx);
   c.p4LiftClampGrip = h(X.liftClampGrip);
   c.p4VacMag = h(X.vacuumMag);
-  c.p4Lines = h(X.lines) && !h(X.festoon);
+  /* crane wiring (festoon, runway conductors) named as "power line" is not an overhead power line; mask only that wording */
+  var txLines = tx.replace(/\b(festoon|runway|conductor|crane|hoist|bus ?bar|pendant|collector)( (power|electrical|electric|supply|feed|conductor))? (lines?|cables?|wiring)\b/g, ' zzcranewiring ');
+  c.p4Lines = X.lines.test(txLines);
   c.p4Festoon = h(X.festoon);
   c.p4Msha = h(X.msha);
   var tm = tx.replace(new RegExp(X.constrPit.source, 'g'), ' ').replace(new RegExp(X.namedPlant.source, 'g'), ' ');
@@ -4561,7 +4563,8 @@ function silConceptsP4(c, t){
   c.p4Release = h(X.releaseVerb) && (/\brigging\b|\bslings?\b|chokers?|shackles?|come[- ]?alongs?|chain ?falls?|lever hoists?|\bhooks?\b|tag ?lines?/.test(tx)) && !h(X.equipObj);
   c.p4HoistInstall = h(X.installVerb) && (c.p4HoistDev || c.p4Trolley || /\bhoists?\b|chain ?falls?/.test(tx)) && !liftV && !c.p4Release && !c.clampHardware;
   c.p4HoistInstall = c.p4HoistInstall || (/\brig(s|ged|ging)?\b/.test(tx) && c.p4HoistDev && /\bfrom\b/.test(tx));
-  c.p4Pull = c.p4Puller && !liftV && !liftN && (h(X.pullVerb) || !objs || /\bpull/.test(tx));
+  c.p4Pull = (c.p4Puller && !liftV && !liftN && (h(X.pullVerb) || !objs || /\bpull/.test(tx))) ||
+    (c.p4HoistDev && !liftV && !liftN && /\bpull(s|ed|ing)?\b|\bdrag\w*|horizontal\w*/.test(tx));
   c.p4Inspect = h(X.inspectVerb) && (c.p4Gear || c.p4Crane || c.p4HoistDev) && !liftV && !liftN && !c.p4Personnel;
   /* an active lifting operation (§7.1): lifting activity with lifting equipment, rigging or a lifted object.
      Manual lifting, picking up, forks carrying material and MEWPs are not lifting operations (§7.2). */
@@ -4807,7 +4810,7 @@ function silConceptsP4(c, t){
      installed anchor; H-DF-026 stays wherever any other anchor role is named (§7.7) */
   var df026 = SIL_RULES['H-DF-026'];
   SIL_RULES['H-DF-026'] = function(c){
-    if((c.p4HoistSupport || c.p4EquipLiftPoint) && !c.fpConn && !/fall (protection|arrest)|tie[- ]?off|lanyard|harness|lifeline|suspended access|davit/.test(c.text)) return null;
+    if((c.p4HoistSupport || c.p4EquipLiftPoint) && !c.fpConn && !/fall (protection|arrest)|tie[- ]?off|lanyard|harness|lifeline|suspended access|davit|\banchor/.test(c.text)) return null;
     return df026(c);
   };
 })();

@@ -129,5 +129,13 @@ const CASES = [
 ['D-36','Lift tank section near rated load with gantry crane set up on the job',{inc:['H-BT-014','H-RH-042'],incC:['C-000455'],ifC:{'H-RH-041':['C-000539']}}],
 ['D-37','Bolt up beams while the next beam is hoisted overhead',{inc:['H-BT-014'],incC:['C-000033','C-000545','C-000034'],excC:['C-000457']}],
 ['D-38','Lift tank section with job-site gantry crane beside overhead power lines',{first:'H-RH-044',cls:{'H-RH-044':'E'},inc:['H-BT-014','H-RH-042'],incC:['C-000529','C-000477','C-000478','C-000479','C-000480','C-000455']}],
+// Codex review of dbe3f7d on PR #14 (engine defects found at implementation; cases added by the Engineer)
+['CX-1','Use lever hoist to pull equipment horizontally',{first:'H-RH-023',inc:['H-RH-060'],incC:['C-000460','C-000489']}],
+['CX-2','Lift tank section with job-site gantry crane near overhead power lines and damaged festoon cable',{first:'H-RH-044',cls:{'H-RH-044':'E'},incC:['C-000529','C-000477'],incT:[/electrical shock/i]}],
+['CX-3','Install concrete lifting anchor and beam clamp for chain hoist',{first:'H-RH-060',inc:['H-DF-026'],incC:['C-000346','C-000347','C-000489']}],
+['CX-4','Lift fabricated assembly with mobile crane',{inc:['H-BT-014','H-RH-002','H-RH-006'],exc:['H-RH-039'],excC:['C-000513','C-000514'],incC:['C-000420']}],
+['CX-5','Lift pump assembly near power lines with crane',{first:'H-RH-044',exc:['H-RH-039'],incC:['C-000529']}],
+['CX-6','Replace festoon power line on overhead crane',{exc:['H-RH-044'],excC:['C-000476','C-000529']}],
+['CX-7','Erect steel with crane, then hoist the next beam',{exc:['H-RH-039']}],
 ];
 module.exports = CASES;
