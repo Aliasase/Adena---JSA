@@ -3480,125 +3480,32 @@ function silConcepts(text){
       .replace(/\bshingl\w*|\bemulsions?\b|\bprimers?\b|\bmastics?\b|\bcoatings?\b/g, ' ');
     return new RegExp('\\b' + BIT + '\\b').test(bitText);
   });
-  /* where a non-use statement applies (Architect reviews of 3d42538, 1602d05 and 8343dd3, finding 1; PO decision:
-     keep the hazards when the wording is unclear). One rule that cannot leak to another place:
-     - it names no place, or plainly the whole job ("on this job", "anywhere on site", "on all roofs", and nothing
-       else after it): it covers every operation, as before;
-     - it names a place: it removes hazards only when the work in the task names exactly one place and the statement
-       names that same place (or just "the roof"). When the task names more than one place, or either place cannot be
-       read in full ("all roofs of Building B", "all roofs except Roof A", "Roof A and loading dock canopy"), it removes
-       nothing, and the hazards stay marked to confirm. */
-  var PLACE_N = /^(roofs?|buildings?|areas?|sides?|wings?|sections?|decks?|sheds?|garages?|houses?|homes?|structures?|units?|levels?|floors?|bays?|blocks?|towers?|annex\w*|canop\w*|porch\w*|zones?|phases?|elevations?|parapets?|docks?|penthouses?|mezzanines?|additions?|hangars?|warehouses?|halls?|gyms?|schools?|offices?|stores?|plants?|facilit\w*|barns?|carports?|awnings?|dormers?|towers?|stairwells?|lobb\w*|entr\w*|walkways?|breezeways?|corridors?|ramps?|platforms?|catwalks?|landings?|stairs?|patios?|terraces?|balcon\w*|courtyards?|garden\w*|pavilions?|kiosks?|sheds?)$/;
-  var PLACE_ID = /^([a-z]|\d+|#\d+|[ivx]{1,4})$/;
-  var PLACE_STOP = /^(on|at|for|in|over|across|to|onto|atop|upon|near|inside|outside|along|around|by|within|under|of|from|with|using|except|and|or|nor|but|the|this|that|a|an|our|all|every|each|any|entire|whole|install\w*|apply\w*|replac\w*|repair\w*|torch\w*|mop\w*|modified|bitumen|roofing|membrane|cap|base|sheet|sheets|zznotorch|zznokettle|,|;|\.)$/;
-  var JOB_WIDE = /^(?:(?:on|at|for|in|across|throughout)\s+)?(?:(?:the|this|our|that)\s+)?(?:job|jobsite|job site|site|project|premises)$|^(?:anywhere|everywhere)(?:\s+(?:on|at)\s+(?:(?:the|this|our)\s+)?(?:site|job|jobsite|project))?$|^on-?site$|^(?:site|job|project)[- ]?wide$|^(?:on|at|for|to)\s+(?:all|any|every|each)\s+(?:of\s+the\s+)?roofs?$|^(?:on|for|across)\s+(?:the\s+)?(?:entire|whole)\s+(?:job|site|project)$/;
-  var MARK_FILLER = /^(?:\s|,|\bor\b|\band\b|\bnor\b|\/|zznotorch|zznokettle|\ballowed\b|\bpermitted\b|\bused\b|\bin use\b|\bis\b|\bare\b|\bwill\b|\bbe\b|\bshall\b|\bmay\b|\bbeing\b|\bat all\b)*/;
-  function placeNoun(n){ return n.replace(/(ies)$/, 'y').replace(/(es|s)$/, ''); }
-  function placesIn(words){ /* each place named in a run of words, written as its qualifier and head noun ("upper roof",
-       "roof a", "building a roof", "loading dock canopy"); a bare id joined to the one before ("Roof A and B") is its own place */
-    var out = [], i, j;
-    for(i = 0; i < words.length; i++){
-      if(!PLACE_N.test(words[i])) continue;
-      var nx = i + 1; if(nx < words.length && PLACE_ID.test(words[nx])) nx++;
-      if(nx < words.length && PLACE_N.test(words[nx])) continue; /* "garage roof", "building a roof": the last noun heads it */
-      for(j = i; j > 0 && j > i - 4; j--){
-        if(j > 1 && PLACE_ID.test(words[j - 1]) && PLACE_N.test(words[j - 2])){ j--; continue; } /* "building a roof" */
-        if(PLACE_STOP.test(words[j - 1])) break;
-      }
-      var head = placeNoun(words[i]), id = (i + 1 < words.length && PLACE_ID.test(words[i + 1])) ? words[i + 1] : '';
-      var q = words.slice(j, i).map(function(w){ return PLACE_N.test(w) ? placeNoun(w) : w; }).join(' ');
-      out.push(((q ? q + ' ' : '') + head + (id ? ' ' + id : '')).trim());
-      for(var k = i + (id ? 2 : 1); id && k + 1 < words.length && /^(and|or|,|&|\/)$/.test(words[k]) && PLACE_ID.test(words[k + 1]) &&
-          !(k + 2 < words.length && PLACE_N.test(words[k + 2])); k += 2) out.push(head + ' ' + words[k + 1]);
-    }
-    return out;
-  }
-  function wordsOf(x){ return x.replace(/([,;.])/g, ' $1 ').split(/\s+/).filter(Boolean); }
-  /* a place read in full: only a preposition, articles and one place's own words ("on the Building A roof"); anything
-     else ("Roof A and the walkway", "all roofs of Building B", "until the fire watch arrives") is not one place */
-  var LOC_PREP = /^(on|at|across|over|in|onto|atop|upon|along|around|inside|outside|under|within|throughout|near|by|between|beside|behind|above|below|to|from|off)$/;
-  function onePlace(words){
-    var w = words.filter(function(x){ return !/^(the|this|that|our)$/.test(x); });
-    var ps = placesIn(w);
-    if(ps.length !== 1) return null;
-    var own = ps[0].split(' ');
-    var rest = w.map(function(x){ return PLACE_N.test(x) ? placeNoun(x) : x; });
-    return (rest.length === own.length && rest.every(function(x, i){ return x === own[i]; })) ? ps[0] : null;
-  }
-  /* the work's location phrases: the task with every non-use statement taken out, each phrase running from a place
-     preposition to the next preposition or punctuation; a phrase that is not one place in full still counts, so
-     "on Roof A and the walkway" or "on Roof A and across the breezeway" is never read as a single place */
-  var workWords = wordsOf(roofText.replace(/zzno(torch|kettle)[^;.]*/g, ' ; '));
-  var workLocs = [], wi;
-  for(wi = 0; wi < workWords.length; wi++){
-    if(!LOC_PREP.test(workWords[wi])) continue;
-    var ph = [];
-    /* a comma does not end it: the task's "and" may have become a comma when its steps were read */
-    for(var wj = wi + 1; wj < workWords.length && !LOC_PREP.test(workWords[wj]) && !/^(with|using|via|for|[;.])$/.test(workWords[wj]); wj++) ph.push(workWords[wj]);
-    while(ph.length && ph[ph.length - 1] === ',') ph.pop();
-    workLocs.push(onePlace(ph) || 'UNRESOLVED');
-    wi = wj - 1;
-  }
-  /* every place the work names, with or without a preposition ("…on Roof A; loading dock canopy"), must be that one place */
-  var workHeads = []; placesIn(workWords).forEach(function(p){ if(workHeads.indexOf(p) === -1) workHeads.push(p); });
-  var workPlace = workLocs.length === 1 ? workLocs[0] : (workLocs.length ? 'UNRESOLVED' : null);
-  if(workHeads.length > 1 || (workHeads.length === 1 && workPlace !== workHeads[0] && !(workPlace === null && workHeads[0] === 'roof'))) workPlace = 'UNRESOLVED';
-  function markKey(after){ /* null: the statement ends with nothing after it; 'JOB'; one place; or 'UNRESOLVED' */
-    var rest = after.split(/[;.]/)[0].replace(MARK_FILLER, '').replace(/[\s,]+$/, '').trim();
-    if(!rest) return null;
-    if(SIL_RX.clauseAction.test(rest)) return null; /* the next words start a separate step */
-    if(JOB_WIDE.test(rest)) return 'JOB';
-    var w = wordsOf(rest);
-    if(!LOC_PREP.test(w[0])) return 'UNRESOLVED'; /* "until the fire watch arrives", "during the day": not a blanket exclusion */
-    return onePlace(w.slice(1)) || 'UNRESOLVED';
-  }
-  function markKeys(t, which){
-    var out = [], re = new RegExp('zzno' + which, 'g'), mm;
-    while((mm = re.exec(t))) out.push(markKey(t.slice(mm.index + mm[0].length, mm.index + mm[0].length + 120)));
-    return out;
-  }
-  function covers(key){
-    if(key === null || key === 'JOB') return true;
-    if(key === 'UNRESOLVED' || workPlace === 'UNRESOLVED') return false;
-    if(key === 'roof') return true; /* "the roof", with one place read in full, or none, for the work */
-    return workPlace !== null && workPlace === key;
-  }
-  function opNo(op, which){
-    return roofOps.some(function(o){
-      return markKeys(o.t, which).some(function(k){
-        /* a statement in another operation that names no place covers this one only when it names no roofing product
-           of its own ("No torch or kettle on this job.") */
-        if(o !== op && (k === null || k === 'JOB') && roofProd.test(o.t.replace(/zzno(torch|kettle)/g, ' ').replace(/\broofs?\b/g, ' '))) return false;
-        if(o !== op && k !== null && k !== 'JOB' && !covers(k)) return false;
-        return covers(k);
-      });
-    });
-  }
-  function opNoTorch(op){ return opNo(op, 'torch'); }
-  function opNoKettle(op){ return opNo(op, 'kettle'); }
+  /* PO decision of December 20, 2026, "Flag, don't remove" (PO-012 addendum; Architect reviews of 3d42538 to
+     0f9c0eb): a stated "no torch" or "no kettle" never removes a hazard, whatever its wording, place or time limit.
+     The method of an operation that does not state one stays open, so its torch and kettle hazards stay, marked to
+     confirm; the foreman deletes a line by hand if it does not apply. */
+  function opNoTorch(op){ return false; }
+  function opNoKettle(op){ return false; }
   c.roofHotUnspec = unspecOps.some(function(op){ return !(opNoTorch(op) && opNoKettle(op)); });
   /* an unspecified operation where a torch has not been ruled out */
   c.roofUnspecTorch = unspecOps.some(function(op){ return !opNoTorch(op); });
   /* an unspecified operation where a kettle has not been ruled out */
   c.roofUnspecKettle = unspecOps.some(function(op){ return !opNoKettle(op); });
-  /* an explicit exclusion is honored even when the other heat method is named: "hot mop built-up roof with an asphalt
-     kettle; no torch" has no torch exposure, "torch-applied modified bitumen; no kettle" has no kettle exposure. A method
-     is out only when every hot or unstated roofing operation rules it out and no operation names it (Architect review of
-     6226dd5, finding 1). The exposures of the method still in play are kept, worded for that method. */
-  /* An operation whose own method is the other one needs no exclusion of its own ("hot mop built-up roof with an
-     asphalt kettle; no torch"): the statement must be in the task and every other hot or unstated operation must rule
-     the method out. */
+  /* a method the task rules out (Architect review of 6226dd5, finding 1; PO decision "Flag, don't remove"): the lines
+     of the method still in play carry that method's wording, and the ruled-out method's own lines stay, marked to
+     confirm; nothing is removed */
   var KETTLE_CUE = /\bkettles?\b|hot[- ]?(mop\w*|asphalt|tar|pitch|bitumen)|\bmop(s|ped|ping)?\b|molten|\bmelt\w*|heated (asphalt|bitumen|tar|pitch)/,
       TORCH_CUE = /\btorch\w*/;
   var heatOps = roofOps.filter(function(op){ return op.roofing && R.roofHot.test(op.t); }).concat(unspecOps);
   c.roofKettle = h('roofingAct') && KETTLE_CUE.test(roofText);
-  c.roofTorchOut = /zznotorch/.test(roofText) && heatOps.length > 0 && !c.roofTorch &&
-    heatOps.every(function(op){ return opNoTorch(op) || (KETTLE_CUE.test(op.t) && unspecOps.indexOf(op) === -1); });
-  c.roofKettleOut = /zznokettle/.test(roofText) && heatOps.length > 0 && !c.roofKettle &&
-    heatOps.every(function(op){ return opNoKettle(op) || (TORCH_CUE.test(op.t) && unspecOps.indexOf(op) === -1); });
+  /* a method that the task rules out and no roofing operation names: its own lines are flagged to confirm, never
+     removed, and the lines of the method still in play carry that method's wording */
+  c.roofTorchOut = /zznotorch/.test(roofText) && heatOps.length > 0 && !c.roofTorch;
+  c.roofKettleOut = /zznokettle/.test(roofText) && heatOps.length > 0 && !c.roofKettle;
+  c.roofTorchFlag = c.roofTorchOut; c.roofKettleFlag = c.roofKettleOut;
   /* silMethodConditionalHazards() re-runs the engine with the unstated method treated as absent, to learn which
      suggestions exist only because the method is unstated; the app labels those as needing confirmation */
-  if(SIL_ASSUME_METHOD_ABSENT){ c.roofHotUnspec = false; c.roofUnspecTorch = false; c.roofUnspecKettle = false; }
+  if(SIL_ASSUME_METHOD_ABSENT){ c.roofHotUnspec = false; c.roofUnspecTorch = false; c.roofUnspecKettle = false; c.roofTorchFlag = false; c.roofKettleFlag = false; }
 
   /* a torch tied to cutting by the wording is a cutting torch even in a roofing task (Codex reviews of 09cedc1, 6318780) */
   /* when a torch and cutting share a step and no other cutting tool is named there, the torch may be doing the cutting:
@@ -3916,7 +3823,7 @@ var SIL_RULES = {
   'H-HW-004': function(c){ if(!(c.hotWork || c.hotWorkPossible)) return null; if(c.flammable) return 'E'; return (c.confined || c.container) ? 'C' : null; },
   'H-HW-005': function(c){ return ((c.hotWork || c.hotWorkPossible) && c.combDust) ? 'E' : null; },
   'H-HW-006': function(c){ if(c.weld || c.cutThermal || c.gouge || c.grindMetal || c.braze) return 'E'; return (c.grindUnknown || c.hotWorkPossible) ? 'C' : null; },
-  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return c.roofUnspecTorch ? 'C' : null; },
+  'H-HW-007': function(c){ if(c.heatFlame || c.braze || (c.oxyfuel && (c.cutThermal || c.weld || c.heatGeneric)) || c.roofTorch) return 'E'; return (c.roofUnspecTorch || c.roofTorchFlag) ? 'C' : null; },
   'H-HW-008': function(c){ if(c.weld || c.cutThermal || c.braze || c.heatGeneric || c.gouge) return 'E'; return c.grindMetal ? 'C' : null; },
   'H-HW-009': function(c){ return (c.arcProcess || c.oxyfuel && (c.cutThermal || c.braze || c.heatFlame)) ? 'E' : null; },
   'H-HW-010': function(c){ if(!c.arcProcess) return null; return c.othersNear ? 'E' : 'C'; },
@@ -4136,30 +4043,41 @@ var SIL_LEGACY_CONFIRM = {
   '35|Thermal burns from torch and hot kettle': function(c){ return c.roofHotUnspec && !c.roofHot; },
   '35|Fume inhalation from asphalt and torch': function(c){ return c.roofHotUnspec && !c.roofHot; }
 };
-/* P3-U19: a roofing heat method that the task rules out is not named in the line shown (Architect review of 6226dd5,
-   finding 1). The exposure of the method still in play is kept, in the approved wording with the excluded method taken
-   out: with no torch, the kettle's burn and the hot asphalt fume; with no kettle, the torch burn is the library's own
-   "Burns from direct torch flame" (H-HW-007), so the combined line is not repeated. null hides the line. */
+/* P3-U19: where the task rules a roofing heat method out, the approved line is shown in the wording of the method still
+   in play ("Thermal burns from hot kettle", "Fume inhalation from hot asphalt"), and the ruled-out method's exposure is
+   kept, marked to confirm (Architect review of 6226dd5, finding 1; PO decision of December 20, 2026, "Flag, don't
+   remove"). With no kettle, the torch burn is the library's own H-HW-007 and the kettle burn is kept to confirm. */
 /* a method-worded line keeps every control relationship of the approved line it comes from */
 var SIL_METHOD_TEXT_ORIGIN = {
   'thermal burns from hot kettle': 'Thermal burns from torch and hot kettle',
   'fume inhalation from hot asphalt': 'Fume inhalation from asphalt and torch'
 };
 var SIL_LEGACY_METHOD_TEXT = {
-  '35|Thermal burns from torch and hot kettle': function(c){ return c.roofKettleOut ? null : (c.roofTorchOut ? 'Thermal burns from hot kettle' : undefined); },
-  '35|Fume inhalation from asphalt and torch': function(c){ return c.roofTorchOut ? 'Fume inhalation from hot asphalt' : undefined; }
+  /* each entry: the lines shown in place of the approved line; confirm: true flags a line of a ruled-out method */
+  '35|Thermal burns from torch and hot kettle': function(c){
+    if(c.roofTorchOut && c.roofKettleOut) return undefined;
+    if(c.roofTorchOut) return [{text: 'Thermal burns from hot kettle'}];
+    if(c.roofKettleOut) return c.roofKettleFlag ? [{text: 'Thermal burns from hot kettle', confirm: true}] : [];
+    return undefined;
+  },
+  '35|Fume inhalation from asphalt and torch': function(c){
+    if(c.roofTorchOut && !c.roofKettleOut) return [{text: 'Fume inhalation from hot asphalt'}].concat(c.roofTorchFlag ? [{text: 'Fume inhalation from asphalt and torch', confirm: true}] : []);
+    return undefined;
+  }
 };
 /* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
    non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
 function silNegNorm(t){
-  /* a method joined to a negation ("and", "or", a comma or a slash) stays negated only where the negated phrase ends
+  /* a method joined to a negation by "or", "nor" or a slash is always negated, whatever follows it ("no torch or kettle
+     use on Roof B": words inside an exclusion are never evidence that a method is used; Architect review of 0f9c0eb).
+     A method joined to a negation by "and" or a comma stays negated only where the negated phrase ends
      there ("without torch and kettle", "no torch or kettle on site", "no cutting, sawing"); "without cutting and cut
      steel plate", "without cutting, cut steel plate" or "without torch and torch apply cap sheet" starts a separate,
      affirmative action, so its hazards are kept (Codex reviews of 45fe6ec and 7e1e35d) */
   return t.replace(/\bpre-?cut\w*/g, ' precut stock ')
-    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b)))*/g, function(m){
+    .replace(/\b(no|not|without|never)\s+((any|field|on-?site|a|an|the|use of|using)\s+){0,2}(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))((?:\s*(?:or|\/|nor)\s*(?:a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch)))|(?:\s*(?:,|and)\s*(?:a |an |the |any )?(cut\w*|saw\w*|torch\w*|kettles?|open flames?|flames?|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b))))*/g, function(m){
       /* leave markers so the roofing rules know which methods were ruled out */
-      return ' ' + (/torch|flame|burner/.test(m) ? 'zznotorch ' : '') + (/kettle/.test(m) ? 'zznokettle ' : '');
+      return ' ' + (/torch|flame|burner/.test(m) ? 'zznotorch ' : '') + (/kettle|mop|asphalt|tar\b|pitch/.test(m) ? 'zznokettle ' : '');
     });
 }
 /* split a task into clauses (P3-U17, P3-U19): cues that belong to one item or operation are read in its own clause */
@@ -4186,7 +4104,7 @@ var SIL_TORCH_TIED_CUT = /\btorch[- ]?cut\w*|cutting torch\w*|torch cutting|\bcu
 var SIL_TORCH_TIED = new RegExp(SIL_TORCH_TIED_CUT.source + '|\\btorch[- ]?(braz|solder|sweat|goug)\\w*|\\b(braz|solder|sweat|goug)\\w*( [a-z0-9-]+){0,4} (with|using) (a |an |the )?([a-z-]+ ){0,2}torch\\w*|\\btorch\\w*( [a-z0-9-]+){0,3} (to|for) (braz|solder|sweat|goug)\\w*', 'g');
 function silRoofHeatText(t){
   var x = t.replace(SIL_TORCH_TIED, ' ')
-           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?)(\s*(?:,|or|\/|nor|and)\s*(a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|burners?|hot asphalt)(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b)))*/g, ' ');
+           .replace(/\b(no|not|without|never|non)[- ]((use|using|any|a|an|the|of)\s+){0,2}(torch\w*|kettles?|open flames?|flames?|hot work|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))((?:\s*(?:or|\/|nor)\s*(?:a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|hot work|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch)))|(?:\s*(?:,|and)\s*(?:a |an |the |any )?(torch\w*|kettles?|open flames?|flames?|hot work|burners?|hot[- ]?mop\w*|mop(?:s|ped|ping)?|hot (?:asphalt|tar|pitch))(?=\s*(?:$|[,.;:\/]|\b(?:or|nor|and|on|in|at|for|during|near|of|to|from|with|while|when|until|anywhere|everywhere|onsite|allowed|permitted|used|is|are|will|this|here|today)\b))))*/g, ' ');
   return silClauses(x).filter(function(cl){
     return SIL_RX.roofingAct.test(cl) || !/\b(steel|pipes?|piping|metal|rebar|bolts?|beams?|plates?|angles?|rods?|brackets?|frames?|copper|tubing|tubes?|conduit|ducts?|ductwork|fittings?|joints?)\b/.test(cl);
   }).join(' ; ');
@@ -4507,12 +4425,13 @@ function silMethodConfirmNotes(text){
   var out = {}, cond = silMethodConditionalHazards(text);
   if(!cond.length) return out;
   var c = silConcepts(text);
-  var open = (c.roofUnspecTorch && c.roofUnspecKettle) ? SIL_METHOD_CONFIRM_NOTE :
-    c.roofUnspecTorch ? SIL_METHOD_CONFIRM_TORCH : SIL_METHOD_CONFIRM_KETTLE;
+  var open = (c.roofUnspecTorch && !c.roofUnspecKettle) ? SIL_METHOD_CONFIRM_TORCH :
+    (c.roofUnspecKettle && !c.roofUnspecTorch) ? SIL_METHOD_CONFIRM_KETTLE : SIL_METHOD_CONFIRM_NOTE;
   cond.forEach(function(h){
     var torch = /torch/i.test(h), kettle = /kettle|asphalt/i.test(h);
-    out[h] = (torch && !kettle && c.roofUnspecTorch) ? SIL_METHOD_CONFIRM_TORCH :
-      (kettle && !torch && c.roofUnspecKettle) ? SIL_METHOD_CONFIRM_KETTLE : open;
+    out[h] = (torch && !kettle) ? SIL_METHOD_CONFIRM_TORCH : (kettle && !torch) ? SIL_METHOD_CONFIRM_KETTLE :
+      (torch && kettle && c.roofTorchFlag && !c.roofUnspecKettle) ? SIL_METHOD_CONFIRM_TORCH :
+      (torch && kettle && c.roofKettleFlag && !c.roofUnspecTorch) ? SIL_METHOD_CONFIRM_KETTLE : open;
   });
   return out;
 }
@@ -4538,8 +4457,13 @@ function silHazards(text){
     if(SIL_LEGACY_DROP[key] && SIL_LEGACY_DROP[key](c)) return;
     if(SIL_LEGACY_METHOD_TEXT[key]){
       var mt = SIL_LEGACY_METHOD_TEXT[key](c);
-      if(mt === null) return;
-      if(mt) o = {text: mt, entry: o.entry};
+      if(mt){
+        mt.forEach(function(x){
+          var r = (x.confirm || (SIL_LEGACY_CONFIRM[key] && SIL_LEGACY_CONFIRM[key](c))) ? 3 : 2;
+          legacyOut.push({text: x.text, rank: r, pos: pos});
+        });
+        return;
+      }
     }
     /* P3-U19: roofing torch/kettle lines for a bituminous system with no named method are conditional (to confirm) */
     if(SIL_LEGACY_CONFIRM[key] && SIL_LEGACY_CONFIRM[key](c)){ legacyOut.push({text: o.text, rank: 3, pos: pos}); return; }
