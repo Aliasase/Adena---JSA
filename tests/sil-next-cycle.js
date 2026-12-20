@@ -897,6 +897,26 @@ T('C71-3.1 work with no heat source gets no hot work fire hazard', 'Install meta
 T('C71-3.2 a torque wrench is not a torch', 'Torque anchor bolts with torque wrench', {noIds: ['H-HW-001', 'H-HW-043']});
 T('C71-3.3 cold work only stays out of hot work', 'Cut pipe with band saw, cold work only', {noIds: ['H-HW-001', 'H-HW-043']});
 
+/* C72: Architect review of a34db71. Finding 1: a reference to hot work paperwork or equipment, or a lighting torch, is not
+   hot work; the bare positive steps stay positive. Finding 2: a cold-cut cue does not cancel a named hot work operation. */
+['Clean hot work screens in the storage room', 'Review hot work permits in the site office', 'Fill out the hot work permit',
+ 'Inspect the attic with an LED torch', 'Check the roof drains with a flashlight torch', 'Pack torch lights for the night crew'].forEach((t, i) =>
+  T('C72-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043'], noCtl: ['Obtain and review the required hot work permit']}));
+['Hot work', 'Torch work', 'Obtain hot work permit then torch the base flashing', 'Set up hot work screens and weld the curb'].forEach((t, i) =>
+  T('C72-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+(function(){
+  const pos = run('Perform hot work near gasoline storage'), mix = run('Cold cut brackets then perform hot work near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C72-3 ' + id + ' in the hot work step alone', pos.ids.includes(id), pos.ids.join(','));
+    check('C72-3 ' + id + ' kept when a cold cut step comes first', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Remove flammable and combustible materials within 35 feet', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C72-3 control "' + c + '" in the hot work step alone', has(pos.ctl, c));
+    check('C72-3 control "' + c + '" kept when a cold cut step comes first', has(mix.ctl, c));
+  });
+})();
+T('C72-4 cold cut alone stays out of hot work', 'Cold cut brackets with a band saw', {noIds: ['H-HW-001', 'H-HW-043']});
+
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
   if(fails.length) console.log(fails.join('\n'));

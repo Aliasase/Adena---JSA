@@ -3557,7 +3557,11 @@ function silConcepts(text){
      burner) is hot work; the system name alone (built-up roof, BUR) is not, since tear-off or re-cover is not heating */
   /* owner decision (Dec 20 2026): a step that names torch work or hot work ("torch work on the roof", "hot work") is hot
      work, whatever else it says; explicit non-use is already removed by silNegNorm and "no hot work" by exclHotWork */
-  c.hotWorkNamed = /\bhot[- ]?work\b|\btorch(es|ed)?\b/.test(t);
+  /* Architect review of a34db71: the work itself, not a reference to its paperwork or equipment ("review hot work
+     permits", "clean hot work screens") or a lighting torch ("LED torch", "torch light") */
+  var tHW = t.replace(/\b(led|flash(?:light)?|electric|battery(?:[- ]powered)?|head|pocket|tactical)\s+torch(es)?\b|\btorch\s?lights?\b/g, ' ');
+  c.hotWorkNamed = /\bhot[- ]?work\b(?!\s+(permits?|screens?|blankets?|curtains?|shields?|signs?|signage|logs?|paperwork|training|programs?|procedures?|polic(y|ies)|forms?|checklists?|records?|plans?)\b)/.test(tHW) ||
+                   /\btorch(es|ed)?\b/.test(tHW);
   var hwDefinite = c.hotWorkNamed || c.weld || c.braze || c.cutThermal || c.gouge || c.heatFlame || c.roofTorch || c.roofHeatSource ||
                    c.grindMetal || (c.cutAbrasive && !c.concrete) || c.hotRivet || c.hotTap;
   /* induction and resistance heating (SIL PO Decision 005 §2; AR-005 §10; AD-010 §3.3): hot work where an ignition
@@ -3570,7 +3574,9 @@ function silConcepts(text){
   var irPossible = heatIR && !c.irHot && !c.noIgnition && !c.exclHotWork;
   var genericHeat = h('heatGeneric') && !heatIR && !c.heatFlame;
   var hwPossible = (c.grindUnknown) || c.roofHotUnspec || (c.cutGeneric && c.metal && !c.coldCut && !c.knife && !c.cutAbrasive && !c.cutThermal) || genericHeat || (c.hotTapAny && c.hotTapMech && !c.weld);
-  c.hotWork = (!c.exclHotWork && hwDefinite) || c.irHot;
+  /* Architect review of a34db71: a cold-cut or cold-work cue elsewhere in the task does not cancel hot work or torch work
+     that the task names as its own operation ("cold cut brackets then perform hot work") */
+  c.hotWork = ((!c.exclHotWork || c.hotWorkNamed) && hwDefinite) || c.irHot;
   c.hotWorkPossible = !c.hotWork && ((!c.exclHotWork && hwPossible) || irPossible);
   /* P3-U19: when an unspecified roofing method is the only possible heat source, the possible exposures are those of
      torch or kettle roofing (fire, flammable atmosphere, fall protection), not sparks, molten metal or slag */
