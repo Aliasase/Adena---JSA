@@ -137,5 +137,11 @@ const CASES = [
 ['CX-5','Lift pump assembly near power lines with crane',{first:'H-RH-044',exc:['H-RH-039'],incC:['C-000529']}],
 ['CX-6','Replace festoon power line on overhead crane',{exc:['H-RH-044'],excC:['C-000476','C-000529']}],
 ['CX-7','Erect steel with crane, then hoist the next beam',{exc:['H-RH-039']}],
+// Codex review of e4e5159 on PR #14
+['CX-8','Remove old motor with chain hoist and install new motor',{inc:['H-RH-071','H-RH-060'],incC:['C-000501','C-000503']}],
+['CX-9','Remove roof decking and lift debris with crane',{inc:['H-BT-014'],incT:[/falling debris from demolition/i,/unstable structure during phased demo/i]}],
+['CX-10','Pick up pump with chain hoist',{inc:['H-BT-014','H-RH-002','H-RH-060'],excT:[/crane swing radius/i,/outriggers/i]}],
+['CX-11','Pick up trash and debris',{noRH:true}],
+['CX-12','Remove packaging from new pump',{exc:['H-RH-071']}],
 ];
 module.exports = CASES;

@@ -4504,7 +4504,7 @@ function silConceptsP4(c, t){
   /* phrases that only look like lifting: MEWPs, lift stations, picking up, manual lifting, lift plans as paperwork */
   var tx = t.replace(/\b(aerial|boom|scissor|man|mast|vertical|personnel|forklift-mounted|scissors) ?lifts?\b/g, ' zzmewp ')
             .replace(/\blift stations?\b/g, ' zzliftstation ')
-            .replace(/\bpick(s|ed|ing)? up\b/g, ' zzpickup ')
+            .replace(/\bpick(s|ed|ing)? up\b/g, (X.craneAny.test(t) || X.craneOH.test(t) || X.hoistDev.test(t) || X.puller.test(t) || X.tele.test(t) || X.fork.test(t) || X.excav.test(t)) ? ' pick ' : ' zzpickup ')
             .replace(/\berected (steel|structure|beams?|columns?|frames?)\b/g, ' zzerected ')
             .replace(/\bwithout (operating|lifting|hoisting|use)\b\s*\w*/g, ' ');
   c.p4mewp = /zzmewp|\bjlg\b(?! tele)|\bgenie\b|\bmewps?\b/.test(tx) && !X.tele.test(tx);
@@ -4598,7 +4598,7 @@ function silConceptsP4(c, t){
   c.p4FTEMaybe = FTE && !c.p4FTESusp && (liftV || c.p4Setup) && !/\bforks?\b|pallets?/.test(tx.replace(/before lift\w*/g, ''));
   if(c.p4FTEMaybe && !/\bforks?\b/.test(tx)) c.p4FTEMaybe = true;
   /* removing existing equipment (§7.8) */
-  c.p4RemoveEquip = remV && new RegExp(X.removeVerb.source + '\\s+((the|an?|existing|old|process|in[- ]service|conveyor|drive|\\w+)\\s+){0,3}' + X.equipObj.source).test(tx) && !/\bnew\b/.test(tx) && !/remov\w* (the )?(rigging|slings?|chokers?|shackles?|debris|scrap)/.test(tx) && (c.p4Lift || h(X.removeExisting) || /pumps?|motors?|agitators?/.test(tx));
+  c.p4RemoveEquip = remV && new RegExp(X.removeVerb.source + '\\s+((?!new\\b)(the|an?|existing|old|process|in[- ]service|conveyor|drive|\\w+)\\s+){0,3}' + X.equipObj.source).test(tx) && !/remov\w* (the )?(rigging|slings?|chokers?|shackles?|debris|scrap)/.test(tx) && (c.p4Lift || h(X.removeExisting) || /pumps?|motors?|agitators?/.test(tx));
   /* steel erection (§7.17, §7.24): steel members with erection, setting or connecting work, not shop or yard handling */
   var erectV = /\berect\w*|\bset(s|ting)?\b|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up|bolt\w* .*connections?|\bland\w* .*\bon (the )?columns?|\bplumb\w*|\binstall\w* (the )?structural steel|\bdecking\b/;
   var shopOnly = c.p4Shop && !/\berect\w*|\bconnect\w*|raising gang/.test(tx);
@@ -4882,6 +4882,7 @@ function silLegacyTextP4(entry, t, c){
       if(!lifting) t = t.replace(/\blift\w*|\bpick\w*|\bhoist\w*|\bboom\w*/g, ' ');
       if(entry === 6 && c.p4CraneOH && !c.p4CraneMobile && !c.p4CraneTower) t = t.replace(/\bcranes?\b|\bboom\w*/g, ' '); /* bridge, gantry and jib cranes are mapped separately */
       if(entry === 6 && c.p4mewp) t = t.replace(/\bboom\w*/g, ' ');
+      if(entry === 6 && lifting && !c.p4Crane && !c.p4Derrick) t = t.replace(/\bpick\w*/g, ' '); /* a pick with a hoist, forklift or other non-crane equipment is not a crane operation */
       return t;
     case 7:
       /* leading-edge and erection records need erection or elevation cues: lifting or hanging from a beam is not erection */
@@ -4911,7 +4912,8 @@ function silLegacyTextP4(entry, t, c){
       return t;
     case 18: case 39:
       /* removing or dismantling rigging, cranes or equipment is not demolition unless demolition is named */
-      if(lifting && !/demoli\w*|tear (out|down)|wreck\w*|break out|deconstruct\w*/.test(t)) t = t.replace(/\bremov\w*|\bdismantl\w*|\btear\b/g, ' ');
+      /* only the removal of rigging, lifting equipment or the equipment being lifted; other removal (decking, walls) keeps demolition coverage */
+      if(lifting && !/demoli\w*|tear (out|down)|wreck\w*|break out|deconstruct\w*/.test(t)) t = t.replace(new RegExp('\\b(remov\\w*|dismantl\\w*|tear(s|ing)? down)(?=\\s+((the|an?|old|existing|[\\w-]+)\\s+){0,3}(rigging|slings?|chokers?|shackles?|spreader|cranes?|booms?|jibs?|counterweights?|derricks?|masts?|hoists?|blocks?|trolleys?|clamps?|' + SIL_RX4.equipObj.source + '))', 'g'), ' ');
       return t;
     case 25:
       /* an overhead crane or hoist names the equipment, not overhead work */
