@@ -208,5 +208,9 @@ const CASES = [
 ['CX-45','Lift workers in basket with mobile crane',{inc:['H-RH-073','H-RH-074'],incC:['C-000504','C-000505']}],
 ['CX-46','Raise personnel in work basket with mobile crane',{inc:['H-RH-073','H-RH-074'],incC:['C-000504']}],
 ['CX-47','Lift workers with scissor lift',{exc:['H-RH-073','H-RH-074']}],
+// Codex review of e7172e3 on PR #14
+['CX-48','Unhook roundslings after pump is on dunnage',{inc:['H-BT-015','H-RH-016'],incC:['C-000472','C-000473','C-000474']}],
+['CX-49','Unhook bridle after pump is on dunnage',{inc:['H-BT-015','H-RH-016'],incC:['C-000472','C-000473','C-000474']}],
+['CX-50','Remove tie-down straps from trailer',{exc:['H-RH-016'],excC:['C-000472']}],
 ];
 module.exports = CASES;
