@@ -143,5 +143,10 @@ const CASES = [
 ['CX-10','Pick up pump with chain hoist',{inc:['H-BT-014','H-RH-002','H-RH-060'],excT:[/crane swing radius/i,/outriggers/i]}],
 ['CX-11','Pick up trash and debris',{noRH:true}],
 ['CX-12','Remove packaging from new pump',{exc:['H-RH-071']}],
+// Codex review of 6345702 on PR #14
+['CX-13','Transfer pump from mobile crane to overhead crane at loading bay',{inc:['H-RH-029','H-RH-030','H-RH-041'],incC:['C-000448','C-000450','C-000451']}],
+['CX-14','Hoist personnel in crane-suspended platform alongside boom lift',{inc:['H-RH-073','H-RH-074'],incC:['C-000504']}],
+['CX-15','Install beam clamp and lift pump with chain hoist',{inc:['H-RH-060'],incC:['C-000346'],excC:['C-000403','C-000404']}],
+['CX-16','Work from boom lift man basket',{noRH:true}],
 ];
 module.exports = CASES;

@@ -4513,7 +4513,8 @@ function silConceptsP4(c, t){
   c.p4CraneOH = h(X.craneOH);
   c.p4CraneTower = h(X.craneTower);
   var craneWord = h(X.craneAny);
-  c.p4CraneMobile = craneWord && !c.p4CraneOH && !c.p4CraneTower;
+  /* each machine named is classified on its own: a mobile crane named beside an overhead or tower crane is still a mobile crane */
+  c.p4CraneMobile = craneWord && ((!c.p4CraneOH && !c.p4CraneTower) || /\b(mobile|truck|crawler|rough[- ]terrain|all[- ]terrain|hydraulic|lattice[- ]boom|carry[- ]?deck|rt|at)( \w+)? cranes?\b|boom trucks?|knuckle[- ]?boom|hydra[- ]?cranes?|\bpicker\b/.test(tx));
   c.p4Crane = craneWord || c.p4CraneOH;
   c.p4Derrick = h(X.derrick);
   c.p4HoistDev = h(X.hoistDev);
@@ -4554,7 +4555,8 @@ function silConceptsP4(c, t){
   c.p4FTE = FTE;
   var lifter = c.p4Crane || c.p4HoistDev || c.p4Trolley || c.p4LiftClampGrip || c.p4VacMag || c.p4FTESusp || (c.p4Puller && liftV);
   c.p4Suspended = /suspended (loads?|steel|beams?|members?)|\brigged (loads?|beams?|members?|steel)?\b|\bhoisted\b|on the hook|hanging loads?/.test(tx) && !/crane[- ]suspended (work )?platform/.test(tx.replace(/suspended (loads?|steel|beams?)/g, ''));
-  c.p4Personnel = h(X.personnel) && !c.p4mewp;
+  /* an aerial lift named at the same location does not cancel a crane-suspended personnel platform */
+  c.p4Personnel = h(X.personnel) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
   c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !/\b(loads?|beams?|steel|material\w*|equipment|units?|pipe)\b/.test(tx.replace(/\bcranes?\b/g, ' '))));
   c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)));
   /* crane set-up, assembly, inspection, hoist installation, pulling and releasing rigging */
@@ -4563,6 +4565,8 @@ function silConceptsP4(c, t){
   c.p4Release = h(X.releaseVerb) && (/\brigging\b|\bslings?\b|chokers?|shackles?|come[- ]?alongs?|chain ?falls?|lever hoists?|\bhooks?\b|tag ?lines?/.test(tx)) && !h(X.equipObj);
   c.p4HoistInstall = h(X.installVerb) && (c.p4HoistDev || c.p4Trolley || /\bhoists?\b|chain ?falls?/.test(tx)) && !liftV && !c.p4Release && !c.clampHardware;
   c.p4HoistInstall = c.p4HoistInstall || (/\brig(s|ged|ging)?\b/.test(tx) && c.p4HoistDev && /\bfrom\b/.test(tx));
+  /* installing the hoist support is its own step, even when the lift follows in the same task */
+  c.p4HoistInstall = c.p4HoistInstall || (c.p4HoistDev && /\b(install\w*|hang(s|ing)?|hung|mount\w*|attach\w*|put up)\s+((the|an?|new|temporary)\s+)?(zzclampfixed|beam clamps?|beam trolleys?|trolleys?|(chain |lever |electric |air )?hoists?|chain ?falls?|monorails?)\b/.test(tx));
   c.p4Pull = (c.p4Puller && !liftV && !liftN && (h(X.pullVerb) || !objs || /\bpull/.test(tx))) ||
     (c.p4HoistDev && !liftV && !liftN && /\bpull(s|ed|ing)?\b|\bdrag\w*|horizontal\w*/.test(tx));
   c.p4Inspect = h(X.inspectVerb) && (c.p4Gear || c.p4Crane || c.p4HoistDev) && !liftV && !liftN && !c.p4Personnel;
