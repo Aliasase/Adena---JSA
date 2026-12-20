@@ -4087,7 +4087,7 @@ function silMethodMark(m){
    stress controls" is a missing protective measure, not excluded work (Codex review of e2be5b2) */
 var SIL_EXCL_ACT = '(?:weld\\w*|cut\\w*|saw\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|grind\\w*|hot[- ]work)';
 var SIL_EXCL_SUFFIX = '(?:weld\\w*|cut\\w*|saw\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|grind\\w*|hot[- ]work|heat\\w*|melt\\w*|thaw\\w*)';
-var SIL_EXCL_ITEM = '(?:(?:any|the|a|an|all|use of|use|uses|used|using|of|operat\\w*|run|runs|running|do|doing|bring\\w*|set(?:ting)? up)\\s+)*(?:(?!(?:near|where|when|whenever|while|if|unless|because|so|is|are|be|was|were|in|inside|on|at|for|with|without|by|from|to|of|the|a|an|around|under|over|during|until|and|or|nor|then)\\b)[a-z][a-z-]*\\s+){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')\\b(?:[\\s-]+(?:' + SIL_EXCL_SUFFIX.slice(3, -1) + '|appl\\w*|down|use|usage|work|application|operations?|equipment)\\b)*';
+var SIL_EXCL_ITEM = '(?:(?:any|the|a|an|all|use of|use|uses|used|using|of|operat\\w*|run|runs|running|do|doing|bring\\w*|set(?:ting)? up)\\s+)*(?:(?!(?:near|nearby|next|beside|adjacent|alongside|behind|below|above|between|around|outside|inside|within|through|where|when|whenever|while|if|unless|because|since|as|so|though|although|whereas|but|is|are|be|was|were|in|on|at|for|with|without|by|from|to|of|the|a|an|under|over|during|until|and|or|nor|then)\\b)[a-z][a-z-]*\\s+){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')\\b(?:[\\s-]+(?:' + SIL_EXCL_SUFFIX.slice(3, -1) + '|appl\\w*|down|use|usage|work|application|operations?|equipment)\\b)*';
 var SIL_EXCL_LIST = new RegExp('^\\s*' + SIL_EXCL_ITEM + '(?:\\s*(?:,|\\bor\\b|\\bnor\\b|\\band\\b|&|\\/)\\s*' + SIL_EXCL_ITEM + ')*');
 function silNegScope(t){
   /* the next phrase starts with its own work action (not a bare torch or kettle noun, which stays in the list) */
@@ -4157,7 +4157,7 @@ function silNegScope(t){
   t = out + t.slice(i);
   /* postfix prohibition: a list of methods, with any modifiers, followed by "prohibited", "not allowed" and the like */
   /* modifiers never cross a place or exposure word ("near gasoline storage where welding is prohibited"; Codex review of 13ea4b5) */
-  var ITEM = '(?:(?:the |any |all |a |an |use of |using )?(?:(?!(?:near|where|when|in|inside|on|at|for|with|by|from|to|of|the|a|an|around|under|over|during|until|while|and|or|nor|is|are|be)\\b)[a-z][a-z-]* ){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')(?: use| work| application| operations?)?)';
+  var ITEM = '(?:(?:the |any |all |a |an |use of |using )?(?:(?!(?:near|nearby|next|beside|adjacent|alongside|behind|below|above|between|around|outside|inside|within|through|where|when|whenever|while|because|since|as|so|if|unless|though|although|whereas|but|in|on|at|for|with|without|by|from|to|of|the|a|an|under|over|during|until|and|or|nor|is|are|be|was|were)\\b)[a-z][a-z-]* ){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')(?: use| work| application| operations?)?)';
   var LIST = new RegExp('\\b' + ITEM + '(?:\\s*(?:,|and|or|&|\\/|nor)\\s*' + ITEM + ')*(?=' + SIL_PROHIBITED.source.replace(/^\^/, '') + ')', 'g');
   return t.replace(LIST, function(x){ return ' ' + (x.match(SIL_HEAT_METHOD) || []).map(silMethodMark).join(' ') + ' '; });
 }
