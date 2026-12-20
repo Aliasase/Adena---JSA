@@ -212,5 +212,12 @@ const CASES = [
 ['CX-48','Unhook roundslings after pump is on dunnage',{inc:['H-BT-015','H-RH-016'],incC:['C-000472','C-000473','C-000474']}],
 ['CX-49','Unhook bridle after pump is on dunnage',{inc:['H-BT-015','H-RH-016'],incC:['C-000472','C-000473','C-000474']}],
 ['CX-50','Remove tie-down straps from trailer',{exc:['H-RH-016'],excC:['C-000472']}],
+// Codex review of d0e8573 on PR #14
+['CX-51','Land pump on foundation with telehandler using straps',{inc:['H-BT-014','H-BT-015','H-RH-018'],incC:['C-000472','C-000474','C-000547']}],
+['CX-52','Set pallet on trailer with forklift using straps',{exc:['H-RH-018'],excC:['C-000547']}],
+['CX-53','Lift pump with mobile crane and tower crane',{inc:['H-RH-056'],incC:['C-000487','C-000488','C-000534']}],
+['CX-54','Lift vessel with 200-ton crawler crane and 90-ton tailing crane',{inc:['H-RH-056'],incC:['C-000534']}],
+['CX-55','Lift pump with crane and move crane to next pick',{exc:['H-RH-056'],excC:['C-000534']}],
+['CX-56','Lift pump with mobile crane near tower crane',{exc:['H-RH-056'],excC:['C-000534']}],
 ];
 module.exports = CASES;

@@ -4527,7 +4527,11 @@ function silConceptsP4(c, t){
   /* straps or chains used to lift a load are rigging (Architect review of c4d1736, finding 3); tie-downs and pallets are not */
   /* the straps or chains must be how the load is lifted, not a tie-down added in another clause (Architect review of 41adb6d, finding 2) */
   var tieDown = /\bsecur\w*|\btie\w*|\bfasten\w*|\bratchet\w*|\bstrap(s|ped|ping)? (it |them |the \w+ )?down\b|\bbind\w*|\blash\w*/;
-  var strapRig = X.liftVerb.test(tx) && (new RegExp(X.liftVerb.source + '((?!\\band\\b|\\bthen\\b|secur|\\btie|fasten|ratchet|lash|bind)[^,;.])*?\\b(with|using|by|in) (the |a |two |nylon |lifting |web |synthetic |chain )*(straps?|chains?)\\b').test(tx) ||
+  /* landing or placing a load with straps or chains from a crane, hoist, forklift or telehandler is rigging too (Codex review of d0e8573); pallets stay out */
+  var landRigV = /\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up))\b/;
+  var landRigOk = landRigV.test(tx) && !/pallets?/.test(tx) && (craneWord || c.p4CraneOH || c.p4HoistDev || h(X.tele) || h(X.fork));
+  var rigVerbSrc = landRigOk ? '(?:' + X.liftVerb.source + '|' + landRigV.source + ')' : X.liftVerb.source;
+  var strapRig = (X.liftVerb.test(tx) || landRigOk) && (new RegExp(rigVerbSrc + '((?!\\band\\b|\\bthen\\b|secur|\\btie|fasten|ratchet|lash|bind)[^,;.])*?\\b(with|using|by|in) (the |a |two |nylon |lifting |web |synthetic |chain )*(straps?|chains?)\\b').test(tx) ||
     (!tieDown.test(tx) && /\b(straps?|chains?) (around|under|choked)\b/.test(tx)) || /\b(lifting|rigging) (straps?|chains?)\b/.test(tx));
   c.p4Gear = h(X.gear) || strapRig;
   c.p4Slings = h(X.slings) || strapRig;
@@ -4655,10 +4659,13 @@ function silConceptsP4(c, t){
   c.p4EquipLiftPoint = /lifting (points?|lugs?|eyes?)/.test(tx) && (FTE || /equipment|machinery|excavator|telehandler/.test(tx)) && !h(/fall (protection|arrest)|tie[- ]?off|lanyard|harness|lifeline|anchorage/);
   /* critical and complex lifts (§7.12) */
   c.p4Critical = h(X.critical) || (c.p4Lift && c.p4Lines);
-  c.p4MultiCrane = h(X.multiCrane);
+  /* two cranes named separately in the same lift share the load (Codex review of d0e8573); a crane only mentioned nearby does not */
+  var craneT = '((the|an?|second|another|mobile|truck|crawler|rough[- ]terrain|all[- ]terrain|hydraulic|lattice[- ]boom|carry[- ]?deck|rt|at|tower|overhead|bridge|gantry|jib|tailing|assist|helper|\\d+[- ]?ton)[- ])*';
+  var twoCranes = X.liftVerb.test(tx) && new RegExp('\\b(with|using|by|on) ' + craneT + '(cranes?|boom trucks?)\\b(?! mats?)\\s*(,\\s*)?(and|plus|together with|along with|assisted by) ' + craneT + '(cranes?|boom trucks?)\\b(?! mats?)').test(tx);
+  c.p4MultiCrane = h(X.multiCrane) || twoCranes;
   var devW = '(cranes?|hoists?|chain ?falls?|come[- ]?alongs?|tuggers?|winch(es)?|trolleys?|telehandlers?|forklifts?|monorails?|derricks?)';
   var fromTo = new RegExp('\\b(transfer\\w*|hand\\w* (off|over)|pass\\w*|switch\\w*|mov\\w*)\\b[^,;.]*\\bfrom (the |a |one |first )?([\\w-]+ ){0,2}' + devW + '\\b[^,;.]*\\bto (the |a |another |second |other )?([\\w-]+ ){0,2}' + devW + '\\b').test(tx);
-  c.p4MultiDevice = (h(X.multiDevice) || fromTo) && (c.p4Lift || c.p4HoistDev);
+  c.p4MultiDevice = (h(X.multiDevice) || fromTo || twoCranes) && (c.p4Lift || c.p4HoistDev);
   c.p4MultiLift = h(X.multiLift);
   c.p4Rotation = h(X.rotation);
   c.p4Outdoor = !h(X.indoor) && h(X.outdoor);
