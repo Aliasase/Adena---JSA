@@ -999,6 +999,9 @@ T('C73-5 cold work only stays out even with welding named', 'Cold work only: fit
  'Inspect the hot work kit in the tool room', 'Inventory the hot work kit', 'Check torch hoses for the crew'].forEach((t, i) =>
   T('C76-2.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
 T('C76-3 cold cut then a real abrasive cut keeps hot work', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage', {ids: ['H-HW-001', 'H-HW-043', 'H-HW-004']});
+/* C76-4: Codex review of 0cb6a67: a purpose stated with hot work keeps it hot work */
+['Hot work to repair the steel curb near gasoline storage', 'Hot work to replace the damaged stair stringer', 'Torch work to repair the roof flashing'].forEach((t, i) =>
+  T('C76-4.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit', 'fire watch', 'Remove flammable and combustible materials within 35 feet']}));
 
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');

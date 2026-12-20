@@ -3573,11 +3573,9 @@ function silConcepts(text){
   /* Architect review of 1a50906: "torch" as the action, read from where it stands: at the start of a step or after "and",
      "then", "to" or a break ("check the torch and torch steel"), and not naming a piece of torch equipment ("torch hose") */
   /(^|[;,.:&]|\band\b|\bthen\b|\bto\b)\s*torch(es|ed|ing)?\b(?!\s*(hoses?|tips?|carts?|kits?|heads?|handles?|lighters?|strikers?|regulators?|bottles?|cylinders?|lights?|sets?|bodies|body)\b)/.test(tHW);
-  /* "hot work" as the work, not its paperwork or equipment ("review hot work permits", "inspect the hot work kit") */
-  var hotWorkPhrase = hwClauses.some(function(cl){
-    return /\bhot[- ]?work\b(?!\s+(permits?|screens?|blankets?|curtains?|shields?|signs?|signage|logs?|paperwork|training|programs?|procedures?|polic(y|ies)|forms?|checklists?|records?|plans?|kits?|equipment|tools?|gear|carts?|supplies|boxes?|bags?)\b)/.test(cl) &&
-           (!HW_HANDLING.test(cl) || HW_USE.test(cl));
-  });
+  /* "hot work" as the work, not its paperwork or equipment ("review hot work permits", "inspect the hot work kit"); a
+     purpose stated with it ("hot work to repair the curb") is still hot work (Codex review of 0cb6a67) */
+  var hotWorkPhrase = /\bhot[- ]?work\b(?!\s+(permits?|screens?|blankets?|curtains?|shields?|signs?|signage|logs?|paperwork|training|programs?|procedures?|polic(y|ies)|forms?|checklists?|records?|plans?|kits?|equipment|tools?|gear|carts?|supplies|boxes?|bags?)\b)/.test(tHW);
   c.hotWorkNamed = hotWorkPhrase || torchWork;
   var hwDefinite = c.hotWorkNamed || c.weld || c.braze || c.cutThermal || c.gouge || c.heatFlame || c.roofTorch || c.roofHeatSource ||
                    c.grindMetal || (c.cutAbrasive && !c.concrete) || c.hotRivet || c.hotTap;
