@@ -22,6 +22,13 @@ function run(task){
   return {hz, ctl, ids: hz.map(h => hzId[norm(h)]).filter(Boolean)};
 }
 function has(list, s){ return list.some(x => x.toLowerCase().indexOf(s.toLowerCase()) !== -1); }
+/* PO decision of December 20, 2026, "Drop the feature": a torch or kettle exclusion has no effect on the suggestions */
+function sameAsWithout(id, t, base){
+  const a = run(t), b = run(base), ca = JSON.stringify(E.silMethodConfirmNotes(t)), cb = JSON.stringify(E.silMethodConfirmNotes(base));
+  check(id + ': "' + t + '" gives the same hazards, controls and confirm notes as "' + base + '"',
+    JSON.stringify(a.hz) === JSON.stringify(b.hz) && JSON.stringify(a.ctl) === JSON.stringify(b.ctl) && ca === cb,
+    JSON.stringify({hz: a.hz.filter(h => !b.hz.includes(h)), lost: b.hz.filter(h => !a.hz.includes(h)), ca, cb}));
+}
 function T(id, task, o){
   const r = run(task);
   (o.hz || []).forEach(s => check(id + ' hazard includes "' + s + '"', has(r.hz, s), task));
@@ -578,10 +585,7 @@ T('C49-19 built-up roof with hot mop asphalt stated after it', 'Install built-up
   check('C49-49 a hot-applied primer does not settle the roofing method: torch flame kept', r.ids.includes('H-HW-007') && has(COND(t), 'Burns from direct torch flame'), t);
 })();
 (function(){
-  const t = 'Install modified bitumen roofing without torch', r = run(t), cd = COND(t);
-  check('C49-50 torch ruled out, kettle still possible: kettle burn kept in kettle wording, marked to confirm', has(r.hz, 'Thermal burns from hot kettle') && has(cd, 'Thermal burns from hot kettle'), t);
-  check('C49-50 torch ruled out, kettle still possible: hot asphalt fume kept, marked to confirm', has(r.hz, 'Fume inhalation from hot asphalt') && has(cd, 'Fume inhalation from hot asphalt'), t);
-  check('C49-50 torch ruled out: torch lines kept, every one marked to confirm (flag, do not remove)', r.hz.filter(h => /torch/i.test(h)).length >= 2 && r.hz.filter(h => /torch/i.test(h)).every(h => has(cd, h)), t);
+  sameAsWithout('C49-50 torch ruled out (exclusion has no effect)', 'Install modified bitumen roofing without torch', 'Install modified bitumen roofing');
 })();
 /* the drawer itself: the confirm note is drawn under each method-specific suggestion only */
 const EXCL_MORE = ['no propane torch or hot kettle', 'torch and kettle prohibited on this job', 'without any open flame or gas-fired kettle',
@@ -622,22 +626,12 @@ const EXCL_MORE = ['no propane torch or hot kettle', 'torch and kettle prohibite
       noteOf(items, 'Fire from hot work sparks, slag, flame or heat') !== '';
   };
   const keepsAll = flagged, keepsNone = flagged;
-  items = draw('Install modified bitumen roofing; no kettle');
-  check('C62-4 drawer, no kettle: every torch, kettle and fire line kept, each marked to confirm', flagged(items), items.join('|'));
-  check('C62-4 drawer, no kettle: the kettle burn asks about a kettle', noteOf(items, 'Thermal burns from hot kettle') === KETTLE, items.join('|'));
-  items = draw('Install modified bitumen roofing; no torch');
-  check('C62-5 drawer, no torch: every torch, kettle and fire line kept, each marked to confirm', flagged(items), items.join('|'));
-  check('C62-5 drawer, no torch: the torch flame line asks about a torch', noteOf(items, 'Burns from direct torch flame') === TORCH, items.join('|'));
-  items = draw('Hot mop built-up roof with an asphalt kettle; no torch');
-  check('C62-6 drawer, kettle named, no torch: kettle lines definite in kettle wording, torch lines kept and asking about a torch',
-    noteOf(items, 'Thermal burns from hot kettle') === '' && items.some(x => x.indexOf('Thermal burns from hot kettle') !== -1) &&
-    noteOf(items, 'Fume inhalation from hot asphalt') === '' && items.some(x => x.indexOf('Fume inhalation from hot asphalt') !== -1) &&
-    noteOf(items, 'Burns from direct torch flame') === TORCH && noteOf(items, 'Fume inhalation from asphalt and torch') === TORCH &&
-    items.filter(x => /torch/i.test(x)).every(x => x.indexOf('drawer-cond"') !== -1), items.join('|'));
-  items = draw('Install torch-applied modified bitumen roofing; no kettle');
-  check('C62-7 drawer, torch named, no kettle: torch lines definite, kettle burn kept and asking about a kettle',
-    noteOf(items, 'Burns from direct torch flame') === '' && items.some(x => x.indexOf('Burns from direct torch flame') !== -1) &&
-    noteOf(items, 'Thermal burns from hot kettle') === KETTLE && items.filter(x => /kettle/i.test(x)).every(x => x.indexOf('drawer-cond"') !== -1), items.join('|'));
+  /* C62-4 to C62-7: an exclusion leaves the drawer as it is for the same task without it */
+  [['C62-4', 'Install modified bitumen roofing; no kettle', 'Install modified bitumen roofing'],
+   ['C62-5', 'Install modified bitumen roofing; no torch', 'Install modified bitumen roofing'],
+   ['C62-6', 'Hot mop built-up roof with an asphalt kettle; no torch', 'Hot mop built-up roof with an asphalt kettle'],
+   ['C62-7', 'Install torch-applied modified bitumen roofing; no kettle', 'Install torch-applied modified bitumen roofing']
+  ].forEach(([id, t, base]) => check(id + ' drawer, exclusion has no effect: "' + t + '"', JSON.stringify(draw(t)) === JSON.stringify(draw(base)), draw(t).join('|')));
   [
     ['C63-1 different roof', 'Apply modified bitumen on upper roof; no torch or kettle on lower roof'],
     ['C63-2 different roof, torch only', 'Install modified bitumen roofing on the garage roof; no torch on the shed roof'],
@@ -749,7 +743,7 @@ const EXCL_MORE = ['no propane torch or hot kettle', 'torch and kettle prohibite
   items = draw('Torch-apply modified bitumen cap sheet on Roof A; no hot kettle');
   check('C68-4 named torch with "no hot kettle" (control): torch flame burn stays certain', items.some(x => x.indexOf('Burns from direct torch flame') !== -1) && noteOf(items, 'Burns from direct torch flame') === '', items.join('|'));
   items = draw('Mop hot asphalt on Roof A; propane torches are not allowed');
-  check('C68-5 named kettle with "propane torches are not allowed" (control): kettle burn stays certain', items.some(x => x.indexOf('Thermal burns from hot kettle') !== -1) && noteOf(items, 'Thermal burns from hot kettle') === '', items.join('|'));
+  check('C68-5 named kettle with "propane torches are not allowed" (control): kettle burn stays certain', items.some(x => x.indexOf('Thermal burns from torch and hot kettle') !== -1) && noteOf(items, 'Thermal burns from torch and hot kettle') === '', items.join('|'));
   items = draw('No smoking on the roof, torch-apply modified bitumen cap sheet on Roof A');
   check('C68-6 a negation that ends before a named torch (control): torch flame burn stays certain', noteOf(items, 'Burns from direct torch flame') === '' && items.some(x => x.indexOf('Burns from direct torch flame') !== -1), items.join('|'));
 })();
@@ -796,15 +790,23 @@ T('C68-9 "without a torch" adds nothing the task without it does not have', 'Ins
     });
   });
 })();
+/* invariant for "Drop the feature": for every work description and exclusion wording, the exclusion changes no
+   hazard, control or confirm note */
+(function(){
+  const works = ['Apply modified bitumen on Roof A', 'Install modified bitumen roofing on the garage roof', 'Install built-up roof',
+    'Apply modified bitumen on Roof A and Roof B', 'Install modified bitumen roofing near gasoline storage', 'Hot mop built-up roof with an asphalt kettle',
+    'Install torch-applied modified bitumen roofing', 'Mop hot asphalt on Roof A', 'Install TPO membrane roofing'];
+  const excl = ['no torch', 'no kettle', 'no torch or kettle', 'no torch or kettle use on Roof B', 'no torch or kettle until the fire watch arrives',
+    'no torch or kettle on this job', 'no torch, kettle or open flame', 'without torch and kettle on site', 'no torch or hot mop'].concat(EXCL_MORE);
+  works.forEach(w => excl.forEach(x => sameAsWithout('C70-1', w + '; ' + x, w)));
+})();
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */
-T('C62-1 kettle named, no torch', 'Hot mop built-up roof with an asphalt kettle; no torch', {hz: ['Thermal burns from hot kettle', 'Fume inhalation from hot asphalt', 'Fume inhalation from asphalt and torch', 'Fire from hot work sparks'], ids: ['H-HW-007']});
-check('C62-1 kettle named, no torch: only the torch lines are marked to confirm', (cd => has(cd, 'Burns from direct torch flame') && has(cd, 'Fume inhalation from asphalt and torch') && !has(cd, 'Thermal burns from hot kettle') && !has(cd, 'Fume inhalation from hot asphalt'))(COND('Hot mop built-up roof with an asphalt kettle; no torch')));
-T('C62-2 torch named, no kettle', 'Install torch-applied modified bitumen roofing; no kettle', {hz: ['Fume inhalation from asphalt and torch', 'Fire from hot work sparks', 'Thermal burns from hot kettle'], noHz: ['Thermal burns from torch and hot kettle'], ids: ['H-HW-007']});
-check('C62-2 torch named, no kettle: the kettle burn is kept, marked to confirm', has(COND('Install torch-applied modified bitumen roofing; no kettle'), 'Thermal burns from hot kettle') && !has(COND('Install torch-applied modified bitumen roofing; no kettle'), 'Burns from direct torch flame'));
-T('C62-3 unstated method, no kettle', 'Install modified bitumen roofing; no kettle', {hz: ['Fume inhalation from asphalt and torch', 'Thermal burns from hot kettle'], ids: ['H-HW-007']});
-T('C62-8 exclusion stated inside the same step', 'Install built-up roof with hot mop, no torch', {hz: ['Thermal burns from hot kettle', 'Fume inhalation from hot asphalt', 'Fume inhalation from asphalt and torch'], ids: ['H-HW-007']});
-T('C62-9 kettle on one roof, no torch on the other unstated roof', 'Mop hot asphalt on garage roof; install modified bitumen on shed without torch', {hz: ['Thermal burns from hot kettle', 'Fume inhalation from hot asphalt', 'Fume inhalation from asphalt and torch'], ids: ['H-HW-007']});
+sameAsWithout('C62-1 kettle named, no torch', 'Hot mop built-up roof with an asphalt kettle; no torch', 'Hot mop built-up roof with an asphalt kettle');
+sameAsWithout('C62-2 torch named, no kettle', 'Install torch-applied modified bitumen roofing; no kettle', 'Install torch-applied modified bitumen roofing');
+sameAsWithout('C62-3 unstated method, no kettle', 'Install modified bitumen roofing; no kettle', 'Install modified bitumen roofing');
+sameAsWithout('C62-8 exclusion stated inside the same step', 'Install built-up roof with hot mop, no torch', 'Install built-up roof with hot mop');
+sameAsWithout('C62-9 kettle on one roof, no torch on the other roof', 'Mop hot asphalt on garage roof; install modified bitumen on shed without torch', 'Mop hot asphalt on garage roof; install modified bitumen on shed');
 T('C62-10 an operation left open keeps the torch lines', 'Hot mop built-up roof; no torch on the shed; install modified bitumen on house', {hz: ['Fume inhalation from asphalt and torch'], ids: ['H-HW-007']});
 T('C62-11 no exclusion: a named kettle keeps the shared lines (keep hazards)', 'Mop hot asphalt on roof', {hz: TORCH_HZ});
 T('C62-12 no exclusion: a named torch keeps the shared lines (keep hazards)', 'Install torch-applied modified bitumen roofing', {hz: TORCH_HZ, ids: ['H-HW-007']});

@@ -3500,9 +3500,12 @@ function silConcepts(text){
   c.roofKettle = h('roofingAct') && KETTLE_CUE.test(roofText);
   /* a method that the task rules out and no roofing operation names: its own lines are flagged to confirm, never
      removed, and the lines of the method still in play carry that method's wording */
-  c.roofTorchOut = /zznotorch/.test(roofText) && heatOps.length > 0 && !c.roofTorch;
-  c.roofKettleOut = /zznokettle/.test(roofText) && heatOps.length > 0 && !c.roofKettle;
-  c.roofTorchFlag = c.roofTorchOut; c.roofKettleFlag = c.roofKettleOut;
+  /* PO decision of December 20, 2026, "Drop the feature" (PO-012 addendum; replaces "Flag, don't remove"): a torch or
+     kettle exclusion has no effect on the suggestions. It removes nothing, rewords nothing and adds no note; the
+     hazards are those of the same task without the exclusion, and the foreman deletes any line that does not apply.
+     The words inside an exclusion are still never evidence that a method is used (silNegScope, silNegNorm). */
+  c.roofTorchOut = false; c.roofKettleOut = false;
+  c.roofTorchFlag = false; c.roofKettleFlag = false;
   /* silMethodConditionalHazards() re-runs the engine with the unstated method treated as absent, to learn which
      suggestions exist only because the method is unstated; the app labels those as needing confirmation */
   if(SIL_ASSUME_METHOD_ABSENT){ c.roofHotUnspec = false; c.roofUnspecTorch = false; c.roofUnspecKettle = false; c.roofTorchFlag = false; c.roofKettleFlag = false; }
@@ -4099,14 +4102,18 @@ function silNegScope(t){
       if(/[;.:!?]|but|however|then/.test(s[0]) && !/^[,]$/.test(s[0]) && !/^(and|while|plus|also|after|before)$/.test(s[0])){ end = s.index; break; }
       if(newAction(t.slice(s.index + s[0].length))){ end = s.index; break; }
     }
-    out += t.slice(i, start) + t.slice(start, end).replace(SIL_HEAT_METHOD, silMethodMark);
+    /* a negated phrase that names a torch or kettle is replaced whole by its markers, so none of its other words
+       ("propane", "asphalt", "roofing", "on Roof B") reads as work either: the exclusion has no effect ("Drop the
+       feature", PO-012) */
+    var span = t.slice(start, end), marks = span.match(SIL_HEAT_METHOD);
+    out += t.slice(i, start) + (marks ? ' ' + marks.map(silMethodMark).join(' ') + ' ' : span);
     i = end; SIL_NEGATOR.lastIndex = end;
   }
   t = out + t.slice(i);
   /* postfix prohibition: a list of methods, with any modifiers, followed by "prohibited", "not allowed" and the like */
   var ITEM = '(?:(?:the |any |all |a |an |use of |using )?(?:[a-z][a-z-]* ){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + ')(?: use| work| application| operations?)?)';
   var LIST = new RegExp('\\b' + ITEM + '(?:\\s*(?:,|and|or|&|\\/|nor)\\s*' + ITEM + ')*(?=' + SIL_PROHIBITED.source.replace(/^\^/, '') + ')', 'g');
-  return t.replace(LIST, function(x){ return x.replace(SIL_HEAT_METHOD, silMethodMark); });
+  return t.replace(LIST, function(x){ return ' ' + (x.match(SIL_HEAT_METHOD) || []).map(silMethodMark).join(' ') + ' '; });
 }
 /* Architect review of 59b0ec4 (findings 2 and 3): "pre-cut parts" is stock, not a cutting activity, and stated
    non-use ("no cutting", "without a torch", "no torch or kettle") names no cutting or torch work */
