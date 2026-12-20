@@ -937,6 +937,27 @@ T('C72-4 cold cut alone stays out of hot work', 'Cold cut brackets with a band s
 T('C73-4 non-sparking cold cutting stays out of hot work', 'Cut steel using a non-sparking cold-cutting method', {noIds: ['H-HW-001', 'H-HW-043']});
 T('C73-5 cold work only stays out even with welding named', 'Cold work only: fit up curb for welding next week', {noIds: ['H-HW-043']});
 
+/* C74: Architect review of 6f532b8. Finding 1: more equipment-only wording is not torch work. Finding 2: a cold-cut or
+   non-sparking cue covers the cutting only; grinding or welding stated in the same task keeps its fire hazards. */
+['Inspect used torches in the tool room', 'Inspect and pressure test a disconnected torch hose'].forEach((t, i) =>
+  T('C74-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+['Torch work', 'Inspect torch hoses, then use the torch to heat the steel curb', 'Inspect torch hoses and use the torch to heat the steel curb'].forEach((t, i) =>
+  T('C74-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+[['Grind the welds on the steel curb near gasoline storage', 'Cold cut brackets then grind the welds on the steel curb near gasoline storage'],
+ ['Weld the steel curb near gasoline storage', 'Cut brackets with non-sparking tools then weld the steel curb near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C74-3.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C74-3.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C74-3.' + (i + 1) + ' control "' + c + '" in "' + alone + '"', has(pos.ctl, c));
+    check('C74-3.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c));
+  });
+});
+['Cold cut brackets with a band saw', 'Cut brackets with non-sparking tools', 'Cut steel using a non-sparking cold-cutting method'].forEach((t, i) =>
+  T('C74-4.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043']}));
+
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
   if(fails.length) console.log(fails.join('\n'));
