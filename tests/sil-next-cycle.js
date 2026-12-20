@@ -822,10 +822,16 @@ T('C68-9 "without a torch" adds nothing the task without it does not have', 'Ins
  ['Install roof membrane; no torch or welding', 'Install roof membrane'],
  ['Install roof membrane; no torch, welding or grinding near the fuel tank', 'Install roof membrane; near the fuel tank'],
  ['Install roof membrane; no torch or welding; weld the steel curb', 'Install roof membrane; weld the steel curb'],
- ['Install modified bitumen roofing; no propane torch or welding in the boiler burner room', 'Install modified bitumen roofing; in the boiler burner room']
+ ['Install modified bitumen roofing; no propane torch or welding in the boiler burner room', 'Install modified bitumen roofing; in the boiler burner room'],
+ ['Install torch-applied roofing near gasoline storage where welding is prohibited', 'Install torch-applied roofing near gasoline storage'],
+ ['Install torch-applied roofing near gasoline storage where torch cutting and grinding are not allowed', 'Install torch-applied roofing near gasoline storage'],
+ ['Install roof membrane; no torch or operating a welder', 'Install roof membrane'],
+ ['Install torch-applied roofing near gasoline storage and kettle not permitted', 'Install torch-applied roofing near gasoline storage'],
+ ['Install torch-applied roofing near gasoline storage; no kettle', 'Install torch-applied roofing near gasoline storage']
 ].forEach(([t, base], i) => sameAsWithout('C70-4.' + (i + 1) + ' the exclusion ends with its own list', t, base));
-check('C70-4.6 affirmative welding (control): welding hazards kept', has(run('Install roof membrane; weld the steel curb').hz, 'Electrical shock from the welding circuit'));
-check('C70-4.7 flammable atmosphere kept after "without kettle" (control)', has(run('Install torch-applied roofing without kettle near gasoline storage in the boiler burner room').hz, 'Explosion or fire when hot work ignites a flammable atmosphere'));
+check('C70-5.3 affirmative "operate a welder" (control): welding hazards kept', has(run('Install roof membrane and operate a welder').hz, 'Electrical shock from the welding circuit'));
+check('C70-5.1 affirmative welding (control): welding hazards kept', has(run('Install roof membrane; weld the steel curb').hz, 'Electrical shock from the welding circuit'));
+check('C70-5.2 flammable atmosphere kept after "without kettle" (control)', has(run('Install torch-applied roofing without kettle near gasoline storage in the boiler burner room').hz, 'Explosion or fire when hot work ignites a flammable atmosphere'));
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */
 sameAsWithout('C62-1 kettle named, no torch', 'Hot mop built-up roof with an asphalt kettle; no torch', 'Hot mop built-up roof with an asphalt kettle');

@@ -4084,7 +4084,7 @@ function silMethodMark(m){
 }
 /* an excluded item: up to three modifiers, then a heat method or another hot activity, then that method's own activity */
 var SIL_EXCL_ACT = '(?:weld\\w*|cut\\w*|saw\\w*|braz\\w*|solder\\w*|sweat\\w*|goug\\w*|grind\\w*|hot[- ]work|heat\\w*|melt\\w*|thaw\\w*)';
-var SIL_EXCL_ITEM = '(?:(?:any|the|a|an|all|use of|use|uses|used|using|of)\\s+)*(?:(?!(?:near|in|inside|on|at|for|with|by|from|to|of|the|a|an|around|under|over|during|until|while|and|or|nor)\\b)[a-z][a-z-]*\\s+){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')\\b(?:[\\s-]+(?:' + SIL_EXCL_ACT.slice(3, -1) + '|appl\\w*|down|use|usage|work|application|operations?|equipment)\\b)*';
+var SIL_EXCL_ITEM = '(?:(?:any|the|a|an|all|use of|use|uses|used|using|of|operat\\w*|run|runs|running|do|doing|bring\\w*|set(?:ting)? up)\\s+)*(?:(?!(?:near|in|inside|on|at|for|with|by|from|to|of|the|a|an|around|under|over|during|until|while|and|or|nor)\\b)[a-z][a-z-]*\\s+){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')\\b(?:[\\s-]+(?:' + SIL_EXCL_ACT.slice(3, -1) + '|appl\\w*|down|use|usage|work|application|operations?|equipment)\\b)*';
 var SIL_EXCL_LIST = new RegExp('^\\s*' + SIL_EXCL_ITEM + '(?:\\s*(?:,|\\bor\\b|\\bnor\\b|\\band\\b|&|\\/)\\s*' + SIL_EXCL_ITEM + ')*');
 function silNegScope(t){
   /* the next phrase starts with its own work action (not a bare torch or kettle noun, which stays in the list) */
@@ -4135,7 +4135,8 @@ function silNegScope(t){
   }
   t = out + t.slice(i);
   /* postfix prohibition: a list of methods, with any modifiers, followed by "prohibited", "not allowed" and the like */
-  var ITEM = '(?:(?:the |any |all |a |an |use of |using )?(?:[a-z][a-z-]* ){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')(?: use| work| application| operations?)?)';
+  /* modifiers never cross a place or exposure word ("near gasoline storage where welding is prohibited"; Codex review of 13ea4b5) */
+  var ITEM = '(?:(?:the |any |all |a |an |use of |using )?(?:(?!(?:near|where|when|in|inside|on|at|for|with|by|from|to|of|the|a|an|around|under|over|during|until|while|and|or|nor|is|are|be)\\b)[a-z][a-z-]* ){0,3}(?:' + SIL_HEAT_METHOD.source.replace(/^\\b|\\b$/g, '') + '|' + SIL_EXCL_ACT + ')(?: use| work| application| operations?)?)';
   var LIST = new RegExp('\\b' + ITEM + '(?:\\s*(?:,|and|or|&|\\/|nor)\\s*' + ITEM + ')*(?=' + SIL_PROHIBITED.source.replace(/^\^/, '') + ')', 'g');
   return t.replace(LIST, function(x){ return ' ' + (x.match(SIL_HEAT_METHOD) || []).map(silMethodMark).join(' ') + ' '; });
 }
