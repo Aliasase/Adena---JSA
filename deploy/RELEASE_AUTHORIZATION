@@ -5,7 +5,7 @@
 # and Andrew's own authorization of that exact SHA, recorded in the PR (GOVERNANCE.md section 4).
 #
 # "sha=none" means no deploy is authorized.
-sha=8f5721bce84aa1b8bf492dcd6a68b78fbd8cb36e
+sha=4010bc8d4151b6c77eedd579419010672e7d0a53
 authorized_by=Andrew (Product Owner), recorded in the pull request that set this line
 date=2026-12-20
-record=First deploy of jsa.sentriqsi.com. Live app files at this commit = v1.4.1-p11, the same build GitHub Pages serves.
+record=Deploy v1.4.1-p12 (merge of PR #4, next-cycle corrections A3-U1, P3-U17 to P3-U19) to jsa.sentriqsi.com, replacing p11 (8f5721b).
