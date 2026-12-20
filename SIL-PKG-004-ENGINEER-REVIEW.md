@@ -7,7 +7,7 @@
 **Companion records:**
 - `SIL-PKG-004-RECONCILED.md` — dispositions, records, controls, rules
 - `SIL-PKG-004-PRODUCTION-CROSSWALK.md` — v1.4.1-p1 baseline and defects
-- `SIL-PKG-004-REGRESSION.md` — 117 task scenarios and 16 wording assertions (r2.2; r1 had 67)
+- `SIL-PKG-004-REGRESSION.md` — 120 task scenarios and 18 wording assertions (r2.2; r1 had 67)
 
 ## 1. Result
 
@@ -223,6 +223,8 @@ No implementation or deployment is authorized.
 | 1926.1425 and 1926.753 — keeping clear of the load; steel erection | C-000457, §7.19 | Verified in r1 (1926.1425(a)–(e); 1926.753(a), (c)(2), (e)); 1926.753(d) not verified |
 | 30 CFR 56.16007 | C-000519, C-000533 | Verified in r1 |
 
-**10.5 Round 2 — Architect review of r2.2 on PR #12.** The Architect reviewed `77b9580` with VERDICT: CHANGES (eight findings). The changes are in Reconciled §14: C-000529, C-000530, C-000432, C-000457, C-000534, C-000536, C-000539 reworded; C-000535, C-000538 and C-000539 conditions revised; C-000545 added for the steel-erection fall-zone exception; one stored-tension rule (§7.25); the §3 paragraph reconciled. A Codex follow-up added C-000546 (overhead and gantry crane brake test keyed to the rated load) and the shift-start timing in C-000539. The Product Owner then added a rule (December 20, 2026): rigging is never free-rigged to the forks of a forklift or telehandler and attaches only to a lifting lug or approved lifting attachment — C-000547. Proposed controls now total 129 (123 selectable, 6 withheld), next available C-000548. Regression: 117 task scenarios and 16 wording assertions. The crane brake-test line-pull threshold is recorded as a P4-U5 validation item and kept out of user-facing text.
+**10.5 Round 2 — Architect review of r2.2 on PR #12.** The Architect reviewed `77b9580` with VERDICT: CHANGES (eight findings). The changes are in Reconciled §14: C-000529, C-000530, C-000432, C-000457, C-000534, C-000536, C-000539 reworded; C-000535, C-000538 and C-000539 conditions revised; C-000545 added for the steel-erection fall-zone exception; one stored-tension rule (§7.25); the §3 paragraph reconciled. A Codex follow-up added C-000546 (overhead and gantry crane brake test keyed to the rated load) and the shift-start timing in C-000539. The Product Owner then added a rule (December 20, 2026): rigging is never free-rigged to the forks of a forklift or telehandler and attaches only to a lifting lug or approved lifting attachment — C-000547. Proposed controls now total 129 at that point.
 
-**10.6 Status.** Record-level acceptance of the reconciled records and of P-1 to P-5 remains pending Architect review (P4-U2, P4-U3). P4-U4, P4-U5, P4-U8 and P4-U9 stay open. No implementation or deployment is authorized.
+**10.6 Round 3 — Architect review of `d4f39b1`.** Five findings (Reconciled §15): excavators kept out of the crane inspection and travel controls; brake tests gated by crane installation (C-000536 and C-000546 together for overhead and gantry cranes not permanently installed in construction); upper-limit tests split (C-000539 cranes, new C-000548 standalone hoists, 1926.554 cited and not verified); power-line spotter and unloaded-travel wording; tilt-up roles and the steel-erection exception limited to identified roles. Proposed controls now total 130 (124 selectable, 6 withheld), next available C-000549. Regression: 120 task scenarios and 18 wording assertions. The crane brake-test line-pull threshold is recorded as a P4-U5 validation item and kept out of user-facing text.
+
+**10.7 Status.** Record-level acceptance of the reconciled records and of P-1 to P-5 remains pending Architect review (P4-U2, P4-U3). P4-U4, P4-U5, P4-U8 and P4-U9 stay open. No implementation or deployment is authorized.
