@@ -229,5 +229,10 @@ const CASES = [
 ['CX-62','Inspect slings on mobile crane near overhead power lines',{exc:['H-BT-014']}],
 ['CX-63','Hoist painters in basket with mobile crane',{inc:['H-RH-073','H-RH-074'],incC:['C-000504','C-000505']}],
 ['CX-64','Hoist painting supplies with crane',{exc:['H-RH-073','H-RH-074'],excC:['C-000504']}],
+// Codex review of 87c93db on PR #14
+['CX-65','Hold pump suspended with mobile crane on outriggers',{inc:['H-BT-014','H-RH-002'],incC:['C-000457']}],
+['CX-66','Set up mobile crane on outriggers',{exc:['H-RH-002'],excC:['C-000457']}],
+['CX-67','Travel with pump hanging from telehandler',{inc:['H-BT-014','H-RH-066'],incC:['C-000457','C-000499','C-000547']}],
+['CX-68','Travel with pallet on telehandler forks',{exc:['H-RH-066'],excC:['C-000547']}],
 ];
 module.exports = CASES;
