@@ -10,6 +10,20 @@ receives the correction. Every gate and step below applies to p12b, with two dif
   the separate Cloudflare release record (`deploy/RELEASE_AUTHORIZATION`).
 Commit 4010bc8 is never deployed to jsa.sentriqsi.com.
 
+**Build p12c (PR #10). This section governs PR #10.** PR #8 merged on December 20, 2026 as `1d3729b` (build p12b),
+which GitHub Pages now serves; jsa.sentriqsi.com (Cloudflare) still serves p11 (`8f5721b`) under its own release record.
+By the Product Owner's decision of December 20, 2026, a step that names torch work or hot work ("torch work on the roof",
+"hot work") is hot work: it gets the hot work fire hazard, a new hazard "Flammable or combustible materials near the hot
+work" (H-HW-043), and the hot work permit, fire watch, extinguisher and 35-foot controls, with the 35-foot control
+worded "Remove flammable and combustible materials within 35 feet of hot work". `APP_BUILD` and `CACHE_NAME` move
+together to **p12c**. For PR #10:
+- **Device evidence (gate 3)** is taken on PR #10's exact head SHA, built into the isolated upgrade copy, before merge.
+  It is not taken on the merge commit and is not inherited from PR #8. The footer to look for is `v1.4.1-p12c`.
+- **GitHub Pages rollback** for this change is `rollback/v1.4.1-p12b` (`1d3729b`, build p12b, verified below).
+- **Cloudflare** is separate: only the merge commit of PR #10, once its device evidence is recorded, may be named by
+  the Cloudflare release record (`deploy/RELEASE_AUTHORIZATION`). Its rollback stays p11 (`8f5721b`) until then.
+The p12b text above is the record for PR #8.
+
 Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-012).
 
 ## 1. Before production (gates)
@@ -79,6 +93,7 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
 | Ref | Commit | Build | Use |
 |---|---|---|---|
 | `rollback/v1.4.1-p11` | `1555388` | p11 (current production) | Full rollback |
+| `rollback/v1.4.1-p12b` | `1d3729b` | p12b (GitHub Pages since PR #8 merged; verified December 20, 2026: `APP_BUILD` p12b, `CACHE_NAME` adena-jsa-v1.4.1-p12b) | GitHub Pages rollback for PR #10 (p12c) |
 | `revert-ready/p13-a3u1-only` | `a2fa535` | p13 (prepared, not released) | Suggestion-engine problem in p12 |
 
 `revert-ready/p13-a3u1-only` is p12 with the suggestion engine section returned byte-for-byte to p11 and A3-U1 left as in p12. Tested: sil-regression 447/0, sil-pkg003 1162/0, all A3-U1 checks in `tests/sil-next-cycle.js` pass (the P3 checks fail by design). It must be rebuilt from the final approved p12 head before use.

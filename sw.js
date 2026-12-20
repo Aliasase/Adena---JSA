@@ -39,7 +39,7 @@
  * Active JSA data lives in localStorage and is unaffected by cache changes.
  */
 var CACHE_PREFIX = 'adena-jsa-';
-var CACHE_NAME = 'adena-jsa-v1.4.1-p12b'; /* APP_BUILD = 'p12b' in adena-jsa.html */
+var CACHE_NAME = 'adena-jsa-v1.4.1-p12c'; /* APP_BUILD = 'p12c' in adena-jsa.html */
 var PRECACHE_URLS = [
   './adena-jsa.html',
   './manifest.json',

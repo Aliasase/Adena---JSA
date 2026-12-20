@@ -883,6 +883,142 @@ T('C62-18 drain contents with no other source stays conservative', 'Fabricate ne
 T('C62-19 drain into a bucket from the existing line stays positive', 'Fabricate new pipe spool in shop; drain coolant into a bucket from the existing line', {hz: ['Chemical exposure from process fluid release']});
 T('C62-20 pressure test still positive', 'Fabricate new pipe spool in shop and hydro test it to 150 psig', {hz: PRESS_HZ});
 
+/* C71: owner decision (December 20, 2026): a step that names torch work or hot work gets the hot work fire hazard, the
+   flammables and combustibles nearby hazard, the hot work permit, fire watch, extinguisher and the 35-foot control */
+const HW_FIRE = ['Fire from hot work sparks, slag, flame or heat', 'Flammable or combustible materials near the hot work'];
+const HW_CTL = ['hot work permit', 'fire watch', 'fire extinguisher', 'Remove flammable and combustible materials within 35 feet of hot work'];
+['Torch work on the roof', 'Torch work', 'Hot work', 'Hot work on the roof', 'Hot work on level 4 deck', 'Torch roofing',
+ 'Install torch-applied roofing', 'Torch down modified bitumen roofing', 'Weld beam connections', 'Torch cut steel angle'].forEach((t, i) =>
+  T('C71-1.' + (i + 1) + ' ' + t, t, {hz: HW_FIRE, ids: ['H-HW-001', 'H-HW-043'], ctl: HW_CTL}));
+T('C71-2.1 the 35-foot control names flammable and combustible materials', 'Torch work on the roof', {noCtl: ['Remove combustible materials within 35 feet']});
+check('C71-2.2 the flammables nearby hazard carries the permit, fire watch, extinguisher and 35-foot controls',
+  (c => ['hot work permit', 'fire watch', 'fire extinguisher', 'within 35 feet'].every(s => has(c, s)))(E.getSuggestions('control', 'Flammable or combustible materials near the hot work', {task: 'Torch work'})));
+T('C71-3.1 work with no heat source gets no hot work fire hazard', 'Install metal roof panels with screw gun', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C71-3.2 a torque wrench is not a torch', 'Torque anchor bolts with torque wrench', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C71-3.3 cold work only stays out of hot work', 'Cut pipe with band saw, cold work only', {noIds: ['H-HW-001', 'H-HW-043']});
+
+/* C72: Architect review of a34db71. Finding 1: a reference to hot work paperwork or equipment, or a lighting torch, is not
+   hot work; the bare positive steps stay positive. Finding 2: a cold-cut cue does not cancel a named hot work operation. */
+['Clean hot work screens in the storage room', 'Review hot work permits in the site office', 'Fill out the hot work permit',
+ 'Inspect the attic with an LED torch', 'Check the roof drains with a flashlight torch', 'Pack torch lights for the night crew'].forEach((t, i) =>
+  T('C72-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043'], noCtl: ['Obtain and review the required hot work permit']}));
+['Hot work', 'Torch work', 'Obtain hot work permit then torch the base flashing', 'Set up hot work screens and weld the curb'].forEach((t, i) =>
+  T('C72-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+(function(){
+  const pos = run('Perform hot work near gasoline storage'), mix = run('Cold cut brackets then perform hot work near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C72-3 ' + id + ' in the hot work step alone', pos.ids.includes(id), pos.ids.join(','));
+    check('C72-3 ' + id + ' kept when a cold cut step comes first', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Remove flammable and combustible materials within 35 feet', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C72-3 control "' + c + '" in the hot work step alone', has(pos.ctl, c));
+    check('C72-3 control "' + c + '" kept when a cold cut step comes first', has(mix.ctl, c));
+  });
+})();
+T('C72-4 cold cut alone stays out of hot work', 'Cold cut brackets with a band saw', {noIds: ['H-HW-001', 'H-HW-043']});
+
+/* C73: Architect review of 1881c7d. Finding 1: handling or inspecting torch equipment is not torch work; using the torch
+   is. Finding 2: a cold-cut step does not cancel a separately stated welding operation. */
+['Inventory unlit torches in the tool room', 'Inspect disconnected torch hoses in the tool room', 'Store the torches in the gang box'].forEach((t, i) =>
+  T('C73-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+['Inspect torch hoses, then use the torch to heat the steel curb', 'Torch work', 'Torch roofing', 'Check the torch, then torch the base flashing'].forEach((t, i) =>
+  T('C73-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+(function(){
+  const pos = run('Weld the steel curb near gasoline storage'), mix = run('Cold cut brackets then weld the steel curb near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004', 'H-HW-011'].forEach(id => {
+    check('C73-3 ' + id + ' in the welding step alone', pos.ids.includes(id), pos.ids.join(','));
+    check('C73-3 ' + id + ' kept when a cold cut step comes first', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C73-3 control "' + c + '" in the welding step alone', has(pos.ctl, c));
+    check('C73-3 control "' + c + '" kept when a cold cut step comes first', has(mix.ctl, c));
+  });
+})();
+T('C73-4 non-sparking cold cutting stays out of hot work', 'Cut steel using a non-sparking cold-cutting method', {noIds: ['H-HW-001', 'H-HW-043']});
+T('C73-5 cold work only stays out even with welding named', 'Cold work only: fit up curb for welding next week', {noIds: ['H-HW-043']});
+
+/* C74: Architect review of 6f532b8. Finding 1: more equipment-only wording is not torch work. Finding 2: a cold-cut or
+   non-sparking cue covers the cutting only; grinding or welding stated in the same task keeps its fire hazards. */
+['Inspect used torches in the tool room', 'Inspect and pressure test a disconnected torch hose'].forEach((t, i) =>
+  T('C74-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+['Torch work', 'Inspect torch hoses, then use the torch to heat the steel curb', 'Inspect torch hoses and use the torch to heat the steel curb'].forEach((t, i) =>
+  T('C74-2.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit']}));
+[['Grind the welds on the steel curb near gasoline storage', 'Cold cut brackets then grind the welds on the steel curb near gasoline storage'],
+ ['Weld the steel curb near gasoline storage', 'Cut brackets with non-sparking tools then weld the steel curb near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C74-3.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C74-3.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C74-3.' + (i + 1) + ' control "' + c + '" in "' + alone + '"', has(pos.ctl, c));
+    check('C74-3.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c));
+  });
+});
+['Cold cut brackets with a band saw', 'Cut brackets with non-sparking tools', 'Cut steel using a non-sparking cold-cutting method'].forEach((t, i) =>
+  T('C74-4.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043']}));
+
+/* C75: Architect review of d43f0ba. Finding 1: "torch" used as the verb after an equipment check is torch work. Finding 2:
+   a cold-cut cue covers its own cutting only; abrasive cutting stated separately keeps its hot work hazards. */
+[['Torch the steel curb near gasoline storage', 'Check the torch and torch the steel curb near gasoline storage'],
+ ['Torch the steel curb near gasoline storage', 'Check the torch, then torch the steel curb near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw and cut steel with an abrasive saw near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C75-1.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C75-1.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c => {
+    check('C75-1.' + (i + 1) + ' control "' + c + '" in "' + alone + '"', has(pos.ctl, c));
+    check('C75-1.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c));
+  });
+});
+['Cold cut brackets with a band saw', 'Inspect used torches in the tool room', 'Inspect and pressure test a disconnected torch hose',
+ 'Inventory unlit torches in the tool room', 'Store the torches in the gang box'].forEach((t, i) =>
+  T('C75-2.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043']}));
+/* C75-3: a "non-" prefix (non-sparking) is part of the word, not a "no" that rules out the work after it */
+[['Torch the curb near gasoline storage', 'Cut brackets with non-sparking tools and torch the curb near gasoline storage'],
+ ['Torch cut the angle near gasoline storage', 'Cut brackets with non-sparking tools, torch cut the angle near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => check('C75-3.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', pos.ids.includes(id) && mix.ids.includes(id), mix.ids.join(',')));
+});
+/* C76: Architect review of 1a50906. Finding 1: torch use read from the action ("and torch steel"), not from an article after
+   it; equipment-only wording stays negative. Finding 2: the separate abrasive part has to cut. Also equipment-only "hot
+   work kit" handling. */
+(function(){
+  const pos = run('Torch steel near gasoline storage'), mix = run('Check the torch and torch steel near gasoline storage');
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C76-1 ' + id + ' in "Torch steel near gasoline storage"', pos.ids.includes(id), pos.ids.join(','));
+    check('C76-1 ' + id + ' kept in "Check the torch and torch steel near gasoline storage"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c =>
+    check('C76-1 control "' + c + '" kept when the torch is checked first', has(mix.ctl, c)));
+})();
+['Inspect torches all morning in the tool room', 'Cold cut brackets with a band saw and inspect the abrasive saw',
+ 'Inspect the hot work kit in the tool room', 'Inventory the hot work kit', 'Check torch hoses for the crew'].forEach((t, i) =>
+  T('C76-2.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+T('C76-3 cold cut then a real abrasive cut keeps hot work', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage', {ids: ['H-HW-001', 'H-HW-043', 'H-HW-004']});
+/* C76-4: Codex review of 0cb6a67: a purpose stated with hot work keeps it hot work */
+['Hot work to repair the steel curb near gasoline storage', 'Hot work to replace the damaged stair stringer', 'Torch work to repair the roof flashing'].forEach((t, i) =>
+  T('C76-4.' + (i + 1) + ' ' + t, t, {ids: ['H-HW-001', 'H-HW-043'], ctl: ['hot work permit', 'fire watch', 'Remove flammable and combustible materials within 35 feet']}));
+/* C77: Architect review of 4b4dc2d. Finding 1: a second item in an equipment list is not an action; a coordinated action
+   is. Finding 2: the abrasive-saw action is found from what is done with the saw. */
+['Inspect regulators and torches in the tool room', 'Inventory hoses, regulators and torches', 'Cold cut brackets with a band saw and inspect the abrasive cutting saw'].forEach((t, i) =>
+  T('C77-1.' + (i + 1) + ' ' + t, t, {noIds: ['H-HW-001', 'H-HW-043', 'H-HW-003'], noCtl: ['Obtain and review the required hot work permit']}));
+[['Torch steel near gasoline storage', 'Check the torch and torch steel near gasoline storage'],
+ ['Use an abrasive saw to trim steel near gasoline storage', 'Cold cut brackets with a band saw then use an abrasive saw to trim steel near gasoline storage'],
+ ['Cut steel with an abrasive saw near gasoline storage', 'Cold cut brackets with a band saw then cut steel with an abrasive saw near gasoline storage']].forEach(([alone, mixed], i) => {
+  const pos = run(alone), mix = run(mixed);
+  ['H-HW-001', 'H-HW-043', 'H-HW-004'].forEach(id => {
+    check('C77-2.' + (i + 1) + ' ' + id + ' in "' + alone + '"', pos.ids.includes(id), pos.ids.join(','));
+    check('C77-2.' + (i + 1) + ' ' + id + ' kept in "' + mixed + '"', mix.ids.includes(id), mix.ids.join(','));
+  });
+  ['Obtain and review the required hot work permit', 'Identify flammable gas, vapor and fuel sources'].forEach(c =>
+    check('C77-2.' + (i + 1) + ' control "' + c + '" kept in "' + mixed + '"', has(mix.ctl, c)));
+});
+T('C77-3 a bare torch step at the start is the action', 'Torch and check the seams', {ids: ['H-HW-001', 'H-HW-043']});
+
 Promise.all(global.__asyncChecks || []).then(() => {
   console.log('SIL next-cycle corrections (A3-U1, P3-U17 to P3-U19)');
   if(fails.length) console.log(fails.join('\n'));

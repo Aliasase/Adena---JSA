@@ -2622,7 +2622,7 @@ check('C-000395 states 99% and separates HEPA hole cleaning', /99% or greater/.t
   check('no regulatory citation in user-facing text', bad.length === 0, bad.slice(0, 2).join(' | ')); }
 // §5 withheld RCSC controls remain withheld; registry counts implemented
 ['C-000081','C-000082','C-000083','C-000085','C-000086','C-000087'].forEach(x => check('withheld ' + x, !E.SIL_DATA.controls[x]));
-check('100 active hazards implemented (97 + H-DF-042 to H-DF-044)', E.SIL_DATA.hazards.length === 100, String(E.SIL_DATA.hazards.length));
+check('101 active hazards implemented (97 + H-DF-042 to H-DF-044 + H-HW-043)', E.SIL_DATA.hazards.length === 101, String(E.SIL_DATA.hazards.length));
 check('412 controls implemented (418 − 6 withheld)', Object.keys(E.SIL_DATA.controls).length === 412, String(Object.keys(E.SIL_DATA.controls).length));
 // semantic deduplication: the AD-009 near-duplicate flying-debris line is gone where H-HW-029 applies; jackhammer coverage kept
 { const r = run('Break out slab with jackhammer');
