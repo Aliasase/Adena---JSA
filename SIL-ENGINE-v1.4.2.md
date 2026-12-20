@@ -32,7 +32,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg004.js` (new; cases in `tests/sil-pkg004-cases.js`) — all 122 scenarios (A, N, M, D), W-1 to W-18, CX-1 to CX-33 (Codex reviews of `dbe3f7d` to `87ed906`), AR-1a to AR-5 (Architect review of `c4d1736`), withheld and withdrawn absence, prior-wording aliases, counts | 1,066 pass, 0 fail |
+| `tests/sil-pkg004.js` (new; cases in `tests/sil-pkg004-cases.js`) — all 122 scenarios (A, N, M, D), W-1 to W-18, CX-1 to CX-33 (Codex reviews of `dbe3f7d` to `87ed906`), AR-1a to AR-5 (Architect review of `c4d1736`), withheld and withdrawn absence, prior-wording aliases, counts | 1,063 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only as `SIL-PKG-004-REGRESSION.md` §F allows (P-3, P-4 on ED-1-9, FP-18, FP-19), the new counts, and the MSHA allowance (ED-P4-6) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
