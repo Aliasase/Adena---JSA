@@ -25,6 +25,11 @@ Use this for every PR. Keep the review short: findings first, then the verdict.
 - Crew-facing wording: plain language, no regulation citations, no padding to fill a count.
 - Internal references stay in the registries for validation.
 - Are regression scenarios added for each fix, including mixed activities?
+- Test against JSAs a foreman would write (owner rules, Dec 20 2026): one JSA covers one work
+  location, and it lists only the work being done, step by step, each step with hazards then
+  controls. Cross-location cases (Roof A and Roof B on one JSA) and exclusion or negation
+  wording ("no torch", "without X", "prohibited") are out of scope and are not grounds for
+  `VERDICT: CHANGES`.
 
 ## 3. Function and data
 - Do saved JSAs, signatures and the daily reset behave as before?
