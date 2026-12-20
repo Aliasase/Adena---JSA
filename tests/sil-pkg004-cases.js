@@ -243,5 +243,10 @@ const CASES = [
 ['CX-73','Lift pump with mobile crane and chain hoist',{inc:['H-RH-056'],incC:['C-000487','C-000488']}],
 ['CX-74','Lift pump with crane and hoist it onto skid',{exc:['H-RH-056']}],
 ['CX-75','Lift pump with chain hoist and tag line',{exc:['H-RH-056']}],
+// Codex review of a51f9e6 on PR #14
+['CX-76','Set steel tank on foundation with mobile crane',{inc:['H-BT-015'],incC:['C-000472']}],
+['CX-77','Drag pump sideways with mobile crane',{inc:['H-RH-035'],incC:['C-000537']}],
+['CX-78','Pull pump sideways with mobile crane',{inc:['H-RH-035'],incC:['C-000537']}],
+['CX-79','Drag hose to pump',{exc:['H-RH-035'],excC:['C-000537']}],
 ];
 module.exports = CASES;

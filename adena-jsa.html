@@ -4557,6 +4557,8 @@ function silConceptsP4(c, t){
   var tv = tx.replace(/\btransfer\w* (between|from|to|across) (the |two |adjacent )?(beams?|columns?|anchors?|zzfp\w*|girders?)/g, ' zzfptransfer ').replace(new RegExp(X.hoistDev.source, 'g'), ' zzhoistdev ').replace(/(overhead|bridge|gantry|jib) (bridge )?cranes?/g, ' zzcrane ');
   var liftV = X.liftVerb.test(tv), liftN = h(X.liftNoun), setV = h(X.setVerb), moveV = h(X.moveVerb), remV = h(X.removeVerb);
   var objs = h(X.loadObj), steelObj = h(X.steelObj);
+  /* "steel" naming the material of a pipe, spool, tank or other equipment is not evidence of structural members (Codex reviews of f3be6f9 and a51f9e6) */
+  var structSteel = X.steelObj.test(tx.replace(/\b(stainless |carbon |galvanized )?steel[\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|spools?|sheets?|stairs?|doors?|frames?|grating|handrails?|ducts?|tub(e|es|ing)|wire|ropes?|cables?)\b/g, ' '));
   var FTE = c.p4Tele || c.p4Fork || c.p4Excav;
   /* a forklift, telehandler or excavator carries a suspended load only with rigging, a hook, winch, jib or approved lifting attachment (§7.4) */
   c.p4FTESusp = FTE && (strapRig || c.p4Slings || /suspended|\b(hanging|hung) (from|off|below|under)\b|\brigged\b|\bslings?\b|winch\w*|\bjib\b|\bhooks?\b|attachments?|lifting (points?|lugs?|eyes?)|chokers?|shackles?|truss boom/.test(tx));
@@ -4642,11 +4644,9 @@ function silConceptsP4(c, t){
   /* steel erection (§7.17, §7.24): steel members with erection, setting or connecting work, not shop or yard handling */
   var erectV = /\berect\w*|\bset(s|ting)?\b|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up|bolt\w* .*connections?|\bland\w* .*\bon (the )?columns?|\bplumb\w*|\binstall\w* (the )?structural steel|\bdecking\b/;
   var shopOnly = c.p4Shop && !/\berect\w*|\bconnect\w*|raising gang/.test(tx);
-  c.p4SteelErect = !shopOnly && ((steelObj && erectV.test(tx) && !/set(ting|s)? ?up|setup/.test(tx.replace(/\bset(s|ting)? (steel|beams?|columns?|members?|girders?)/g, ' zzset '))) || /structural steel/.test(tx) || (c.fastening && c.fitupOK && c.structural) || /\bconnectors\b/.test(tx));
-  if(c.p4SteelErect && steelObj && !/structural steel/.test(tx) && !erectV.test(tx) && !(c.fastening && c.fitupOK)) c.p4SteelErect = false;
+  c.p4SteelErect = !shopOnly && ((structSteel && erectV.test(tx) && !/set(ting|s)? ?up|setup/.test(tx.replace(/\bset(s|ting)? (steel|beams?|columns?|members?|girders?)/g, ' zzset '))) || /structural steel/.test(tx) || (c.fastening && c.fitupOK && c.structural) || /\bconnectors\b/.test(tx));
+  if(c.p4SteelErect && structSteel && !/structural steel/.test(tx) && !erectV.test(tx) && !(c.fastening && c.fitupOK)) c.p4SteelErect = false;
   /* "set steel tank" is equipment placement, not structural steel erection (Codex review of 800c174) */
-  /* "steel" naming the material of a pipe, spool, tank or other equipment is not evidence of structural members (Codex review of f3be6f9) */
-  var structSteel = X.steelObj.test(tx.replace(/\b(stainless |carbon |galvanized )?steel[\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|spools?|sheets?|stairs?|doors?|frames?|grating|handrails?|ducts?|tub(e|es|ing)|wire|ropes?|cables?)\b/g, ' '));
   c.p4SteelConfirmed = c.p4SteelErect && !c.p4MineCtx && !shopOnly &&
     ((structSteel && /\berect\w*|\bset(s|ting)? (the |steel |structural )*(beams?|steel|members?|columns?|girders?|joists?)\b(?![\s-]+(tanks?|vessels?|pumps?|skids?|equipment|units?|drums?|bins?|hoppers?|silos?|containers?|boxes|cabinets?|plates?|pipes?|piping|sheets?|stairs?|doors?|frames?))|\bconnect\w*|\bconnectors?\b|raising gang|bolt[- ]?up/.test(tx)) || /christmas[- ]tree\w* (the )?structural steel|structural steel .*christmas/.test(tx));
   /* the exception follows the people being hoisted and their work, not erection crews working nearby (§7.11) */
@@ -4657,7 +4657,9 @@ function silConceptsP4(c, t){
   c.p4SteelCoveredPL = c.p4Personnel && steelPL.test(plText.replace(/\b(beside|near|next to|alongside|around|by|adjacent to|while|with)\s+(the\s+)?([\w-]+\s+)?(connectors?|ironworkers?|raising gang|bolt[- ]?up crews?)\b[^,;.]*/g, ' '));
   /* inspection only (§7.3): no suspended-load, stability, swing or power-line records */
   c.p4InspectOnly = c.p4Inspect && !c.p4Lift;
-  c.p4Ctx = c.p4Lift || c.p4Release || c.p4Setup || c.p4Assembly || c.p4Inspect || c.p4HoistInstall || c.p4Pull || c.p4Unloaded || c.p4Personnel || c.p4FTEMaybe || c.p4RemoveEquip || (c.p4Gear && c.p4Slings);
+  /* dragging or pulling a load sideways with a crane is a prohibited crane operation on its own, lifting verb or not (Codex review of a51f9e6) */
+  c.p4SidePull = (c.p4Crane || c.p4Derrick) && h(X.loadObj) && /\bdrag\w*|\bpull\w* (\w+ ){0,3}sideways|\bside[- ]?pull\w*|\bside[- ]?load\w*/.test(tx);
+  c.p4Ctx = c.p4SidePull || c.p4Lift || c.p4Release || c.p4Setup || c.p4Assembly || c.p4Inspect || c.p4HoistInstall || c.p4Pull || c.p4Unloaded || c.p4Personnel || c.p4FTEMaybe || c.p4RemoveEquip || (c.p4Gear && c.p4Slings);
   if(c.p4mewp && !c.p4Crane && !c.p4HoistDev && !c.p4Gear) c.p4Ctx = false;
   /* rigging only, with no other trade activity: the existing wrench, drilling, deburring and hot-work controls keep their own cues (F11) */
   c.p4Only = c.p4Ctx && !c.workAct && !c.drill && !c.hotWork && !c.hotWorkPossible && !c.p3;
@@ -4782,7 +4784,7 @@ function silConceptsP4(c, t){
     if(c.p4FTESusp || /heavy|weight|capacity|rated load|chart|radius/.test(c.p4Text)) return 'I';
     return 'C';
   });
-  add('H-RH-035', function(c){ if(!c.p4Lift) return null; return /side[- ]?load\w*|side pull\w*|drag\w*|pull\w* sideways/.test(c.p4Text) ? 'E' : (c.p4Crane ? 'C' : null); });
+  add('H-RH-035', function(c){ if(c.p4SidePull) return 'E'; if(!c.p4Lift) return null; return /side[- ]?load\w*|side pull\w*|drag\w*|pull\w* sideways/.test(c.p4Text) ? 'E' : (c.p4Crane ? 'C' : null); });
   add('H-RH-036', function(c){
     if(c.p4Unloaded) return 'E';
     if(c.p4Travel) return 'E';
