@@ -480,6 +480,10 @@ function legacyJsa(date){
     P.state.snapshots.push({event: 'crew', signerName: 'Crew A', crewMemberId: 1, sig: 'data:image/png;base64,AAA', timestamp: P.state.crew[0].timestamp, revIndex: 1, content: P.snapshotMaterialContent()});
     P.persist();
     const saved = LS['upginst_jsa_current'];
+    /* the live app's worker (scope /Adena---JSA/) also covers the test folder and caches any page it fetches: put a copy
+       of the stage-1 page in a live-prefixed cache, as a device with the live app installed can have (Codex review of
+       fe27d2c), so the new worker must ignore it */
+    await cachesApi.open('adena-jsa-v1.4.1-p11').then(c => c.put(new Req('adena-jsa.html'), new Resp(first)));
     /* stage 2: the candidate is published at the same addresses; the browser's update check fetches sw.js, finds it
        changed and installs it; skipWaiting and clients.claim make it take control */
     publish('candidate');
@@ -497,7 +501,8 @@ function legacyJsa(date){
   global.__asyncChecks = (global.__asyncChecks || []).concat([done.then(r => {
     check('A3U1-44 stage 1 serves production p11 from its cache', /INSTALLED-APP STAGE 1: production p11/.test(r.first));
     check('A3U1-45 the update check sees a changed worker at the same address', r.newWorker === wk.candidate && r.newWorker !== wk.p11);
-    check('A3U1-46 the new worker replaces the old test cache', r.keys.length === 1 && r.keys[0] === cacheOf(wk.candidate), r.keys.join(','));
+    check('A3U1-46 the new worker replaces the old test cache and leaves the live cache alone', r.keys.length === 2 && r.keys.indexOf(cacheOf(wk.candidate)) !== -1 && r.keys.indexOf('adena-jsa-v1.4.1-p11') !== -1 && r.keys.indexOf('jsa-upginst-p11') === -1, r.keys.join(','));
+    check('A3U1-51 test workers read only their own cache', ['p11', 'candidate'].every(st => wk[st].indexOf('caches.match(') === -1 && wk[st].indexOf('caches.open(CACHE_NAME).then(function(own) { return own.match(event.request); })') !== -1));
     check('A3U1-47 reopened offline, the installed app is the candidate', /INSTALLED-APP STAGE 2: candidate p12 [0-9a-f]{10}/.test(r.reopened) && r.reopened === pg.candidate);
     check('A3U1-48 the update leaves the signed JSA untouched in storage', r.after === r.saved);
     check('A3U1-49 the candidate opens the same signed JSA (same id, signatures and steps)', r.C.state.id === JSON.parse(r.saved).id &&

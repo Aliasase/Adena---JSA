@@ -52,8 +52,9 @@ Lane 2. Nothing here authorizes a merge or release (GOVERNANCE.md §4, §4A; PO-
         with the same JSA, signatures and times, and no Re-ack required. Turn Airplane Mode off.
      The automated suite runs the same sequence with each stage's real worker against a simulated browser
      (`tests/sil-next-cycle.js`, A3U1-40 to A3U1-50: same addresses, old test cache replaced, offline reopen is the
-     candidate, a JSA signed with p11's own code opens unchanged with no re-acknowledgment). That simulation does not
-     replace the device result.
+     candidate, a JSA signed with p11's own code opens unchanged with no re-acknowledgment, and a stale copy of the
+     stage-1 page in the live app's cache is never served). Test workers read only their own cache, because the test
+     folder sits inside the live app's worker scope. That simulation does not replace the device result.
    - The candidate page's name, worker and cache carry an id made from the candidate's own content, and the TEST bar
      shows that id and the git commit it was built from, so a rebuilt candidate can never be shown under an older
      one's name. Build from a clean checkout of the exact candidate SHA (the bar must not say "uncommitted changes").

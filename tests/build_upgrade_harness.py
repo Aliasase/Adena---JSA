@@ -77,6 +77,13 @@ def worker(sw, page, tag, prefix='jsa-upgtest-', icons='../icons/', launcher=Tru
     j = t.index("'", i)
     t = t[:i] + prefix + tag + t[j:]
     t = once(t, "'./adena-jsa.html',", "'./%s'," % page, 'precache page ' + tag)
+    # A test worker reads only its own cache. Its folder sits inside the scope of the live app's worker (and the
+    # installed test inside the launcher's), and those workers cache any page they fetch; an origin-wide lookup could
+    # keep serving a copy of the old test page from one of their caches after the new test worker takes over (Codex
+    # review of fe27d2c). The live app's worker is at the top of its scope, so its origin-wide lookup is unchanged.
+    t = once(t, "    caches.match(event.request).then(function(cached) {",
+             "    caches.open(CACHE_NAME).then(function(own) { return own.match(event.request); }).then(function(cached) {",
+             'own-cache lookup ' + tag)
     if not launcher:
         t = t.replace("'./icons/", "'%s" % icons)
         if "var CACHE_PREFIX = 'adena-jsa-" in t or "var CACHE_NAME = 'adena-jsa-" in t:
@@ -89,7 +96,7 @@ def worker(sw, page, tag, prefix='jsa-upgtest-', icons='../icons/', launcher=Tru
              "  if (/\\/(index\\.html)?$/.test(url.pathname)) {\n"
              "    event.respondWith(fetch(event.request, {cache: 'no-store'}).then(function(r) {\n"
              "      var c = r.clone(); caches.open(CACHE_NAME).then(function(cache) { cache.put(event.request, c); }); return r;\n"
-             "    }).catch(function() { return caches.match(event.request); }));\n"
+             "    }).catch(function() { return caches.open(CACHE_NAME).then(function(own) { return own.match(event.request); }); }));\n"
              "    return;\n  }\n", 'launcher network-first ' + tag)
     t = t.replace("'./icons/", "'../icons/")
     if "var CACHE_PREFIX = 'adena-jsa-" in t or "var CACHE_NAME = 'adena-jsa-" in t:
