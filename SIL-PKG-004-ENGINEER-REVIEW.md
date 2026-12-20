@@ -1,13 +1,13 @@
 > **Repository Record (AD-008 §6):** Engineer independent review of the SIL-PKG-004 candidate (Rigging and Hoisting), November 26, 2026. Candidate under review — not approved. Nothing in production is changed by this document. No Package 004 implementation is authorized.
 
-# SIL-PKG-004 — Engineer Review (r1, with r2 addendum §8 and r2.1 addendum §9)
+# SIL-PKG-004 — Engineer Review (r1, with r2 addendum §8, r2.1 addendum §9 and r2.2 addendum §10)
 
 **Candidate:** `SIL-PKG-004.md` (Architect, Candidate 1.0) · **Baseline:** v1.4.1-p1 · **Reviewer:** Claude (Engineer) · **Scope:** review and reconciliation only (candidate §12)
 
 **Companion records:**
 - `SIL-PKG-004-RECONCILED.md` — dispositions, records, controls, rules
 - `SIL-PKG-004-PRODUCTION-CROSSWALK.md` — v1.4.1-p1 baseline and defects
-- `SIL-PKG-004-REGRESSION.md` — 67 scenarios
+- `SIL-PKG-004-REGRESSION.md` — 108 task scenarios and 9 wording assertions (r2.2; r1 had 67)
 
 ## 1. Result
 
@@ -193,3 +193,32 @@ No implementation or deployment is authorized.
 **9.4 Implementation note (no implementation authorized).** The production test suite's citation check currently fails on any "MSHA" text in user-facing output. If C-000519 is approved, that check has to change at implementation: it should allow "MSHA" as a jurisdiction name and still reject section and part numbers. The numeric-text guard also has to allow these three values in C-000522, C-000523 and C-000525 only.
 
 **9.5 Status.** Final acceptance of P-1 to P-5 and of the four records remains pending Architect review. No implementation or deployment.
+
+## 10. r2.2 addendum — Architect Response 003
+
+`SIL-PKG-004-ARCHITECT-RESPONSE-003.md` (the Architect review of r2.1 at `6da0a1f`, VERDICT: CHANGES) is preserved verbatim. The r2.2 changes are recorded finding by finding in Reconciled §13. No application file changed.
+
+**10.1 Implementation base.** Findings 13 and 17 set the acceptance evidence for A3-U1 and P3-U17 to P3-U19. Those four corrections were implemented ahead of Package 004 and are in production v1.4.1-p12c (Reconciled §10). The production crosswalk was re-run on that base (crosswalk §C): 19 of the 20 defects stand as reported and CD-9 is partly corrected.
+
+**10.2 PO rules (December 20, 2026).** The Product Owner's JSA scope rules are now in `AGENTS.md` and `docs/REVIEW_GUIDE.md`: one JSA per crew location, a JSA lists only the work being done, and findings that depend on excluded or negated work or on more than one location are out of scope. The Product Owner also asked that reviews judge the engine against steps a foreman would write. r2.2 applies these rules in Reconciled §7 and §13. Two requested cases rest on wording a foreman does not write; how each is handled is recorded in Reconciled §13.
+
+**10.3 New and revised controls.** 16 controls are added (C-000529 to C-000544; next available C-000545) and 16 proposed controls are reworded. The r2.1 MSHA non-numeric variants of C-000522, C-000523 and C-000525 are withdrawn. Proposed controls now total 126, with C-000506 to C-000511 still withheld.
+
+**10.4 References cited by the Architect in Architect Response 003.** These were cited as the basis for findings. The Engineer has not verified the paragraphs below against the CFR text in this revision. They join P4-U5, and no number or citation from them appears in user-facing text.
+
+| Reference | Used for | Status |
+|---|---|---|
+| 1926.1408(b)(4) — encroachment prevention | C-000529 | Verified by the Engineer in r1 (§4) |
+| 1926.1411 — unloaded travel under or near lines | C-000530 | (a) verified in r1; other paragraphs not verified |
+| 1926.1403 — assembly and disassembly procedures | C-000513 | Not verified |
+| 1926.1412 — inspections (shift inspection) | C-000535 | Not verified |
+| 1926.1416 — operational aids | C-000515, C-000539 | Not verified |
+| 1926.1417 — operation (brake test, dragging and side pulling, pick and carry) | C-000536, C-000537, C-000538 | Not verified |
+| 1926.1419 — signals | C-000429, C-000466, C-000468 | Not verified (already P4-U5) |
+| 1926.1432 — multiple-crane/derrick lifts | C-000534 | Not verified |
+| 1926.1400 — scope; 1926.600 — equipment near power lines | §7.4 equipment classes | Not verified |
+| 1926.251 — rigging equipment | C-000432 | (a) verified in r1 |
+| 1926.1425 and 1926.753 — keeping clear of the load; steel erection | C-000457, §7.19 | Verified in r1 (1926.1425(a)–(e); 1926.753(a), (c)(2), (e)); 1926.753(d) not verified |
+| 30 CFR 56.16007 | C-000519, C-000533 | Verified in r1 |
+
+**10.5 Status.** Record-level acceptance of the reconciled records and of P-1 to P-5 remains pending Architect review (P4-U2, P4-U3). P4-U4, P4-U5, P4-U8 and P4-U9 stay open. No implementation or deployment is authorized.

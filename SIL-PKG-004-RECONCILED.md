@@ -1,20 +1,22 @@
-> **Repository Record (AD-008 §6):** Engineer reconciliation of the SIL-PKG-004 candidate (Rigging and Hoisting), revision r2.1 — r1 plus Architect Responses 001 and 002 and SIL PO Decision 007 — against the v1.4.1-p1 canonical library. Candidate under review — not approved. Nothing in production is changed by this document. No Package 004 implementation is authorized.
+> **Repository Record (AD-008 §6):** Engineer reconciliation of the SIL-PKG-004 candidate (Rigging and Hoisting), revision r2.2 — r1 plus Architect Responses 001, 002 and 003 and SIL PO Decision 007 — against the v1.4.1-p1 canonical library, with the production crosswalk re-run on the current implementation base v1.4.1-p12c. Candidate under review — not approved. Nothing in production is changed by this document. No Package 004 implementation is authorized.
 
-# SIL-PKG-004 — Rigging and Hoisting (Reconciled r2.1)
+# SIL-PKG-004 — Rigging and Hoisting (Reconciled r2.2)
 
-**Candidate:** `SIL-PKG-004.md` (Architect, Candidate 1.0, November 26, 2026) · **Baseline:** v1.4.1-p1 (122 hazard IDs, 418 controls, 10 policies) · **Reviewed by:** Claude (Engineer), November 26, 2026 · **Revisions:** r1 `637b067` · r2 `43b6e82` Architect Response 001 and SIL PO Decision 007 (§11) · r2.1 Architect Response 002 (§12) · **Companion records:** `SIL-PKG-004-ENGINEER-REVIEW.md`, `SIL-PKG-004-PRODUCTION-CROSSWALK.md`, `SIL-PKG-004-REGRESSION.md`
+**Candidate:** `SIL-PKG-004.md` (Architect, Candidate 1.0, November 26, 2026) · **Baseline:** v1.4.1-p1 (122 hazard IDs, 418 controls, 10 policies) · **Reviewed by:** Claude (Engineer), November 26, 2026 · **Revisions:** r1 `637b067` · r2 `43b6e82` Architect Response 001 and SIL PO Decision 007 (§11) · r2.1 `6da0a1f` Architect Response 002 (§12) · r2.2 Architect Response 003 (§13) · **Companion records:** `SIL-PKG-004-ENGINEER-REVIEW.md`, `SIL-PKG-004-PRODUCTION-CROSSWALK.md`, `SIL-PKG-004-REGRESSION.md`
 
 ## 1. Summary
 
 | Item | Candidate | Reconciled |
 |---|---|---|
 | Hazard records | 75 provisional (H-RH-001 to H-RH-075) | **39 new canonical records** — 38 keep their candidate IDs, plus H-RH-076 (multiple-lift rigging) added by Architect Response 001 · **12** consolidated into 7 existing records (5 need a text generalization, T-15 to T-19) · **25** consolidated into a retained new record. All 76 IDs are registered; the 37 consolidated IDs are retired and never reused. |
-| Controls | 161 candidate lines (§5) | **110 new canonical controls**, proposed C-000419 to C-000528 (6 Engineer additions for §4 hazards that had no candidate control; 10 added for Architect Responses 001 and 002; 6 personnel-hoisting controls **withheld** pending validation) · 5 candidate lines answered by existing controls (C-000033, C-000231, C-000242, C-000243, C-000247, C-000407) · 64 candidate lines merged into a control drafted from another line (duplicates across activity groups — §5: do not create duplicate controls). Next available after registration: C-000529. |
-| Text revisions of approved records | — | T-15 to T-19 (H-BT-014, H-HW-037, H-BT-007, H-BT-002, H-BT-015) — prior wording kept so saved JSAs still map |
+| Controls | 161 candidate lines (§5) | **126 new canonical controls**, proposed C-000419 to C-000544 (6 Engineer additions for §4 hazards that had no candidate control; 10 added for Architect Responses 001 and 002; 16 added for Architect Response 003; 6 personnel-hoisting controls **withheld** pending validation) · 5 candidate lines answered by existing controls (C-000033, C-000231, C-000242, C-000243, C-000247, C-000407) · 64 candidate lines merged into a control drafted from another line (duplicates across activity groups — §5: do not create duplicate controls). Next available after registration: C-000545. Six existing controls gain Package 004 relationships in r2.2 (C-000036, C-000346, C-000403, C-000404 and condition changes on C-000037 and C-000242). |
+| Text revisions of approved records | — | T-15 to T-19 (H-BT-014, H-HW-037, H-BT-007, H-BT-002, H-BT-015) — prior wording kept as an alias of the same ID, so saved and signed JSAs keep their text (§7.23) |
 | Policy records | 8 PO decisions requested (§8) | **None** — SIL PO Decision 007: no Adena-specific requirements beyond the defaults; apply regulatory, manufacturer and project/client requirements, the more protective where they overlap. |
-| Regression scenarios | 50 required (§10) | 50 required + 9 negative + 8 mixed + 12 required by Architect Response 001 = 79 (`SIL-PKG-004-REGRESSION.md`) |
+| Regression scenarios | 50 required (§10) | r2.1 had **80** (50 required + 9 negative + 8 mixed + 13 Architect-required, D-1 to D-13; the r2.1 summary's 79 omitted D-13). r2.2 has **108 task scenarios and 9 wording assertions**: 54 in §A (A-1 to A-50 plus A-13a, A-30a, A-44a, A-48a), 9 in §B, 20 in §C (M-1 to M-19 plus M-5a), 25 in §D (D-1 to D-25) and W-1 to W-9 in §E (`SIL-PKG-004-REGRESSION.md`) |
 
-Identifiers above are proposed. Hazard IDs H-RH-001 to H-RH-075 and controls C-000419 to C-000528 are entered in the permanent registries only after Architect validation; until then this document is the record of the proposal.
+**Identifier families (r2.2).** Regression scenarios are A-*n*, N-*n*, M-*n*, D-*n* and W-*n*. Production-crosswalk defects are now CD-1 to CD-20 (r2.1 called them D-1 to D-20). Finding numbers F1 to F17 refer to Architect Response 003.
+
+Identifiers above are proposed. Hazard IDs H-RH-001 to H-RH-076 and controls C-000419 to C-000544 are entered in the permanent registries only after Architect validation; until then this document is the record of the proposal.
 
 ## 2. Hazard reconciliation (75 candidate records + 1 added by Architect Response 001)
 
@@ -32,9 +34,9 @@ Identifiers above are proposed. Hazard IDs H-RH-001 to H-RH-075 and controls C-0
 | H-RH-010 | Lifting point failure from inadequate capacity or improper loading direction | **New canonical record** (ID kept) | H-RH-010 — "Lifting point, lug, eye bolt or lifting insert failure from inadequate capacity, wrong loading direction or insufficient concrete strength" |
 | H-RH-011 | Shock loading from sudden movement, snagging or abrupt load release | **New canonical record** (ID kept) | H-RH-011 — "Shock loading from sudden movement, snagging or abrupt release" |
 | H-RH-012 | Rigging failure from damaged, deteriorated or defective equipment | Consolidated into retained Package 004 record — retired | H-RH-002 — "Load falling from rigging, hardware or lifting-equipment failure" |
-| H-RH-013 | Uncontrolled movement of loose components within a lifted assembly | Consolidated into existing record — retired | H-BT-018 — "Dropped tools, equipment, hardware or materials striking personnel below" |
+| H-RH-013 | Uncontrolled movement of loose components within a lifted assembly | Consolidated into existing record — retired. *r2.2:* the internal load shift is also covered by H-RH-006 with C-000420 and C-000445 (F11) | H-BT-018 — "Dropped tools, equipment, hardware or materials striking personnel below" |
 | H-RH-014 | Rigging disengagement during slackening or changes in load orientation | Consolidated into retained Package 004 record — retired | H-RH-007 — "Load slipping, or rigging disengaging, as the load changes orientation, is landed or the rigging slackens" |
-| H-RH-015 | Load or rigging damage from excessive heat, chemicals or environmental exposure | Consolidated into existing record, generalized by T-16 — retired | H-HW-037 — "Rigging or lifting equipment weakened by heat, welding current, chemicals or environmental exposure" |
+| H-RH-015 | Load or rigging damage from excessive heat, chemicals or environmental exposure | Consolidated into existing record, generalized by T-16 — retired. *r2.2:* damage to the load itself is routed to H-RH-010 and H-RH-059 with C-000540 (F11) | H-HW-037 — "Rigging or lifting equipment weakened by heat, welding current, chemicals or environmental exposure" |
 | H-RH-016 | Hands or fingers caught between rigging and the load | **New canonical record** (ID kept) | H-RH-016 — "Hands or fingers caught between rigging, hardware and the load" |
 | H-RH-017 | Personnel crushed between a moving load and a fixed object | Consolidated into existing record, generalized by T-15 — retired | H-BT-014 — "Struck by, or caught between, a suspended or moving load" |
 | H-RH-018 | Personnel caught between the load and its landing surface | **New canonical record** (ID kept) | H-RH-018 — "Hands or feet caught between the load and its landing surface or supports" |
@@ -113,40 +115,42 @@ With T-15, the steel-erection controls on H-BT-014 (C-000034 connectors, C-00003
 
 ## 4. Retained records and control relationships
 
-Relationship conditions are evaluated on the task description (Package 001–003 convention). "if …" conditions are proposed applicability rules (§6).
+Relationship conditions are evaluated on the task description (Package 001–003 convention). "if …" conditions are proposed applicability rules (§7). r2.2 changes are marked *(r2.2)*; the finding numbers refer to Architect Response 003 (§13).
 
 **H-BT-014 — Struck by, or caught between, a suspended or moving load** · *existing record*
 
-- `C-000519` `[if an operation subject to MSHA requirements and the load may need steadying or guidance]` On operations subject to MSHA requirements, attach tag lines to suspended loads that may need steadying or guidance.
+- `C-000519` `[if an operation subject to MSHA requirements is established (§7.13) and the load may need steadying or guidance]` On operations subject to MSHA requirements, attach tag lines to suspended loads that may need steadying or guidance. *(r2.2: both conditions stated, F5)*
+- `C-000533` `[if a mine, quarry, pit or plant is named that is not identified as construction or non-mining (§7.13), and MSHA applicability is not established]` Confirm whether MSHA requirements apply to this operation. Where they do, attach tag lines to suspended loads that may need steadying or guidance. *(r2.2, F5)*
 - `C-000033` Stay out from under the suspended load *(existing)*
 - `C-000034` `[if structural steel erection]` Only the connectors make the initial connection *(existing)*
 - `C-000035` `[if structural steel erection]` Use tag lines; keep hands off the load except at the connection point *(existing)*
-- `C-000036` `[if structural steel erection]` Keep direct communication with the signal person *(existing)*
-- `C-000457` Keep everyone out of the load's fall zone except workers needed to hook, unhook, guide or land the load or make the initial connection.
+- `C-000036` `[if structural steel erection, or cutting a member that is rigged or suspended]` Keep direct communication with the signal person *(existing — r2.2: the approved P002 relationship for cutting rigged or suspended members is kept, F14)*
+- `C-000457` Stay out of the load's fall zone. Enter it only when your work requires it — hooking, unhooking or guiding a stationary load, receiving the load as it is landed, or making the initial connection — and only when the load was rigged by a qualified rigger, is secured against displacement, and the hook latch or other retention device is closed. During tilt-up or tilt-down, only essential workers enter the fall zone and no one goes directly under the load. Never go under a moving load. *(r2.2 wording, F2)*
 - `C-000422` Establish the lift sequence, hoisting route, travel path and landing location before hoisting, using routes that keep the load away from people.
 - `C-000469` Keep personnel out of blind spots and the load and equipment travel path, and do not resume movement until the area is clear.
 - `C-000231` Set an exclusion zone around the movement and drop area, and keep everyone out of the line of fire *(existing)*
 - `C-000461` Do not try to hold or stop a moving load with your body — let go and get clear.
-- `C-000464` Control load swing and rotation throughout hoisting, travel and landing.
+- `C-000464` `[if a load is lifted or carried]` Control load swing and rotation throughout hoisting, travel and landing. *(r2.2: condition added, F8)*
 
 **H-BT-015 — Load or structural member moving, tipping or collapsing when the rigging is slackened or released** · *existing record*
 
-- `C-000037` `[if structural steel]` Do not release the load until the connection required for that member is made and stability is verified *(existing)*
+- `C-000037` `[if structural steel erection]` Do not release the load until the connection required for that member is made and stability is verified *(existing — r2.2: condition narrowed from "structural steel", F14)*
 - `C-000032` `[if erection or fit-up]` Follow the erection plan sequence *(existing)*
-- `C-000472` `[if not structural steel]` Before slackening the rigging, verify the load is on adequate supports, required connections or temporary supports are in place, and it cannot roll, tip, slide or collapse.
+- `C-000472` `[if not structural steel erection]` Before slackening the rigging, verify the load is on adequate supports, required connections or temporary supports are in place, and it cannot roll, tip, slide or collapse. *(r2.2: condition changed from "not structural steel", so steel handled in a shop or yard keeps the stable-support check, F14)*
 - `C-000473` Release rigging tension gradually.
 - `C-000474` Remove rigging without pulling it against the load, obstructions or unsecured material.
 
 **H-RH-002 — Load falling from rigging, hardware or lifting-equipment failure**
 
-- `C-000432` Inspect rigging and lifting accessories before use, and remove from service any that meet the applicable removal criteria.
-- `C-000433` Verify rigging identification and rated capacity are legible where required — do not use rigging that cannot be identified.
+- `C-000432` Inspect rigging before use on each shift and as needed during use, by a person qualified for that inspection, and remove defective rigging from service. *(r2.2 wording, F8)*
+- `C-000433` Use only rigging with legible identification and rated capacity where required — do not use a sling that cannot be identified or whose rating cannot be read. *(r2.2 wording, F8)*
 - `C-000434` Select rigging suited to the load weight, configuration, material and environmental conditions.
 - `C-000436` Use compatible hooks, shackles, links and connecting hardware, connected and secured by manufacturer-approved methods.
 - `C-000440` Verify hook latches and other retention devices work, and that shackle pins and threaded lifting accessories are fully engaged and secured.
 - `C-000439` Do not knot, shorten or modify rigging by unapproved methods, and do not use makeshift lifting accessories.
 - `C-000419` Determine the load weight before lifting, and include the rigging, lifting accessories and below-the-hook attachments in the total load on the equipment.
 - `C-000423` `[if crane or hoist]` Confirm the load chart or rated capacity that applies to the actual equipment configuration and radius, and keep the total load within it.
+- `C-000535` `[if crane]` Have a competent person complete the crane's shift inspection before use, and do not operate with a deficiency that affects safe operation until it is corrected. *(r2.2, F8)*
 - `C-000033` Stay out from under the suspended load *(existing)*
 - `C-000427` Use riggers qualified for the rigging assigned to them.
 - `C-000447` Verify spreader bars, lifting beams and other below-the-hook devices are rated and suitable for the configuration being used.
@@ -161,8 +165,9 @@ Relationship conditions are evaluated on the task description (Package 001–003
 **H-RH-006 — Load shifting, tipping or rotating from an unknown or changing center of gravity, including during tailing, upending or turning**
 
 - `C-000420` Identify the load's center of gravity, including how it changes as the load is rotated, tailed or upended, and rig to keep the load balanced.
+- `C-000445` `[if an assembly is lifted]` Secure or remove loose components before lifting an assembly. *(r2.2: linked to the balance exposure, so internal load shift is kept when nothing can fall out of the assembly — H-RH-013, F11)*
 - `C-000442` Take up slack gradually, then stop and verify the slings are seated and the load is balanced before continuing the lift.
-- `C-000455` Raise the load a short distance and hold it to confirm balance, rigging and brakes before the full lift, where appropriate.
+- `C-000455` Raise the load a short distance and hold it to confirm balance and rigging before the full lift. *(r2.2 wording: the brake test is now C-000536, F8)*
 - `C-000487` `[if more than one lifting device]` Determine each lifting device's share of the load at every stage of the lift — including changes in center of gravity, radius and orientation — and keep each within its capacity.
 - `C-000426` Stop and reassess when the load, equipment configuration, operating conditions or load behavior differ from the plan.
 
@@ -176,7 +181,7 @@ Relationship conditions are evaluated on the task description (Package 001–003
 **H-RH-008 — Sling cut or damaged by sharp edges, abrasion or inadequate bearing surfaces**
 
 - `C-000438` Protect slings from sharp edges and damaging bearing surfaces with suitable softeners or edge protection.
-- `C-000432` Inspect rigging and lifting accessories before use, and remove from service any that meet the applicable removal criteria.
+- `C-000432` Inspect rigging before use on each shift and as needed during use, by a person qualified for that inspection, and remove defective rigging from service.
 - `C-000434` Select rigging suited to the load weight, configuration, material and environmental conditions.
 - `C-000446` Do not twist, kink or bend slings or rigging hardware in ways they are not designed for.
 - `C-000475` Inspect and store rigging after use so it is protected from damage.
@@ -184,9 +189,10 @@ Relationship conditions are evaluated on the task description (Package 001–003
 **H-RH-010 — Lifting point, lug, eye bolt or lifting insert failure from inadequate capacity, wrong loading direction or insufficient concrete strength**
 
 - `C-000421` Use lifting points designed or approved for the intended load, configuration and loading direction.
-- `C-000437` Load hooks, shackles, hoists and other lifting hardware only in their intended direction — no side loading of hardware or crane booms unless the equipment and operation are designed and approved for it.
+- `C-000437` Load hooks, shackles, hoists and other lifting hardware only in the directions they are designed and rated for. *(r2.2 wording, F8)*
 - `C-000440` Verify hook latches and other retention devices work, and that shackle pins and threaded lifting accessories are fully engaged and secured.
 - `C-000498` `[if precast or concrete lifting inserts]` Before lifting precast, verify the lifting inserts, compatible lifting hardware and required concrete strength.
+- `C-000540` `[if corrosion, heat, chemical or other damage to the load or its lifting points is named]` Check the load's lifting points and the load itself for corrosion, heat, chemical or other damage that could weaken them before lifting. *(r2.2: load-material weakening from H-RH-015, routed apart from rigging weakening, F11)*
 
 **H-RH-011 — Shock loading from sudden movement, snagging or abrupt release**
 
@@ -203,12 +209,12 @@ Relationship conditions are evaluated on the task description (Package 001–003
 
 - `C-000471` Keep hands and feet out from under and beside the load at the landing — use push-pull or other positioning tools.
 - `C-000470` Prepare a stable landing area with suitable blocking, cribbing or dunnage before moving the load into position.
-- `C-000457` Keep everyone out of the load's fall zone except workers needed to hook, unhook, guide or land the load or make the initial connection.
+- `C-000457` Stay out of the load's fall zone … (r2.2 wording above — only the workers needed to receive the load enter as it is landed)
 - `C-000473` Release rigging tension gradually.
 
 **H-RH-020 — Struck or caught by the crane's rotating superstructure, counterweight or other moving crane components**
 
-- `C-000454` Barricade the swing area of the rotating superstructure and counterweight, and keep personnel out of it.
+- `C-000454` `[if a crane, or other equipment whose rotation, swing or counterweight is named]` Barricade the swing area of the rotating superstructure and counterweight, and keep personnel out of it. *(r2.2: condition added, F10)*
 - `C-000469` Keep personnel out of blind spots and the load and equipment travel path, and do not resume movement until the area is clear.
 
 **H-RH-022 — Entangled in, or pulled off balance by, tag lines, ropes or a moving load**
@@ -216,7 +222,9 @@ Relationship conditions are evaluated on the task description (Package 001–003
 - `C-000459` Never wrap a tag line around your hand, wrist or body.
 - `C-000520` Position tag-line handlers clear of the fall zone, pinch points and the load's path, where they can let go if the load moves unexpectedly.
 - `C-000461` Do not try to hold or stop a moving load with your body — let go and get clear.
-- `C-000458` Use tag lines or another load-control method where the load needs steadying or guidance and they can be used safely.
+- `C-000458` `[if an operation subject to MSHA requirements is not established]` Use tag lines or another load-control method where the load needs steadying or guidance and they can be used safely. *(r2.2: not presented where C-000519 applies, so it is never offered as an alternative to a required tag line, F5)*
+- `C-000519` `[if an operation subject to MSHA requirements is established and the load may need steadying or guidance]` On operations subject to MSHA requirements, attach tag lines to suspended loads that may need steadying or guidance. *(r2.2, F5)*
+- `C-000516` `[if tag lines are used near identified power lines]` Use non-conductive tag lines where tag lines are used near power lines.
 
 **H-RH-023 — Struck by tensioned rigging, rope or a pulling device releasing its energy**
 
@@ -228,10 +236,11 @@ Relationship conditions are evaluated on the task description (Package 001–003
 
 - `C-000423` Confirm the load chart or rated capacity that applies to the actual equipment configuration and radius, and keep the total load within it.
 - `C-000448` Verify the ground can support the equipment and its outrigger, track or wheel loads, and reassess after rain or other changes in site conditions.
-- `C-000451` Set outriggers or stabilizers and level the equipment as the load chart and manufacturer require.
-- `C-000453` Verify the counterweight, boom, jib and reeving configuration matches the lift plan and load chart before lifting.
+- `C-000451` `[if a mobile crane, or outriggers or stabilizers are named]` Set outriggers or stabilizers and level the equipment as the load chart and manufacturer require. *(r2.2: condition added, F10)*
+- `C-000453` `[if a crane]` Verify the counterweight, boom, jib and reeving configuration matches the lift plan and load chart before lifting. *(r2.2: condition added, F10)*
 - `C-000450` Use outrigger mats, cribbing or other supporting materials where the ground conditions or the manufacturer require them.
 - `C-000428` Use operators who meet the training, qualification and certification requirements for the specific equipment.
+- `C-000535` `[if crane]` Have a competent person complete the crane's shift inspection before use, and do not operate with a deficiency that affects safe operation until it is corrected. *(r2.2, F8)*
 
 **H-RH-030 — Outrigger, track or support failure from inadequate ground bearing, voids, vaults, utilities or nearby excavations**
 
@@ -240,67 +249,85 @@ Relationship conditions are evaluated on the task description (Package 001–003
 - `C-000450` Use outrigger mats, cribbing or other supporting materials where the ground conditions or the manufacturer require them.
 - `C-000452` `[if near an excavation]` Keep the equipment back from excavation edges and unstable ground by a distance set from the assessed conditions.
 
+H-RH-030 is presented for a mobile crane, or when outriggers, stabilizers, tracks, ground conditions, an excavation, a vault or a void are named (§7.4, r2.2).
+
 **H-RH-032 — Equipment overload from incorrect load weight, radius, configuration or attachment capacity**
 
 - `C-000419` Determine the load weight before lifting, and include the rigging, lifting accessories and below-the-hook attachments in the total load on the equipment.
 - `C-000423` Confirm the load chart or rated capacity that applies to the actual equipment configuration and radius, and keep the total load within it.
-- `C-000453` Verify the counterweight, boom, jib and reeving configuration matches the lift plan and load chart before lifting.
+- `C-000453` `[if a crane]` Verify the counterweight, boom, jib and reeving configuration matches the lift plan and load chart before lifting.
 - `C-000499` `[if forklift, telehandler or excavator]` Lift a suspended load with a forklift, telehandler or excavator only with an attachment or lifting point approved for that equipment, using the capacity information for that configuration — standard fork or bucket capacity does not apply.
 - `C-000425` `[if critical or complex lift]` Confirm the lift classification, lift-plan and approval requirements that apply — regulatory, manufacturer, project or client — and have any required plan approved before lifting.
 
 **H-RH-035 — Side loading of the boom, hook, hoist or lifting hardware**
 
-- `C-000437` Load hooks, shackles, hoists and other lifting hardware only in their intended direction — no side loading of hardware or crane booms unless the equipment and operation are designed and approved for it.
+- `C-000437` Load hooks, shackles, hoists and other lifting hardware only in the directions they are designed and rated for.
+- `C-000537` `[if crane]` Do not drag a load or pull it sideways with the crane. *(r2.2: no manufacturer-approval exception, F8)*
 - `C-000462` Keep the load and rigging clear of structures, scaffolding and utilities along the travel path.
 
 **H-RH-036 — Lifting equipment unstable or out of control while traveling with a load, on slopes or on poor surfaces**
 
-- `C-000485` Travel with a suspended load only where the manufacturer allows it, using the travel or pick-and-carry capacity for that configuration.
+- `C-000485` `[if traveling with a load]` Travel with a suspended load only where the manufacturer allows it, using the travel or pick-and-carry capacity for that configuration. *(r2.2: condition added; not presented for an unloaded move, F8)*
+- `C-000538` `[if a crane travels with a load]` Have a competent person supervise travel with a suspended load and decide, from the manufacturer's information, whether and at what capacity the load can be carried. *(r2.2, F8)*
 - `C-000486` Check the travel route for slope, ground support and overhead clearance, and keep the load position and travel speed within the manufacturer's limits.
-- `C-000464` Control load swing and rotation throughout hoisting, travel and landing.
+- `C-000464` `[if traveling with a load]` Control load swing and rotation throughout hoisting, travel and landing. *(r2.2: condition added, F8)*
 - `C-000469` Keep personnel out of blind spots and the load and equipment travel path, and do not resume movement until the area is clear.
-- `C-000429` Assign a qualified signal person, or a spotter where required, when the operator cannot see the load, the landing area or the travel path, or when site rules require one.
+- `C-000429` Use a qualified signal person when the operator cannot see the load, the landing area or the travel path, when the operator or the person handling the load calls for one because of a site-specific concern, or when site rules require one. A travel or power-line spotter does not replace a required signal person. *(r2.2 wording, F6)*
 
 **H-RH-038 — Load, boom or crane colliding with structures, other equipment or adjacent operations**
 
 - `C-000462` Keep the load and rigging clear of structures, scaffolding and utilities along the travel path.
 - `C-000424` Identify adjacent operations that could interfere with the lift, and coordinate with the affected crews.
 - `C-000422` Establish the lift sequence, hoisting route, travel path and landing location before hoisting, using routes that keep the load away from people.
-- `C-000429` `[if the operator cannot see the load path]` Assign a qualified signal person, or a spotter where required, when the operator cannot see the load, the landing area or the travel path, or when site rules require one.
+- `C-000429` `[if the operator cannot see the load path, or a signal person is called for]` (r2.2 wording above)
 - `C-000484` Maintain lighting and visibility, and stop movement when the operator or signal person cannot see or monitor the operation.
 
 **H-RH-039 — Boom, jib, counterweight or outrigger components moving, falling or becoming unstable during crane assembly or disassembly**
 
-- `C-000513` Assemble and disassemble the crane only by the manufacturer's procedure, under the designated assembly/disassembly director.
+- `C-000513` Assemble and disassemble the crane by the manufacturer's procedure, or by a qualified employer procedure where permitted that does not go against a manufacturer prohibition, under an assembly/disassembly director who meets the competent- and qualified-person requirements. *(r2.2 wording, F9)*
 - `C-000514` Before removing boom or jib pins, block or support the sections, and keep everyone out from under them and out of their path if they move.
 - `C-000453` Verify the counterweight, boom, jib and reeving configuration matches the lift plan and load chart before lifting.
 - `C-000454` Barricade the swing area of the rotating superstructure and counterweight, and keep personnel out of it.
 
 **H-RH-041 — Two-blocking — the load block contacting the boom tip or upper boom components**
 
-- `C-000515` Verify the anti-two-block device works, and watch the clearance between the block and the boom tip when hoisting, extending or lowering the boom.
+- `C-000515` `[if a crane that has, or is required to have, an anti-two-block device]` Verify the anti-two-block device works before use. Watching the block does not replace a required device. *(r2.2 wording and condition, F9)*
+- `C-000539` `[if an overhead hoist]` Verify the hoist's upper-limit device stops the load block before it reaches the hoist body or drum. *(r2.2, F9 — the trolley end stop C-000521 does not do this)*
 
 **H-RH-042 — Uncontrolled load descent or loss of load control from hoist, brake, hydraulic or power failure**
 
-- `C-000455` Raise the load a short distance and hold it to confirm balance, rigging and brakes before the full lift, where appropriate.
+- `C-000455` Raise the load a short distance and hold it to confirm balance and rigging before the full lift.
+- `C-000536` `[if crane or hoist]` When the load approaches the equipment's rated capacity, or the manufacturer requires it, test the brakes with the load just clear of the ground before continuing. *(r2.2, F8)*
 - `C-000491` `[if hoist]` Inspect the hoist's hooks, chain or rope, brake and attachment points before use.
-- `C-000457` Keep everyone out of the load's fall zone except workers needed to hook, unhook, guide or land the load or make the initial connection.
+- `C-000535` `[if crane]` Have a competent person complete the crane's shift inspection before use, and do not operate with a deficiency that affects safe operation until it is corrected. *(r2.2, F8)*
+- `C-000457` Stay out of the load's fall zone … (r2.2 wording above)
 
 **H-RH-044 — Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines**
 
-- `C-000476` Before setting up or moving the equipment, identify overhead power lines and other electrical sources within reach of the boom, load, rigging and tag lines at their full range of movement.
-- `C-000477` `[if overhead power lines are identified]` Maintain the minimum approach distance required for the line voltage and equipment, with the required warning lines, barricades, proximity devices or dedicated spotter.
-- `C-000478` `[if overhead power lines are identified]` Treat every line as energized until the utility or responsible electrical authority verifies it de-energized and grounded, and coordinate that where the clearance cannot otherwise be kept.
+Assessment (presented *Conditional* for mobile, boom-type and tower crane operations, and for other equipment that can reach overhead lines, §7.5):
+
+- `C-000476` Before setting up, lifting or traveling, identify overhead power lines and other electrical sources within reach of the boom, load, rigging and tag lines at their full range of movement and along the travel route. If the work zone or a line's status is uncertain, stop and verify before proceeding. *(r2.2 wording: stop-and-verify and route, F1)*
+
+Confirmed exposure (presented when overhead power lines are identified — H-RH-044 *Explicit*, first):
+
+- `C-000477` `[if overhead power lines are identified]` Keep the equipment, load, rigging and tag lines outside the minimum approach distance for the line voltage. *(r2.2 wording: the boundary and protective measures move to C-000529, F1)*
+- `C-000529` `[if a crane operation and the assessment shows any part of the equipment, load or rigging could get within the required clearance of an identified line]` Before the work starts, hold the required planning briefing, set up a visible boundary — an elevated warning line, barricade or line of signs — and use at least one additional protective measure, such as a proximity alarm, range limiter, insulating link or dedicated spotter. A boundary alone does not prevent encroachment. Use a dedicated spotter where required. *(r2.2, F1)*
+- `C-000478` `[if overhead power lines are identified]` Treat every line as energized until the utility owner or operator confirms it is de-energized and it is visibly grounded at the worksite. *(r2.2 wording, F1)*
 - `C-000479` `[if overhead power lines are identified]` Stop if the required clearance cannot be maintained.
 - `C-000480` `[if overhead power lines are identified]` Establish an emergency response for electrical contact, and keep everyone away from equipment, loads and rigging that may be energized.
 - `C-000516` `[if tag lines are used near identified power lines]` Use non-conductive tag lines where tag lines are used near power lines.
+
+Unloaded travel (presented instead of the lifting controls when the equipment travels without a load — §7.5):
+
+- `C-000530` `[if equipment travels without a load near an identified power line]` When traveling without a load near an identified power line, lower the boom where practical, slow down, keep the required clearance, use a dedicated spotter where required, and light the lines or take another route at night or in poor visibility. *(r2.2, F1)*
 
 **H-RH-046 — Wind or gusts moving the load or reducing crane stability and capacity**
 
 - `C-000481` Evaluate wind and gusts against the manufacturer's limits and the load's surface area — no single wind-speed limit fits every crane and load.
 - `C-000482` Monitor the weather and stop lifting when conditions prevent safe control of the load.
-- `C-000458` Use tag lines or another load-control method where the load needs steadying or guidance and they can be used safely.
-- `C-000519` `[if an operation subject to MSHA requirements]` On operations subject to MSHA requirements, attach tag lines to suspended loads that may need steadying or guidance.
+- `C-000458` `[if an operation subject to MSHA requirements is not established]` Use tag lines or another load-control method where the load needs steadying or guidance and they can be used safely.
+- `C-000519` `[if an operation subject to MSHA requirements is established and the load may need steadying or guidance]` On operations subject to MSHA requirements, attach tag lines to suspended loads that may need steadying or guidance. *(r2.2: both conditions stated, F5)*
+- `C-000533` `[if a mine, quarry, pit or plant is named that is not identified as construction or non-mining (§7.13), and MSHA applicability is not established]` Confirm whether MSHA requirements apply to this operation. Where they do, attach tag lines to suspended loads that may need steadying or guidance. *(r2.2, F5)*
 - `C-000464` Control load swing and rotation throughout hoisting, travel and landing.
 
 **H-RH-048 — Lightning strike exposure**
@@ -310,18 +337,17 @@ Relationship conditions are evaluated on the task description (Package 001–003
 
 **H-RH-049 — Operator or signal person unable to see the load, personnel, landing area or obstructions**
 
-- `C-000429` Assign a qualified signal person, or a spotter where required, when the operator cannot see the load, the landing area or the travel path, or when site rules require one.
+- `C-000429` Use a qualified signal person when the operator cannot see the load, the landing area or the travel path, when the operator or the person handling the load calls for one because of a site-specific concern, or when site rules require one. A travel or power-line spotter does not replace a required signal person. *(r2.2 wording, F6)*
 - `C-000484` Maintain lighting and visibility, and stop movement when the operator or signal person cannot see or monitor the operation.
 - `C-000465` Use standard hand signals or an agreed communication method suited to the operation, and confirm radios work before lifting where they are used.
 
 **H-RH-050 — Loss of communication, or conflicting or misunderstood signals, between the operator, signal person and riggers**
 
 - `C-000465` Use standard hand signals or an agreed communication method suited to the operation, and confirm radios work before lifting where they are used.
-- `C-000466` Maintain communication with the operator throughout the lift, and stop movement whenever required communication is lost.
+- `C-000466` Maintain communication with the operator throughout the lift. If communication is lost, stop, and do not restart until a proper signal is given and understood. *(r2.2 wording, F6)*
 - `C-000467` The operator obeys a stop or emergency-stop signal from anyone.
-- `C-000468` Give operating instructions from one designated person or a coordinated plan, so instructions do not conflict.
-- `C-000431` Review the lift plan, roles, signals and stop-work responsibilities with everyone involved before the lift begins.
-- `C-000431` Review the lift plan, roles, signals and stop-work responsibilities with everyone involved before the lift begins.
+- `C-000468` Have one designated person give the operator signals at a time — anyone may still give a stop signal. *(r2.2 wording, F6)*
+- `C-000431` Review the lift plan, roles, signals and stop-work responsibilities with everyone involved before the lift begins. *(r2.2: duplicate link removed, F6)*
 
 **H-RH-054 — Snagged or obstructed load moving unexpectedly**
 
@@ -331,25 +357,40 @@ Relationship conditions are evaluated on the task description (Package 001–003
 
 **H-RH-056 — Unequal or shifting load share between cranes, or uncontrolled transfer between lifting devices**
 
+All paths (multiple-crane lifts and hoist-to-hoist transfers):
+
 - `C-000487` Determine each lifting device's share of the load at every stage of the lift — including changes in center of gravity, radius and orientation — and keep each within its capacity.
 - `C-000488` Do not release one lifting device until the receiving device is verified to be supporting the load safely, and prevent unplanned load transfer between devices.
-- `C-000468` Give operating instructions from one designated person or a coordinated plan, so instructions do not conflict.
-- `C-000425` Confirm the lift classification, lift-plan and approval requirements that apply — regulatory, manufacturer, project or client — and have any required plan approved before lifting.
+- `C-000468` Have one designated person give the operator signals at a time — anyone may still give a stop signal.
 - `C-000426` Stop and reassess when the load, equipment configuration, operating conditions or load behavior differ from the plan.
-- `C-000430` Assign lift supervision suited to the complexity of the operation, meeting any applicable regulatory, project or client Lift Director requirement.
+
+Multiple-crane or derrick lifts *(r2.2, F7)*:
+
+- `C-000534` `[if more than one crane or derrick supports the load]` For a lift with more than one crane or derrick, have a qualified person develop the lift plan, with an engineer where that person determines one is needed, and have a lift director direct the lift and review the plan in a meeting with everyone involved before the lift.
+- `C-000425` `[if more than one crane or derrick supports the load]` Confirm the lift classification, lift-plan and approval requirements that apply — regulatory, manufacturer, project or client — and have any required plan approved before lifting.
+
+Hoist-to-hoist transfers and other multi-device lifts without cranes or derricks:
+
+- `C-000430` `[if no crane or derrick]` Assign lift supervision suited to the complexity of the operation, meeting any applicable regulatory, project or client Lift Director requirement. *(r2.2: no longer presented for multiple-crane lifts, where C-000534 applies, F7)*
 
 **H-RH-059 — Load buckling, bending or breaking from inadequate stiffness or temporary bracing**
 
 - `C-000517` Verify long, flexible or partially assembled loads have the temporary bracing or lifting arrangement needed to keep them from buckling or breaking during the lift.
 - `C-000447` `[if spreader bar or lifting beam]` Verify spreader bars, lifting beams and other below-the-hook devices are rated and suitable for the configuration being used.
+- `C-000540` `[if corrosion, heat, chemical or other damage to the load is named]` Check the load's lifting points and the load itself for corrosion, heat, chemical or other damage that could weaken them before lifting. *(r2.2, F11)*
 
 **H-RH-060 — Failure, displacement or unintended travel of the beam clamp, trolley, structure or anchorage supporting a hoist, winch or pulling device**
 
 - `C-000489` Verify the beam, structure or anchorage supporting a hoist, trolley or pulling device can carry the anticipated load in the direction it will be loaded.
+- `C-000346` `[if installing a beam clamp or trolley to support a hoist]` Use only anchors approved for fall protection, suspended access or lifting, as the application requires — never an ordinary construction anchor without that approval *(existing — r2.2: carried forward from H-DF-026, F15)*
 - `C-000406` `[if beam clamp or trolley]` Select a rated clamp or trolley compatible with the beam dimensions and intended application. Install and secure it according to the manufacturer's instructions to prevent unintended movement or disengagement while allowing designed travel where applicable. Keep fingers clear of jaws and pinch points during positioning and adjustment *(existing)*
-- `C-000407` `[if beam clamp or trolley]` Inspect the clamp before each use for damage, deformation, worn jaws, missing or damaged locking parts and illegible markings, and remove any defective clamp from service *(existing)*
-- `C-000437` Load hooks, shackles, hoists and other lifting hardware only in their intended direction — no side loading of hardware or crane booms unless the equipment and operation are designed and approved for it.
+- `C-000407` `[if beam clamp]` Inspect the clamp before each use for damage, deformation, worn jaws, missing or damaged locking parts and illegible markings, and remove any defective clamp from service *(existing — r2.2: clamps only; trolleys take C-000544, F15)*
+- `C-000544` `[if trolley]` Inspect the beam trolley before each use — wheels, side plates, axles, load bar, end stops and markings — and remove a defective trolley from service. *(r2.2, F15)*
+- `C-000403` `[if using an existing beam clamp or trolley]` Before using an existing anchor, confirm it is approved and identified for the application, and inspect it for damage, corrosion, deformation or movement *(existing — r2.2: carried forward from H-DF-026, F15)*
+- `C-000404` `[if using an existing beam clamp or trolley]` Remove from service any anchor that is damaged, has arrested a fall or cannot be verified, until a qualified person evaluates it *(existing — r2.2: carried forward from H-DF-026, F15)*
+- `C-000437` Load hooks, shackles, hoists and other lifting hardware only in the directions they are designed and rated for.
 - `C-000521` `[if trolley or monorail]` Verify end stops or other end-of-travel protection keep the trolley or hoist from running off the beam.
+- `C-000491` `[if a chain hoist, lever hoist or other hoist is installed or used]` Inspect the hoist's hooks, chain or rope, brake and attachment points before use. *(r2.2: linked here for hoist installation and use, F12)*
 - `C-000490` Use a hoist or pulling device rated and approved for the operation — never use equipment intended only for pulling to suspend a load overhead.
 - `C-000492` Keep the load chain or rope straight and correctly seated — not twisted, kinked or wrapped around the load.
 - `C-000493` Do not extend a hoist's operating handle or add force beyond what the manufacturer permits.
@@ -358,7 +399,9 @@ Relationship conditions are evaluated on the task description (Package 001–003
 **H-RH-062 — Rope, block or sheave failure from improper reeving, bending or block loading**
 
 - `C-000518` Use blocks and sheaves sized for the rope, reeve them as the manufacturer or lift plan requires, and account for the higher load on a snatch block's anchorage.
-- `C-000432` Inspect rigging and lifting accessories before use, and remove from service any that meet the applicable removal criteria.
+- `C-000432` Inspect rigging before use on each shift and as needed during use, by a person qualified for that inspection, and remove defective rigging from service.
+
+H-RH-062 is also presented on a pulling task that names a snatch block, reeving or a sheave, without adding suspended-load records to a horizontal pull (§7.6, r2.2, F12).
 
 **H-RH-063 — Load released or slipping from a lifting clamp, vacuum lifter or lifting magnet**
 
@@ -367,7 +410,7 @@ Relationship conditions are evaluated on the task description (Package 001–003
 - `C-000407` `[if lifting clamp]` Inspect the clamp before each use for damage, deformation, worn jaws, missing or damaged locking parts and illegible markings, and remove any defective clamp from service *(existing)*
 - `C-000497` `[if vacuum or magnetic lifter]` Verify a vacuum or magnetic lifter is rated for the load, material and surface condition, and keep everyone clear in case vacuum, power or holding force is lost.
 - `C-000443` Rig so that slings and lifting accessories cannot slip or disengage as the load changes orientation, is landed or the rigging slackens.
-- `C-000457` Keep everyone out of the load's fall zone except workers needed to hook, unhook, guide or land the load or make the initial connection.
+- `C-000457` Stay out of the load's fall zone … (r2.2 wording above)
 
 **H-RH-066 — Load falling or equipment tipping from an unapproved or misapplied forklift, telehandler or excavator lifting attachment**
 
@@ -375,6 +418,8 @@ Relationship conditions are evaluated on the task description (Package 001–003
 - `C-000500` Follow the equipment's restrictions on boom extension, load position and travel with a suspended load.
 - `C-000443` Rig so that slings and lifting accessories cannot slip or disengage as the load changes orientation, is landed or the rigging slackens.
 - `C-000485` `[if traveling with the load]` Travel with a suspended load only where the manufacturer allows it, using the travel or pick-and-carry capacity for that configuration.
+
+Recognizing a forklift, telehandler or excavator lift does not bring in the mobile-crane outrigger, counterweight or swing-area controls unless the task names that configuration (§7.4, r2.2, F10). H-RH-029 (stability) and the H-RH-044 assessment stay.
 
 **H-RH-069 — Load shifting or collapsing off blocking, cribbing or temporary supports, or displaced cribbing striking personnel**
 
@@ -387,25 +432,23 @@ Relationship conditions are evaluated on the task description (Package 001–003
 - `C-000501` Verify the equipment is disconnected from fasteners, structural attachments and utilities, and is free, before applying lifting force.
 - `C-000503` Support the equipment with the rigging or temporary supports before removing load-bearing fasteners or connections.
 - `C-000502` Identify residual contents that add weight or shift the center of gravity.
-- `C-000242` `[if process system]` Follow the approved isolation and energy-control procedure, and verify the safe state before work *(existing)*
+- `C-000242` `[if a process system, or electrical, hydraulic, pneumatic or stored mechanical energy in the equipment being removed]` Follow the approved isolation and energy-control procedure, and verify the safe state before work *(existing — r2.2: no longer gated on process context alone, F13)*
 - `C-000243` `[if process system]` Control residual pressure, temperature and chemical exposure before opening or heating the system *(existing)*
 
 **H-RH-073 — Personnel platform, suspension system or supporting equipment failure**
 
-- `C-000504` `[if not steel erection]` Hoist personnel by crane only where the project has determined that conventional access — ladder, stairway, scaffold, aerial lift or personnel hoist — would be more hazardous or is not possible, and the lift is authorized.
-- `C-000528` `[if steel erection]` Steel erection does not exempt a personnel lift from the other personnel-hoisting safeguards — the platform, equipment, inspection, testing and operating requirements still apply, and recognizing the task does not authorize the lift.
+- `C-000504` `[if the personnel lift is not for covered steel erection work]` Hoist personnel by crane only when the employer has determined that conventional access — ladder, stairway, scaffold, aerial lift or personnel hoist — would be more hazardous or is not possible. *(r2.2 wording and condition, F4)*
+- `C-000528` `[if the personnel lift is for covered structural steel erection work]` For steel erection, the exception removes only the conventional-access restriction — the personnel platform, equipment, inspection, testing and operating safeguards still apply, and recognizing the task does not authorize the lift. *(r2.2 wording and condition, F4)*
+- `C-000532` `[if the jurisdiction, task scope or method governing the personnel lift is unclear]` If the requirements that govern this personnel lift — jurisdiction, task scope or method — are unclear, confirm them before anyone is hoisted. *(r2.2, F4)*
 - `C-000505` Use a personnel platform and suspension system designed for hoisting personnel and suited to the equipment.
-- `C-000507` **— withheld pending validation (Architect Response 001)** Complete the required inspections, trial lift and proof test before personnel are hoisted.
-- `C-000506` **— withheld pending validation (Architect Response 001)** Plan the personnel lift with a pre-lift meeting of the operator, signal person, platform occupants and the person responsible for the task.
+- `C-000507` **— withheld pending validation (Architect Response 001)** — not in any selectable path
+- `C-000506` **— withheld pending validation (Architect Response 001)** — not in any selectable path
 
 **H-RH-074 — Personnel trapped, stranded or suspended in a crane-suspended platform**
 
-- `C-000511` **— withheld pending validation (Architect Response 001)** Have emergency lowering and rescue arrangements in place before personnel are hoisted.
-- `C-000509` **— withheld pending validation (Architect Response 001)** Keep continuous communication with the platform occupants, and move the platform slowly and under control.
-- `C-000508` **— withheld pending validation (Architect Response 001)** Platform occupants use the fall protection required for the personnel platform.
-- `C-000510` **— withheld pending validation (Architect Response 001)** Do not hoist personnel in wind, lightning or other conditions outside the platform and equipment limits.
-- `C-000457` Keep everyone out of the load's fall zone except workers needed to hook, unhook, guide or land the load or make the initial connection.
-- `C-000466` Maintain communication with the operator throughout the lift, and stop movement whenever required communication is lost.
+- `C-000511`, `C-000509`, `C-000508`, `C-000510` **— withheld pending validation (Architect Response 001)** — not in any selectable path, including Show More, search and saved-JSA reopening
+- `C-000457` Stay out of the load's fall zone … (r2.2 wording above)
+- `C-000466` Maintain communication with the operator throughout the lift. If communication is lost, stop, and do not restart until a proper signal is given and understood.
 
 **H-RH-075 — Load falling from a pulling-only device used for overhead lifting**
 
@@ -414,16 +457,25 @@ Relationship conditions are evaluated on the task description (Package 001–003
 
 **H-RH-076 — Multiple suspended members in a multiple lift colliding, falling or overloading the rigging assembly or an attachment point**
 
-- `C-000522` Perform a multiple lift only with a multiple-lift rigging assembly, only for beams and similar structural members, only where the crane manufacturer permits it, and with no more than five members per lift.
-- `C-000523` Use a multiple-lift rigging assembly with a maximum capacity for the total assembly and for each attachment point, certified by the manufacturer or a qualified rigger and based on a 5 to 1 safety factor for all components, and keep the total load within both the rigging rating and the crane's rated capacity.
-- `C-000524` Only personnel trained in multiple-lift procedures take part in a multiple lift.
-- `C-000525` Rig each member at its center of gravity so it hangs reasonably level, rig from the top down, and rig the members at least 7 feet apart.
-- `C-000526` Set the members from the bottom up in the planned sequence, keeping connectors clear of the remaining suspended members.
-- `C-000527` Use controlled load lowering whenever the load is over the connectors.
+Confirmed structural steel erection (§7.17) — the verified steel-erection requirements, with their numbers:
+
+- `C-000522` `[if confirmed structural steel erection]` Perform a multiple lift only with a multiple-lift rigging assembly, only for beams and similar structural members, only where the crane manufacturer permits it, and with no more than five members per lift.
+- `C-000523` `[if confirmed structural steel erection]` Use a multiple-lift rigging assembly certified by the manufacturer or a qualified rigger, based on the manufacturer's specifications with a 5 to 1 safety factor for all components. Keep each attachment point within its own certified rating, and the total load within both the assembly rating and the crane's rated capacity. *(r2.2 wording, F3)*
+- `C-000524` `[if confirmed structural steel erection]` Only personnel trained in multiple-lift procedures take part in a multiple lift.
+- `C-000525` `[if confirmed structural steel erection]` Rig each member at its center of gravity so it hangs reasonably level, rig from the top down, and rig the members at least 7 feet apart.
+- `C-000526` `[if confirmed structural steel erection]` Set the members from the bottom up in the planned sequence, keeping connectors clear of the remaining suspended members.
+- `C-000527` `[if confirmed structural steel erection]` Use controlled load lowering whenever the load is over the connectors.
+- `C-000037` `[if confirmed structural steel erection]` Do not release the load until the connection required for that member is made and stability is verified *(existing)*
+- `C-000031` `[if confirmed structural steel erection]` Leave temporary bolts, bracing and guying in place until removal is authorized under the erection sequence and stability requirements *(existing)*
+
+Not confirmed structural steel erection — jurisdiction unknown, an operation subject to MSHA requirements, or members other than steel beams (§7.17, r2.2, F3):
+
+- `C-000531` `[if not confirmed structural steel erection]` Before a multiple lift that is not confirmed structural steel erection, confirm the requirements that apply, the crane and rigging manufacturers' approval and the lift plan, and do not proceed until they are confirmed. *(r2.2, F3 — replaces the r2.1 MSHA non-numeric variants, which are withdrawn)*
+
+All multiple lifts:
+
 - `C-000419` Determine the load weight before lifting, and include the rigging, lifting accessories and below-the-hook attachments in the total load on the equipment.
-- `C-000457` Keep everyone out of the load's fall zone except workers needed to hook, unhook, guide or land the load or make the initial connection.
-- `C-000037` Do not release the load until the connection required for that member is made and stability is verified *(existing)*
-- `C-000031` Leave temporary bolts, bracing and guying in place until removal is authorized under the erection sequence and stability requirements *(existing)*
+- `C-000457` Stay out of the load's fall zone … (r2.2 wording above)
 
 **H-BT-018 — Dropped tools, equipment, hardware or materials striking personnel below** · *existing record*
 
@@ -432,6 +484,18 @@ Relationship conditions are evaluated on the task description (Package 001–003
 **H-HW-037 — Rigging or lifting equipment weakened by heat, welding current, chemicals or environmental exposure** · *existing record*
 
 - `C-000441` `[p4: if synthetic slings]` Protect synthetic slings from chemicals and temperatures they are not rated for.
+- `C-000541` `[p4: if wire rope, chain or metal rigging hardware and a chemical, corrosive, heat or environmental exposure is named]` Protect wire rope, chain and metal rigging hardware from chemicals, heat and environmental exposure beyond the manufacturer's limits, and remove damaged rigging from service. *(r2.2, F11)*
+- The existing welding-current and slag controls on H-HW-037 (C-000158, C-000247, C-000248) keep their approved hot-work cues. A chemical or environmental cue alone does not present them *(r2.2, F11)*.
+
+**H-BT-007 — Strain from applying force or from handling heavy torque, tensioning, drilling, fastening or rigging equipment** · *existing record*
+
+- `C-000542` `[p4: if rigging is handled]` Move heavy slings, shackles, spreader bars and other rigging with help or a mechanical aid. *(r2.2, F11)*
+- The existing wrench, drilling and fastening controls on H-BT-007 (for example C-000017, C-000019, C-000378, C-000379) keep their own cues and are not presented by a rigging cue alone *(r2.2, F11)*.
+
+**H-BT-002 — Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges** · *existing record*
+
+- `C-000543` `[p4: if wire rope]` Wear cut-resistant gloves when handling wire rope, and keep hands off broken wires. *(r2.2, F11 — removal of rope with broken wires is C-000432)*
+- The existing deburring, drilling and swarf controls on H-BT-002 (for example C-000005, C-000278, C-000286) keep their own cues and are not presented by a wire-rope cue alone *(r2.2, F11)*.
 
 ## 5. Proposed canonical controls
 
@@ -447,15 +511,15 @@ Relationship conditions are evaluated on the task description (Package 001–003
 | C-000426 | Stop and reassess when the load, equipment configuration, operating conditions or load behavior differ from the plan. | 11, 120 | BP |
 | C-000427 | Use riggers qualified for the rigging assigned to them. | 12 | R (1926.1425(c)(3), 1926.753(c)(2), verified) |
 | C-000428 | Use operators who meet the training, qualification and certification requirements for the specific equipment. | 13 | R (1926.1427, not verified in this review) |
-| C-000429 | Assign a qualified signal person, or a spotter where required, when the operator cannot see the load, the landing area or the travel path, or when site rules require one. | 14, 68, 112 | R (1926.1419–1428, not verified); PO |
+| C-000429 | Use a qualified signal person when the operator cannot see the load, the landing area or the travel path, when the operator or the person handling the load calls for one because of a site-specific concern, or when site rules require one. A travel or power-line spotter does not replace a required signal person. *(r2.2)* | 14, 68, 112 | R (1926.1419–1428, not verified); PO |
 | C-000430 | Assign lift supervision suited to the complexity of the operation, meeting any applicable regulatory, project or client Lift Director requirement. | 15 | R; project (SIL PO Decision 007) |
 | C-000431 | Review the lift plan, roles, signals and stop-work responsibilities with everyone involved before the lift begins. | 9, 16, 17 | BP |
-| C-000432 | Inspect rigging and lifting accessories before use, and remove from service any that meet the applicable removal criteria. | 18, 31 | R (1926.251(a), verified); C |
-| C-000433 | Verify rigging identification and rated capacity are legible where required — do not use rigging that cannot be identified. | 19 | R (1910.184 identification, verified); C |
+| C-000432 | Inspect rigging before use on each shift and as needed during use, by a person qualified for that inspection, and remove defective rigging from service. *(r2.2)* | 18, 31 | R (1926.251(a), verified); C |
+| C-000433 | Use only rigging with legible identification and rated capacity where required — do not use a sling that cannot be identified or whose rating cannot be read. *(r2.2)* | 19 | R (1910.184 identification, verified); C |
 | C-000434 | Select rigging suited to the load weight, configuration, material and environmental conditions. | 20 | R (30 CFR 56.16007(b), verified); C |
 | C-000435 | Determine sling capacity from the hitch and sling angle, and do not assume every leg carries an equal share of the load. | 21, 22 | C; BP |
 | C-000436 | Use compatible hooks, shackles, links and connecting hardware, connected and secured by manufacturer-approved methods. | 23, 28 | M; C |
-| C-000437 | Load hooks, shackles, hoists and other lifting hardware only in their intended direction — no side loading of hardware or crane booms unless the equipment and operation are designed and approved for it. | 24, 66, 129 | M; C |
+| C-000437 | Load hooks, shackles, hoists and other lifting hardware only in the directions they are designed and rated for. *(r2.2 — crane dragging and side pulling moved to C-000537 with no exception)* | 24, 66, 129 | M; C |
 | C-000438 | Protect slings from sharp edges and damaging bearing surfaces with suitable softeners or edge protection. | 25 | R (1926.251 synthetic webbing, paragraph not verified); C |
 | C-000439 | Do not knot, shorten or modify rigging by unapproved methods, and do not use makeshift lifting accessories. | 26, 27 | R (1910.184, verified); C |
 | C-000440 | Verify hook latches and other retention devices work, and that shackle pins and threaded lifting accessories are fully engaged and secured. | 29, 34 | R (1926.1425(c)(2), verified, fall-zone context); M |
@@ -473,9 +537,9 @@ Relationship conditions are evaluated on the task description (Package 001–003
 | C-000452 | Keep the equipment back from excavation edges and unstable ground by a distance set from the assessed conditions. | 47 | BP; competent person |
 | C-000453 | Verify the counterweight, boom, jib and reeving configuration matches the lift plan and load chart before lifting. | 48 | M |
 | C-000454 | Barricade the swing area of the rotating superstructure and counterweight, and keep personnel out of it. | 50 | R (1926.1424, not verified) |
-| C-000455 | Raise the load a short distance and hold it to confirm balance, rigging and brakes before the full lift, where appropriate. | 55 | BP; C |
+| C-000455 | Raise the load a short distance and hold it to confirm balance and rigging before the full lift. *(r2.2 — brake test is C-000536)* | 55 | BP; C |
 | C-000456 | Move the load smoothly — avoid sudden starts, stops and other shock loading. | 56 | C; BP |
-| C-000457 | Keep everyone out of the load's fall zone except workers needed to hook, unhook, guide or land the load or make the initial connection. | 57 | R (1926.1425(b), (d), verified) |
+| C-000457 | Stay out of the load's fall zone. Enter it only when your work requires it — hooking, unhooking or guiding a stationary load, receiving the load as it is landed, or making the initial connection — and only when the load was rigged by a qualified rigger, is secured against displacement, and the hook latch or other retention device is closed. During tilt-up or tilt-down, only essential workers enter the fall zone and no one goes directly under the load. Never go under a moving load. *(r2.2)* | 57 | R (1926.1425(b), (d), verified) |
 | C-000458 | Use tag lines or another load-control method where the load needs steadying or guidance and they can be used safely. | 59 | R (30 CFR 56.16007(a), 77.210(c), verified — required in that condition on MSHA sites); PO (decision 5) |
 | C-000459 | Never wrap a tag line around your hand, wrist or body. | 60 | BP |
 | C-000460 | Keep everyone out of the line of pull and the recoil or release path of tensioned rigging, ropes and hoists. | 61, 87, 128 | BP |
@@ -484,9 +548,9 @@ Relationship conditions are evaluated on the task description (Package 001–003
 | C-000463 | Stop if the load snags, is obstructed or meets unexpected resistance, and find and correct the cause before continuing. | 64, 65 | BP |
 | C-000464 | Control load swing and rotation throughout hoisting, travel and landing. | 67, 111, 130 | BP |
 | C-000465 | Use standard hand signals or an agreed communication method suited to the operation, and confirm radios work before lifting where they are used. | 69, 70 | R (1926.1419–1422, not verified); C |
-| C-000466 | Maintain communication with the operator throughout the lift, and stop movement whenever required communication is lost. | 71, 72 | R (not verified); BP |
+| C-000466 | Maintain communication with the operator throughout the lift. If communication is lost, stop, and do not restart until a proper signal is given and understood. *(r2.2)* | 71, 72 | R (not verified); BP |
 | C-000467 | The operator obeys a stop or emergency-stop signal from anyone. | 73 | R (not verified); C |
-| C-000468 | Give operating instructions from one designated person or a coordinated plan, so instructions do not conflict. | 74, 118 | C; BP |
+| C-000468 | Have one designated person give the operator signals at a time — anyone may still give a stop signal. *(r2.2)* | 74, 118 | C; BP |
 | C-000469 | Keep personnel out of blind spots and the load and equipment travel path, and do not resume movement until the area is clear. | 77, 78, 113 | BP |
 | C-000470 | Prepare a stable landing area with suitable blocking, cribbing or dunnage before moving the load into position. | 79, 80 | BP |
 | C-000471 | Keep hands and feet out from under and beside the load at the landing — use push-pull or other positioning tools. | 81, 82 | BP |
@@ -494,9 +558,9 @@ Relationship conditions are evaluated on the task description (Package 001–003
 | C-000473 | Release rigging tension gradually. | 86 | BP |
 | C-000474 | Remove rigging without pulling it against the load, obstructions or unsecured material. | 88 | BP |
 | C-000475 | Inspect and store rigging after use so it is protected from damage. | 89 | R (1926.251(a), verified); BP |
-| C-000476 | Before setting up or moving the equipment, identify overhead power lines and other electrical sources within reach of the boom, load, rigging and tag lines at their full range of movement. | 7, 90, 94 | R (1926.1408(a), verified) |
-| C-000477 | Maintain the minimum approach distance required for the line voltage and equipment, with the required warning lines, barricades, proximity devices or dedicated spotter. | 91, 93 | R (1926.1408(a)–(b), verified; no distance placed in user-facing text) |
-| C-000478 | Treat every line as energized until the utility or responsible electrical authority verifies it de-energized and grounded, and coordinate that where the clearance cannot otherwise be kept. | 92, 95 | R (1926.1408, verified) |
+| C-000476 | Before setting up, lifting or traveling, identify overhead power lines and other electrical sources within reach of the boom, load, rigging and tag lines at their full range of movement and along the travel route. If the work zone or a line's status is uncertain, stop and verify before proceeding. *(r2.2)* | 7, 90, 94 | R (1926.1408(a), verified) |
+| C-000477 | Keep the equipment, load, rigging and tag lines outside the minimum approach distance for the line voltage. *(r2.2 — boundary and protective measures moved to C-000529)* | 91, 93 | R (1926.1408(a)–(b), verified; no distance placed in user-facing text) |
+| C-000478 | Treat every line as energized until the utility owner or operator confirms it is de-energized and it is visibly grounded at the worksite. *(r2.2)* | 92, 95 | R (1926.1408, verified) |
 | C-000479 | Stop if the required clearance cannot be maintained. | 96 | R; BP |
 | C-000480 | Establish an emergency response for electrical contact, and keep everyone away from equipment, loads and rigging that may be energized. | 97, 98 | R (1926.1408(g) training, not verified); BP |
 | C-000481 | Evaluate wind and gusts against the manufacturer's limits and the load's surface area — no single wind-speed limit fits every crane and load. | 99, 101 | M; R (1926.1417(h) storm warning, verified); PO (decision 3) |
@@ -522,7 +586,7 @@ Relationship conditions are evaluated on the task description (Package 001–003
 | C-000501 | Verify the equipment is disconnected from fasteners, structural attachments and utilities, and is free, before applying lifting force. | 148, 152 | BP |
 | C-000502 | Identify residual contents that add weight or shift the center of gravity. | 150 | BP |
 | C-000503 | Support the equipment with the rigging or temporary supports before removing load-bearing fasteners or connections. | 151 | BP |
-| C-000504 | Hoist personnel by crane only where the project has determined that conventional access — ladder, stairway, scaffold, aerial lift or personnel hoist — would be more hazardous or is not possible, and the lift is authorized. | 154 | R (1926.1431(a), verified; not applicable to steel erection per 1926.753(a), verified); PO (decision 7) |
+| C-000504 | Hoist personnel by crane only when the employer has determined that conventional access — ladder, stairway, scaffold, aerial lift or personnel hoist — would be more hazardous or is not possible. *(r2.2)* | 154 | R (1926.1431(a), verified; not applicable to steel erection per 1926.753(a), verified); PO (decision 7) |
 | C-000505 | Use a personnel platform and suspension system designed for hoisting personnel and suited to the equipment. | 155 | R (1926.1431(b)(1), verified) |
 | C-000506 **(withheld)** | Plan the personnel lift with a pre-lift meeting of the operator, signal person, platform occupants and the person responsible for the task. | 156 | R (1926.1431, paragraph not verified) |
 | C-000507 **(withheld)** | Complete the required inspections, trial lift and proof test before personnel are hoisted. | 157 | R (1926.1431, paragraphs not verified) |
@@ -531,24 +595,40 @@ Relationship conditions are evaluated on the task description (Package 001–003
 | C-000510 **(withheld)** | Do not hoist personnel in wind, lightning or other conditions outside the platform and equipment limits. | 160 | R (numeric wind limit not verified — none placed in user-facing text); M |
 | C-000511 **(withheld)** | Have emergency lowering and rescue arrangements in place before personnel are hoisted. | 161 | BP |
 | C-000512 | Keep hands and fingers out from between slings, hardware and the load while attaching and tensioning rigging. | 32 | BP |
-| C-000513 | Assemble and disassemble the crane only by the manufacturer's procedure, under the designated assembly/disassembly director. | — *(Engineer addition)* | E; R (1926.1404(a), verified via state plan summary) |
+| C-000513 | Assemble and disassemble the crane by the manufacturer's procedure, or by a qualified employer procedure where permitted that does not go against a manufacturer prohibition, under an assembly/disassembly director who meets the competent- and qualified-person requirements. *(r2.2)* | — *(Engineer addition)* | E; R (1926.1404(a), verified via state plan summary) |
 | C-000514 | Before removing boom or jib pins, block or support the sections, and keep everyone out from under them and out of their path if they move. | — *(Engineer addition)* | E; R (1926.1404, paragraph not verified) |
-| C-000515 | Verify the anti-two-block device works, and watch the clearance between the block and the boom tip when hoisting, extending or lowering the boom. | — *(Engineer addition)* | E; R (1926.1415–1416, not verified) |
+| C-000515 | Verify the anti-two-block device works before use. Watching the block does not replace a required device. *(r2.2 — presented only for cranes that have or require the device)* | — *(Engineer addition)* | E; R (1926.1415–1416, not verified) |
 | C-000516 | Use non-conductive tag lines where tag lines are used near power lines. | — *(Engineer addition)* | E; R (1926.1408(b)(2), verified) |
 | C-000517 | Verify long, flexible or partially assembled loads have the temporary bracing or lifting arrangement needed to keep them from buckling or breaking during the lift. | — *(Engineer addition)* | E; BP |
 | C-000518 | Use blocks and sheaves sized for the rope, reeve them as the manufacturer or lift plan requires, and account for the higher load on a snatch block's anchorage. | — *(Engineer addition)* | E; C; M |
 | C-000519 | On operations subject to MSHA requirements, attach tag lines to suspended loads that may need steadying or guidance. | — *(Architect Response 001)* | AR-001, AR-002; R (30 CFR 56.16007(a), 57.16007(a), 77.210(c), verified) |
 | C-000520 | Position tag-line handlers clear of the fall zone, pinch points and the load's path, where they can let go if the load moves unexpectedly. | — *(Architect Response 001)* | AR-001; BP |
 | C-000521 | Verify end stops or other end-of-travel protection keep the trolley or hoist from running off the beam. | — *(Architect Response 001)* | AR-001; C; M |
-| C-000522 | Perform a multiple lift only with a multiple-lift rigging assembly, only for beams and similar structural members, only where the crane manufacturer permits it, and with no more than five members per lift. *Operations subject to MSHA requirements — non-numeric variant:* "Perform a multiple lift only with a multiple-lift rigging assembly, only for beams and similar structural members, only where the crane manufacturer permits it, and within the number of members the applicable requirements and the rigging assembly allow." | — *(Architect Response 001)* | AR-001, AR-002; R (1926.753(e)(1), verified) |
-| C-000523 | Use a multiple-lift rigging assembly with a maximum capacity for the total assembly and for each attachment point, certified by the manufacturer or a qualified rigger and based on a 5 to 1 safety factor for all components, and keep the total load within both the rigging rating and the crane's rated capacity. *Operations subject to MSHA requirements — non-numeric variant:* "Use a multiple-lift rigging assembly with a certified maximum capacity for the total assembly and for each attachment point, and keep the total load within both the rigging rating and the crane's rated capacity." | — *(Architect Response 001)* | AR-001, AR-002; R (1926.753(e)(2)–(3), verified) |
+| C-000522 | Perform a multiple lift only with a multiple-lift rigging assembly, only for beams and similar structural members, only where the crane manufacturer permits it, and with no more than five members per lift. *(r2.2: presented only for confirmed structural steel erection; the MSHA non-numeric variant is withdrawn — C-000531 applies outside that scope)* | — *(Architect Response 001)* | AR-001, AR-002; R (1926.753(e)(1), verified) |
+| C-000523 | Use a multiple-lift rigging assembly certified by the manufacturer or a qualified rigger, based on the manufacturer's specifications with a 5 to 1 safety factor for all components. Keep each attachment point within its own certified rating, and the total load within both the assembly rating and the crane's rated capacity. *(r2.2 — confirmed structural steel erection only; MSHA variant withdrawn)* | — *(Architect Response 001)* | AR-001, AR-002; R (1926.753(e)(2)–(3), verified) |
 | C-000524 | Only personnel trained in multiple-lift procedures take part in a multiple lift. | — *(Architect Response 001)* | AR-001; R (1926.753(e)(1)(iv), verified) |
-| C-000525 | Rig each member at its center of gravity so it hangs reasonably level, rig from the top down, and rig the members at least 7 feet apart. *Operations subject to MSHA requirements — non-numeric variant:* "Rig each member at its center of gravity so it hangs reasonably level, rig from the top down, and space the members as the rigging assembly and lift plan require so they cannot contact each other." | — *(Architect Response 001)* | AR-001, AR-002; R (1926.753(e)(4), verified) |
+| C-000525 | Rig each member at its center of gravity so it hangs reasonably level, rig from the top down, and rig the members at least 7 feet apart. *(r2.2: confirmed structural steel erection only; MSHA variant withdrawn)* | — *(Architect Response 001)* | AR-001, AR-002; R (1926.753(e)(4), verified) |
 | C-000526 | Set the members from the bottom up in the planned sequence, keeping connectors clear of the remaining suspended members. | — *(Architect Response 001)* | AR-001; R (1926.753(e)(5), verified) |
 | C-000527 | Use controlled load lowering whenever the load is over the connectors. | — *(Architect Response 001)* | AR-001; R (1926.753(e)(6), verified) |
-| C-000528 | Steel erection does not exempt a personnel lift from the other personnel-hoisting safeguards — the platform, equipment, inspection, testing and operating requirements still apply, and recognizing the task does not authorize the lift. | — *(Architect Response 002)* | AR-002; R (1926.753(a), verified: Subpart CC applies except 1926.1431(a)) |
+| C-000528 | For steel erection, the exception removes only the conventional-access restriction — the personnel platform, equipment, inspection, testing and operating safeguards still apply, and recognizing the task does not authorize the lift. *(r2.2)* | — *(Architect Response 002)* | AR-002; R (1926.753(a), verified: Subpart CC applies except 1926.1431(a)) |
+| C-000529 | Before the work starts, hold the required planning briefing, set up a visible boundary — an elevated warning line, barricade or line of signs — and use at least one additional protective measure, such as a proximity alarm, range limiter, insulating link or dedicated spotter. A boundary alone does not prevent encroachment. Use a dedicated spotter where required. | — *(Architect Response 003, F1)* | AR-003; R (1926.1408(b)(4), cited by the Architect; Engineer verified (b)(4) on November 26, 2026 — review §4) |
+| C-000530 | When traveling without a load near an identified power line, lower the boom where practical, slow down, keep the required clearance, use a dedicated spotter where required, and light the lines or take another route at night or in poor visibility. | — *(AR-003, F1)* | AR-003; R (1926.1411, cited by the Architect; (a) verified by the Engineer, other paragraphs not verified — P4-U5) |
+| C-000531 | Before a multiple lift that is not confirmed structural steel erection, confirm the requirements that apply, the crane and rigging manufacturers' approval and the lift plan, and do not proceed until they are confirmed. | — *(AR-003, F3)* | AR-003; M; P4-U9 open |
+| C-000532 | If the requirements that govern this personnel lift — jurisdiction, task scope or method — are unclear, confirm them before anyone is hoisted. | — *(AR-003, F4)* | AR-003; P4-U4 and P4-U8 open |
+| C-000533 | Confirm whether MSHA requirements apply to this operation. Where they do, attach tag lines to suspended loads that may need steadying or guidance. | — *(AR-003, F5)* | AR-003; R (30 CFR 56.16007(a), 57.16007(a), 77.210(c), verified — applicability to be confirmed on site) |
+| C-000534 | For a lift with more than one crane or derrick, have a qualified person develop the lift plan, with an engineer where that person determines one is needed, and have a lift director direct the lift and review the plan in a meeting with everyone involved before the lift. | — *(AR-003, F7)* | AR-003; R (1926.1432, cited by the Architect; not verified by the Engineer — P4-U5) |
+| C-000535 | Have a competent person complete the crane's shift inspection before use, and do not operate with a deficiency that affects safe operation until it is corrected. | — *(AR-003, F8)* | AR-003; R (1926.1412, cited by the Architect; not verified by the Engineer — P4-U5) |
+| C-000536 | When the load approaches the equipment's rated capacity, or the manufacturer requires it, test the brakes with the load just clear of the ground before continuing. | — *(AR-003, F8)* | AR-003; M; R (1926.1417, cited by the Architect; paragraph not verified — P4-U5) |
+| C-000537 | Do not drag a load or pull it sideways with the crane. | — *(AR-003, F8)* | AR-003; R (1926.1417, cited by the Architect; paragraph not verified — P4-U5) |
+| C-000538 | Have a competent person supervise travel with a suspended load and decide, from the manufacturer's information, whether and at what capacity the load can be carried. | — *(AR-003, F8)* | AR-003; M; R (1926.1417, cited by the Architect; paragraph not verified — P4-U5) |
+| C-000539 | Verify the hoist's upper-limit device stops the load block before it reaches the hoist body or drum. | — *(AR-003, F9)* | AR-003; M; C (ASME B30 hoist volumes, not verified) |
+| C-000540 | Check the load's lifting points and the load itself for corrosion, heat, chemical or other damage that could weaken them before lifting. | — *(AR-003, F11; from candidate H-RH-015)* | AR-003; BP |
+| C-000541 | Protect wire rope, chain and metal rigging hardware from chemicals, heat and environmental exposure beyond the manufacturer's limits, and remove damaged rigging from service. | — *(AR-003, F11; candidate line 30 extended to non-synthetic rigging)* | AR-003; M; C |
+| C-000542 | Move heavy slings, shackles, spreader bars and other rigging with help or a mechanical aid. | — *(AR-003, F11)* | AR-003; BP |
+| C-000543 | Wear cut-resistant gloves when handling wire rope, and keep hands off broken wires. | — *(AR-003, F11)* | AR-003; BP |
+| C-000544 | Inspect the beam trolley before each use — wheels, side plates, axles, load bar, end stops and markings — and remove a defective trolley from service. | — *(AR-003, F15)* | AR-003; M; BP |
 
-Basis tags: R regulatory (verification status in the Engineer review §4) · C consensus standard · M manufacturer · BP recognized practice · PO needs a Product Owner decision · E Engineer addition. No basis tag or citation appears in user-facing text. Verified numerical requirements appear only where Architect Response 002's conditions are met (§12).
+Basis tags: R regulatory (verification status in the Engineer review §4 and §10) · C consensus standard · M manufacturer · BP recognized practice · PO needs a Product Owner decision · E Engineer addition. No basis tag or citation appears in user-facing text. Verified numerical requirements appear only where Architect Response 002's conditions are met (§12), and only for confirmed structural steel erection (§7.17, r2.2).
 
 ## 6. Candidate control lines — disposition
 
@@ -718,35 +798,70 @@ Basis tags: R regulatory (verification status in the Engineer review §4) · C c
 
 ## 7. Applicability rules (design for implementation)
 
-These implement candidate §6 and the Engineer findings. None is implemented.
+These implement candidate §6, the Engineer findings and Architect Responses 001 to 003. None is implemented. r2.2 changes are marked.
+
+**Scope of these rules (PO rules, December 20, 2026 — `AGENTS.md`).** A JSA covers one crew at one work location and lists only the work being done. The rules are designed and tested against steps a foreman would write. They add no handling for wording that says work is excluded or not being done, and none for tasks spread over more than one location; such wordings are out of scope and are not regression cases. Where a step's wording is unclear, the hazards and controls are kept (PO-012 addendum).
 
 1. **Lifting operation.** Recognized from lifting activity (lift, hoist, pick, fly, set with a crane, lower, swing, boom up/down, tail, upend, turn over, land, transfer, tandem, travel with a load) together with lifting equipment, rigging or a lifted object. A suspended load is established by the operation — the word *suspended* is not required (§6).
 2. **Not a lifting operation.** Manual lifting, "pick up" (trash, materials), forklift forks carrying a load on the forks, an MEWP or aerial lift, and "lift station" do not establish suspended-load records. Brand names alone (Grove, Manitowoc, Liebherr, Link-Belt, Tadano, Terex, JLG, SkyTrak, Genie, Columbus McKinnon, Harrington, Coffing, Tirfor, Crosby) establish nothing.
-3. **Inspection only.** Inspecting rigging or a crane with no lift presents H-RH-002 *Conditional* with inspection and removal-from-service controls, H-BT-002 (broken wire strands) and H-BT-007 (handling). Suspended-load, stability, swing and power-line records are added only when the inspection is during an active lift.
-4. **Equipment classes.**
-   - **Mobile cranes and boom-type equipment:** mobile, RT, AT, truck, crawler, lattice and carry-deck cranes; boom trucks; knuckle booms; derricks; and telehandlers or excavators used for lifting. These take the ground, outrigger, stability, swing-area and power-line records.
+3. **Inspection only.** Inspecting rigging or a crane with no lift presents H-RH-002 *Conditional* with inspection and removal-from-service controls (C-000432, C-000433; C-000535 for a crane), H-BT-002 (broken wire strands, C-000543) and H-BT-007 (handling, C-000542). Suspended-load, stability, swing and power-line records are added only when the inspection is during an active lift.
+4. **Equipment classes** *(revised r2.2, F10)*. Recognizing a lifting hazard is separate from deciding which equipment rules apply.
+   - **Cranes:** mobile, RT, AT, truck, crawler, lattice and carry-deck cranes; boom trucks; knuckle-boom cranes; derricks. These take the ground (H-RH-030), outrigger and level (C-000451), counterweight and configuration (C-000453), swing-area (H-RH-020, C-000454), shift-inspection (C-000535) and power-line assessment records.
    - **Tower cranes:** take the power-line, swing-area and stability records. Ground records apply only where set-up is described.
-   - **Overhead bridge, gantry, jib and monorail cranes and hoists:** none of the ground, outrigger, counterweight or power-line records (§6).
-   - **Chain falls, lever hoists, come-alongs, Tirfor-type devices and winches:** H-RH-060, H-RH-023 and H-RH-075 by their use.
-5. **Power lines** *(revised r2, Architect Response 001)*. The work-zone **assessment** is distinguished from confirmed **exposure**. For mobile, boom-type and tower crane operations, H-RH-044 is presented *Conditional* with the assessment control only (C-000476), unless the context establishes that no overhead lines are present. When overhead power lines are identified, H-RH-044 is *Explicit*, ranked first, and the clearance, de-energizing, stop and emergency controls are added. Bridge, gantry and jib crane operations take none of the mobile-crane clearance controls; their own electrical exposures (runway conductors, festoons, pendant controls, maintenance on energized crane circuits) keep the existing electrical records.
-6. **Pulling vs. lifting.** A come-along, winch or Tirfor-type device used to pull horizontally takes H-RH-023 and H-RH-060, not suspended-load records. Using a pulling-only device for an overhead lift takes H-RH-075 first.
-7. **Clamp roles** (extends the Package 003 distinction):
+   - **Telehandlers, forklifts and excavators lifting a suspended load:** take H-RH-066 (attachment or lifting point, C-000499, C-000500), H-RH-029 (stability), H-RH-032 and the H-RH-044 assessment. They do **not** take the outrigger, counterweight or swing-area controls unless the task names that configuration: outriggers or stabilizers (C-000451), rotation or swing (C-000454, H-RH-020), or a rotating telehandler. Ground records (H-RH-030) need a ground, slope, excavation, vault or void cue.
+   - **Overhead bridge, gantry, jib and monorail cranes and hoists:** none of the ground, outrigger, counterweight or overhead power-line records (§6). They keep their own electrical exposures (rule 5) and take the hoist upper-limit control C-000539 on H-RH-041.
+   - **Chain falls, lever hoists, come-alongs, Tirfor-type devices and winches:** H-RH-060, H-RH-023 and H-RH-075 by their use; C-000491 when a hoist is installed or used.
+5. **Power lines** *(revised r2.2, F1)*. The work-zone **assessment** stays separate from confirmed **exposure**.
+   - **Assessment.** For mobile, boom-type and tower crane operations, and for other equipment that can reach overhead lines, H-RH-044 is presented *Conditional* with C-000476 only. C-000476 covers the set-up, lift and travel route, and says to stop and verify when the work zone or a line's status is uncertain.
+   - **Confirmed exposure.** When overhead power lines are identified, H-RH-044 is *Explicit* and ranked first, with C-000477 (clearance), C-000478 (utility owner or operator confirms de-energized, visible grounding at the worksite), C-000479 (stop) and C-000480 (emergency). For a crane operation, C-000529 adds the briefing, the visible boundary **and** at least one additional protective measure, with the dedicated spotter where required. The boundary and the protective measure are never presented as alternatives.
+   - **Unloaded travel.** Moving a crane without a load takes H-RH-036 with the route check (C-000486) and the C-000476 assessment. Near identified lines it takes C-000530 (travel controls) in place of the lifting controls. It never takes the pick-and-carry or load-swing controls (rule 21).
+   - **Bridge, gantry and jib cranes** take none of the overhead-line controls. Their own electrical exposures (runway conductors, festoons, pendant controls, work on energized crane circuits) keep the existing electrical records and are never suppressed by the crane recognition.
+   - A wording that says no lines are present is not read (scope note above). The assessment stays *Conditional*, which is what Architect Response 001 asked for when the context does not establish otherwise.
+6. **Pulling vs. lifting** *(revised r2.2, F12)*. A come-along, winch or Tirfor-type device used to pull horizontally takes H-RH-023 and H-RH-060, not suspended-load records. A pulling task that names a snatch block, reeving or a sheave adds H-RH-062 with C-000518, still with no suspended-load records. Using a pulling-only device for an overhead lift takes H-RH-075 first.
+7. **Clamp roles** (extends the Package 003 distinction, revised r2.2, F15):
    - **Lifting clamps gripping the load** (plate, beam, pipe and drum clamps): H-RH-063, with C-000407 and the clamp-selection controls.
-   - **Overhead beam clamps or trolleys used to hang a hoist:** H-RH-060, with structure capacity and loading direction (C-000489, C-000437), attachment compatibility and disengagement (C-000406), inspection (C-000407) and end-of-travel protection for trolleys and monorails (C-000521) *(r2)*.
-   - **Fall protection anchorage connectors:** unchanged — H-DF-042 to H-DF-044.
+   - **Overhead beam clamps or trolleys positively identified as hanging a hoist** (the task names the hoist, chain fall, monorail or the load the clamp supports): H-RH-060, with structure capacity and loading direction (C-000489, C-000437), approval for lifting when installing (C-000346), compatibility and installation (C-000406), clamp inspection (C-000407) or trolley inspection (C-000544), existing-equipment checks and removal when unverifiable (C-000403, C-000404), end-of-travel protection for trolleys and monorails (C-000521), and the hoist inspection (C-000491). H-DF-026 is not presented for that role.
+   - **Fall protection anchorage connectors:** unchanged — H-DF-026, H-DF-042 to H-DF-044.
+   - **Ambiguous clamp or trolley wording** (no hoist, load or fall protection named — "install beam clamps", "install beam trolley", "inspect existing beam clamp"): the approved Package 003 path is kept unchanged, with H-DF-026 and its controls.
    - **Clamp hardware for hangers and supports:** fastening only.
-   A task naming more than one role keeps all applicable records.
-8. **Process equipment.** Lifting new fabricated pipe spools, pumps or vessels takes no process-isolation or process-contents records (P3-U17). Removing *existing* process equipment, or any task with process-system context, adds H-RH-071 with C-000242 and C-000243.
-9. **Vessels.** Lifting, tailing or upending a vessel is not vessel entry. Confined-space entry records require entry cues.
-10. **Multiple lifting devices.** Tandem, two-crane, tailing-crane and hoist-to-hoist transfers take H-RH-056 first and the load-share controls.
-11. **Personnel hoisting** *(revised r2)*. Recognition and H-RH-073 / H-RH-074 are retained. Only C-000504 (restriction — not presented for steel erection), C-000528 (for steel erection: the exception from that restriction is not unrestricted authorization, and the other personnel-hoisting safeguards still apply — Architect Response 002) and C-000505 (platform) are presented. C-000506 to C-000511 are **withheld** pending validation. Independently applicable controls (fall zone, communication, crane stability, power lines) still apply. Nothing presented implies the personnel lift is authorized.
+   - A task naming more than one role keeps all applicable records. H-DF-026 is suppressed only for the clamp, trolley or lifting point that is positively identified as hoist support or an equipment lifting point — never for the whole mixed task.
+8. **Process equipment and equipment removal** *(revised r2.2, F13)*. Lifting new fabricated pipe spools, pumps or vessels takes no process-isolation or process-contents records (P3-U17, implemented in v1.4.1-p12). Removing *existing* equipment takes H-RH-071 with C-000501, C-000502 and C-000503 (support before unfastening). Isolation and verification (C-000242) are added for a process system **or** for electrical, hydraulic, pneumatic or stored mechanical energy in the equipment being removed (a motor, drive, compressor, hydraulic unit, conveyor or other machine). Process-fluid and line-break controls (C-000243 and the process-piping records) are added only with process-system context.
+9. **Vessels.** Lifting, tailing or upending a vessel is not vessel entry. Confined-space entry records require entry cues; when the task also names entry, they apply in full (rule 22).
+10. **Multiple lifting devices** *(revised r2.2, F7)*. Tandem, two-crane, tailing-crane and hoist-to-hoist transfers take H-RH-056 first with the load-share and transfer controls (C-000487, C-000488, C-000468, C-000426). A lift supported by more than one crane or derrick also takes C-000534 (qualified person's plan, engineer where needed, lift director reviewing the plan with everyone) and C-000425. A hoist-to-hoist transfer without a crane or derrick takes C-000430 instead of C-000534.
+11. **Personnel hoisting** *(revised r2.2, F4)*. Recognition and H-RH-073 / H-RH-074 are retained.
+   - **Ordinary case:** C-000504 (the employer determines conventional access would be more hazardous or is not possible) and C-000505 (platform).
+   - **Covered steel erection:** C-000528 replaces C-000504 only when the personnel lift itself is for structural steel erection work — for example, hoisting connectors or bolt-up crews to make or complete steel connections. A mention of steel, erected steel or a nearby erection crew is not enough. C-000528 removes only the conventional-access restriction; C-000505 and every other independently applicable control stay.
+   - **Unclear governing requirements:** where the jurisdiction (for example, an operation that may be subject to MSHA requirements), the task scope or the method is unclear, recognition and the independently applicable controls stay and C-000532 is added.
+   - C-000506 to C-000511 are **withheld** and are not in any selectable path — not in the suggestion list, Show More, search, presets or a reopened saved JSA.
+   - Independently applicable controls (fall zone, communication, crane stability, power lines) still apply. Nothing presented implies the personnel lift is authorized.
 12. **Critical and complex lifts.** Explicit terms (critical lift, engineered lift, tandem, near power lines, over occupied areas) rank H-RH-032 and the plan and supervision controls. No percentage-of-capacity threshold is used (§6).
-13. **Tag lines** *(revised r2)*. There is no universal tag-line requirement. On an operation subject to MSHA requirements, C-000519 is presented for suspended loads that may need steadying or guidance *(wording per Architect Response 002)*. Such an operation is recognized when the task names MSHA, a mine, a quarry, a pit or a mine plant (for example, a beneficiation plant or a mine washer). A chemical processing plant is not assumed to be MSHA-regulated. Tag-line use adds the entanglement (H-RH-022), handler-position (C-000520), non-conductive (near identified lines) and recoil considerations.
-14. **Independent exposures preserved.** Electrical, fall, hot work, excavation, confined-space, chemical and process records apply on their own cues and are never suppressed because rigging is the primary activity (§6).
+13. **Tag lines** *(revised r2.2, F5)*. There is no universal tag-line requirement.
+   - **Operation subject to MSHA requirements — established:** the task names MSHA or states that the site is MSHA-regulated. C-000519 is presented on H-BT-014, H-RH-022 and H-RH-046 with both conditions on every link: the operation is established, and the load may need steadying or guidance. The control's own wording carries the second condition. C-000458 is not presented alongside it, so it is never offered as an alternative to a required tag line.
+   - **Context to check:** the task names a mine, quarry, pit or plant without establishing MSHA applicability — including a mine pit, a mine plant (for example, a beneficiation plant or a mine washer) and a bare "the plant". C-000533 is presented: confirm whether MSHA requirements apply, and where they do, attach the tag line. C-000519 is not presented on the word alone.
+   - **Identified as construction or non-mining:** "pit" with construction context (excavation, foundation, elevator, pump or sump pit), and a plant named as a chemical, power, process, water or wastewater plant, establish nothing about MSHA. C-000458 applies as for any lift.
+   - Tag-line use adds the entanglement (H-RH-022), handler-position (C-000520), release (C-000461), non-conductive (C-000516, near identified lines) and recoil (rule 6, H-RH-023 with C-000460 when the line is tensioned) protections.
+   - **Recoil** *(F12)*: H-RH-023 and C-000460 are added when the task names a tensioned, taut or snubbed line, or a tag line used to hold a load back. Guiding a load with a tag line does not by itself assume the line is under dangerous tension.
+14. **Independent exposures preserved.** Electrical, fall, hot work, excavation, confined-space, chemical, demolition, process and entertainment-rigging records apply on their own cues and are never suppressed because rigging is the primary activity (§6, rule 22).
 15. **Landing and release.** Land, set, place, rest and secure take H-RH-018, H-RH-069 and H-BT-015. Removing, releasing or unhooking rigging takes H-BT-015 and H-RH-023, never demolition records.
 16. **Assembly and disassembly.** "Assemble", "erect", "dismantle" or "disassemble" a crane, or counterweight installation, takes H-RH-039 first, never demolition or entertainment-rigging records.
-17. **Multiple-lift rigging** *(r2)*. Christmas-treeing, multiple-lift rigging assemblies and multiple-member steel lifts take H-RH-076 first, with C-000522 to C-000527. The verified numerical requirements appear in C-000522 (no more than five members), C-000523 (5 to 1 safety factor) and C-000525 (at least 7 feet apart). They apply where the steel-erection multiple-lift requirements apply. On operations subject to MSHA requirements, the non-numeric variants are presented instead (§5, §12). They also take H-BT-014 (personnel beneath the remaining suspended members), C-000037 (premature release) and C-000031 (stability of members already placed). A tandem or two-crane lift (H-RH-056) and a single load on a multi-leg sling (H-RH-003) are not multiple lifts. Multiple lifts of members other than beams and similar structural members are recognized, and C-000522 states the restriction.
+17. **Multiple-lift rigging** *(revised r2.2, F3)*. Christmas-treeing, multiple-lift rigging assemblies and multiple-member lifts take H-RH-076 first.
+   - **Confirmed structural steel erection** — the task names structural steel or steel members together with erection, setting or connecting work (erect, set, connect, connectors, raising gang, christmas-tree structural steel), and names no mine or MSHA context. C-000522 to C-000527, C-000037 and C-000031 are presented, with the verified numbers in C-000522 (no more than five members), C-000523 (5 to 1 safety factor; each attachment point within its own certified rating) and C-000525 (at least 7 feet apart).
+   - **Not confirmed** — no erection cue, jurisdiction unknown (for example, "at the plant"), an operation subject to MSHA requirements, or members other than steel beams (precast, pipe, panels). H-RH-076 is recognized with C-000531 (confirm the requirements, manufacturer approval and lift plan before proceeding), C-000419 and C-000457. None of C-000522 to C-000527 is presented, so the steel-only sequence and numbers are not exported as a universal rule. "Not MSHA" is never treated as confirmation.
+   - The r2.1 MSHA non-numeric variants of C-000522, C-000523 and C-000525 are withdrawn; they are not a substitute authorization.
+   - A tandem or two-crane lift (H-RH-056) and a single load on a multi-leg sling (H-RH-003) are not multiple lifts.
 18. **More protective requirement** *(SIL PO Decision 007)*. Where regulatory, manufacturer and project or client requirements overlap, the controls defer to the more protective one. No Adena-specific threshold or definition is introduced.
+19. **Fall zone** *(r2.2, F2)*. C-000033 (stay out from under the suspended load) stays the default on every lift. C-000457 does not give blanket permission: it limits entry to the work and phase — hooking, unhooking or guiding a stationary load, receiving the load as it is landed, making the initial connection, and only essential workers during tilt-up or tilt-down — and requires a qualified rigger, a load secured against displacement and closed hook retention. It never permits anyone under a moving load or anyone not needed at the landing. In confirmed structural steel erection the narrower steel-erection provisions apply instead: only connectors make the initial connection (C-000034), and the multiple-lift connector controls (C-000526, C-000527) stay.
+20. **Signals** *(r2.2, F6)*. C-000429 requires a qualified signal person when the operator cannot see the load, landing area or travel path, when the operator or the person handling the load calls for one because of a site-specific concern, or when site rules require one. A travel or power-line spotter (C-000529, C-000530) is never presented as a substitute. C-000468 requires one designated signaler at a time; C-000467 keeps anyone's stop signal; C-000466 requires a proper signal, received and understood, before restarting after a communication loss.
+21. **Inspection, brakes and crane movement** *(r2.2, F8)*.
+   - Rigging inspection is before use on each shift and as needed during use, by a person qualified for it, with removal of defective rigging (C-000432). Rigging without legible required identification and rated capacity is not used (C-000433).
+   - A crane's shift inspection by a competent person (C-000535) is added to crane operations.
+   - The initial balance lift (C-000455) and the brake test (C-000536) are separate controls.
+   - Dragging a load or pulling it sideways with a crane is prohibited without exception (C-000537). Side loading of hardware follows its design and rating (C-000437).
+   - Loaded travel with a crane adds competent-person supervision and the capacity decision (C-000538) to the pick-and-carry control (C-000485).
+   - An unloaded move takes the route check (C-000486) and never the pick-and-carry (C-000485, C-000538) or load-swing (C-000464) controls.
+22. **Legacy supersession** *(revised r2.2, F16)*. A legacy line is suppressed only when (a) a canonical record presented for the same task covers the same exposure, or (b) the line is positively inapplicable because a recognized meaning rules it out (for example, "lift station" is not lifting, "panel" in "precast panel" is not an electrical panel). A failed or partial classifier match never removes a legacy line. Independent legacy coverage — overhead work, swing area, demolition, vessel entry, electrical-panel work and entertainment rigging — stays whenever its own cues are present, including in mixed tasks (regression M-16 to M-19).
+23. **Protected wording and saved JSAs** *(r2.2, F14)*. The prior wording of the generalized records (T-15 to T-19) stays an alias of the same ID. Saved and reopened JSAs, signed or not, keep and display the text they were saved with. No signed content is rewritten by this package, and the A3-U1 document-integrity behavior in v1.4.1-p12 applies unchanged.
+24. **Steel handling vs. erection** *(r2.2, F14)*. Structural steel erection (erect, set, connect, bolt up, connectors, decking) takes C-000034 to C-000037. Handling steel in a shop or yard, or lifting steel that is not being erected, takes C-000472 (stable support before slackening) and not C-000034, C-000035 or C-000037. Cutting a member that is rigged or suspended keeps C-000036 (the approved Package 002 relationship) whether or not it is erection.
 
 ## 8. Ranking (candidate §7)
 
@@ -765,6 +880,8 @@ These implement candidate §6 and the Engineer findings. None is implemented.
 | Pulling-only device used to lift | H-RH-075 |
 | Crane assembly or disassembly | H-RH-039 |
 | Christmas-treeing / multiple-lift rigging | H-RH-076 |
+| Crane traveling unloaded near identified power lines *(r2.2)* | H-RH-044, H-RH-036 |
+| Removing existing equipment *(r2.2)* | H-RH-071 |
 
 Consequence class 3 (highest) is proposed for H-RH-002, 029, 030, 039, 041, 044, 056, 063, 066, 071, 073, 074, 075 and 076, and for H-BT-014 / H-BT-015. Class 2 is proposed for the rest. The initial suggestion count, Show More, no padding and no automatic selection are unchanged.
 
@@ -779,8 +896,8 @@ Consequence class 3 (highest) is proposed for H-RH-002, 029, 030, 039, 041, 044,
 | 5 Rigging — Stored energy in rigging under tension | H-RH-023 |
 | 5 Rigging — Rigging failure from overload or damage | H-RH-002, H-RH-003 |
 | 5 Rigging — Line of fire during rigging operations | H-RH-023, H-BT-014 |
-| 5 Rigging — Overhead work hazard | Dropped (covered by H-BT-014 / H-BT-018 where applicable) |
-| 5 Rigging — Swing radius exposure | H-RH-020 where a crane is recognized; otherwise dropped |
+| 5 Rigging — Overhead work hazard | Superseded only when H-BT-014 or H-BT-018 is presented for the same task; otherwise kept *(r2.2, §7.22)* |
+| 5 Rigging — Swing radius exposure | H-RH-020 where a crane or named rotating equipment is recognized; otherwise kept *(r2.2, §7.22)* |
 | 6 Crane — Suspended load / struck-by | H-BT-014 |
 | 6 Crane — Crane swing radius exposure | H-RH-020 |
 | 6 Crane — Equipment tip-over from overload or soft ground | H-RH-029 |
@@ -790,9 +907,11 @@ Consequence class 3 (highest) is proposed for H-RH-002, 029, 030, 039, 041, 044,
 | 6 Crane — Crushed-by from crane movement | H-RH-020 |
 | 6 Crane — Communication failure between operator and rigger | H-RH-050 |
 | 6 Crane — Ground bearing failure under outriggers | H-RH-030 (mobile equipment only) |
-| 25 Overhead — Overhead load exposure | H-BT-014 when a load is lifted |
+| 25 Overhead — Overhead load exposure | H-BT-014 when a load is lifted; otherwise kept *(r2.2)* |
 
-**Keyword collisions found in v1.4.1-p1** (phrase-scoped corrections proposed — the keywords stay, the false readings are masked):
+Every supersession above applies only when the canonical record it names is presented for the same task (§7.22, r2.2). A failed or partial classifier match leaves the legacy line in place.
+
+**Keyword collisions found in v1.4.1-p1.** Phrase-scoped corrections are proposed: the keywords stay, and the false readings are masked. Re-checked on v1.4.1-p12c on December 20, 2026 (production crosswalk §C): all are still present except the pipe-spool reading, corrected by P3-U17.
 
 | Phrase | False reading today | Correction |
 |---|---|---|
@@ -804,12 +923,21 @@ Consequence class 3 (highest) is proposed for H-RH-002, 029, 030, 039, 041, 044,
 | beam (lifting a beam, chain fall on a beam) | Steel erection leading-edge fall | Leading-edge records only with erection or elevation cues |
 | overhead bridge crane | Mobile-crane entry (outriggers, ground, power lines) | Bridge, gantry and jib cranes mapped separately (§7.4) |
 | JLG telehandler | Aerial-lift entry | Brand alone establishes nothing; telehandler is equipment for lifting |
-| pipe spool / flange | Process-piping entry (P3-U17) | Scheduled correction P3-U17 |
+| pipe spool / flange | Process-piping entry (P3-U17) | **Corrected in v1.4.1-p12** (P3-U17). The spool still gets no lifting records (CD-9). |
 | lifting point (excavator) | H-DF-026 anchor failure (fall protection, suspended access or lifting anchors) | An equipment lifting point is not an installed anchor |
 
-## 10. Scheduled corrections carried with Package 004 (§11)
+## 10. Scheduled corrections — implemented (r2.2)
 
-A3-U1 (legacy signed JSA document integrity), P3-U17 (pipe-spool fabrication), P3-U18 (sharp-metal control applicability) and P3-U19 (non-torch roofing) keep their approved requirements (`SIL-UNRESOLVED-REGISTER.md`). Regression scenarios 12, 2, 3, 22 and N-series cover the Package 004 interaction with P3-U17 and P3-U18.
+A3-U1 (legacy signed JSA document integrity), P3-U17 (pipe-spool fabrication), P3-U18 (sharp-metal control applicability) and P3-U19 (non-torch roofing) were implemented ahead of Package 004, under the acceptance evidence in Architect Response 003 findings 13 and 17. They are in production v1.4.1-p12c (GitHub Pages; Cloudflare deployed December 20, 2026, PO device check passed).
+
+| Correction | Implemented in | Acceptance assertions |
+|---|---|---|
+| A3-U1 | PR #4 (`4010bc8`, v1.4.1-p12) | `tests/sil-next-cycle.js` A3-U1 checks: original signatures, names and timestamps unchanged; a recovered baseline marked as not the original signed version; individual re-acknowledgment after a material edit; administrative edits classified as before; accurate PDF and revision history; prior-day rejection; no fabricated historical record |
+| P3-U17 | PR #4, PR #8 (`1d3729b`, p12b) | New-spool fabrication with no process records; in-service, pressurized and flange-break cases keep them; mixed new-spool plus existing-flange cases keep every applicable relationship; existing non-process equipment removal keeps isolation and support controls |
+| P3-U18 | PR #4 | Sharp steel alone adds no cutting-tool controls; a positive cutting case (cut, saw, torch, bevel, fabricate) keeps them |
+| P3-U19 | PR #4, PR #10 (`c318cf9`, p12c) | TPO, EPDM and adhered roofing get no torch or kettle records; torch-applied, kettle and mixed torch/non-torch tasks keep them |
+
+PR #4 was merged at the Product Owner's word without an Architect approval on its final commit; PRs #8 and #10 have Architect approval. Architect closure of these four register items is still open (`SIL-UNRESOLVED-REGISTER.md`). The Package 004 crosswalk (§C) is now run against this base, and the Package 004 regression scenarios 12, 2, 3, 22, M-2 and A-13a cover the interaction with P3-U17 and P3-U18.
 
 ## 11. r2 — Architect Response 001 and SIL PO Decision 007
 
@@ -841,6 +969,8 @@ A3-U1 (legacy signed JSA document integrity), P3-U17 (pipe-spool fabrication), P
 
 **Numerical requirement evaluation (multiple-lift rigging)**
 
+*r2.2 note:* the MSHA non-numeric variants described below are withdrawn, and the numbers now need confirmed structural steel erection, not only the absence of MSHA context (§7.17, §13 F3).
+
 | Condition (Architect Response 002) | Assessment |
 |---|---|
 | Operation correctly recognized | H-RH-076 only for christmas-treeing, multiple-lift rigging assemblies or multiple-member steel lifts. Not for tandem lifts, multi-leg slings or single-member lifts (regression D-1 to D-4). |
@@ -850,3 +980,45 @@ A3-U1 (legacy signed JSA document integrity), P3-U17 (pipe-spool fabrication), P
 | Practical value | The member count, spacing and safety factor are what a foreman and rigger check in the field. |
 
 Other verified numbers were not added; Architect Response 002 asked only for the multiple-lift values. These include the 20 ft power-line clearance, Table A distances, the 50 ft distance above 350 kV and the dedicated spotter within 20 ft during travel. They can be evaluated the same way on request (review §9).
+
+## 13. r2.2 — Architect Response 003
+
+`SIL-PKG-004-ARCHITECT-RESPONSE-003.md` (the Architect review of r2.1, VERDICT: CHANGES) is preserved verbatim. Findings 13 and 17 set the acceptance evidence for A3-U1 and P3-U17 to P3-U19, which were implemented in v1.4.1-p12 to p12c (§10). r2.2 answers findings 1 to 16 in the records and finding 17 in the records and the regression library. No application file changed.
+
+**PO rules applied (December 20, 2026, `AGENTS.md`).** The rules are judged against steps a foreman would write, for one crew at one work location, listing only the work being done (§7 scope note). Two requested cases rest on wording a foreman does not write, and are handled as follows:
+- *"Mine lift not needing guidance"* (F5): a JSA step does not state that a load needs no steadying. C-000519 carries that condition in its own wording, and the PO rule keeps controls when the wording is unclear, so an established MSHA lift presents C-000519 (M-5a). No separate case is added.
+- *"No overhead lines present"* (r2.1 D-10): wording that says something is absent is out of scope. D-10 is rewritten as an open-yard crane set-up with no lines identified, which keeps the assessment *Conditional* without reading a negation.
+
+| Finding | r2.2 change | Regression |
+|---|---|---|
+| F1 Power lines | C-000476 reworded (set-up, lift and route; stop and verify when uncertain). C-000477 is the clearance only. New C-000529 (briefing, visible boundary **and** an additional protective measure, dedicated spotter where required — not alternatives). C-000478: utility owner or operator confirmation and visible grounding at the worksite. New C-000530 for unloaded travel. Bridge cranes keep their own electrical records (§7.5). | A-8, A-44, A-44a, D-8, D-10, D-25, W-4, W-5 |
+| F2 Fall zone | C-000457 reworded: entry only by work and phase, with qualified rigger, secured load and closed hook retention; never under a moving load. C-000033 stays the default. Steel-erection provisions and connector controls kept (§7.19). | A-30, D-16, W-2, W-3 |
+| F3 Multiple lifts | Numbers only for confirmed structural steel erection. C-000523 adds the manufacturer basis and each attachment point within its own rating. New C-000531 (confirm requirements, manufacturer approval and lift plan) outside that scope. MSHA non-numeric variants withdrawn (§7.17). | D-1, D-2, D-3, D-4, D-13, D-14, D-15, M-6, W-1, W-9 |
+| F4 Personnel hoisting | C-000528 only when the personnel lift is for covered steel erection work. C-000504: employer determination. New C-000532 when the governing requirements are unclear. Withheld controls out of every selectable path (§7.11). | A-36, D-12, D-17, D-18, W-7, W-8 |
+| F5 Tag lines | MSHA context is checked, not assumed: C-000519 only when established, with both conditions on every link (H-BT-014, H-RH-022, H-RH-046). New C-000533 when a mine, quarry, pit or plant is named that is not identified as construction or non-mining. C-000458 not presented where C-000519 applies (§7.13). | M-5, M-5a, D-11, D-19, D-20 |
+| F6 Signals | C-000429: operator or load handler may call for a signal person; a spotter is not a substitute. C-000468: one designated signaler. C-000466: restart only after a proper signal is received and understood. Duplicate C-000431 removed (§7.20). | A-33, W-6 |
+| F7 Tandem | New C-000534 (qualified person's plan, engineer where needed, lift director reviewing the plan with everyone) for multiple-crane or derrick lifts. Hoist-to-hoist transfers keep a separate path with the load-share and transfer controls (§7.10). | D-3, A-14, A-16 |
+| F8 Inspections and movement | C-000432 (shift inspection, qualified inspector, removal), C-000433 (legible rating required). New C-000535 (crane shift inspection), C-000536 (brake test, apart from the balance lift C-000455), C-000537 (no dragging or side pulling with a crane, no exception), C-000538 (loaded travel supervision and capacity decision). Unloaded moves never take C-000485, C-000538 or C-000464 (§7.21). | A-1, A-28, A-44, D-23 |
+| F9 Assembly and travel limits | C-000513 recognizes qualified employer procedures without overriding manufacturer prohibitions, with the director's qualifications. C-000515 gated to cranes that have or need the device. New C-000539 for overhead hoist upper travel. | A-34, A-35, D-24 |
+| F10 Equipment classification | Equipment rules separated from hazard recognition. Forklifts, telehandlers and excavators keep stability, attachment and power-line assessment, and take outrigger, counterweight or swing controls only on named configuration (§7.4). | D-21, D-22, A-29, A-28 |
+| F11 Lost or overbroad relationships | C-000445 linked to H-RH-006. New C-000540 (load-material weakening on H-RH-010 and H-RH-059), C-000541 (non-synthetic rigging and chemicals), C-000542 (heavy rigging handling), C-000543 (wire rope). Welding, wrench, drilling and deburring controls stay on their own cues. | M-9 to M-12 |
+| F12 Pulling and hoist support | Recoil (H-RH-023, C-000460) on a tensioned line only. C-000491 linked to H-RH-060 for hoist installation and use. H-RH-062 and C-000518 on pulls that name a snatch block, reeving or sheave, with no suspended-load records (§7.6, §7.13). | A-18, A-30, A-30a, A-48a |
+| F13 Equipment removal | C-000242 on process context **or** machine energy cues; C-000243 on process context only; C-000503 kept (§7.8). Already implemented for the existing library in p12 (sil-next-cycle U17-9, U17-10, A59-8). | A-13, A-13a, A-12, M-2 |
+| F14 Protected steel and hot work | C-000036 keeps the P002 rigged-or-suspended cutting relationship. C-000037 gated to erection; C-000472 to "not structural steel erection", so shop handling keeps the stable-support check. Old wording stays an alias; signed content is never rewritten (§7.23, §7.24). | M-13, M-14, M-15 |
+| F15 Protected anchor coverage | H-RH-060 carries C-000346, C-000403 and C-000404 with C-000406 and C-000407 (clamps), and new C-000544 (trolleys). H-DF-026 is suppressed only for the positively identified hoist-support or lifting-point role; ambiguous wording keeps the approved path. Before/after below. | P-4 table below; D-5, D-6, M-1 |
+| F16 Legacy supersession | A legacy line is suppressed only when a canonical record for the same exposure is presented or the line is positively inapplicable (§7.22, §9). The 20 production defects were re-run on v1.4.1-p12c (crosswalk §C). | M-16 to M-19; crosswalk §C |
+| F17 Acceptance evidence | Summary count corrected (r2.1 had 80). Crosswalk defects renamed CD-1 to CD-20. Each correction is linked to assertions (§10, regression §F). Assertions that change under P-1 to P-5 are listed in regression §F. | Regression §F |
+
+**P-4 and P-5 before/after expectations (F15).** "Before" is the approved Package 003 behavior in v1.4.1-p12c; "after" is the Package 004 proposal.
+
+| Scenario | Task | Before (approved, p12c) | After (Package 004 proposal) |
+|---|---|---|---|
+| FP-10 | Install lifting beam clamps for rigging | H-DF-026, H-BT-001; C-000406, C-000407; legacy rigging lines | Role not positively identified (no hoist or load named) — **unchanged**: H-DF-026 with C-000406, C-000407; H-BT-001. The legacy rigging lines are superseded by H-RH-002 *Conditional* only where it is presented (§7.22). |
+| FP-18 | Install beam clamp to hang chain hoist | H-DF-026; legacy "Suspended load / dropped load"; no FP connector records | Hoist support positively identified — H-RH-060 **first** with C-000346, C-000406, C-000407, C-000489, C-000437, C-000491; H-DF-026 not presented; H-RH-002 *Conditional* replaces the legacy suspended-load line; FP connector records still excluded |
+| FP-19 | Install beam trolley for monorail hoist | H-DF-026; no FP connector records | H-RH-060 **first** with C-000346, C-000406, C-000544 (trolley inspection, not the jaw wording of C-000407), C-000521, C-000489, C-000491; H-DF-026 not presented |
+| ED-1-1 to ED-1-4 | Install clamp anchors · Install beam clamps · Install clamp-on anchor · Install beam anchor | H-BT-001; H-DF-026; C-000346, C-000406, C-000407 | **Unchanged** — no hoist, load or lifting role named |
+| ED-1-5 | Install beam trolley | H-BT-001; H-DF-026; C-000346, C-000406, C-000407 | **Unchanged** — the trolley's role is not named, so the approved anchor path is kept |
+| ED-1-9 | Hang chain hoist from beam clamp and rig the load | H-DF-026, H-BT-001, C-000406; legacy suspended-load and swinging-load lines | H-RH-060 **first** with the carried controls; H-BT-001 kept; H-BT-014 and H-RH-002 replace the legacy suspended-load and swinging-load lines; H-DF-026 not presented |
+| ED-1-10 | Inspect existing beam clamp before use | H-DF-026; C-000403, C-000404, C-000407 | **Unchanged** — no hoist role named |
+| FP-21 | Install beam clamp for fall protection and rig chain hoist from a separate clamp | H-DF-026, H-DF-042; C-000408, C-000417; legacy suspended-load line | Mixed — H-DF-026 and H-DF-042 to H-DF-044 with the connector controls **kept** for the fall protection clamp, **and** H-RH-060 for the hoist clamp |
+| A-29 (P-5) | Lift equipment using approved excavator lifting point | H-DF-026 and legacy lines | H-RH-066 with C-000499; H-DF-026 not presented for the equipment lifting point; any installed or fall protection anchor named in the same task keeps H-DF-026 |
