@@ -4105,8 +4105,16 @@ function silNegScope(t){
     /* a negated phrase that names a torch or kettle is replaced whole by its markers, so none of its other words
        ("propane", "asphalt", "roofing", "on Roof B") reads as work either: the exclusion has no effect ("Drop the
        feature", PO-012) */
+    /* only the excluded method phrase goes: from the negator through the last method word and its own noun ("use",
+       "work"); what follows ("near gasoline storage", "on Roof B") is work context and is kept (Codex review of
+       f4903a4: a hazard such as a flammable atmosphere must not be lost to an exclusion) */
     var span = t.slice(start, end), marks = span.match(SIL_HEAT_METHOD);
-    out += t.slice(i, start) + (marks ? ' ' + marks.map(silMethodMark).join(' ') + ' ' : span);
+    if(marks){
+      var lastRx = new RegExp(SIL_HEAT_METHOD.source + '(?:\\s+(?:use|usage|work|application|operations?|equipment))?', 'g'), mm, cut = 0;
+      while((mm = lastRx.exec(span))) cut = mm.index + mm[0].length;
+      span = ' ' + marks.map(silMethodMark).join(' ') + ' ' + span.slice(cut);
+    }
+    out += t.slice(i, start) + span;
     i = end; SIL_NEGATOR.lastIndex = end;
   }
   t = out + t.slice(i);

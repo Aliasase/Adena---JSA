@@ -800,6 +800,13 @@ T('C68-9 "without a torch" adds nothing the task without it does not have', 'Ins
     'no torch or kettle on this job', 'no torch, kettle or open flame', 'without torch and kettle on site', 'no torch or hot mop'].concat(EXCL_MORE);
   works.forEach(w => excl.forEach(x => sameAsWithout('C70-1', w + '; ' + x, w)));
 })();
+/* Codex review of f4903a4: an exclusion followed by an exposure or place keeps that context */
+[['Install torch-applied roofing without kettle near gasoline storage', 'Install torch-applied roofing near gasoline storage'],
+ ['Apply modified bitumen on Roof A without torch or kettle near the fuel tank', 'Apply modified bitumen on Roof A near the fuel tank'],
+ ['Install built-up roof with hot mop, no torch inside the attic', 'Install built-up roof with hot mop, inside the attic'],
+ ['Install modified bitumen roofing with no torch use near flammable vapors', 'Install modified bitumen roofing near flammable vapors'],
+ ['Hot mop built-up roof with an asphalt kettle, no propane torch in the confined space', 'Hot mop built-up roof with an asphalt kettle, in the confined space']
+].forEach(([t, base], i) => sameAsWithout('C70-2.' + (i + 1) + ' exposure after an exclusion is kept', t, base));
 /* ---------- Architect review of 6226dd5 ---------- */
 /* finding 1: an explicit exclusion is honored even when the other heat method is definite */
 sameAsWithout('C62-1 kettle named, no torch', 'Hot mop built-up roof with an asphalt kettle; no torch', 'Hot mop built-up roof with an asphalt kettle');
