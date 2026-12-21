@@ -64,10 +64,10 @@ Record: `SIL-PKG-004-CLOSEOUT.md` (PO request "Close out 004 items", December 21
 
 | Area | Change |
 |---|---|
-| SIL data | C-000506 to C-000511 released (were withheld): C-000506, C-000507 on H-RH-073; C-000508 (not over water) to C-000511 on H-RH-074; H-RH-077 (drowning, personnel lift over or near water) with C-000549, C-000550 and C-000511; wording per the closeout §P4-U4. C-000465 and C-000529 reworded (closeout §P4-U5). |
-| SIL engine | `p4NearWater` and `p4OverWater` concepts, H-RH-077 rule, ranking and consequence class, and the condition label "not over water". |
+| SIL data | C-000506 to C-000511 released (were withheld): C-000506, C-000507 on H-RH-073; C-000508 to C-000511 on H-RH-074; H-RH-077 (drowning, any water word on a personnel lift) with C-000549, C-000550 and C-000511; wording per the closeout §P4-U4. C-000465 and C-000529 reworded (closeout §P4-U5). |
+| SIL engine | `p4NearWater` concept (any water word on a personnel lift; PO decision of December 21, 2026), H-RH-077 rule, ranking and consequence class. |
 | Counts | Controls 532 → 540; hazards 140 → 141 (H-RH-077). |
 | Version identifiers | Header comment; `APP_BUILD p2`; `sw.js` `CACHE_NAME adena-jsa-v1.4.2-p2`. |
-| Tests | `sil-pkg004` 1,387 (withheld checks replaced by CL-1 to CL-5; W-4 requires the non-spotter measure); `sil-pkg003` 1,174 (counts 141 and 540); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19. |
+| Tests | `sil-pkg004` 1,410 (withheld checks replaced by CL-1 to CL-5; W-4 requires the non-spotter measure); `sil-pkg003` 1,174 (counts 141 and 540); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19. |
 
 Unchanged: all other recognition, ranking and relationships; storage, signatures, PDF and branding. Over the existing test tasks, hazard suggestions are unchanged and control suggestions change only on the 11 personnel-lift tasks, only by C-000506 to C-000511. Over-water personnel lifts are new cases.

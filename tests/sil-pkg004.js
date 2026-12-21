@@ -84,28 +84,28 @@ check('W-18 C-000545 stay-clear default; connectors and hook/unhook workers only
 check('CL-3 C-000506 attendees follow the rule', /operator/.test(C('C-000506')) && /signal person if one is used/.test(C('C-000506')) && /workers to be hoisted/.test(C('C-000506')) && /person responsible for the task/.test(C('C-000506')));
 check('CL-3 C-000508 personal fall arrest tied off inside the platform', /personal fall arrest system/.test(C('C-000508')) && /approved attachment point inside the platform/.test(C('C-000508')));
 check('CL-3 C-000507 go/no-go: proof test passed, trial lift with nobody aboard, competent person confirms', /Don't hoist anyone until the proof test has passed/.test(C('C-000507')) && /loaded platform and nobody aboard/.test(C('C-000507')) && /don't go on until the competent person confirms it is secure and balanced/.test(C('C-000507')) && !/test weight/i.test(C('C-000507')));
-/* CL-5: personnel lift over or near water (Architect review of 8025fe9, finding 1): water protection, not fall arrest */
-['Lift crew in a crane basket to paint the beam over water','Hoist painters in basket with mobile crane over the lagoon','Hoist electricians in crane-suspended platform near the river','Hoist electricians in crane-suspended platform to repair the building facade near the river'].forEach(t => { const r = run(t);
-  check('CL-5 H-RH-077 drowning on a personnel lift over or near water: ' + t, r.ids.includes('H-RH-077'), r.ids.join(','));
-  ['C-000549','C-000550','C-000511'].forEach(k => check('CL-5 ' + k + ' over or near water: ' + t, r.cids.includes(k))); });
-/* fall arrest is lifted only over water (1926.1431(k)(10)(i)); near water it stays beside the water protection (Codex review of 01b873d) */
-['Lift crew in a crane basket to paint the beam over water','Hoist painters in basket with mobile crane over the lagoon','Lift crew in a crane basket to paint the beam over the retention pond','Lift crew in crane basket above the cooling water basin','Hoist crew in personnel platform over the bay to inspect the pier','Hoist crew in personnel platform over the ship channel','Hoist workers in crane-suspended platform over Tampa Bay to inspect the bridge'].forEach(t => { const r = run(t);
-  check('CL-5 no fall arrest (C-000508) over water: ' + t, !r.cids.includes('C-000508'));
-  check('CL-5 H-RH-077 with water protection over water: ' + t, r.ids.includes('H-RH-077') && r.cids.includes('C-000549') && r.cids.includes('C-000550'), r.ids.join(',')); });
-/* a pipe, tank or other object named for water, a numbered or work bay, a steel channel and a drain basin are not bodies of water
-   (Architect review of b1694d6, finding 1; Codex review of b1694d6) */
-['Lift crew in a crane basket over the water line to repair the facade','Hoist painters in basket with mobile crane over the pool deck','Hoist crew in personnel platform over the new water tank','Lift crew in crane basket near the water main to set the sign','Hoist electricians in crane-suspended platform over the water main','Hoist electricians in crane-suspended platform above bay 2 to replace lights','Lift crew in crane basket above the loading bay','Lift crew in crane basket above the north bay','Hoist ironworkers in crane-suspended platform over the steel channel to weld','Lift crew in crane basket over the catch basin','Hoist electricians in crane-suspended platform above the indoor pool roof to replace lights'].forEach(t => { const r = run(t);
-  check('CL-6 no drowning hazard for a water pipe, tank, deck, work bay, steel channel or drain basin: ' + t, !r.ids.includes('H-RH-077'), r.ids.join(','));
-  check('CL-6 fall arrest (C-000508) kept: ' + t, r.cids.includes('C-000508'));
-  check('CL-6 no water protection: ' + t, !r.cids.includes('C-000549') && !r.cids.includes('C-000550')); });
-/* over the bank, shore or edge is beside the water; "by", "along" and "at the edge of" are near it (Architect review of 5859a2c) */
-['Hoist electricians in crane-suspended platform near the river','Hoist electricians in crane-suspended platform to repair the building facade near the river','Hoist electricians in crane-suspended platform above a beam near water','Lift crew in a crane basket to repair lights above the river bank','Lift crew in a crane basket to repair lights above the riverbank','Hoist painters in crane-suspended platform at the river bank to paint the bridge','Hoist crew in personnel platform to paint the lakeshore railing','Lift crew in crane basket over the seawall','Hoist crew in a crane basket to install lights by the pond','Hoist crew in crane basket at the edge of the lake'].forEach(t => { const r = run(t);
-  check('CL-5 fall arrest (C-000508) kept near water: ' + t, r.cids.includes('C-000508'));
-  check('CL-5 water protection near water: ' + t, r.ids.includes('H-RH-077') && r.cids.includes('C-000549') && r.cids.includes('C-000550')); });
-['Hoist personnel using crane-suspended platform','Lift workers in a personnel basket with the crane'].forEach(t => { const r = run(t);
-  check('CL-5 no drowning hazard away from water: ' + t, !r.ids.includes('H-RH-077'));
+/* CL-5: personnel lift with water named (PO decision of December 21, 2026, "Simplify the rule"; 1926.1431(k)(10)(i),
+   1926.106): any water word brings H-RH-077 with C-000549, C-000550 and C-000511; C-000508 (fall arrest) is always shown,
+   worded so that over water the water protection takes its place. Over-inclusion is accepted. */
+['Lift crew in a crane basket to paint the beam over water','Hoist painters in basket with mobile crane over the lagoon',
+ 'Lift crew in a crane basket to paint the beam over the retention pond','Lift crew in crane basket above the cooling water basin',
+ 'Hoist crew in personnel platform over the bay to inspect the pier','Hoist crew in personnel platform over the ship channel',
+ 'Hoist workers in crane-suspended platform over Tampa Bay to inspect the bridge','Hoist electricians in crane-suspended platform near the river',
+ 'Hoist electricians in crane-suspended platform to repair the building facade near the river','Hoist electricians in crane-suspended platform above a beam near water',
+ 'Lift crew in a crane basket to repair lights above the river bank','Lift crew in a crane basket to repair lights above the riverbank',
+ 'Hoist painters in crane-suspended platform at the river bank to paint the bridge','Hoist crew in personnel platform to paint the lakeshore railing',
+ 'Lift crew in crane basket over the seawall','Hoist crew in a crane basket to install lights by the pond','Hoist crew in crane basket at the edge of the lake',
+ 'Lift crew in a crane basket over the water line to repair the facade','Hoist electricians in crane-suspended platform above the indoor pool roof to replace lights',
+ 'Hoist electricians in crane-suspended platform above bay 2 to replace lights'].forEach(t => { const r = run(t);
+  check('CL-5 H-RH-077 drowning when water is named on a personnel lift: ' + t, r.ids.includes('H-RH-077'), r.ids.join(','));
+  ['C-000549','C-000550','C-000511'].forEach(k => check('CL-5 ' + k + ' when water is named: ' + t, r.cids.includes(k)));
+  check('CL-5 fall arrest (C-000508) always shown on a personnel lift: ' + t, r.cids.includes('C-000508')); });
+['Hoist personnel using crane-suspended platform','Lift workers in a personnel basket with the crane','Hoist ironworkers in crane-suspended platform to bolt beam connections'].forEach(t => { const r = run(t);
+  check('CL-5 no drowning hazard when no water is named: ' + t, !r.ids.includes('H-RH-077'));
+  check('CL-5 no water protection when no water is named: ' + t, !r.cids.includes('C-000549') && !r.cids.includes('C-000550'));
   check('CL-5 C-000508 on an ordinary personnel lift: ' + t, r.cids.includes('C-000508')); });
 ['Lift pipe bundle over water with mobile crane','Set steel beams over the river with crane'].forEach(t => check('CL-5 H-RH-077 only on a personnel lift: ' + t, !run(t).ids.includes('H-RH-077')));
+check('CL-5 C-000508 tells the crew that over water the water protection takes its place', /approved attachment point inside the platform/.test(C('C-000508')) && /Over water, follow the water protection instead\./.test(C('C-000508')));
 check('CL-5 C-000549 life jacket or buoyant work vest, checked before and after use', /Coast Guard-approved life jacket or buoyant work vest/.test(C('C-000549')) && /before and after each use/.test(C('C-000549')));
 check('CL-5 C-000550 ring buoys and lifesaving skiff, no numbers', /ring buoys/.test(C('C-000550')) && /lifesaving skiff/.test(C('C-000550')) && !/\d/.test(C('C-000550')));
 check('CL-3 C-000510 has no wind number', !/\d/.test(C('C-000510')) && /qualified person/.test(C('C-000510')));
