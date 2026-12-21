@@ -1,10 +1,10 @@
-> **Repository Record (AD-008 §6):** Regression scenarios for Package 005, drafted by the Engineer for the Architect's review. **Not approved.** Nothing in the app is changed by this document.
+> **Repository Record (AD-008 §6):** Regression scenarios for Package 005, r2, drafted by the Engineer for the Architect's review. **Not approved.** Nothing in the app is changed by this document.
 
 # SIL-PKG-005: Regression Scenarios
 
-69 steps a foreman would write, for one crew at one location (`AGENTS.md`). Records and controls are in `SIL-PKG-005.md`. "Must show" lists the hazards and controls the test checks for; other applicable suggestions may show too.
+91 steps a foreman would write, for one crew at one location (`AGENTS.md`). Records and controls are in `SIL-PKG-005.md`. "Must show" lists the hazards and controls the test checks for; other applicable suggestions may show too.
 
-**Existing suites.** `sil-regression`, `sil-pkg003`, `sil-pkg004` and `sil-next-cycle` must keep passing. Only the two library counts in `sil-pkg003` change (141 hazards to 162, 540 controls to 603). If the build shows that any other approved check would have to change, the Engineer stops and brings it back for review instead of changing it.
+**Existing suites.** `sil-regression`, `sil-pkg003`, `sil-pkg004` and `sil-next-cycle` must keep passing. Only the two library counts in `sil-pkg003` change (141 hazards to 164, 540 controls to 618). If the build shows that any other approved check would have to change, the Engineer stops and brings it back for review instead of changing it.
 
 
 ## A. Fall protection and access
@@ -26,40 +26,40 @@
 | F-13 | Remove grating | H-FP-003, H-FP-004 | C-000554 | Demolition lines |
 | F-14 | Work in elevator shaft | H-FP-003 | C-000551, C-000113 | — |
 | F-15 | Cut floor opening for stairs | H-FP-003, H-HW-032 | C-000551, C-000553 | — |
-| F-16 | Work at leading edge | H-FP-001 | C-000557, C-000566, C-000044 | Trench, vehicle and backing controls |
-| F-17 | Install floor decking | H-FP-001, H-BT-018 | C-000556, C-000557 | — |
+| F-16 | Work at leading edge | H-FP-001 | C-000557, C-000566, C-000621, C-000044 | C-000562, C-000620; trench, vehicle and backing controls |
+| F-17 | Install floor decking | H-FP-001, H-BT-018 | C-000556, C-000557, C-000044 | C-000562 |
 | F-18 | Work on mezzanine edge | H-FP-001 | C-000557 | — |
 | F-19 | Install steel beams | H-BT-017 | C-000039, C-000613 | — |
 | F-20 | Climb column to connect steel | H-BT-017 | C-000613, C-000039 | Ladder lines (no ladder named) |
-| F-21 | Install roofing at edge | H-FP-002 | C-000557, C-000562, C-000555 | — |
-| F-22 | Set up warning line on roof | H-BT-017 | C-000562, C-000557 | Torch, kettle and membrane lines (PD-2) |
-| F-23 | Work on low slope roof | H-BT-017 | C-000557, C-000555 | Torch, kettle and membrane lines (PD-2) |
-| F-24 | Tie off to horizontal lifeline | H-FP-005, H-FP-006, H-DF-026, H-DF-043, H-DF-044 | C-000569, C-000568, C-000572, C-000567 | — |
+| F-21 | Install roofing at edge | H-FP-002 | C-000557, C-000555 | C-000562 (the slope is not named) |
+| F-22 | Set up warning line on roof | H-FP-004, H-BT-017 | C-000559, C-000557, C-000620 | C-000562 (no low-slope roofing work is named); torch, kettle and membrane lines (PD-2) |
+| F-23 | Work on low slope roof | H-BT-017 | C-000557, C-000555 | C-000562 (no roofing work is named); torch, kettle and membrane lines (PD-2) |
+| F-24 | Tie off to horizontal lifeline | H-FP-005, H-FP-006, H-DF-026, H-DF-043, H-DF-044 | C-000569, C-000568, C-000572, C-000567, C-000621, C-000416 | — |
 | F-25 | Install horizontal lifeline | H-FP-004, H-FP-005, H-DF-026 | C-000569, C-000559 | — |
-| F-26 | Install vertical lifeline | H-FP-004, H-FP-005 | C-000568, C-000566 | — |
-| F-27 | Use SRL while connecting steel | H-FP-005, H-FP-006, H-DF-043, H-DF-044 | C-000566, C-000567, C-000570 | — |
+| F-26 | Install vertical lifeline | H-FP-004, H-FP-005 | C-000568, C-000559 | C-000566 (no edge is named) |
+| F-27 | Use SRL while connecting steel | H-FP-005, H-FP-006, H-DF-043, H-DF-044 | C-000566, C-000567, C-000621, C-000570 | — |
 | F-28 | Inspect harness and lanyard | H-FP-005 | C-000043, C-000571 | H-FP-006, H-DF-043, H-DF-044 (inspection only) |
 | F-29 | Put on harness | H-FP-005 | C-000564, C-000043 | — |
 | F-30 | Rescue suspended worker | H-FP-006, H-BT-017 | C-000573, C-000574 | — |
-| F-31 | Work from extension ladder | H-FP-007, H-FP-008 | C-000577, C-000579, C-000580 | Lockout, excavation and vehicle controls; the stepladder control |
+| F-31 | Work from extension ladder | H-FP-007, H-FP-008 | C-000577, C-000579, C-000580 | C-000627 (no landing is named); lockout, excavation and vehicle controls; the stepladder control |
 | F-32 | Work from step ladder | H-FP-007, H-FP-008 | C-000578, C-000580 | Lockout controls; the extension ladder angle control |
 | F-33 | Climb fixed ladder with ladder safety system | H-FP-007 | C-000583, C-000575 | H-FP-008; maintenance lines (stored energy, energization) |
-| F-34 | Access excavation by ladder | H-FP-007, H-FP-008, H-FP-009 | C-000577, C-000587 | — (the excavation lines stay) |
-| F-35 | Install light fixture from step ladder | H-FP-007, H-FP-019 | C-000584, C-000578 | — |
+| F-34 | Access excavation by ladder | H-FP-007, H-FP-008, H-FP-009 | C-000576, C-000587 | C-000577 (no extension ladder is named). The excavation lines stay |
+| F-35 | Install light fixture from step ladder | H-FP-007, H-FP-023 | C-000628, C-000584, C-000578 | H-FP-019 (no overhead line is named) |
 | F-36 | Climb stairs carrying material | H-FP-010 | C-000588 | Ladder lines; lockout controls |
 | F-37 | Install steel stairs | H-FP-010, H-BT-017 | C-000589, C-000557, C-000039 | — |
 | F-38 | Install stair tower | H-FP-010 | C-000589, C-000557 | — |
-| F-39 | Build scaffold | H-FP-011, H-FP-012, H-FP-013 | C-000590, C-000592, C-000593, C-000597, C-000598 | Trench, vehicle and rotating-machinery controls |
+| F-39 | Build scaffold | H-FP-011, H-FP-012, H-FP-013 | C-000590, C-000592, C-000593, C-000597, C-000586, C-000598 | Trench, vehicle and rotating-machinery controls |
 | F-40 | Dismantle scaffold | H-FP-011, H-FP-012, H-FP-013 | C-000590, C-000597, C-000598 | Demolition lines; trench controls |
-| F-41 | Work from scaffold | H-FP-011, H-FP-012, H-BT-018 | C-000591, C-000595, C-000596 | H-FP-013; trench, ladder-angle and vehicle controls; the erection controls (scaffold base, ties) |
+| F-41 | Work from scaffold | H-FP-011, H-FP-012, H-BT-018 | C-000591, C-000595, C-000596, C-000044, C-000047, C-000609 | H-FP-013; trench, ladder-angle and vehicle controls; the erection controls (scaffold base, ties) |
 | F-42 | Use rolling scaffold | H-FP-014, H-FP-011 | C-000599, C-000591 | Trench controls |
-| F-43 | Inspect scaffold | H-FP-012 | C-000591 | H-FP-013 |
-| F-44 | Work from suspended scaffold | H-FP-011, H-FP-012 | C-000600, C-000591 | C-000595 (guardrails *or* tie-off: a suspended scaffold needs both); the scaffold base and mud sill control |
+| F-43 | Inspect scaffold | H-FP-011, H-FP-012 | C-000624, C-000039 | H-FP-013; the use controls C-000591, C-000594, C-000595, C-000596 |
+| F-44 | Work from suspended scaffold | H-FP-011, H-FP-012 | C-000600, C-000591 | C-000595 (written for supported scaffolds); the scaffold base and mud sill control |
 | F-45 | Climb scaffold ladder to rockwork | H-FP-007, H-FP-009, H-FP-011 | C-000586, C-000579 | Lockout and trench controls |
 | F-46 | Erect scaffold near overhead power lines | H-FP-019 | C-000585, C-000478 | — |
-| F-47 | Work from scissor lift | H-FP-015, H-FP-016, H-FP-017, H-FP-018 | C-000040, C-000041, C-000602, C-000604 | Lockout, crib and backing controls |
-| F-48 | Work from boom lift | H-FP-015, H-FP-016, H-FP-017, H-FP-018, H-FP-019 | C-000040, C-000041, C-000607, C-000585 | Lockout, crib and backing controls |
-| F-49 | Exit boom lift at height onto steel | H-FP-015 | C-000603 | C-000041 (it would contradict the transfer control) |
+| F-47 | Work from scissor lift | H-FP-015, H-FP-016, H-FP-017, H-FP-018 | C-000040, C-000041, C-000044, C-000602, C-000604, C-000622 | Lockout, crib and backing controls |
+| F-48 | Work from boom lift | H-FP-015, H-FP-016, H-FP-017, H-FP-018, H-FP-019 | C-000040, C-000041, C-000044, C-000622, C-000607, C-000585 | Lockout, crib and backing controls |
+| F-49 | Exit boom lift at height onto steel | H-FP-015 | C-000603, C-000625, C-000040 | The old C-000041 wording (T-23 limits the rule to work from the lift) |
 | F-50 | Drive scissor lift | H-FP-016, H-FP-017, H-FP-018 | C-000605, C-000607, C-000608 | — |
 | F-51 | Bolt up beam connections from boom lift | H-BT-017, H-FP-015, H-FP-017 | C-000040, C-000041 | — (R-14 keeps passing) |
 | F-52 | Tarp truck load | H-FP-020 | C-000610, C-000611 | — |
@@ -67,6 +67,26 @@
 | F-54 | Work over water | H-FP-021 | C-000549, C-000550 | H-RH-077, C-000511 (personnel lifts only) |
 | F-55 | Install handrail on dock over lagoon | H-FP-021, H-FP-004 | C-000549, C-000550 | — |
 | F-56 | Work over dangerous equipment | H-BT-017 | C-000113 | — |
+| F-57 | Set windows on the second floor | H-FP-022 | C-000614, C-000039 | Weather lines ("windows" read as "wind") |
+| F-58 | Climb the ladder through the roof hatch | H-FP-003, H-FP-007, H-FP-009, H-FP-022 | C-000615, C-000616, C-000551 | C-000577 (no extension ladder is named) |
+| F-59 | Climb extension ladder to roof | H-FP-007, H-FP-008, H-FP-022 | C-000577, C-000627, C-000616 | — |
+| F-60 | Push material up a temporary ramp | H-FP-010 | C-000617, C-000588 | — |
+| F-61 | Drive the scissor lift across a covered floor opening | H-FP-003, H-FP-016 | C-000618, C-000605 | — |
+| F-62 | Install shingles on a steep roof | H-FP-002 | C-000619, C-000557 | C-000562 |
+| F-63 | Install TPO membrane on low-slope roof | H-FP-002 | C-000562, C-000557 | The steep roof control |
+| F-64 | Service an HVAC unit at the roof edge | H-BT-017 | C-000557, C-000039 | C-000562; roofing lines (PD-2) |
+| F-65 | Tie off low while installing deck | H-FP-001, H-FP-005, H-FP-006, H-DF-043, H-DF-044 | C-000416, C-000621, C-000567, C-000044, C-000572 | — |
+| F-66 | Work from scaffold over a walkway | H-FP-011, H-BT-018 | C-000047, C-000609 | H-FP-013 |
+| F-67 | Move the Baker scaffold to the next bay | H-FP-011, H-FP-012, H-FP-014 | C-000599, C-000590, C-000597, C-000623, C-000586 | The base plate and mud sill control; trench controls |
+| F-68 | Transfer from boom lift onto steel, then bolt up | H-FP-015, H-BT-017 | C-000603, C-000625, C-000040, C-000041, C-000613 | The old C-000041 wording |
+| F-69 | Return from steel to the boom lift | H-FP-015 | C-000603, C-000625, C-000040, C-000041 | The old C-000041 wording |
+| F-70 | Step off scissor lift onto mezzanine | H-FP-015 | C-000603, C-000040, C-000041 | The boom lift transfer control |
+| F-71 | Set up scaffold near water | H-FP-021, H-FP-011, H-FP-012 | C-000549, C-000550, C-000592 | — |
+| F-72 | Paint from a pontoon | H-FP-021 | C-000549, C-000550 | — (the coating lines stay) |
+| F-73 | Work from a boom lift over the lagoon | H-FP-021, H-FP-015 | C-000549, C-000550, C-000040, C-000626 | H-RH-077, C-000508, C-000511 (crane personnel platforms only) |
+| F-74 | Drive scissor lift under overhead power lines | H-FP-019, H-FP-017 | C-000585, C-000478 | — |
+| F-75 | Climb fixed ladder | H-FP-007 | C-000575, C-000579 | C-000583 (no climbing system is named); maintenance lines |
+| F-76 | Pull wire from scissor lift | H-FP-023, H-FP-015 | C-000628, C-000040 | — (the electrical work lines stay) |
 
 ## B. Ride track
 
@@ -90,14 +110,21 @@
 | N-5 | Demolish existing guardrail and concrete curb | As today | — | — (demolition is named, so the demolition lines stay) |
 | N-6 | Excavation edge work | As today | — | H-FP-001 (the excavation lines cover it and stay) |
 | N-7 | Set steel beams over the river with crane | H-BT-014, H-FP-021 | C-000549 | H-RH-077 (CL-5 keeps passing) |
+| N-8 | Install drain grate in parking lot | As today | — | H-FP-003 (a ground-level grate is not deck grating) |
+| N-9 | Install windows on first floor | As today, less the weather lines | — | H-FP-022 (no drop outside); weather lines |
 
 ## D. Checks on the whole library
 
 - W-1: every new control is plain field language with no regulation number.
-- W-2: only C-000577 among the new controls contains a number, unless the Architect asks for it without numbers.
+- W-2: among the new controls, only C-000577 and C-000627 state a dimension and only C-000552 states a load rule (twice the weight). All three are verified on osha.gov.
 - W-3: C-000039 keeps its wording, including the 6-foot trigger (P-000003).
 - W-4: a JSA saved with any current line in `SIL-PKG-005.md` §7 still finds the controls of the record that replaces it.
 - W-5: no fall or access hazard offers a trench, soil or 811 control unless excavation is named in the step.
 - W-6: no fall or access hazard offers a lockout control unless electrical or energy isolation work is named in the step.
 - W-7: C-000561 never allows a guardrail as an anchor.
 - W-8: on a suspended scaffold, C-000600 calls for guardrails and tie-off together, and C-000595 is not offered.
+- W-9: C-000044 is offered with H-FP-001, H-FP-002, H-FP-003, H-FP-004, H-FP-006, H-FP-011, H-FP-015 and H-FP-022, without the words "harness" or "rescue".
+- W-10: C-000562 is offered only when the step names roofing work on a low-slope or flat roof.
+- W-11: no control tells anyone to tie off to a structure from a scissor lift, and C-000625 is offered only when a boom lift is named.
+- W-12: C-000577, C-000627 and C-000583 are never offered for a ladder whose type or system is not named.
+- W-13: on a crane personnel lift near water, H-RH-077 and its C-000508 and C-000511 pairings are unchanged.
