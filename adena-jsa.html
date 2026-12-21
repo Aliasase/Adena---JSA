@@ -4593,7 +4593,10 @@ function silConceptsP4(c, t){
   c.p4Personnel = (h(X.personnel) || (c.p4Crane && plVerb.test(tx))) && (!c.p4mewp || /crane[- ]suspended/.test(tx) || c.p4Crane);
   /* personnel lift over or near water (Architect review of 8025fe9, finding 1; Codex review of 01b873d): 1926.106 water
      protection applies over or near water; 1926.1431(k)(10)(i) lifts platform fall arrest only over water */
-  var waterBody = '(the\\s+|a\\s+|an\\s+|open\\s+)*(water|river|lake|bay|harbou?r|channel|canal|pond|lagoon|reservoir|ocean|sea|creek|stream|pool|basin|waterway|marina)\\b';
+  /* a body of water, with up to two describing words ("the retention pond"), and not a pipe, tank or other object named
+     for water ("the water line", "the pool pump") (Architect review of b1694d6, finding 1) */
+  var waterBody = '(the\\s+|a\\s+|an\\s+)?([a-z]+\\s+){0,2}(water|river|lake|bay|harbou?r|channel|canal|pond|lagoon|reservoir|ocean|sea|creek|stream|pool|basin|waterway|marina)\\b'
+    + '(?!\\s*-?\\s*(lines?|mains?|pipes?|piping|tanks?|heaters?|meters?|valves?|pumps?|treatment|towers?|systems?|supply|service|deck|equipment|house|room|filters?|walls?|bed|level|table|coolers?|fountains?|features?|trucks?|hoses?|jets?|blast\\w*|proof\\w*|tight|based|cooled|softeners?|storage)\\b)';
   c.p4OverWater = c.p4Personnel && (/\bover-water\b/.test(tx) || new RegExp('\\b(over|above|into)\\s+' + waterBody).test(tx));
   c.p4NearWater = c.p4Personnel && (c.p4OverWater || new RegExp('\\b(near|adjacent to|beside|next to|alongside)\\s+' + waterBody).test(tx));
   c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !c.p4Suspended && !loadedTravel && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
