@@ -68,6 +68,6 @@ Record: `SIL-PKG-004-CLOSEOUT.md` (PO request "Close out 004 items", December 21
 | SIL engine | `p4NearWater` and `p4OverWater` concepts, H-RH-077 rule, ranking and consequence class, and the condition label "not over water". |
 | Counts | Controls 532 → 540; hazards 140 → 141 (H-RH-077). |
 | Version identifiers | Header comment; `APP_BUILD p2`; `sw.js` `CACHE_NAME adena-jsa-v1.4.2-p2`. |
-| Tests | `sil-pkg004` 1,371 (withheld checks replaced by CL-1 to CL-5; W-4 requires the non-spotter measure); `sil-pkg003` 1,174 (counts 141 and 540); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19. |
+| Tests | `sil-pkg004` 1,376 (withheld checks replaced by CL-1 to CL-5; W-4 requires the non-spotter measure); `sil-pkg003` 1,174 (counts 141 and 540); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19. |
 
 Unchanged: all other recognition, ranking and relationships; storage, signatures, PDF and branding. Over the existing test tasks, hazard suggestions are unchanged and control suggestions change only on the 11 personnel-lift tasks, only by C-000506 to C-000511. Over-water personnel lifts are new cases.

@@ -4602,7 +4602,9 @@ function silConceptsP4(c, t){
     var m;
     while((m = re.exec(tx))){
       var mods = m[2].trim(), body = m[3], next = (m[5] || '').trim();
-      if(/^(bay|channel)$/.test(body) && ((mods && !/^((ship|shipping|navigation|river|harbou?r|tidal|open|boat|barge)\s*)+$/.test(mods)) || /^(\d|[a-z]$|doors?|areas?|iron|steel|beams?|frames?|struts?|sections?|walls?)/.test(next))) continue;
+      /* a work word, a number or a letter makes a bay or channel part of a building or a steel shape; a name does not
+         ("Tampa Bay", "the ship channel") (Codex review of 5859a2c) */
+      if(/^(bay|channel)$/.test(body) && (/\b(work|loading|unloading|truck|service|equipment|wash|maintenance|storage|crane|engine|assembly|paint|spray|sick|parking|cargo|bus|repair|test|stock|production|tool|staging|lay-?down|machine|welding|weld|pipe|vehicle|garage|charging|battery|electrical|mechanical|steel|c|u|cable|drain|wire|strut|unistrut|trench|metal|iron|aluminum|floor|roof|ceiling|door|bay|end|middle|center|north|south|east|west|first|second|third|next|last)\b|\d/.test(mods) || /^(\d|[a-z]$|doors?|areas?|iron|steel|beams?|frames?|struts?|sections?|walls?)/.test(next))) continue;
       if(body === 'basin' && /\b(catch|wash|sink|drain|drainage|storm|sump)\b/.test(mods)) continue;
       /* the bank, shore or edge of the water is beside it, not over it (Architect review of 5859a2c) */
       return /^(banks?|shores?|shoreline|edges?|sides?|front|levees?|berms?|embankments?|walk|walkway|promenade|dikes?|dykes?|wall|seawall)\b/.test(next) ? 'shore' : 'water';
