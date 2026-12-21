@@ -12,7 +12,7 @@ Scope rule applied throughout (PO, December 20, 2026): field-level hazards and c
 |---|---|---|
 | P4-U2 | **Close.** Record-level validation done by the Architect's reviews of the r2.2 records and the build. | No |
 | P4-U3 | **Close.** Changes to approved records P-1 to P-5 approved by the Architect and authorized by the PO at merge. | No |
-| P4-U4 | **Close.** 1926.1431 paragraphs verified; the six withheld personnel-hoisting controls are released, reworded to the rule. | **Yes** — C-000506 to C-000511 |
+| P4-U4 | **Close.** 1926.1431 and 1926.106 verified; the six withheld personnel-hoisting controls are released, reworded to the rule; over or near water, a drowning hazard and water protection take the place of fall arrest. | **Yes** — C-000506 to C-000511; H-RH-077, C-000549, C-000550 |
 | P4-U5 | **Close.** All listed references read on osha.gov (ASME B30 not freely readable). Two wording conflicts fixed; one control relabeled as PO policy; four citations corrected. | **Yes** — C-000465, C-000529 |
 | P4-U8 | **Close.** 1926.753(a) and (c)(3)–(4) verified: in steel erection all of 1926.1431 applies except (a). C-000528 already says this. | No |
 | P4-U9 | **Close.** Subpart CC has no general multiple-lift rule. Outside confirmed steel erection, C-000531 stays the control. | No |
@@ -38,13 +38,23 @@ The controls were withheld only until this check (Architect Response 001). They 
 | Control | Released wording | Source |
 |---|---|---|
 | C-000506 | Hold a pre-lift meeting with the operator, the signal person if one is used, the workers to be hoisted and the person responsible for the task, before the trial lift at each new location and again for anyone newly assigned. | R (1926.1431(m)(1)–(3), verified) |
-| C-000507 | Before anyone is hoisted, complete the required proof test, the trial lift with the empty platform loaded to the planned weight, and the inspection after it. Before each lift, raise the platform a few inches with the crew aboard and check that it is secure and level. | R (1926.1431(h)(1), (h)(4), (h)(5), (j)(1), verified) |
-| C-000508 | Platform occupants wear and use a personal fall arrest system. | R (1926.1431(k)(10)(i), verified) |
+| C-000507 | Don't hoist anyone until the proof test has passed and the trial lift, with the loaded platform and nobody aboard, has been made and inspected. Before each lift, raise the platform a few inches with the crew aboard, and don't go on until the competent person confirms it is secure and balanced. | R (1926.1431(h)(1), (h)(4), (h)(5)(i), (j)(1), verified) |
+| C-000508 | Platform occupants wear a personal fall arrest system tied off to the approved attachment point inside the platform. *(not over or near water)* | R (1926.1431(k)(10)(i), (e)(6), verified) |
 | C-000509 | Keep the occupants in direct contact with the operator or signal person, and move the platform slowly and under control with no sudden movements. | R (1926.1431(k)(1), (k)(9), verified) |
 | C-000510 | Don't start or continue a personnel lift in lightning. In high wind or other dangerous weather, a qualified person decides whether it is safe to start or continue the lift. | R (1926.1431(k)(8), verified); lightning stop is BP (the rule says dangerous weather) |
 | C-000511 | Have emergency lowering and rescue arrangements in place before personnel are hoisted. | BP (no 1926.1431 paragraph) |
 
-Wording notes: C-000506 now names the attendees as (m)(2) does ("signal person if one is used"). C-000510 gives no wind number. The rule's 20 mph trigger is verified, but PO decision 3 (C-000481) keeps single wind-speed limits out of user-facing text and W-9 limits numbers to C-000522, C-000523 and C-000525. If the PO wants "over 20 mph" on the JSA, that is a one-line change.
+**Over or near water** (Architect review of `8025fe9`, finding 1). 1926.1431(k)(10)(i): fall arrest applies "except over water" and is attached "to a structural member within the personnel platform"; over or near water, 1926.106 applies: Coast Guard-approved life jacket or buoyant work vest, inspected before and after each use ((a), (b)); ring buoys with line ((c)); a lifesaving skiff immediately available ((d)). New hazard H-RH-077 (drowning if a platform occupant falls into water during a personnel lift over or near water) is presented when a personnel lift names water, a pool, lagoon, river, lake or similar body of water over, above, near or beside the work. It carries:
+
+| Control | Wording | Source |
+|---|---|---|
+| C-000549 | Over or near water, everyone on the platform wears a Coast Guard-approved life jacket or buoyant work vest, checked for damage before and after each use. | R (1926.106(a), (b), verified) |
+| C-000550 | Over or near water, keep ring buoys with line and a lifesaving skiff ready for rescue before anyone is hoisted. | R (1926.106(c), (d), verified); line length and buoy spacing kept out of user-facing text |
+| C-000511 | (emergency lowering and rescue, as above) | BP |
+
+C-000508 is not presented over or near water, so fall arrest is never offered as a substitute for water protection. A load lift over water without people aboard does not bring H-RH-077.
+
+Wording notes: C-000507 (Architect finding 2) is a go/no-go: no one is hoisted until the proof test has passed and the trial lift is made and inspected, and no lift goes on until the competent person confirms the platform is secure and balanced; test weights and procedures stay out of crew wording. C-000506 now names the attendees as (m)(2) does ("signal person if one is used"). C-000510 gives no wind number. The rule's 20 mph trigger is verified, but PO decision 3 (C-000481) keeps single wind-speed limits out of user-facing text and W-9 limits numbers to C-000522, C-000523 and C-000525. If the PO wants "over 20 mph" on the JSA, that is a one-line change.
 
 C-000504, C-000505, C-000528 and C-000532 are unchanged. C-000532 (confirm the governing requirements when unclear) stays; its note no longer points at open items.
 
@@ -83,8 +93,8 @@ Disposition: close. The five-member limit, 5 to 1 factor and 7-foot spacing stay
 
 ## Build 1.4.2-p2
 
-- `adena-jsa.html`: C-000506 to C-000511 added to the library and to H-RH-073 (C-000506, C-000507) and H-RH-074 (C-000508 to C-000511); C-000465 and C-000529 reworded; `APP_BUILD` `p2`. `sw.js`: `CACHE_NAME` `adena-jsa-v1.4.2-p2`.
-- Controls: 532 → 538 (126 selectable Package 004 controls). Hazards unchanged.
-- Compared with v1.4.2-p1 over 650 test tasks: control suggestions change on 11 tasks, all personnel lifts, and only by the six released controls; no hazard changes.
-- Tests: `sil-pkg004` 1,294 (withheld checks replaced by CL-1 to CL-4: released controls show on personnel lifts and on no other work, attendees and fall arrest follow the rule, no wind number, standard hand signals first); W-4 now requires the non-spotter measures; `sil-pkg003` 1,174 (count 532 → 538); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19.
+- `adena-jsa.html`: C-000506 to C-000511 added to the library and to H-RH-073 (C-000506, C-000507) and H-RH-074 (C-000508 to C-000511; C-000508 not over or near water); H-RH-077 added with C-000549, C-000550 and C-000511 (recognition `p4OverWater`, a personnel lift over, above, near or beside named water); C-000465 and C-000529 reworded; `APP_BUILD` `p2`. `sw.js`: `CACHE_NAME` `adena-jsa-v1.4.2-p2`.
+- Controls: 532 → 540 (126 selectable in C-000419 to C-000548, plus C-000549 and C-000550). Hazards: 140 → 141 (H-RH-077).
+- Compared with v1.4.2-p1 over the existing test tasks: hazard suggestions unchanged (296 tasks, 0 changed by ID); control suggestions change on 11 tasks, all personnel lifts, only by the six released controls. Over-water personnel lifts are new cases (CL-5).
+- Tests: `sil-pkg004` 1,319 (withheld checks replaced by CL-1 to CL-5: released controls show on personnel lifts and on no other work, attendees, go/no-go and fall-arrest attachment follow the rule, no wind number, standard hand signals first; over or near water, H-RH-077 with C-000549, C-000550 and C-000511 and no C-000508, and no H-RH-077 away from water or without people aboard); W-4 now requires the non-spotter measures; `sil-pkg003` 1,174 (counts 140 → 141 hazards, 532 → 540 controls); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19.
 - Rollback: `rollback/v1.4.2-p1` (`1e67ebd`, created before merge).

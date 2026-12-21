@@ -82,7 +82,19 @@ check('W-18 C-000545 stay-clear default; connectors and hook/unhook workers only
   ['C-000508','C-000509','C-000510','C-000511'].forEach(k => check('CL-1 ' + k + ' on a personnel lift (H-RH-074): ' + t, r.cids.includes(k))); });
 ['Lift pipe bundle with mobile crane','Set steel beams with crane and connect to columns','Operate scissor lift to install conduit'].forEach(t => check('CL-2 personnel-hoisting controls not on other work: ' + t, !run(t).cids.some(x => x >= 'C-000506' && x <= 'C-000511')));
 check('CL-3 C-000506 attendees follow the rule', /operator/.test(C('C-000506')) && /signal person if one is used/.test(C('C-000506')) && /workers to be hoisted/.test(C('C-000506')) && /person responsible for the task/.test(C('C-000506')));
-check('CL-3 C-000508 personal fall arrest', /personal fall arrest system/.test(C('C-000508')));
+check('CL-3 C-000508 personal fall arrest tied off inside the platform', /personal fall arrest system/.test(C('C-000508')) && /approved attachment point inside the platform/.test(C('C-000508')));
+check('CL-3 C-000507 go/no-go: proof test passed, trial lift with nobody aboard, competent person confirms', /Don't hoist anyone until the proof test has passed/.test(C('C-000507')) && /loaded platform and nobody aboard/.test(C('C-000507')) && /don't go on until the competent person confirms it is secure and balanced/.test(C('C-000507')) && !/test weight/i.test(C('C-000507')));
+/* CL-5: personnel lift over or near water (Architect review of 8025fe9, finding 1): water protection, not fall arrest */
+['Lift crew in a crane basket to paint the beam over water','Hoist painters in basket with mobile crane over the lagoon','Hoist electricians in crane-suspended platform near the river'].forEach(t => { const r = run(t);
+  check('CL-5 H-RH-077 drowning on a personnel lift over or near water: ' + t, r.ids.includes('H-RH-077'), r.ids.join(','));
+  ['C-000549','C-000550','C-000511'].forEach(k => check('CL-5 ' + k + ' over or near water: ' + t, r.cids.includes(k)));
+  check('CL-5 no fall arrest (C-000508) over or near water: ' + t, !r.cids.includes('C-000508')); });
+['Hoist personnel using crane-suspended platform','Lift workers in a personnel basket with the crane'].forEach(t => { const r = run(t);
+  check('CL-5 no drowning hazard away from water: ' + t, !r.ids.includes('H-RH-077'));
+  check('CL-5 C-000508 on an ordinary personnel lift: ' + t, r.cids.includes('C-000508')); });
+['Lift pipe bundle over water with mobile crane','Set steel beams over the river with crane'].forEach(t => check('CL-5 H-RH-077 only on a personnel lift: ' + t, !run(t).ids.includes('H-RH-077')));
+check('CL-5 C-000549 life jacket or buoyant work vest, checked before and after use', /Coast Guard-approved life jacket or buoyant work vest/.test(C('C-000549')) && /before and after each use/.test(C('C-000549')));
+check('CL-5 C-000550 ring buoys and lifesaving skiff, no numbers', /ring buoys/.test(C('C-000550')) && /lifesaving skiff/.test(C('C-000550')) && !/\d/.test(C('C-000550')));
 check('CL-3 C-000510 has no wind number', !/\d/.test(C('C-000510')) && /qualified person/.test(C('C-000510')));
 check('CL-4 C-000465 standard hand signals first; non-standard only where standard cannot be used', /^Use standard hand signals\./.test(C('C-000465')) && /non-standard hand signals where standard ones can't be used/.test(C('C-000465')) && !/or an agreed communication method/.test(C('C-000465')) && /confirm radios work/.test(C('C-000465')));
 { const T = {'H-BT-014': 'Struck by or caught between suspended structural steel', 'H-HW-037': 'Rigging or lifting equipment weakened by heat or welding current',
@@ -92,7 +104,8 @@ check('CL-4 C-000465 standard hand signals first; non-standard only where standa
     check('prior wording kept as an alias of ' + id, E.SIL_DATA.prior[T[id]] === id);
     check('saved prior wording of ' + id + ' still gets controls', E.getSuggestions('control', T[id], {task: 'Set steel beams with crane and connect to columns'}).length > 0);
   }); }
-check('39 Package 004 hazard records', E.SIL_DATA.hazards.filter(h => /^H-RH-/.test(h.id)).length === 39);
+check('40 Package 004 hazard records (39 + H-RH-077 from the closeout)', E.SIL_DATA.hazards.filter(h => /^H-RH-/.test(h.id)).length === 40);
+check('closeout controls C-000549 and C-000550 in the library', !!E.SIL_DATA.controls['C-000549'] && !!E.SIL_DATA.controls['C-000550']);
 check('126 selectable Package 004 controls', Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000419' && k <= 'C-000548').length === 126);
 check('every Package 004 relationship names a control in the app', E.SIL_DATA.hazards.every(h => h.c.every(r => E.SIL_DATA.controls[r[0]])));
 { const rx = /\b19(26|10)\.\d|\bCFR\b|\bOSHA\b|\bTable 1\b/;
