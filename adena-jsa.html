@@ -4594,11 +4594,22 @@ function silConceptsP4(c, t){
   /* personnel lift over or near water (Architect review of 8025fe9, finding 1; Codex review of 01b873d): 1926.106 water
      protection applies over or near water; 1926.1431(k)(10)(i) lifts platform fall arrest only over water */
   /* a body of water, with up to two describing words ("the retention pond"), and not a pipe, tank or other object named
-     for water ("the water line", "the pool pump") (Architect review of b1694d6, finding 1) */
-  var waterBody = '(the\\s+|a\\s+|an\\s+)?([a-z]+\\s+){0,2}(water|river|lake|bay|harbou?r|channel|canal|pond|lagoon|reservoir|ocean|sea|creek|stream|pool|basin|waterway|marina)\\b'
-    + '(?!\\s*-?\\s*(lines?|mains?|pipes?|piping|tanks?|heaters?|meters?|valves?|pumps?|treatment|towers?|systems?|supply|service|deck|equipment|house|room|filters?|walls?|bed|level|table|coolers?|fountains?|features?|trucks?|hoses?|jets?|blast\\w*|proof\\w*|tight|based|cooled|softeners?|storage)\\b)';
-  c.p4OverWater = c.p4Personnel && (/\bover-water\b/.test(tx) || new RegExp('\\b(over|above|into)\\s+' + waterBody).test(tx));
-  c.p4NearWater = c.p4Personnel && (c.p4OverWater || new RegExp('\\b(near|adjacent to|beside|next to|alongside)\\s+' + waterBody).test(tx));
+     for water ("the water line", "the pool pump") (Architect review of b1694d6, finding 1); "bay", "channel" and "basin"
+     count only where nothing marks them as a work bay, steel channel or drain basin (Codex review of b1694d6); the
+     describing words never cross a location word ("above a beam near water" is near water, not over it; Codex review of e47ca30) */
+  function waterHit(prep){
+    var re = new RegExp('\\b(' + prep + ')\\s+(?:(?:the|a|an)\\s+)?((?:(?!(?:near|beside|next|adjacent|alongside|by|over|above|under|below|beneath|into|onto|to|from|at|in|on|of|with|and|or|then|while|for|across|around|behind|between|inside|outside)\\b)[a-z0-9-]+\\s+){0,2}?)(water|river|lake|bay|harbou?r|channel|canal|pond|lagoon|reservoir|ocean|sea|creek|stream|pool|basin|waterway|marina)\\b(?!\\s*-?\\s*(lines?|mains?|pipes?|piping|tanks?|heaters?|meters?|valves?|pumps?|treatment|towers?|systems?|supply|service|deck|equipment|house|room|filters?|walls?|bed|level|table|coolers?|fountains?|features?|trucks?|hoses?|jets?|blast\\w*|proof\\w*|tight|based|cooled|softeners?|storage)\\b)(\\s+\\S+)?', 'g');
+    var m;
+    while((m = re.exec(tx))){
+      var mods = m[2].trim(), body = m[3], next = (m[5] || '').trim();
+      if(/^(bay|channel)$/.test(body) && ((mods && !/^((ship|shipping|navigation|river|harbou?r|tidal|open|boat|barge)\s*)+$/.test(mods)) || /^(\d|[a-z]$|doors?|areas?|iron|steel|beams?|frames?|struts?|sections?|walls?)/.test(next))) continue;
+      if(body === 'basin' && /\b(catch|wash|sink|drain|drainage|storm|sump)\b/.test(mods)) continue;
+      return true;
+    }
+    return false;
+  }
+  c.p4OverWater = c.p4Personnel && (/\bover-water\b/.test(tx) || waterHit('over|above|into'));
+  c.p4NearWater = c.p4Personnel && (c.p4OverWater || waterHit('near|adjacent to|beside|next to|alongside'));
   c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !c.p4Suspended && !loadedTravel && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
   var landLoad = new RegExp('\\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up)|lower(s|ed|ing)?)\\s+((the|an?|new|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx);
   c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)) ||

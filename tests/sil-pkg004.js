@@ -89,15 +89,18 @@ check('CL-3 C-000507 go/no-go: proof test passed, trial lift with nobody aboard,
   check('CL-5 H-RH-077 drowning on a personnel lift over or near water: ' + t, r.ids.includes('H-RH-077'), r.ids.join(','));
   ['C-000549','C-000550','C-000511'].forEach(k => check('CL-5 ' + k + ' over or near water: ' + t, r.cids.includes(k))); });
 /* fall arrest is lifted only over water (1926.1431(k)(10)(i)); near water it stays beside the water protection (Codex review of 01b873d) */
-['Lift crew in a crane basket to paint the beam over water','Hoist painters in basket with mobile crane over the lagoon','Lift crew in a crane basket to paint the beam over the retention pond','Lift crew in crane basket above the cooling water basin'].forEach(t => { const r = run(t);
+['Lift crew in a crane basket to paint the beam over water','Hoist painters in basket with mobile crane over the lagoon','Lift crew in a crane basket to paint the beam over the retention pond','Lift crew in crane basket above the cooling water basin','Hoist crew in personnel platform over the bay to inspect the pier','Hoist crew in personnel platform over the ship channel'].forEach(t => { const r = run(t);
   check('CL-5 no fall arrest (C-000508) over water: ' + t, !r.cids.includes('C-000508'));
   check('CL-5 H-RH-077 with water protection over water: ' + t, r.ids.includes('H-RH-077') && r.cids.includes('C-000549') && r.cids.includes('C-000550'), r.ids.join(',')); });
-/* a pipe, tank or other object named for water is not a body of water (Architect review of b1694d6, finding 1) */
-['Lift crew in a crane basket over the water line to repair the facade','Hoist painters in basket with mobile crane over the pool deck','Hoist crew in personnel platform over the new water tank','Lift crew in crane basket near the water main to set the sign'].forEach(t => { const r = run(t);
-  check('CL-6 no drowning hazard for a water pipe, tank or deck: ' + t, !r.ids.includes('H-RH-077'), r.ids.join(','));
+/* a pipe, tank or other object named for water, a numbered or work bay, a steel channel and a drain basin are not bodies of water
+   (Architect review of b1694d6, finding 1; Codex review of b1694d6) */
+['Lift crew in a crane basket over the water line to repair the facade','Hoist painters in basket with mobile crane over the pool deck','Hoist crew in personnel platform over the new water tank','Lift crew in crane basket near the water main to set the sign','Hoist electricians in crane-suspended platform over the water main','Hoist electricians in crane-suspended platform above bay 2 to replace lights','Lift crew in crane basket above the loading bay','Hoist ironworkers in crane-suspended platform over the steel channel to weld','Lift crew in crane basket over the catch basin'].forEach(t => { const r = run(t);
+  check('CL-6 no drowning hazard for a water pipe, tank, deck, work bay, steel channel or drain basin: ' + t, !r.ids.includes('H-RH-077'), r.ids.join(','));
   check('CL-6 fall arrest (C-000508) kept: ' + t, r.cids.includes('C-000508'));
   check('CL-6 no water protection: ' + t, !r.cids.includes('C-000549') && !r.cids.includes('C-000550')); });
-['Hoist electricians in crane-suspended platform near the river','Hoist electricians in crane-suspended platform to repair the building facade near the river'].forEach(t => check('CL-5 fall arrest (C-000508) kept near water: ' + t, run(t).cids.includes('C-000508')));
+['Hoist electricians in crane-suspended platform near the river','Hoist electricians in crane-suspended platform to repair the building facade near the river','Hoist electricians in crane-suspended platform above a beam near water'].forEach(t => { const r = run(t);
+  check('CL-5 fall arrest (C-000508) kept near water: ' + t, r.cids.includes('C-000508'));
+  check('CL-5 water protection near water: ' + t, r.ids.includes('H-RH-077') && r.cids.includes('C-000549') && r.cids.includes('C-000550')); });
 ['Hoist personnel using crane-suspended platform','Lift workers in a personnel basket with the crane'].forEach(t => { const r = run(t);
   check('CL-5 no drowning hazard away from water: ' + t, !r.ids.includes('H-RH-077'));
   check('CL-5 C-000508 on an ordinary personnel lift: ' + t, r.cids.includes('C-000508')); });
