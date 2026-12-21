@@ -2637,7 +2637,7 @@ check('C-000395 states 99% and separates HEPA hole cleaning', /99% or greater/.t
 // §5 withheld RCSC controls remain withheld; registry counts implemented
 ['C-000081','C-000082','C-000083','C-000085','C-000086','C-000087'].forEach(x => check('withheld ' + x, !E.SIL_DATA.controls[x]));
 check('140 active hazards implemented (101 through Package 003 + 39 Package 004 H-RH records)', E.SIL_DATA.hazards.length === 140, String(E.SIL_DATA.hazards.length));
-check('532 controls implemented (418 − 6 withheld RCSC, + 120 selectable Package 004 controls)', Object.keys(E.SIL_DATA.controls).length === 532, String(Object.keys(E.SIL_DATA.controls).length));
+check('538 controls implemented (418 − 6 withheld RCSC, + 126 selectable Package 004 controls)', Object.keys(E.SIL_DATA.controls).length === 538, String(Object.keys(E.SIL_DATA.controls).length));
 // semantic deduplication: the AD-009 near-duplicate flying-debris line is gone where H-HW-029 applies; jackhammer coverage kept
 { const r = run('Break out slab with jackhammer');
   check('jackhammer keeps flying-particle coverage', r.ids.includes('H-HW-029'));
