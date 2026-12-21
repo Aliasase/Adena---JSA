@@ -86,5 +86,5 @@ Disposition: close. The five-member limit, 5 to 1 factor and 7-foot spacing stay
 - `adena-jsa.html`: C-000506 to C-000511 added to the library and to H-RH-073 (C-000506, C-000507) and H-RH-074 (C-000508 to C-000511); C-000465 and C-000529 reworded; `APP_BUILD` `p2`. `sw.js`: `CACHE_NAME` `adena-jsa-v1.4.2-p2`.
 - Controls: 532 → 538 (126 selectable Package 004 controls). Hazards unchanged.
 - Compared with v1.4.2-p1 over 650 test tasks: control suggestions change on 11 tasks, all personnel lifts, and only by the six released controls; no hazard changes.
-- Tests: `sil-pkg004` 1,284 (withheld checks replaced by CL-1 to CL-4: released controls show on personnel lifts and on no other work, attendees and fall arrest follow the rule, no wind number, standard hand signals first); W-4 now requires the non-spotter measures; `sil-pkg003` 1,174 (count 532 → 538); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19.
+- Tests: `sil-pkg004` 1,294 (withheld checks replaced by CL-1 to CL-4: released controls show on personnel lifts and on no other work, attendees and fall arrest follow the rule, no wind number, standard hand signals first); W-4 now requires the non-spotter measures; `sil-pkg003` 1,174 (count 532 → 538); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19.
 - Rollback: `rollback/v1.4.2-p1` (`1e67ebd`, created before merge).

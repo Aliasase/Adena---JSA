@@ -67,6 +67,6 @@ Record: `SIL-PKG-004-CLOSEOUT.md` (PO request "Close out 004 items", December 21
 | SIL data | C-000506 to C-000511 released (were withheld): C-000506, C-000507 on H-RH-073; C-000508 to C-000511 on H-RH-074; wording per the closeout §P4-U4. C-000465 and C-000529 reworded (closeout §P4-U5). |
 | Counts | Controls 532 → 538 (126 selectable Package 004 controls); hazards unchanged (140). |
 | Version identifiers | Header comment; `APP_BUILD p2`; `sw.js` `CACHE_NAME adena-jsa-v1.4.2-p2`. |
-| Tests | `sil-pkg004` 1,284 (withheld checks replaced by CL-1 to CL-4; W-4 requires the non-spotter measure); `sil-pkg003` 1,174 (count 538); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19. |
+| Tests | `sil-pkg004` 1,294 (withheld checks replaced by CL-1 to CL-4; W-4 requires the non-spotter measure); `sil-pkg003` 1,174 (count 538); `sil-regression` 447; `sil-next-cycle` 2,051; deploy gate 19. |
 
 Unchanged: the engine code, recognition, ranking and every other relationship; storage, signatures, PDF and branding. Over 650 test tasks, control suggestions change only on the 11 personnel-lift tasks, only by C-000506 to C-000511; no hazard changes.

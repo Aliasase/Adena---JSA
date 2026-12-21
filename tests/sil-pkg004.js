@@ -78,7 +78,8 @@ check('W-18 C-000545 stay-clear default; connectors and hook/unhook workers only
 ['C-000506','C-000507','C-000508','C-000509','C-000510','C-000511'].forEach(k => check('released ' + k + ' in the library', !!E.SIL_DATA.controls[k]));
 ['Hoist personnel using crane-suspended platform','Lift workers in a personnel basket with the crane'].forEach(t => { const r = run(t);
   ['C-000506','C-000507'].forEach(k => check('CL-1 ' + k + ' on a personnel lift (H-RH-073): ' + t, r.cids.includes(k)));
-  if (r.hz.includes('H-RH-074')) ['C-000508','C-000509','C-000510','C-000511'].forEach(k => check('CL-1 ' + k + ' on a personnel lift (H-RH-074): ' + t, r.cids.includes(k))); });
+  check('CL-1 H-RH-073 and H-RH-074 on a personnel lift: ' + t, r.ids.includes('H-RH-073') && r.ids.includes('H-RH-074'), r.ids.join(','));
+  ['C-000508','C-000509','C-000510','C-000511'].forEach(k => check('CL-1 ' + k + ' on a personnel lift (H-RH-074): ' + t, r.cids.includes(k))); });
 ['Lift pipe bundle with mobile crane','Set steel beams with crane and connect to columns','Operate scissor lift to install conduit'].forEach(t => check('CL-2 personnel-hoisting controls not on other work: ' + t, !run(t).cids.some(x => x >= 'C-000506' && x <= 'C-000511')));
 check('CL-3 C-000506 attendees follow the rule', /operator/.test(C('C-000506')) && /signal person if one is used/.test(C('C-000506')) && /workers to be hoisted/.test(C('C-000506')) && /person responsible for the task/.test(C('C-000506')));
 check('CL-3 C-000508 personal fall arrest', /personal fall arrest system/.test(C('C-000508')));
