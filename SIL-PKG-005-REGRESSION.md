@@ -54,7 +54,7 @@
 | F-41 | Work from scaffold | H-FP-011, H-FP-012, H-BT-018 | C-000591, C-000595, C-000596 | H-FP-013; trench, ladder-angle and vehicle controls; the erection controls (scaffold base, ties) |
 | F-42 | Use rolling scaffold | H-FP-014, H-FP-011 | C-000599, C-000591 | Trench controls |
 | F-43 | Inspect scaffold | H-FP-012 | C-000591 | H-FP-013 |
-| F-44 | Work from suspended scaffold | H-FP-011, H-FP-012 | C-000600, C-000591 | Scaffold base and mud sill control |
+| F-44 | Work from suspended scaffold | H-FP-011, H-FP-012 | C-000600, C-000591 | C-000595 (guardrails *or* tie-off: a suspended scaffold needs both); the scaffold base and mud sill control |
 | F-45 | Climb scaffold ladder to rockwork | H-FP-007, H-FP-009, H-FP-011 | C-000586, C-000579 | Lockout and trench controls |
 | F-46 | Erect scaffold near overhead power lines | H-FP-019 | C-000585, C-000478 | — |
 | F-47 | Work from scissor lift | H-FP-015, H-FP-016, H-FP-017, H-FP-018 | C-000040, C-000041, C-000602, C-000604 | Lockout, crib and backing controls |
@@ -99,3 +99,5 @@
 - W-4: a JSA saved with any current line in `SIL-PKG-005.md` §7 still finds the controls of the record that replaces it.
 - W-5: no fall or access hazard offers a trench, soil or 811 control unless excavation is named in the step.
 - W-6: no fall or access hazard offers a lockout control unless electrical or energy isolation work is named in the step.
+- W-7: C-000561 never allows a guardrail as an anchor.
+- W-8: on a suspended scaffold, C-000600 calls for guardrails and tie-off together, and C-000595 is not offered.

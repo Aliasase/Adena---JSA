@@ -44,7 +44,7 @@ Source "current app line" means the words are unchanged. Conditions in italics d
 | H-FP-008 | Ladder shifting or kick-out | Current app line | C-000576; C-000577 *(if extension ladder, or the type is not named)*; C-000578 *(if stepladder)*; C-000581; C-000575 |
 | H-FP-009 | Improper access / egress | Current app line | C-000586; C-000587; C-000577 *(if extension ladder)*; C-000591 *(if scaffold)* |
 | H-FP-010 | Fall on stairs, ramps or landings, or from stairs with missing rails or treads | New | C-000588; C-000589 *(if stairs are being installed or are unfinished)*; C-000557 *(if stairs are being installed)*; C-000587 |
-| H-FP-011 | Fall from scaffold platform | Current app line | C-000595; C-000594; C-000591; C-000597 *(if scaffold is built, changed or taken down)*; C-000600 *(if suspended scaffold)*; C-000586; C-000039; C-000042; C-000043; C-000044; C-000601 |
+| H-FP-011 | Fall from scaffold platform | Current app line | C-000595 *(if not a suspended scaffold)*; C-000594; C-000591; C-000597 *(if scaffold is built, changed or taken down)*; C-000600 *(if suspended scaffold)*; C-000586; C-000039; C-000042; C-000043; C-000044; C-000601 |
 | H-FP-012 | Scaffold collapse from overload or improper erection | Current app line | C-000591; C-000596; C-000590 *(if scaffold is built, changed, moved or taken down)*; C-000592 *(if scaffold is built, changed or taken down, not a suspended scaffold)*; C-000593 *(if scaffold is built, changed or taken down, not a suspended scaffold)*; C-000600 *(if suspended scaffold)*; C-000601 |
 | H-FP-013 | Struck-by from scaffold components | Current app line | C-000598; C-000047; C-000609; C-000002 |
 | H-FP-014 | Rolling scaffold moving or tipping | New | C-000599; C-000591; C-000596 |
@@ -92,7 +92,7 @@ H-RH-077 (drowning on a personnel lift) is unchanged and stays limited to person
 | C-000558 | Install the top rail and midrail at the required height, and make the rail strong enough to stop a falling person. | R | 1926.502(b)(1) to (b)(3) | H-FP-004 |
 | C-000559 | Stay tied off while you install, open or remove guardrails, covers, safety cable or nets, until the protection is complete. | R, P | 1926.501(b)(1), (b)(4); company policy P-000003 | H-FP-001, H-FP-004 |
 | C-000560 | Where a rail is opened to land material, tie off anyone working at the opening and close the rail as soon as the load is in. | R | 1926.501(b)(3); 1926.502(b)(10) | H-FP-001, H-FP-004 |
-| C-000561 | Never tie off to a guardrail, pipe, conduit or ladder unless it is approved as an anchor. | R, BP | 1926.502(d)(23) (guardrails); Mfr; best practice (the rest) | H-FP-004, H-FP-005, H-DF-026 |
+| C-000561 | Never tie off to a guardrail. Don't tie off to pipe, conduit or a ladder unless it is approved as an anchor. | R, BP | 1926.502(d)(23) (guardrails); Mfr; best practice (the rest) | H-FP-004, H-FP-005, H-DF-026 |
 | C-000562 | Use a warning line, safety monitor or controlled access zone only where the site's fall protection plan allows it, and set it up the way the plan says. | R, P | 1926.501(b)(10); 1926.502(f), (g), (h); company policy P-000003 | H-FP-001, H-FP-002, H-BT-017 |
 | C-000563 | Rely on a safety net only after it is installed, tested, checked and clear of debris. | R | 1926.502(c)(4), (c)(5), (c)(6) | H-FP-004 |
 | C-000564 | Wear the harness snug with the D-ring between your shoulder blades, and check that every connector is closed and locked. | R, M | 1926.502(d)(5), (d)(17); Mfr | H-FP-005 |
@@ -131,7 +131,7 @@ H-RH-077 (drowning on a personnel lift) is unchanged and stays limited to person
 | C-000597 | While building or taking down a scaffold, use the fall protection the competent person sets for each stage. | R, P | 1926.451(g)(2); company policy P-000003 | H-FP-011 |
 | C-000598 | Pass scaffold parts hand to hand or lower them on a line. Never throw or drop them. | BP | best practice; 1926.451(h) | H-FP-013 |
 | C-000599 | Lock the wheels before anyone gets on. Get everyone off before moving it, push from the base, and check for holes, slopes and overhead obstructions. | R, BP | 1926.452(w)(2), (w)(3), (w)(5); no riding is stricter than (w)(6) | H-FP-014 |
-| C-000600 | On a suspended scaffold, tie off to an anchor separate from the scaffold, and don't get on until the ropes and tiebacks have been checked this shift. | R | 1926.451(d)(10), (g)(1)(i), (g)(1)(ii), (g)(3) | H-FP-011, H-FP-012 |
+| C-000600 | On a suspended scaffold, keep the guardrails in place and also tie off to an anchor separate from the scaffold. Don't get on until the ropes and tiebacks have been checked this shift. | R | 1926.451(d)(10), (g)(1)(i), (g)(1)(ii), (g)(3) | H-FP-011, H-FP-012 |
 | C-000601 | Stop work at height in storms, high wind or lightning, and clear ice, mud and slick material before going back. | R, BP | 1926.451(f)(8), (f)(12); best practice (other work at height) | H-FP-001, H-FP-002, H-FP-011, H-FP-012, H-FP-016 |
 | C-000602 | Keep both feet on the lift floor. Never climb or stand on the rails, or use a ladder or plank in the lift. | R, BP | 1926.453(b)(2)(iv); OSHA scissor lift eTool | H-FP-015 |
 | C-000603 | Leave the lift at height only where the manufacturer and the site allow it. Hook up to an approved anchor on the structure before you unhook from the lift. | R, M | OSHA letter May 3, 2001; 1926.501(b)(1); Mfr | H-FP-015 |
@@ -156,6 +156,8 @@ These are company policy or best practice. The records say so and never present 
 | C-000039 (existing) in steel erection | Over 15 feet, with separate rules for connectors and decking zones (1926.760) | 6 feet, company policy P-000003, which has no steel erection exception |
 | C-000040, C-000041 (existing) in scissor lifts | Guardrails (OSHA treats scissor lifts as scaffolds) | Tie off in the lift as well, company policy P-000004 |
 | C-000599 | Riding a rolling scaffold is allowed under listed conditions (1926.452(w)(6)) | Everyone gets off before it moves |
+| C-000565 | Two snap hooks may connect if both are locking and designed for it (1926.502(d)(6)) | Never |
+| C-000568 | Two people may share a vertical lifeline during elevator shaft construction under listed conditions (1926.502(d)(10)(ii)) | One person per vertical lifeline |
 | C-000577 | Side rails 3 feet above the landing, or secured at the top with a grab rail where the ladder is too short | 3 feet above the landing **and** tied off at the top |
 | C-000610, C-000611, C-000612 | Subpart M does not generally cover work on trucks and trailers (OSHA letter, March 10, 2004, archived) | Best practice only |
 
@@ -175,7 +177,7 @@ These are company policy or best practice. The records say so and never present 
    - Any scaffold step shows H-FP-011 and H-FP-012.
    - H-FP-013 shows when the scaffold is built, changed, moved or taken down, or when the step doesn't make clear that the crew is only using or inspecting it.
    - A rolling, baker or mobile scaffold also shows H-FP-014.
-   - A suspended scaffold or swing stage takes C-000600 instead of the base and tie controls.
+   - A suspended scaffold or swing stage takes C-000600 instead of the base and tie controls, and instead of C-000595, because it needs guardrails **and** tie-off.
 10. **Aerial and scissor lifts.** H-FP-015 to H-FP-018 show when a lift is used or driven. Leaving the lift at height swaps C-000041 for C-000603, because "never tie off to the structure from a lift" would contradict the transfer.
 11. **Electrical contact (H-FP-019).** Explicit when power lines, wiring, light fixtures or electrical equipment are named. Conditional for other ladder, scaffold erection and boom lift steps, where the app shows a contact line today.
 12. **Trucks and equipment (H-FP-020).** Shows for a truck bed, flatbed or trailer that is climbed, loaded, unloaded, strapped or tarped, and for climbing on or off equipment.
