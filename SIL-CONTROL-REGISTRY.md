@@ -21,7 +21,7 @@
 | C-000406 to C-000418 | Package 003 field testing and Architect supplemental directive (registry note R-7) |
 | C-000419 to C-000548 | Package 004 r2.2 field level (Architect review of `804f686` APPROVE; merged 3ea4048; implemented v1.4.2-p1) — 126 selectable after the closeout (`SIL-PKG-004-CLOSEOUT.md`, build 1.4.2-p2) (C-000506 to C-000511 released; were withheld), 4 withdrawn (C-000536, C-000538, C-000546, C-000548) |
 | C-000549 to C-000550 | Package 004 closeout (`SIL-PKG-004-CLOSEOUT.md`; Architect review of `8025fe9` finding 1): water protection on personnel lifts that name water (H-RH-077). Next available: **C-000551**. |
-| C-000551 to C-000628 | **Proposed, not approved, not in the app:** Package 005 draft (`SIL-PKG-005.md`, fall protection and access). |
+| C-000551 to C-000629 | **Proposed, not approved, not in the app:** Package 005 draft (`SIL-PKG-005.md`, fall protection and access). |
 | C-000406 to C-000407 | PO field testing of v1.4.1-dev1 (ED-1 clamp-type anchors); C-000406 revised and C-000407 accepted by the Architect disposition of dev2 |
 | C-000408 to C-000418 | Architect supplemental directive — temporary fall protection anchorage connectors (v1.4.1-dev4) |
 
