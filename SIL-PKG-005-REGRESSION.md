@@ -2,7 +2,7 @@
 
 # SIL-PKG-005: Regression Scenarios
 
-94 steps a foreman would write, for one crew at one location (`AGENTS.md`). Records and controls are in `SIL-PKG-005.md`. "Must show" lists the hazards and controls the test checks for; other applicable suggestions may show too.
+95 steps a foreman would write, for one crew at one location (`AGENTS.md`). Records and controls are in `SIL-PKG-005.md`. "Must show" lists the hazards and controls the test checks for; other applicable suggestions may show too.
 
 **Existing suites.** `sil-regression`, `sil-pkg003`, `sil-pkg004` and `sil-next-cycle` must keep passing. Only the two library counts in `sil-pkg003` change (141 hazards to 165, 540 controls to 620). If the build shows that any other approved check would have to change, the Engineer stops and brings it back for review instead of changing it.
 
@@ -90,6 +90,7 @@
 | F-77 | Leave lift platform to connect steel | H-FP-024, H-FP-015, H-BT-017 | C-000625, C-000603, C-000040 | — |
 | F-78 | Climb out of lift basket onto roof | H-FP-024, H-FP-015 | C-000625, C-000603, C-000040 | Ladder lines (no ladder named) |
 | F-79 | Transfer from lift to roof using halo | H-FP-024, H-FP-015 | C-000625, C-000630, C-000603, C-000629, C-000040, C-000041 | The old C-000041 wording (T-23) |
+| F-80 | Install first-floor windows above the basement areaway | H-FP-022 | C-000614, C-000039 | Weather lines |
 
 ## B. Ride track
 
@@ -114,7 +115,7 @@
 | N-6 | Excavation edge work | As today | — | H-FP-001 (the excavation lines cover it and stay) |
 | N-7 | Set steel beams over the river with crane | H-BT-014, H-FP-021 | C-000549 | H-RH-077 (CL-5 keeps passing) |
 | N-8 | Install drain grate in parking lot | As today | — | H-FP-003 (a ground-level grate is not deck grating) |
-| N-9 | Install windows on first floor | As today, less the weather lines | — | H-FP-022 (no drop outside); weather lines |
+| N-9 | Install windows on first floor | As today, less the weather lines | — | H-FP-022 (no drop is named); weather lines |
 
 ## D. Checks on the whole library
 

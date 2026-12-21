@@ -228,7 +228,7 @@ These are company policy or best practice. The records say so and never present 
 12. **Trucks and equipment (H-FP-020).** Shows for a truck bed, flatbed or trailer that is climbed, loaded, unloaded, strapped or tarped, and for climbing on or off equipment.
 13. **Water (H-FP-021).** Shows for "over", "near", "beside", "above" or "on" water (with or without "the"), a named river, lake, pond, pool, canal, lagoon, reservoir, creek, ocean, marina, shoreline, waterfront, seawall or dock, or a pontoon, float, barge or work boat. Water that names a thing (water line, main, pipe, tank, heater, truck) does not count, and neither does a loading dock or its doors, plates and levelers. On a crane personnel lift, H-RH-077 shows instead. In a boom or scissor lift, C-000040 stays and C-000626 is added.
 14. **Steel.** H-BT-017 also shows (Inferred) when structural steel, joists, columns, steel stairs or ride track are installed, set, erected, connected or climbed. "Install steel beams" shows no fall hazard today.
-15. **Wall openings and landings (H-FP-022).** Shows for a wall, window, door or chute opening, and for windows, doors, louvers or curtain wall set, installed or removed on an upper floor. Conditional when no floor is named. Does not show for the ground or first floor. Also shows when a ladder or hatch reaches a roof, landing or upper level.
+15. **Wall openings and landings (H-FP-022).** Shows for a wall, window, door or chute opening, and for windows, doors, louvers or curtain wall set, installed or removed on an upper floor. Conditional when no floor is named. Does not show for the ground or first floor, unless the step names a drop outside: a basement, areaway, pit, dock, slope, lower level or a height. Also shows when a ladder or hatch reaches a roof, landing or upper level.
 16. **Work at height with nothing more specific.** H-BT-017 shows for "work at height", work over dangerous equipment, and rescue at height.
 
 Records add to each other. A step that names a ladder, an opening and a harness shows all three.
@@ -346,7 +346,7 @@ Rebar, formwork, drill rigs, pile driving and ride vehicle testing were listed t
 
 | # | Finding | Change |
 |---|---|---|
-| 1 | Openings and access transitions | New H-FP-022 (wall openings, unguarded landings) with C-000614, C-000615 and C-000616. C-000617 for open ramps. C-000618 for equipment over a cover. C-000554 and C-000559 now protect the crew before the first panel or rail moves, and never leave an opening unguarded. F-57 to F-61 |
+| 1 | Openings and access transitions | New H-FP-022 (wall openings, unguarded landings) with C-000614, C-000615 and C-000616. C-000617 for open ramps. C-000618 for equipment over a cover. C-000554 and C-000559 now protect the crew before the first panel or rail moves, and never leave an opening unguarded. F-57 to F-61, F-80 |
 | 2 | Roofs and edges | C-000562 limited to low-slope roofing work and no longer offered at a leading edge. C-000619 for steep roofs. C-000620 says what a warning line, monitor or controlled zone does not replace. F-21 to F-23, F-62 to F-64 |
 | 3 | Clearance, swing and rescue | C-000621 added beside C-000416, which stays. C-000044 on every edge, opening, scaffold and lift record. C-000622 for lifts. F-24, F-47, F-48, F-65 |
 | 4 | Scaffolds | C-000595 is rails first, and §5 labels it. C-000597 covers moving and access. C-000623 after a move. C-000609 and C-000047 on every scaffold step. C-000600 names swing stages and suspended platforms. F-41, F-44, F-66, F-67 |
