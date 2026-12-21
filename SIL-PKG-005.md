@@ -85,7 +85,7 @@ Source "current app line" means the words are unchanged. Conditions in italics d
 
 **The 15-degree figure is not in the control.** He gave 15 degrees as the most an SRL may run off the outside anchor, from field knowledge. The JLG and Genie pages read (§9) state no angle, so C-000630 says to use it the way the manufacturer says.
 
-**One difference to check.** The Product Owner's order is hook to the structure, unhook from the platform, then exit. JLG's boom and scissor manuals say the platform lanyard stays connected until the transfer is safe and complete, which is after stepping across. C-000625 fixes only what both share (hook to the structure before unhooking from the platform), so it is right under either order.
+**One difference to check.** The Product Owner's order is hook to the structure, unhook from the platform, then exit. JLG's boom and scissor manuals say the platform lanyard stays connected until the transfer is safe and complete, which is after stepping across. C-000625 fixes only what both share (hook up outside before unhooking inside), so it is right under either order.
 
 
 H-RH-077 (drowning on a personnel lift) is unchanged and stays limited to personnel lifts, as the Product Owner decided on December 21, 2026. H-FP-021 covers other work over or near water. The approved Package 004 rule and its C-000508 and C-000511 pairings are unchanged.
@@ -170,12 +170,12 @@ H-RH-077 (drowning on a personnel lift) is unchanged and stays limited to person
 | C-000622 | Have someone on the ground who can lower the lift, and agree how you'll get help if it can't be lowered. | R, BP | 1926.453(b)(2)(ix) (ground controls); 1926.502(d)(20); best practice | H-FP-015 |
 | C-000623 | After a scaffold is moved or changed, have the competent person check it again before anyone gets on. | R | 1926.451(f)(3), (f)(7) | H-FP-011, H-FP-012, H-FP-014 |
 | C-000624 | Only the competent person inspects and releases the scaffold. Keep everyone else off until it is released, and repair or tag out anything damaged or missing. | R, BP | 1926.451(f)(3), (f)(4); tags are site practice | H-FP-012 |
-| C-000625 | When you leave a lift platform, stay 100% tied off: hook to an approved anchor on the structure before you unhook from the platform. Coming back, hook to the platform before you unhook from the structure. | PO, M, R | Product Owner rule, December 21, 2026; Mfr (JLG); 1926.501(b)(1); OSHA letter May 3, 2001 | H-FP-024 |
+| C-000625 | When you leave a lift platform, stay 100% tied off: hook to an approved anchor on the structure, or to the approved outside anchor on the lift, before you unhook inside the platform. Coming back, hook inside the platform before you unhook outside it. | PO, M, R | Product Owner rule, December 21, 2026; Mfr (JLG); 1926.501(b)(1); OSHA letter May 3, 2001 | H-FP-024 |
 | C-000626 | On a lift over water, stay tied off to the platform. If the plan doesn't cover both the fall and the drowning risk, get site safety to settle the setup before work starts. | P, BP | company policy P-000004; best practice | H-FP-015 |
 | C-000627 | Where an extension ladder takes you up to a landing or roof, run the rails at least 3 feet above it. | R | 1926.1053(b)(1) | H-FP-008, H-FP-009 |
 | C-000628 | Treat wiring and electrical parts as live until a qualified electrical worker has turned them off, locked them out and tested them. | R, BP | 1926.416(a)(1), (a)(3); best practice | H-FP-023 |
 | C-000629 | Keep the lift shut off while anyone on it is hooked to the structure, or anyone off it is hooked to the lift. | M, PO, BP | Mfr (JLG, Genie: no machine functions while a worker is outside the platform); Product Owner; best practice | H-FP-024 |
-| C-000630 | If the structure has no anchor, tie off only to the lift manufacturer's approved outside anchor (halo or fall arrest bar), installed and used the way the manufacturer says. | PO, M | Product Owner rule, December 21, 2026; Mfr (JLG, Genie) | H-FP-024 |
+| C-000630 | Where the structure has no anchor, use only the lift manufacturer's approved outside anchor (halo or fall arrest bar), installed and used the way the manufacturer says. | PO, M | Product Owner rule, December 21, 2026; Mfr (JLG, Genie) | H-FP-024 |
 
 ## 5. Where this draft is stricter than OSHA
 
@@ -190,7 +190,7 @@ These are company policy or best practice. The records say so and never present 
 | C-000595 | Guardrails or personal fall arrest on most scaffolds over 10 feet (1926.451(g)(1)(vii)) | Rails first. Other fall protection only where the competent person has put it in place |
 | C-000620 | A leading edge crew may use a controlled access zone under a fall protection plan where the usual systems are infeasible or a greater hazard (1926.501(b)(2)(i)) | Guardrails, nets or tie-off, company policy P-000003 |
 | C-000603 | The letter of May 3, 2001 does not mention manufacturer approval for a transfer | Manufacturer and site approval first, through the gate |
-| C-000625 | Fall protection during the transfer: tied off to the lift, if it is designed for it, **or** to the structure (same letter) | Tied off to the structure **before** unhooking from the platform, Product Owner rule |
+| C-000625 | Fall protection during the transfer: tied off to the lift, if it is designed for it, **or** to the structure (same letter) | Tied off to the structure, or to the manufacturer's outside anchor, **before** unhooking inside the platform, Product Owner rule |
 | C-000626 | OSHA treats unhooking over water with a life vest as de minimis (letter, March 20, 2010) | Stay tied off, company policy P-000004. The letter is not used as permission to unhook |
 | C-000565 | Two snap hooks may connect if both are locking and designed for it (1926.502(d)(6)) | Never |
 | C-000568 | Two people may share a vertical lifeline during elevator shaft construction under listed conditions (1926.502(d)(10)(ii)) | One person per vertical lifeline |
