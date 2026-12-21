@@ -4604,12 +4604,14 @@ function silConceptsP4(c, t){
       var mods = m[2].trim(), body = m[3], next = (m[5] || '').trim();
       if(/^(bay|channel)$/.test(body) && ((mods && !/^((ship|shipping|navigation|river|harbou?r|tidal|open|boat|barge)\s*)+$/.test(mods)) || /^(\d|[a-z]$|doors?|areas?|iron|steel|beams?|frames?|struts?|sections?|walls?)/.test(next))) continue;
       if(body === 'basin' && /\b(catch|wash|sink|drain|drainage|storm|sump)\b/.test(mods)) continue;
-      return true;
+      /* the bank, shore or edge of the water is beside it, not over it (Architect review of 5859a2c) */
+      return /^(banks?|shores?|shoreline|edges?|sides?|front|levees?|berms?|embankments?|walk|walkway|promenade|dikes?|dykes?|wall|seawall)\b/.test(next) ? 'shore' : 'water';
     }
     return false;
   }
-  c.p4OverWater = c.p4Personnel && (/\bover-water\b/.test(tx) || waterHit('over|above|into'));
-  c.p4NearWater = c.p4Personnel && (c.p4OverWater || waterHit('near|adjacent to|beside|next to|alongside'));
+  var overHit = waterHit('over|above|into');
+  c.p4OverWater = c.p4Personnel && (/\bover-water\b/.test(tx) || overHit === 'water');
+  c.p4NearWater = c.p4Personnel && (c.p4OverWater || !!overHit || !!waterHit('near|adjacent to|beside|next to|alongside|by|along|around|(?:edge|bank|shore|side)\\s+of'));
   c.p4Unloaded = c.p4Crane && moveV && (h(X.unloaded) || (!liftV && !liftN && !c.p4Suspended && !loadedTravel && !X.loadObj.test(tx.replace(/\b(cranes?|crane mats?|mats?)\b/g, ' '))));
   var landLoad = new RegExp('\\b(land(s|ed|ing)?|plac(e|es|ed|ing)|set(s|ting)?(?! up)|lower(s|ed|ing)?)\\s+((the|an?|new|[\\w-]+)\\s+){0,2}' + X.loadObj.source).test(tx);
   c.p4Travel = !c.p4Unloaded && (h(X.travelLoad) || (moveV && liftV && (c.p4CraneMobile || c.p4FTESusp)) ||

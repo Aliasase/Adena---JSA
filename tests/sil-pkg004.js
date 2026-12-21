@@ -98,7 +98,8 @@ check('CL-3 C-000507 go/no-go: proof test passed, trial lift with nobody aboard,
   check('CL-6 no drowning hazard for a water pipe, tank, deck, work bay, steel channel or drain basin: ' + t, !r.ids.includes('H-RH-077'), r.ids.join(','));
   check('CL-6 fall arrest (C-000508) kept: ' + t, r.cids.includes('C-000508'));
   check('CL-6 no water protection: ' + t, !r.cids.includes('C-000549') && !r.cids.includes('C-000550')); });
-['Hoist electricians in crane-suspended platform near the river','Hoist electricians in crane-suspended platform to repair the building facade near the river','Hoist electricians in crane-suspended platform above a beam near water'].forEach(t => { const r = run(t);
+/* over the bank, shore or edge is beside the water; "by", "along" and "at the edge of" are near it (Architect review of 5859a2c) */
+['Hoist electricians in crane-suspended platform near the river','Hoist electricians in crane-suspended platform to repair the building facade near the river','Hoist electricians in crane-suspended platform above a beam near water','Lift crew in a crane basket to repair lights above the river bank','Hoist crew in a crane basket to install lights by the pond','Hoist crew in crane basket at the edge of the lake'].forEach(t => { const r = run(t);
   check('CL-5 fall arrest (C-000508) kept near water: ' + t, r.cids.includes('C-000508'));
   check('CL-5 water protection near water: ' + t, r.ids.includes('H-RH-077') && r.cids.includes('C-000549') && r.cids.includes('C-000550')); });
 ['Hoist personnel using crane-suspended platform','Lift workers in a personnel basket with the crane'].forEach(t => { const r = run(t);
