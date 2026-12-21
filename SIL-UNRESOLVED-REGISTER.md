@@ -45,7 +45,7 @@ None. P4-U2 to P4-U5, P4-U8 and P4-U9 were closed by the Package 004 closeout (`
 
 | # | Item | Owner |
 |---|---|---|
-| P5-U1 | References not verified for Package 005: MSHA Part 56 fall protection and ladder rules, 29 CFR 1910 Subpart D, ANSI Z359, ANSI A92, ANSI A14, manufacturer manuals. No proposed control rests on them alone. | Architect |
+| P5-U1 | References not verified for Package 005: MSHA Part 56 fall protection and ladder rules, 29 CFR 1910 Subpart D, ANSI Z359, ANSI A92, ANSI A14, manufacturer manuals other than the JLG and Genie lift pages in `SIL-PKG-005.md` §9 (still open there: the JLG external fall arrest supplement 3128935 and any angle limit for an outside lift anchor). No proposed control rests on them alone. | Architect |
 
 ## Closed
 
