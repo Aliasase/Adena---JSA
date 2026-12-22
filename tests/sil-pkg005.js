@@ -314,7 +314,19 @@ const EX = [
  ['EX-183', 'Unhook load from platform above conveyor', {inc: ['H-BT-017'], incC: ['C-000113']}],
  ['EX-184', 'Walk pipe over conveyor', {inc: ['H-BT-017'], incC: ['C-000113']}],
  ['EX-185', 'Guide pipe from catwalk above running machinery while crane lowers it', {inc: ['H-BT-017'], incC: ['C-000113']}],
- ['EX-186', 'Working on platform over the conveyor guide the load set by crane', {inc: ['H-BT-017'], incC: ['C-000113']}]
+ ['EX-186', 'Working on platform over the conveyor guide the load set by crane', {inc: ['H-BT-017'], incC: ['C-000113']}],
+ /* Codex review of 8d7e200: a ground-level place named as the surroundings does not make the edge or steel ground level */
+ ['EX-187', 'Caulk floor edge above sidewalk', {inc: ['H-FP-001'], incC: ['C-000557', 'C-000044']}],
+ ['EX-188', 'Caulk floor edge and barricade sidewalk', {inc: ['H-FP-001']}],
+ ['EX-189', 'Caulk floor edge with sidewalk below', {inc: ['H-FP-001']}],
+ ['EX-190', 'Work at slab edge above foundation', {inc: ['H-FP-001']}],
+ ['EX-191', 'Work at slab edge near the footing', {inc: ['H-FP-001']}],
+ ['EX-192', 'Form slab edge on grade', {excH: ['H-FP-001']}],
+ ['EX-193', 'Strip slab edge forms at foundation', {excH: ['H-FP-001']}],
+ ['EX-194', 'Work at floor edge of slab on grade', {excH: ['H-FP-001']}],
+ ['EX-195', 'Install steel beams above concrete slab on grade', {inc: ['H-BT-017'], incC: ['C-000613']}],
+ ['EX-196', 'Install window above first floor', {inc: ['H-FP-022']}],
+ ['EX-197', 'Install window on ground floor', {excH: ['H-FP-022']}]
 ];
 EX.forEach(scenario);
 /* what else is at the location never takes an approved hazard or control off a step (Codex reviews of 687a84e, 9c7e79c

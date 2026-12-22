@@ -5255,6 +5255,11 @@ function silP5OverEquip(tx){
   }
   return false;
 }
+/* ground-level places, and the step without the ones named only as surroundings */
+var SIL_P5_LOW = '(?:slabs?[- ]on[- ]grade|on[- ]grade slabs?|slabs?|footings?|foundations?|sidewalks?|curbs?|basements?|grade|ground|(?:first|1st|ground|main)[- ](?:floor|level|story)|(?:floor|level) 1)';
+var SIL_P5_AROUND = new RegExp('\\b(?:above|over|near|beside|next to|adjacent to|across from|facing|overlooking|outside|by|past|protect\\w*|barricad\\w*|clos(?:e|es|ing)(?: off)?|block\\w*(?: off)?|guard\\w*|clear\\w*|(?:pedestrians?|people|public|traffic|crews?|workers?) (?:on|at))\\s+(?:(?!(?:edges?|to|and|on|at|of|with)\\b)[\\w-]+\\s+){0,3}' + SIL_P5_LOW + '\\b(?!\\s+(?:edges?|forms?)\\b)|\\b' + SIL_P5_LOW + '\\s+(?:is\\s+|are\\s+)?(?:below|beneath|underneath|down below)\\b', 'g');
+function silP5Around(t){ return t.replace(SIL_P5_AROUND, ' '); }
+var SIL_P5_LOWPLACE = /\bon[- ]grade\b|\bslab[- ]on\b|\bfootings?\b|\bfoundations?\b|\bsidewalks?\b|\bcurbs?\b/;
 function silConceptsP5(c, t){
   var X = SIL_RX5, tx = silP5Norm(t);
   function h(k){ return X[k].test(tx); }
@@ -5286,14 +5291,18 @@ function silConceptsP5(c, t){
   if(c.p5Opening && /\bcover(?:s|ed|ing)?\b/.test(tx)) c.p5Cover = true;
   /* open edges (§6 rule 2): an excavation edge or a slab on grade is not an open floor edge */
   var te = tx.replace(/\b(?:under|below|beneath|underneath) (?:the |a )?(?:mezzanine|balcony|decking|metal deck|steel deck|floor deck)\b/g, ' ');
-  if(/\bon[- ]grade\b|\bslab[- ]on\b|\bfootings?\b|\bfoundations?\b|\bsidewalks?\b|\bcurbs?\b/.test(te) && !h('upperFloor')) te = te.replace(/\b(?:slab|floor|building) edges?\b|\bedges? of (?:the |a )?(?:[\w-]+ )?(?:floor|slab|building)\b/g, ' ');
+  /* the edge is at ground level only when its own part of the step puts it there. A sidewalk or foundation above, over or
+     near which the crew works, or that they protect, is the surroundings */
+  te = te.split(/([,;.]|\bthen\b|\bwhile\b)/).map(function(part){
+    return !h('upperFloor') && SIL_P5_LOWPLACE.test(silP5Around(part)) ? part.replace(/\b(?:slab|floor|building) edges?\b|\bedges? of (?:the |a )?(?:[\w-]+ )?(?:floor|slab|building)\b/g, ' ') : part;
+  }).join('');
   c.p5Edge = /\bleading edges?\b|\b(?:open|unguarded) edges?\b(?!\s+(?:of|on|at|along) (?:the |an? )?(?:[\w-]+ )?(?:trench|excavat\w*|ditch|hole|cut|slings?|studs?))|\bopen[- ]?sid(?:e|es|ed)\b|\bunprotected (?:edges?|sides?)\b|\bslab edge\b|\b(?:floor|deck|platform|mezzanine|balcony|building|level|story) edges?\b|\bedges? of (?:the |a )?(?:[\w-]+ )?(?:floor|slab|deck|platform|mezzanine|building|balcony)\b|\bmezzanines?\b|\bbalcon(?:y|ies)\b|\bperimeter (?:safety )?cables?\b|\bsafety cables?\b|\b(?:metal|steel|floor|composite) (?:roof )?deck(?:ing|s)?\b|\bdecking\b|\b(?:install|lay|weld|fasten|screw)\w* (?:down )?(?:the |new |roof )*deck\b/.test(te);
   c.p5Decking = /\bdeck(?:ing)?\b/.test(tx) && c.p5Edge;
   /* roofs (§6 rule 3) */
   c.p5Roof = /\broof\w*|\brooftops?\b/.test(tx);
   c.p5Steep = /\bsteep(?:ly)?[- ](?:sloped? |pitched? )?(?:slope |pitch )?roof\w*|\bsteep[- ](?:slope|pitch)\w*|\bhigh[- ]slope\b/.test(tx);
   c.p5Low = !c.p5Steep && /\blow[- ](?:slope|pitch)\w*|\bflat roof\w*/.test(tx);
-  c.p5Roofing = !!c.roofingAct && (c.p5Roof || (/\bshingl\w*|\bmembranes?\b|\btpo\b|\bepdm\b|\bmod[- ]?bit\b|\bflashings?\b|\bparapets?\b/.test(tx) && !/\bfoundations?\b|\bbelow[- ]grade\b|\bbasements?\b/.test(tx)));
+  c.p5Roofing = !!c.roofingAct && (c.p5Roof || (/\bshingl\w*|\bmembranes?\b|\btpo\b|\bepdm\b|\bmod[- ]?bit\b|\bflashings?\b|\bparapets?\b/.test(tx) && !/\bfoundations?\b|\bbelow[- ]grade\b|\bbasements?\b/.test(silP5Around(tx))));
   c.p5WarnLine = /\bwarning lines?\b|\bsafety monitor\w*|\bcontrolled access zones?\b|\bcaz\b/.test(tx);
   /* fall arrest gear and rescue (§6 rule 5) */
   c.p5Gear = h('gear');
@@ -5360,7 +5369,7 @@ var LP = '(?:(?:the|a|an|our)\\s+)?(?:(?!(?:to|from|onto|into|on|off|at)\\b)[\\w
   c.p5Transfer = c.p5Lift && (c.p5Halo || liftUsed && parts.some(function(part, i){
     if(!leaveV.test(part)) return false;
     if(upHigh.test(part)) return true;
-    return !(atGround.test(part) || (i > 0 && /\blower\w*/.test(parts[i - 1]) && !upHigh.test(parts[i - 1])));
+    return !(atGround.test(silP5Around(part)) || (i > 0 && /\blower\w*/.test(parts[i - 1]) && !upHigh.test(parts[i - 1])));
   }));
   /* overhead lines and energized parts, two separate records (§6 rule 11) */
   c.p5Lines = c.p4Lines || h('lines');
@@ -5377,13 +5386,14 @@ var LP = '(?:(?:the|a|an|our)\\s+)?(?:(?!(?:to|from|onto|into|on|off|at)\\b)[\\w
   /* judged on the member handled and on its own part of the step: a concrete slab below, a crew on the ground or a shop
      next door does not cancel steel named as the thing being set */
   c.p5SteelAct = tx.split(/[,;.]|\bthen\b/).some(function(part){
+    var place = silP5Around(part);
     if(/\bfabricat\w*|\bprefab\w*/.test(part) && !/\binstall\w*|\berect\w*|\bclimb\w*/.test(part)) return false;
-    if(/\b(?:at|on) (?:the )?(?:ground(?: level)?|grade)\b/.test(part.replace(/\b(?:above|over|crews?|people|workers?|spotters?|others) (?:on|at) the ground\b/g, ' ').replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' '))) return false;
+    if(/\b(?:at|on) (?:the )?(?:ground(?: level)?|grade)\b/.test(place.replace(/\b(?:above|over|crews?|people|workers?|spotters?|others) (?:on|at) the ground\b/g, ' ').replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' '))) return false;
     if(/\b(?:in|at) (?:the |our |a )?(?:[\w-]+ )?(?:shop|yard|laydown(?: yard)?)\b/.test(part) && !/\binstall\w*|\berect\w*|\bconnect(?:s|ed|ing)?\b|\bclimb\w*|\bbolt(?:s|ing)?\b|\bonto\b/.test(part)) return false;
     return (part.match(X.steel) || []).some(function(m){ return !X.notSteel.test(m); });
   });
   /* wall openings and landings (§6 rule 15) */
-  var upper = h('upperFloor'), ground = X.groundFloor.test(tx.replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' ')) && !upper, drop = h('drop');
+  var upper = h('upperFloor'), ground = X.groundFloor.test(silP5Around(tx)) && !upper, drop = h('drop');
   c.p5WallOpen = h('wallOpen') && (!ground || drop) ? 'E' : null;
   if(!c.p5WallOpen && h('wallItem') && !shopFab && !(ground && !drop)) c.p5WallOpen = (upper || drop) ? 'E' : 'C';
   /* work at height with nothing more specific (§6 rule 16) */
