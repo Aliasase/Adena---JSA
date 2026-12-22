@@ -142,6 +142,10 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
   J.forEach(a => J.forEach(b => { if(a === b) return; const t = a + ' and ' + b[0].toLowerCase() + b.slice(1), m = get(t), lost = [a, b].reduce((l, s) => l.concat(get(s).filter(x => !m.includes(x) && !old.test(x))), []);
     check('"' + t + '" keeps the lines of both jobs', lost.length === 0, lost.join(' | ')); }));
   keeps('Oil forms', 'Strip forms, clean and oil');
+  /* the crew's own words for the same work (Codex review of f54219d) */
+  [['Oil forms', ['Spray release agent on wall forms', 'Apply release agent to wall forms', 'Spray oil on forms', 'Coat forms with release agent']], ['Strip wall forms', ['Knock down wall forms', 'Pry off wall forms', 'Take down wall forms', 'Tear down wall forms']],
+   ['Set wall forms', ['Put up wall forms', 'Bolt wall forms together', 'Clamp wall forms', 'Nail wall forms together']], ['Plumb and align wall forms', ['Line up wall forms']], ['Brace wall forms', ['Put braces on wall forms', 'Install kickers on wall forms']],
+   ['Install form ties', ['Install ties in wall forms']], ['Remove shoring', ['Drop deck shores']], ['Set footing forms', ['Set and stake footing forms']]].forEach(([a, l]) => l.forEach(b => { if(a === 'Remove shoring') check(b + ' shows shores giving way', get(b).includes(E.SIL_HZ['H-BT-013'].t)); else keeps(a, b); }));
   /* the place is not the kind of forms (Codex review of 8e5f3ca) */
   ['Set wall forms', 'Set column forms', 'Brace wall forms', 'Strip wall forms', 'Install deck forms', 'Strip deck forms', 'Set footing forms'].forEach(b => ['near slab edge', 'at building edge', 'on elevated slab', 'on second floor', 'on footing', 'next to steel columns', 'at east wall', 'near excavation'].forEach(p => {
     const m = get(b + ' ' + p), lost = get(b).filter(x => !m.includes(x) && !/^(?:Use guardrails, covers, or barricades|Protect floor holes and openings|Use aerial lift)/.test(x)); check('"' + b + ' ' + p + '" keeps every line of "' + b + '"', lost.length === 0, lost.join(' | ')); }));
