@@ -41,11 +41,11 @@ Resolved items from earlier packages stay recorded in their package files. "Veri
 
 None. P4-U2 to P4-U5, P4-U8 and P4-U9 were closed by the Package 004 closeout (`SIL-PKG-004-CLOSEOUT.md`, December 21, 2026; Architect review and PO merge of that PR).
 
-## Open — Package 005 (draft, `SIL-PKG-005.md`)
+## Open — Package 005 (`SIL-PKG-005.md` r3, implemented v1.4.3-p1)
 
 | # | Item | Owner |
 |---|---|---|
-| P5-U1 | References not verified for Package 005: MSHA Part 56 fall protection and ladder rules, 29 CFR 1910 Subpart D, ANSI Z359, ANSI A92, ANSI A14, manufacturer manuals other than the JLG and Genie lift pages in `SIL-PKG-005.md` §9 (still open there: the JLG external fall arrest supplement 3128935 and any angle limit for an outside lift anchor). No proposed control rests on them alone. | Architect |
+| P5-U1 | References not verified for Package 005: MSHA Part 56 fall protection and ladder rules, 29 CFR 1910 Subpart D, ANSI Z359, ANSI A92, ANSI A14, manufacturer manuals other than the JLG and Genie lift pages in `SIL-PKG-005.md` §9 (still open there: the JLG external fall arrest supplement 3128935 and any angle limit for an outside lift anchor). No control rests on them alone. | Architect |
 
 ## Closed
 

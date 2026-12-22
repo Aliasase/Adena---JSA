@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Regression scenarios for Package 005, r3, drafted by the Engineer for the Architect's review. **Not approved.** Nothing in the app is changed by this document.
+> **Repository Record (AD-008 §6):** Regression scenarios for Package 005, r3. **Approved:** Architect review of `03fd343`: APPROVE; merged by the PO as `840d8a6`, December 22, 2026. Implemented as `tests/sil-pkg005.js` and `tests/sil-pkg005-cases.js` (build v1.4.3-p1). The scenarios below are unchanged.
 
 # SIL-PKG-005: Regression Scenarios
 
