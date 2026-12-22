@@ -326,7 +326,37 @@ const EX = [
  ['EX-194', 'Work at floor edge of slab on grade', {excH: ['H-FP-001']}],
  ['EX-195', 'Install steel beams above concrete slab on grade', {inc: ['H-BT-017'], incC: ['C-000613']}],
  ['EX-196', 'Install window above first floor', {inc: ['H-FP-022']}],
- ['EX-197', 'Install window on ground floor', {excH: ['H-FP-022']}]
+ ['EX-197', 'Install window on ground floor', {excH: ['H-FP-022']}],
+ /* Codex review of 485d7ab: getting into the lift at height, lift used as the way up, and every fixed scaffold change */
+ ['EX-198', 'Enter boom lift from roof', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000625', 'C-000629']}],
+ ['EX-199', 'Access boom lift from roof', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000625', 'C-000629']}],
+ ['EX-200', 'Mount lift platform from steel', {inc: ['H-FP-024'], incC: ['C-000603']}],
+ ['EX-201', 'Get in scissor lift from mezzanine', {inc: ['H-FP-024'], incC: ['C-000603']}],
+ ['EX-202', 'Use boom lift to access roof', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000625']}],
+ ['EX-203', 'Access steel using manlift', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000625']}],
+ ['EX-204', 'Unload crew from boom lift onto roof', {inc: ['H-FP-024'], incC: ['C-000603']}],
+ ['EX-205', 'Raise lift platform and get out on roof', {inc: ['H-FP-024'], incC: ['C-000603']}],
+ ['EX-206', 'Enter boom lift at ground level', {excH: ['H-FP-024']}],
+ ['EX-207', 'Access boom lift controls', {excH: ['H-FP-024']}],
+ ['EX-208', 'Use boom lift to paint steel', {excH: ['H-FP-024']}],
+ ['EX-209', 'Access roof drains from scissor lift', {excH: ['H-FP-024']}],
+ ['EX-210', 'Add another level to scaffold', {inc: ['H-FP-013'], incC: ['C-000592', 'C-000593', 'C-000597']}],
+ ['EX-211', 'Lower scaffold', {inc: ['H-FP-013'], incC: ['C-000593']}],
+ ['EX-212', 'Add outriggers to scaffold', {inc: ['H-FP-013'], incC: ['C-000592', 'C-000593']}],
+ ['EX-213', 'Take scaffold apart', {inc: ['H-FP-013'], incC: ['C-000597']}],
+ ['EX-214', 'Change suspended scaffold', {excC: ['C-000592', 'C-000593']}],
+ ['EX-215', 'Move rolling scaffold', {excC: ['C-000593']}],
+ ['EX-216', 'Work from scaffold', {excC: ['C-000592', 'C-000593']}],
+ /* Engineer check of each conditional control against other wordings */
+ ['EX-217', 'Unbolt guardrail', {inc: ['H-FP-004'], incC: ['C-000559', 'C-000561']}],
+ ['EX-218', 'Remove section of handrail', {inc: ['H-FP-004'], incC: ['C-000559']}],
+ ['EX-219', 'Lower safety cable', {inc: ['H-FP-004'], incC: ['C-000559']}],
+ ['EX-220', 'Drop guardrail to land material', {inc: ['H-FP-004'], incC: ['C-000560']}],
+ ['EX-221', 'Slide floor plate off opening', {inc: ['H-FP-003', 'H-FP-004'], incC: ['C-000559']}],
+ ['EX-222', 'Unload pipe from truck', {inc: ['H-FP-020'], incC: ['C-000610']}],
+ ['EX-223', 'Terminate panel from scaffold', {inc: ['H-FP-023'], incC: ['C-000628']}],
+ ['EX-224', 'Work at open wall on 4th floor', {inc: ['H-FP-022'], incC: ['C-000614']}],
+ ['EX-225', 'Lower material off scaffold', {excH: ['H-FP-013'], excC: ['C-000593']}]
 ];
 EX.forEach(scenario);
 /* what else is at the location never takes an approved hazard or control off a step (Codex reviews of 687a84e, 9c7e79c
