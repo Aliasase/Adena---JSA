@@ -5127,9 +5127,11 @@ var SIL_RX5 = {
   scaf: /\bscaffold\w*|\bswing ?stages?\b|\bmast climbers?\b|\bpump jacks?\b|\blayher\b|\brolling towers?\b/,
   scafRoll: /\b(?:rolling|baker|perry|mobile|wheeled|caster(?:ed)?)(?:[- ]type| style)? (?:\w+ )?(?:scaffold\w*|towers?)\b|\bscaffold\w* on (?:wheels|casters)\b/,
   scafSusp: /\bswing ?stages?\b|\bsuspended (?:\w+ )?(?:scaffold\w*|platforms?|stages?|access)\b|\b(?:two|2)[- ]point (?:\w+ )?scaffold\w*/,
-  liftName: /\b(?:aerial|boom|scissors?|man|mast|personnel|articulating|telescopic|knuckle boom) ?lifts?\b|\bjlgs?\b|\bgenies?\b|\bmewps?\b|\baerial (?:work )?platforms?\b|\bbucket trucks?\b|\blift baskets?\b/,
+  liftName: /\b(?:aerial|boom|scissors?|man|mast|personnel|articulating|telescopic|knuckle boom) ?lifts?\b|\bmewps?\b|\baerial (?:work )?platforms?\b|\bbucket trucks?\b|\blift baskets?\b/,
   basket: /\b(?:from|off|out of|in|into|leav\w*|exit\w*|board\w*|enter\w*)\s+(?:the\s+|a\s+)?(?:lift\s+)?baskets?\b/,
-liftPlain: /\b(?:(?:from|off|out of|in|inside|leav\w*|exit\w*|board\w*|enter\w*|driv\w*)\s+(?:of\s+)?(?:the\s+|a\s+)?|(?:into|on|onto|to|with|using|use)\s+(?:the|a)\s+|(?:return\w*|transfer\w*|back|climb\w*|step\w*|get\w*|mov\w*)\s+(?:(?:[\w-]+\s+){0,4})(?:to|on|onto|into)\s+(?=lift (?:platforms?|baskets?))|(?:return\w*|back|step\w*)\s+(?:to|onto|into)\s+(?=lift\s*(?:$|[,;.]|(?:from|and|then|using)\b)))lift(?: platforms?)?\b(?!\s+(?:the|a|an|of|plan|points?|lugs?|stations?|slings?|eyes?|material|beams?|steel|loads?|panels?|sections?|into place)\b)/,
+  liftBrand: /\bjlgs?\b|\bgenies?\b/,
+  liftLeave: /\b(?:exit\w*|leav\w*|board\w*|enter\w*|(?:step|get|climb|mov|go|transfer|return)\w*\s+(?:back\s+)?(?:from|off|off of|out of|in|into|onto))\s+(?:the\s+|a\s+)?(?:lift|lift platform|lift basket)\b(?!\s+(?:plan|points?|lugs?|stations?|slings?|eyes?|area|zone|radius)\b)/,
+  liftPlain: /\b(?:(?:from|off|out of|in|inside|leav\w*|exit\w*|board\w*|enter\w*|driv\w*)\s+(?:of\s+)?(?:the\s+|a\s+)?|(?:into|on|onto|to|with|using|use)\s+(?:the|a)\s+|(?:return\w*|transfer\w*|back|climb\w*|step\w*|get\w*|mov\w*)\s+(?:(?:[\w-]+\s+){0,4})(?:to|on|onto|into)\s+(?=lift (?:platforms?|baskets?))|(?:return\w*|back|step\w*)\s+(?:to|onto|into)\s+(?=lift\s*(?:$|[,;.]|(?:from|and|then|using)\b)))lift(?: platforms?)?\b(?!\s+(?:the|a|an|of|plan|points?|lugs?|stations?|slings?|eyes?|material|beams?|steel|loads?|panels?|sections?|into place)\b)/,
   halo: /\bhalos?\b|\bfall arrest bars?\b|\b(?:outside|external) (?:fall arrest |tie[- ]?off )?anchors?\b/,
   lines: /power ?lines?|overhead (?:electrical |electric |utility |distribution |transmission )?lines|energized (?:overhead )?lines|high[- ]voltage lines|utility lines overhead/,
   elec: /\belectrical\b|\belectricians?\b|\bwiring\b|\bwires?\b(?!\s+(?:rope|mesh|brush|wheel|tie))|\blight(?:ing)? fixtures?\b|\blighting\b|\b(?:install|replace|hang|change|repair|wire|mount|service)\w* (?:the |a |new |temporary |led |high ?bay |exit |emergency )*lights?\b(?!\s+(?:gauge|gage|duty|steel|pole bases?))|\breceptacles?\b|\bconductors?\b|\bbreakers?\b|\bswitchgear\b|\bjunction box\w*|\b(?:electrical|breaker|lighting|power|control|distribution) panels?\b|\bpanelboards?\b|\benergized\b|\bvoltage\b|\b\d{3} ?v(?:olts?)?\b|\bbus ?ducts?\b|\bconduits?\b|\bcable tray\b|\btransformers?\b/,
@@ -5137,7 +5139,7 @@ liftPlain: /\b(?:(?:from|off|out of|in|inside|leav\w*|exit\w*|board\w*|enter\w*|
   truckAct: /\b(?:climb\w*|load(?:s|ed|ing)?|un-?load\w*|off-?load\w*|strap\w*|tarp\w*|secur\w*|bind\w*|chain\w* down|tie\w* down|get(?:s|ting)? (?:on|off|up|down)|work\w* (?:on|from)|stand\w* on)\b/,
   equipClimb: /\b(?:climb\w*|mount(?:s|ing)?|dismount\w*|get(?:s|ting)? (?:on|off|up on|down from|in|out of)|step(?:s|ping)? (?:on|off|down from))\s+(?:(?:on|onto|off|into|out|of|up|down|from|and|the|a|an)\s+)*(?:[\w-]+\s+)?(?:equipment|trucks?|trailers?|excavators?|loaders?|dozers?|backhoes?|telehandlers?|tractors?|rollers?|graders?|(?:mobile |crawler )?cranes?)\b/,
 steel: new RegExp('\\b(?:install\\w*|set(?:s|ting)?|erect\\w*|connect(?:s|ed|ing)?|climb\\w*|bolt(?:ing)?(?: up)?|plumb(?:s|ing)?(?: up)?|hang(?:s|ing)?|land(?:s|ing)?|walk\\w*|onto)\\s+(?:up\\s+|out\\s+|onto\\s+|on\\s+)?' + SIL_P5_NP +
-    '(?:structural steel|steel (?:beams?|columns?|joists?|members?|girders?|stair\\w*|sections?|truss(?:es)?|frames?|purlins?|tower)|beams?|joists?|girders?|columns?|purlins?|ironwork|steel(?=\\s*(?:$|[,.;]|(?:and|with|on|onto|to|from|at|in|by|using|then|for|while|over|near|above)\\b)))(?![\\w-])(?!\\s+(?:clamps?|trolle\\w*|forms?|formwork|pockets?|protect\\w*|covers?|wraps?|seats?|fireproof\\w*|bolts?))'),
+    '(?:structural steel|steel (?:beams?|columns?|joists?|members?|girders?|stair\\w*|sections?|truss(?:es)?|frames?|purlins?|tower)|beams?|joists?|girders?|columns?|purlins?|ironwork|steel(?=\\s*(?:$|[,.;]|(?:and|with|on|onto|to|from|at|in|by|using|then|for|while|over|near|above)\\b)))(?![\\w-])(?!\\s+(?:clamps?|trolle\\w*|forms?|formwork|pockets?|protect\\w*|covers?|wraps?|seats?|fireproof\\w*|bolts?))', 'g'),
   notSteel: /\b(?:concrete|precast|pre-cast|cast[- ]in[- ]place|formwork|forms?|rebar|wood\w*|timber|glulam|lumber|cardboard|sonotubes?|drywall)\b/,
   wallOpen: /\b(?:wall|window|door|doorway|chute|louver|storefront|curtain ?wall|dock door) openings?\b|\bopenings? in (?:the |a |an )?(?:exterior |outside |brick |block |cmu )?walls?\b|\b(?:debris |trash |material )?chute openings?\b/,
   wallItem: /\b(?:install\w*|set(?:s|ting)?|remov\w*|replac\w*|hang\w*|glaz\w*|fit\w*|tak(?:e|ing) out|cut\w*)\s+(?:(?!(?:at|on|onto|from|near|by|with|using|over|under|above|below|to|in|into|for|before|after|then|through|beside|interior|cabinet|panel|truck|equipment|elevator|access|duct|oven|car)\b)[\w-]+,?\s+){0,4}(?:windows?|doors?|louvers?|curtain ?walls?|storefronts?|glazing)\b/,
@@ -5190,31 +5192,31 @@ function silConceptsP5(c, t){
   var to = tx.replace(/\b(?:re-?)?(?:drill|bor|cor|ream|tapp|punch|layout|lay out|mark)\w*\s+(?:[\w-]+\s+){0,4}holes?\b(?:\s+(?:in|through|into|on)\s+(?:the\s+|a\s+)?(?:[\w-]+\s+)?(?:slabs?|floors?|decks?|roofs?))?/g, ' zzdrilled ')
     .replace(/\b(?:bolt|anchor|screw|pilot|tap|weep|dowel|fastener|stud|rod)\s+holes?\b(?:\s+(?:in|through|into|on)\s+(?:the\s+|a\s+)?(?:[\w-]+\s+)?(?:slabs?|floors?|decks?|roofs?))?/g, ' zzdrilled ');
   c.p5Skylight = h('skylight');
-  c.p5Hatch = /\bhatch(?:es|ways?)?\b/.test(tx) && !/\b(?:duct|truck|tank|vessel) (?:access )?hatch/.test(tx);
-  c.p5Opening = c.p5Skylight || c.p5Hatch || c.p5Grate || h('cover') ||
+  c.p5Hatch = /\bhatch(?:es|ways?)?\b/.test(tx.replace(/\b(?:duct|truck|tank|vessel|equipment) (?:access )?hatch(?:es)?\b/g, ' '));
+  c.p5Opening = c.p5Skylight || c.p5Hatch || c.p5Grate || h('cover') || h('coverAct') ||
     /\b(?:floor|roof|deck|slab|mezzanine|shaft) (?:openings?|holes?)\b|\b(?:open|unprotected|uncovered) (?:holes?|openings?|shafts?)\b|\b(?:holes?|openings?) (?:in|through) (?:the |a )?(?:[\w-]+ )?(?:floors?|roofs?|decks?|slabs?|mezzanines?|grating)\b|\b(?:elevator|lift|stair|stairwell|mechanical|hoistway|vent|ventilation|utility|duct) shafts?\b|\bhoistways?\b/.test(to);
   if(c.p5Opening && /\bcover(?:s|ed|ing)?\b/.test(tx)) c.p5Cover = true;
   /* open edges (§6 rule 2): an excavation edge or a slab on grade is not an open floor edge */
   var te = tx.replace(/\b(?:under|below|beneath|underneath) (?:the |a )?(?:mezzanine|balcony|decking|metal deck|steel deck|floor deck)\b/g, ' ');
-  if(/\bon[- ]grade\b|\bslab[- ]on\b|\bfootings?\b|\bfoundations?\b|\bsidewalks?\b|\bcurbs?\b/.test(te)) te = te.replace(/\b(?:slab|floor|building) edges?\b|\bedges? of (?:the |a )?(?:[\w-]+ )?(?:floor|slab|building)\b/g, ' ');
+  if(/\bon[- ]grade\b|\bslab[- ]on\b|\bfootings?\b|\bfoundations?\b|\bsidewalks?\b|\bcurbs?\b/.test(te) && !h('upperFloor')) te = te.replace(/\b(?:slab|floor|building) edges?\b|\bedges? of (?:the |a )?(?:[\w-]+ )?(?:floor|slab|building)\b/g, ' ');
   c.p5Edge = /\bleading edges?\b|\bopen[- ]?sid(?:e|es|ed)\b|\bunprotected (?:edges?|sides?)\b|\bslab edge\b|\b(?:floor|deck|platform|mezzanine|balcony|building|level|story) edges?\b|\bedges? of (?:the |a )?(?:[\w-]+ )?(?:floor|slab|deck|platform|mezzanine|building|balcony)\b|\bmezzanines?\b|\bbalcon(?:y|ies)\b|\bperimeter (?:safety )?cables?\b|\bsafety cables?\b|\b(?:metal|steel|floor|composite) (?:roof )?deck(?:ing|s)?\b|\bdecking\b|\b(?:install|lay|weld|fasten|screw)\w* (?:down )?(?:the |new |roof )*deck\b/.test(te);
   c.p5Decking = /\bdeck(?:ing)?\b/.test(tx) && c.p5Edge;
   /* roofs (§6 rule 3) */
   c.p5Roof = /\broof\w*|\brooftops?\b/.test(tx);
   c.p5Steep = /\bsteep(?:ly)?[- ](?:sloped? |pitched? )?(?:slope |pitch )?roof\w*|\bsteep[- ](?:slope|pitch)\w*|\bhigh[- ]slope\b/.test(tx);
   c.p5Low = !c.p5Steep && /\blow[- ](?:slope|pitch)\w*|\bflat roof\w*/.test(tx);
-  c.p5Roofing = !!c.roofingAct && (c.p5Roof || /\bshingl\w*|\bmembranes?\b|\btpo\b|\bepdm\b|\bmod[- ]?bit\b|\bflashings?\b|\bparapets?\b/.test(tx)) && !/\bfoundations?\b|\bbelow[- ]grade\b|\bbasements?\b/.test(tx);
+  c.p5Roofing = !!c.roofingAct && (c.p5Roof || (/\bshingl\w*|\bmembranes?\b|\btpo\b|\bepdm\b|\bmod[- ]?bit\b|\bflashings?\b|\bparapets?\b/.test(tx) && !/\bfoundations?\b|\bbelow[- ]grade\b|\bbasements?\b/.test(tx)));
   c.p5WarnLine = /\bwarning lines?\b|\bsafety monitor\w*|\bcontrolled access zones?\b|\bcaz\b/.test(tx);
   /* fall arrest gear and rescue (§6 rule 5) */
   c.p5Gear = h('gear');
   c.p5GearInspect = c.p5Gear && c.p5InspectOnly;
-  c.p5Rescue = /\brescu\w*/.test(tx) && !/\b(?:confined space|trench|water|swift ?water|excavation|permit space) rescue\b|\brescue (?:drills?|plans?)\b/.test(tx);
+  c.p5Rescue = /\brescu\w*/.test(tx.replace(/\b(?:confined space|trench|water|swift ?water|excavation|permit space) rescue\b|\brescue (?:drills?|plans?)\b/g, ' '));
   c.p5Hll = /\bhorizontal (?:life ?lines?|cable)\b|\bhlls?\b/.test(tx);
   /* ladders (§6 rule 6) */
   c.p5Ladder = /\bladders?\b|\bstepladders?\b/.test(tx);
   c.p5LadExt = h('ladExt'); c.p5LadStep = h('ladStep');
   c.p5LadFixed = h('ladFixed') && !c.p5LadExt && !c.p5LadStep && !/\bportable ladders?\b/.test(tx);
-  c.p5LadSys = c.p5LadFixed && h('ladSys');
+  c.p5LadSys = h('ladFixed') && h('ladSys');
   c.p5LadScaf = /\bscaffold ladders?\b/.test(tx);
   c.p5LadLand = c.p5Ladder && (h('landTo') || c.p5Hatch);
   /* stairs, ramps and runways (§6 rule 8) */
@@ -5222,7 +5224,7 @@ function silConceptsP5(c, t){
   c.p5Stairs = !shopFab && /\bstair\w*|\bstep treads?\b/.test(tx.replace(/\bstair(?:well)? pressuri[sz]ation\b/g, ' '));
   c.p5StairBuild = c.p5Stairs && (new RegExp('\\b' + SIL_P5_SET + '\\s+' + SIL_P5_NP + 'stair\\w*').test(tx) || /\b(?:pan|skeleton|unfinished|unfilled|incomplete) (?:\w+ )?stair\w*|\bmissing (?:treads?|rails?)\b/.test(tx)) && !shopFab;
   /* scaffolds (§6 rule 9) */
-  c.p5Scaf = h('scaf') && !c.p4Personnel;
+  c.p5Scaf = h('scaf');
   c.p5ScafRoll = c.p5Scaf && h('scafRoll');
   c.p5ScafSusp = c.p5Scaf && h('scafSusp');
   var SC = '(?:[\\w-]*scaffold\\w*|swing ?stages?|mast climbers?|pump jacks?|layher|rolling towers?)';
@@ -5234,8 +5236,10 @@ function silConceptsP5(c, t){
   c.p5ScafInspect = c.p5Scaf && !c.p5ScafChange && c.p5InspectOnly;
   c.p5ScafUse = c.p5Scaf && !c.p5ScafChange && !c.p5ScafInspect && new RegExp('\\b(?:from|on|onto|off|in|us(?:e|es|ing)|with|climb\\w*|access\\w*|work\\w*)\\b[^.;]*' + SC).test(tx);
   /* aerial and scissor lifts (§6 rule 10) */
-  c.p5LiftNamed = h('liftName') && !c.p4Tele && !(c.p4Personnel && !/\b(?:aerial|boom|scissors?|man) ?lifts?\b/.test(tx));
-  c.p5Lift = c.p5LiftNamed || ((h('liftPlain') || h('basket')) && !c.p4Crane && !c.p4HoistDev && !c.p4Gear && !c.p4Fork && !c.p4Tele);
+  /* a lift named by type, or a person getting on or off "the lift", is a lift whatever else is at the location. A brand
+     name beside a telehandler, or a bare "lift" beside a crane or rigging, can mean something else */
+  c.p5LiftNamed = X.liftName.test(c.p4Personnel ? tx.replace(/\bpersonnel lifts?\b|\blift baskets?\b/g, ' ') : tx) || (h('liftBrand') && !c.p4Tele);
+  c.p5Lift = c.p5LiftNamed || (h('liftLeave') && !c.p4Personnel) || ((h('liftPlain') || h('basket')) && !c.p4Crane && !c.p4HoistDev && !c.p4Gear && !c.p4Fork && !c.p4Tele);
   c.p5BoomLift = c.p5Lift && /\bboom ?lifts?\b|\barticulat\w*|\btelescopic\b|\bman ?lifts?\b|\bjlg\b|\bbucket trucks?\b|\bknuckle\b/.test(tx);
   c.p5Halo = c.p5Lift && h('halo');
   /* leaving or boarding the platform at height. Parking, returning or leaving the machine itself, moving material and
@@ -5244,29 +5248,37 @@ var LP = '(?:(?:the|a|an|our)\\s+)?(?:(?!(?:to|from|onto|into|on|off|at)\\b)[\\w
   var tl = tx.replace(new RegExp('\\breturn\\w*\\s+' + LP + '\\b', 'g'), ' zzpark ')
     .replace(new RegExp('\\bleav\\w*\\s+' + LP + '\\s+(?:parked|charg\\w*|overnight|running|unattended|(?:at|in|on|by) (?:the )?(?:gate|yard|laydown|charger|charge|shop|site|corner|street|parking lot|night|place)|down|lowered)\\b', 'g'), ' zzpark ')
     .replace(/\btransfer\w*\s+(?:(?:the|a|all|new|steel)\s+)*(?:materials?|tools?|loads?|pipes?|conduits?|beams?|panels?|supplies|equipment|parts?|duct\w*|bolts?)\b/g, ' zzmaterial ')
-    .replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' above ');
+    .replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' above ')
+    .replace(/\b(?:beside|next to|near|past|around|under|alongside) (?:the |a )?(?:[\w-]+ )?lifts?\b/g, ' zznearby ');
   var leaveV = /\bexit(?:s|ed|ing)?\b|\bleav(?:e|es|ing)\b|\bstep(?:s|ped|ping)? (?:off|out|onto|over|from)\b|\bget(?:s|ting)? (?:off|out|on|onto|back on|into)\b|\bclimb\w* (?:off|out|onto|over|back|into|from)\b|\b(?:mov(?:e|es|ing)|go(?:es|ing)?|cross\w*)\s+(?:from|out of|off)\b|\b(?:access\w*|enter\w*)\s+(?:the\s+|a\s+)?(?:upper\s+)?(?:roof|steel|structure|deck|mezzanine|landing|platform|catwalk|floor|level|building|beam)s?\b[^.;]*\bfrom\b|\btransfer\w*|\breturn\w*|\bboard(?:s|ed|ing)? (?:the |a )?(?:[\w-]+ )?(?:lift|jlg|genie|platform|basket)\b|\bre-?enter\w*|\bdisembark\w*|\bdismount\w*/;
   /* getting on or off on the ground counts only when the ground is where that move happens */
   var atGround = /\b(?:at|on|to) (?:the )?(?:ground|grade)\b(?! ?(?:floor|crew))|\bground level\b|\bfully lowered\b/, upHigh = /\b(?:roof|steel|structure|beam|column|mezzanine|catwalk|height|elevat\w*)\b/;
+  var liftUsed = /\blifts?\b|\bjlg\b|\bgenie\b|\bmewps?\b|\bbucket truck\b|\baerial\b|\bbaskets?\b/.test(tl); /* a lift the crew only works beside is not the one they leave */
   var parts = tl.split(/[,;.]|\bthen\b|\band\b/);
-  c.p5Transfer = c.p5Lift && (c.p5Halo || parts.some(function(part, i){
+  c.p5Transfer = c.p5Lift && (c.p5Halo || liftUsed && parts.some(function(part, i){
     if(!leaveV.test(part)) return false;
     if(upHigh.test(part)) return true;
     return !(atGround.test(part) || (i > 0 && /\blower\w*/.test(parts[i - 1]) && !upHigh.test(parts[i - 1])));
   }));
   /* overhead lines and energized parts, two separate records (§6 rule 11) */
   c.p5Lines = c.p4Lines || h('lines');
-  var longMat = /\blong (?:materials?|pipes?|conduits?|poles?|sections?|lengths?)\b|\b(?:carry\w*|handl\w*|stand\w*|rais\w*|mov\w*)\s+(?:[\w-]+\s+){0,3}(?:pipes?|conduits?|rebar|poles?|lumber|rods?|siding|gutters?|ladders?)\b/.test(tx) && !c.p4Crane;
+  var longMat = /\blong (?:materials?|pipes?|conduits?|poles?|sections?|lengths?)\b|\b(?:carry\w*|handl\w*|stand\w*|rais\w*|mov\w*)\s+(?:[\w-]+\s+){0,3}(?:pipes?|conduits?|rebar|poles?|lumber|rods?|siding|gutters?|ladders?)\b/.test(tx);
   c.p5LongLines = c.p5Lines && longMat;
   c.p5Elec = X.elec.test(tx.replace(new RegExp(X.lines.source, 'g'), ' '));
   /* trucks and equipment (§6 rule 12) */
   c.p5Truck = X.truck.test(tx.replace(/\b(?:boom|bucket|crane|concrete|vac(?:uum)?|water|fuel|service|pump|dump|knuckle boom) trucks?\b/g, ' ').replace(/\b(?:office|job|gang|tool) trailers?\b/g, ' ')) && X.truckAct.test(tx);
-  c.p5EquipClimb = h('equipClimb') && !c.p5Lift;
+  c.p5EquipClimb = h('equipClimb');
   /* water (§6 rule 13): personnel lifts keep H-RH-077 */
   c.p5Water = (h('waterNear') || h('waterBody')) && !c.p4Personnel;
   /* steel (§6 rule 14) */
-  c.p5Steel = h('steel') && !X.notSteel.test(tx);
-  c.p5SteelAct = c.p5Steel && !shopFab && !(/\bfabricat\w*|\bprefab\w*/.test(tx) && !/\binstall\w*|\berect\w*|\bclimb\w*/.test(tx)) && !/\b(?:at|on) (?:the )?(?:ground(?: level)?|grade)\b/.test(tx) && !(c.p4Shop && !/\berect\w*|\bconnect\w*|\bclimb\w*/.test(tx));
+  /* judged on the member handled and on its own part of the step: a concrete slab below, a crew on the ground or a shop
+     next door does not cancel steel named as the thing being set */
+  c.p5SteelAct = tx.split(/[,;.]|\bthen\b/).some(function(part){
+    if(/\bfabricat\w*|\bprefab\w*/.test(part) && !/\binstall\w*|\berect\w*|\bclimb\w*/.test(part)) return false;
+    if(/\b(?:at|on) (?:the )?(?:ground(?: level)?|grade)\b/.test(part.replace(/\b(?:above|over|crews?|people|workers?|spotters?|others) (?:on|at) the ground\b/g, ' ').replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' '))) return false;
+    if(/\b(?:in|at) (?:the |our |a )?(?:[\w-]+ )?(?:shop|yard|laydown(?: yard)?)\b/.test(part) && !/\berect\w*|\bconnect(?:s|ed|ing)?\b|\bclimb\w*/.test(part)) return false;
+    return (part.match(X.steel) || []).some(function(m){ return !X.notSteel.test(m); });
+  });
   /* wall openings and landings (§6 rule 15) */
   var upper = h('upperFloor'), ground = X.groundFloor.test(tx.replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' ')) && !upper, drop = h('drop');
   c.p5WallOpen = h('wallOpen') && (!ground || drop) ? 'E' : null;

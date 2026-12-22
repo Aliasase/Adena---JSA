@@ -169,7 +169,20 @@ const EX = [
  ['EX-49', 'Inspect scaffold before use', {inc: ['H-FP-012'], incC: ['C-000624'], excC: ['C-000591'], excH: ['H-FP-013']}],
  ['EX-50', 'Inspect scaffold and stock with block', {incC: ['C-000591']}],
  ['EX-51', 'Install windows above ground level', {inc: ['H-FP-022']}],
- ['EX-52', 'Bend knees to lift', {excH: ['H-FP-015']}]
+ ['EX-52', 'Bend knees to lift', {excH: ['H-FP-015']}],
+ /* Codex review of 687a84e (EX-53, EX-54) and the Engineer's audit of every other step-wide exclusion */
+ ['EX-53', 'Exit boom lift onto roof next to telehandler', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000625', 'C-000629']}],
+ ['EX-54', 'Install steel beams over concrete slab', {inc: ['H-BT-017'], incC: ['C-000613', 'C-000044']}],
+ ['EX-55', 'Exit lift onto roof next to crane', {inc: ['H-FP-024']}],
+ ['EX-56', 'Set steel beams beside the shop', {inc: ['H-BT-017']}],
+ ['EX-57', 'Bolt up beam above crew on the ground', {inc: ['H-BT-017']}],
+ ['EX-58', 'Work from scaffold next to crane man basket', {inc: ['H-FP-011']}],
+ ['EX-59', 'Review rescue plan and rescue hanging worker', {inc: ['H-FP-006']}],
+ ['EX-60', 'Work at slab edge on second floor above foundation', {inc: ['H-FP-001']}],
+ ['EX-61', 'Cover holes drilled in slab', {inc: ['H-FP-003', 'H-FP-004']}],
+ ['EX-62', 'Install steel columns on concrete footings', {inc: ['H-BT-017']}],
+ ['EX-63', 'Climb onto truck bed beside boom lift', {inc: ['H-FP-020'], excH: ['H-FP-024']}],
+ ['EX-64', 'Set precast columns with crane', {excC: ['C-000613']}]
 ];
 EX.forEach(scenario);
 console.log('PASS ' + pass + ' FAIL ' + fail); fails.forEach(f => console.log(f));
