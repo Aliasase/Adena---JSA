@@ -2,7 +2,7 @@
 
 # SIL-PKG-005: Fall Protection and Access
 
-**Revision:** r2 draft (Architect review of `f8d7c1b`: CHANGES; every finding is answered in §12) · **Date:** December 21, 2026 · **Base:** v1.4.2-p2 (`main` at `5b3c8d9`)
+**Revision:** r3 draft (Architect reviews of `f8d7c1b` and `5012ba5`: CHANGES; every finding is answered in §12 and §13) · **Date:** December 21, 2026 · **Base:** v1.4.2-p2 (`main` at `5b3c8d9`)
 **Regression scenarios:** `SIL-PKG-005-REGRESSION.md`
 
 **Who authored this.** The Architect leads safety content (GOVERNANCE.md §1). In Packages 001 to 004 the Architect sent a candidate library and the Engineer reconciled it. This time the Engineer drafted the content from the live app's gaps and the OSHA text, so the Product Owner has nothing to paste. The Product Owner chose to keep this draft for the Architect to review ("Keep your draft", December 21, 2026). Every hazard, control and rule below is a proposal. The Architect may add, change or strike any of it.
@@ -57,13 +57,13 @@ Source "current app line" means the words are unchanged. Conditions in italics d
 | H-FP-021 | Drowning after a fall into water while working over or near it | New | C-000549; C-000550 |
 | H-FP-022 | Fall through a wall, window or door opening, or off an unguarded landing | New | C-000614 *(if a wall, window or door opening)*; C-000616 *(if a ladder or hatch reaches a landing or roof)*; C-000615 *(if a ladder or hatch goes through an opening)*; C-000039; C-000042; C-000043; C-000044; C-000609; C-000047 |
 | H-FP-023 | Electric shock from energized parts while working from a ladder, scaffold or lift | New | C-000628 *(if electrical work, wiring or equipment is named)*; C-000584 *(if ladder)* |
-| H-FP-024 | Fall while transferring between a lift platform and the structure | New | C-000625; C-000630; C-000603; C-000629; C-000039; C-000042; C-000043; C-000044 |
+| H-FP-024 | Fall while transferring between a lift platform and the structure | New | C-000603; C-000625; C-000630 *(if a halo, fall arrest bar or outside anchor is named)*; C-000629; C-000039; C-000042; C-000043; C-000044 |
 
 ### Controls added to approved records
 
 | Record | Added |
 |---|---|
-| H-BT-017 (Fall from an elevated work position) | C-000613 *(if structural steel, ride track or a column is climbed, set, installed or connected)*; C-000557 *(if a roof, edge or perimeter is named)*; C-000555 *(if a roof is named)*; C-000620 *(if a warning line, monitor or controlled zone is named)*; C-000574 *(if rescue)* |
+| H-BT-017 (Fall from an elevated work position) | C-000613 *(if structural steel, ride track or a column is climbed, set, installed or connected)*; C-000557 *(if a roof, edge or perimeter is named)*; C-000619 *(if steep roof)*; C-000555 *(if a roof is named)*; C-000620 *(if a warning line, monitor or controlled zone is named)*; C-000574 *(if rescue)* |
 | H-BT-018 (Dropped tools, equipment, hardware or materials striking personnel below) | C-000609 *(if an edge, opening, roof or scaffold is named)* |
 | H-DF-026 (Failure of an anchor used for fall protection, suspended access or lifting) | C-000561 *(if fall arrest gear is used)* |
 | H-DF-043 (Swing fall) | C-000621; C-000567 |
@@ -75,17 +75,20 @@ Source "current app line" means the words are unchanged. Conditions in italics d
 |---|---|---|---|---|
 | T-20 | C-000042 | When using personal fall protection on steel, connect to an approved anchorage rated for the system | When using personal fall protection, connect to an approved anchorage rated for the system | It already shows on scaffold, ladder and roof steps, where "on steel" is wrong |
 | T-21 | C-000549 | Over or near water, everyone on the platform wears a Coast Guard-approved life jacket or buoyant work vest, checked for damage before and after each use. | Over or near water, wear a Coast Guard-approved life jacket or buoyant work vest, checked for damage before and after each use. | Lets the same control serve all work over water |
-| T-22 | C-000550 | Over or near water, keep ring buoys with line and a lifesaving skiff ready for rescue before anyone is hoisted. | Over or near water, keep ring buoys with line and a lifesaving skiff ready for rescue before work starts. | Same |
+| T-22 | C-000550 | Over or near water, keep ring buoys with line and a lifesaving skiff ready for rescue before anyone is hoisted. | Over or near water, keep ring buoys with line within easy reach and a lifesaving skiff immediately available the whole time anyone is working there. | Same, and the skiff must stay available while crews are exposed, not only at the start (1926.106(c), (d)) |
 | T-23 | C-000041 | Never tie off to the steel or an adjacent structure from a lift | While working from a lift platform, never tie off to the steel or an adjacent structure | The current words contradict a transfer onto the structure. The rule for work on the platform stays the same, and it now reads correctly on every record that offers it (H-BT-017 and H-FP-015) |
 | T-24 | C-000040 | In boom and scissor lifts, wear compatible personal fall protection attached to the manufacturer-approved anchorage point | On a boom or scissor lift platform, wear compatible personal fall protection and stay 100% tied off to the manufacturer-approved anchor point | States the Product Owner's rule (December 21, 2026, below) in plain words. P-000004 already requires it |
 
-**Product Owner rule for lifts (voice call in Claude Duet, December 21, 2026, 22:06Z).** From the call transcript, so a word may be misheard: "if there's any mention of leaving a basket in the steps out onto the steel, that would invoke the hazard of the fall, obviously, and a fall during transfer. And the control measure would be to always have 100% tie off, while being tied off to the lift basket, tie off to the structure, next, and then remove the lanyard from the basket." He asked for the words "lift platform". H-FP-024, C-000625, C-000630, T-23 and T-24 carry it. The same order in reverse for coming back is the Engineer's addition.
+**Product Owner rule for lifts.** Given in Claude Duet on December 21 and 22, 2026. The latest decision governs.
 
-**Outside anchor ("Halo").** The Product Owner's second method, for a roof or structure with no anchor. He described a manufacturer-supplied accessory that bolts around the outside of the platform rim, with a ring on a cable or a trolley in a rail. The machine is shut off, the worker hooks to the outside anchor before unhooking from the inside anchor, and then goes out through the gate. He asked for the control to be brief, so C-000630 is one line and this note keeps the rest. "Halo" is his field name; it was not found in the manufacturer pages read. JLG calls its version an external fall arrest system and Genie calls its version a fall arrest bar.
+- On a lift platform (his term), 100% tied off to the manufacturer's approved anchor point. T-24 carries it.
+- Any step that mentions leaving the platform for the structure shows the fall hazard and a fall during transfer (H-FP-024).
+- **Latest decision, December 22, 2026, 00:01Z, quoted: "How about follow the manufacturers's rule for tie-off and transferring", corrected seconds later to "while transferring".** He gave it after he was shown that his own order (hook to an anchor outside, unhook inside, open the gate, transfer; December 21, 23:58Z) differs from JLG's, which keeps the platform lanyard on until the transfer is safe and complete. It replaces that order. C-000625 now points to the manufacturer's rule, and no hook and unhook order of our own is written in any control.
+
+**Outside anchor ("Halo").** The Product Owner's second method, for a roof or structure with no anchor. He described a manufacturer-supplied accessory that bolts around the outside of the platform rim, with a ring on a cable or a trolley in a rail, used with the machine shut off. He asked for the control to be brief, so C-000630 is one line and this note keeps the rest. It is offered only when a step names a halo, fall arrest bar or outside anchor, because it is not allowed on every lift. "Halo" is his field name; it was not found in the manufacturer pages read. JLG calls its version an external fall arrest system and Genie calls its version a fall arrest bar.
 
 **The 15-degree figure is not in the control.** He gave 15 degrees as the most an SRL may run off the outside anchor, from field knowledge. The JLG and Genie pages read (§9) state no angle, so C-000630 says to use it the way the manufacturer says.
 
-**One difference to check.** The Product Owner's order is hook to the structure, unhook from the platform, then exit. JLG's boom and scissor manuals say the platform lanyard stays connected until the transfer is safe and complete, which is after stepping across. C-000625 fixes only what both share (hook up outside before unhooking inside), so it is right under either order.
 
 
 H-RH-077 (drowning on a personnel lift) is unchanged and stays limited to personnel lifts, as the Product Owner decided on December 21, 2026. H-FP-021 covers other work over or near water. The approved Package 004 rule and its C-000508 and C-000511 pairings are unchanged.
@@ -148,7 +151,7 @@ H-RH-077 (drowning on a personnel lift) is unchanged and stays limited to person
 | C-000600 | On a swing stage or suspended platform, keep the guardrails in place and also tie off to an anchor separate from the scaffold. Don't get on until the ropes and tiebacks have been checked this shift. | R | 1926.451(d)(10), (g)(1)(ii), (g)(3) | H-FP-011, H-FP-012 |
 | C-000601 | Stop work at height in storms, high wind or lightning, and clear ice, mud and slick material before going back. | R, BP | 1926.451(f)(8), (f)(12); best practice (other work at height) | H-FP-001, H-FP-002, H-FP-011, H-FP-012, H-FP-016 |
 | C-000602 | Keep both feet on the lift floor. Never climb or stand on the rails, or use a ladder or plank in the lift. | R, BP | 1926.453(b)(2)(iv); OSHA scissor lift eTool | H-FP-015 |
-| C-000603 | Leave or board a lift platform at height only where the manufacturer allows it for that lift and the site has approved the landing. Use the gate, never the rails. Otherwise use another way up. | M, BP | Mfr (JLG); best practice | H-FP-024 |
+| C-000603 | Leave or board a lift platform at height only if the manufacturer allows it for that exact lift and the site has approved the landing and the tie-off method. If not, stop and use another way up. Use the gate, never the rails. | M, BP | Mfr (JLG); best practice | H-FP-024 |
 | C-000604 | Check the lift and test the controls, including the ground controls, before use each day. | R, M | 1926.453(b)(2)(i), (ix); Mfr | H-FP-015, H-FP-016, H-FP-017 |
 | C-000605 | Check the ground and travel path for holes, covers, drop-offs, slopes and soft spots. | BP, M | OSHA scissor lift eTool; Mfr | H-FP-016 |
 | C-000606 | Stay within the lift's load, slope and wind limits. | R, M | 1926.453(b)(2)(vi); Mfr | H-FP-016 |
@@ -161,21 +164,21 @@ H-RH-077 (drowning on a personnel lift) is unchanged and stays limited to person
 | C-000613 | Reach the steel by ladder or lift where you can. If you have to climb it, stay tied off the whole way. | P, BP | company policy P-000003; best practice | H-BT-017 |
 | C-000614 | Keep a guardrail across any wall, window or door opening with a drop outside. If it has to come out for the work, tie off first and put it back before you leave. | R, P | 1926.501(b)(14); company policy P-000003 | H-FP-022 |
 | C-000615 | Where a ladder comes up through a guarded opening or hatch, use a gate or an offset entry, and close it behind you. | R | 1926.502(b)(13) | H-FP-003, H-FP-009, H-FP-022 |
-| C-000616 | Before you step off a ladder, make sure the landing or roof edge is guarded, or your tie-off is ready to connect. | R, P | 1926.501(b)(1), (b)(15); company policy P-000003 | H-FP-009, H-FP-022 |
+| C-000616 | Step off a ladder only onto a guarded landing, or with an approved tie-off already connected before you leave the ladder. If you have neither, use another way up. | R, P | 1926.501(b)(1), (b)(15); company policy P-000003 | H-FP-009, H-FP-022 |
 | C-000617 | Keep guardrails on every open side of a raised ramp or runway. | R | 1926.501(b)(6); 1926.502(b)(14) | H-FP-010 |
 | C-000618 | Don't drive a lift or other equipment over a floor cover unless the cover is approved for that equipment fully loaded. If you can't confirm it, go around. | R, M | 1926.502(i)(1), (i)(2); Mfr | H-FP-003, H-FP-016 |
-| C-000619 | On a steep roof, use guardrails with toe boards, nets or tie-off. A warning line or safety monitor doesn't count. | R | 1926.501(b)(11) | H-FP-002 |
+| C-000619 | On a steep roof, use guardrails with toe boards, nets or tie-off. A warning line or safety monitor doesn't count. | R | 1926.501(b)(11) | H-FP-002, H-BT-017 |
 | C-000620 | Outside low-slope roofing work, a warning line, safety monitor or controlled access zone doesn't replace guardrails, nets or tie-off. | R, P | 1926.501(b)(1), (b)(2); company policy P-000003 | H-FP-001, H-BT-017 |
 | C-000621 | Before you hook up, check that a fall couldn't reach the floor or steel below or swing you into something. If it could, use a different approved setup. | R, BP | 1926.502(d)(16)(iii); swing check is best practice | H-FP-001, H-FP-015, H-DF-043, H-DF-044 |
 | C-000622 | Have someone on the ground who can lower the lift, and agree how you'll get help if it can't be lowered. | R, BP | 1926.453(b)(2)(ix) (ground controls); 1926.502(d)(20); best practice | H-FP-015 |
 | C-000623 | After a scaffold is moved or changed, have the competent person check it again before anyone gets on. | R | 1926.451(f)(3), (f)(7) | H-FP-011, H-FP-012, H-FP-014 |
 | C-000624 | Only the competent person inspects and releases the scaffold. Keep everyone else off until it is released, and repair or tag out anything damaged or missing. | R, BP | 1926.451(f)(3), (f)(4); tags are site practice | H-FP-012 |
-| C-000625 | When you leave a lift platform, stay 100% tied off: hook to an approved anchor on the structure, or to the approved outside anchor on the lift, before you unhook inside the platform. Coming back, hook inside the platform before you unhook outside it. | PO, M, R | Product Owner rule, December 21, 2026; Mfr (JLG); 1926.501(b)(1); OSHA letter May 3, 2001 | H-FP-024 |
-| C-000626 | On a lift over water, stay tied off to the platform. If the plan doesn't cover both the fall and the drowning risk, get site safety to settle the setup before work starts. | P, BP | company policy P-000004; best practice | H-FP-015 |
-| C-000627 | Where an extension ladder takes you up to a landing or roof, run the rails at least 3 feet above it. | R | 1926.1053(b)(1) | H-FP-008, H-FP-009 |
+| C-000625 | Follow the lift manufacturer's rule for tie-off while transferring, and stay 100% tied off the whole way across, going out and coming back. | PO, M, R | Product Owner rule, December 22, 2026; Mfr (JLG); 1926.501(b)(1); OSHA letter May 3, 2001 | H-FP-024 |
+| C-000626 | On a lift over or near water where someone could drown, stay tied off to the platform. If the plan doesn't cover both the fall and the drowning risk, stop and get site safety to settle the setup first. | P, BP | company policy P-000004; best practice | H-FP-015 |
+| C-000627 | Where an extension ladder takes you up to a landing or roof, run the rails at least 3 feet above it. If they can't reach, secure the top and provide an approved grab rail, or use another way up. | R | 1926.1053(b)(1) | H-FP-008, H-FP-009 |
 | C-000628 | Treat wiring and electrical parts as live until a qualified electrical worker has turned them off, locked them out and tested them. | R, BP | 1926.416(a)(1), (a)(3); best practice | H-FP-023 |
 | C-000629 | Keep the lift shut off while anyone on it is hooked to the structure, or anyone off it is hooked to the lift. | M, PO, BP | Mfr (JLG, Genie: no machine functions while a worker is outside the platform); Product Owner; best practice | H-FP-024 |
-| C-000630 | Where the structure has no anchor, use only the lift manufacturer's approved outside anchor (halo or fall arrest bar), installed and used the way the manufacturer says. | PO, M | Product Owner rule, December 21, 2026; Mfr (JLG, Genie) | H-FP-024 |
+| C-000630 | Use a halo or fall arrest bar (outside anchor) only if the lift manufacturer approves it for that exact lift, and install and use it the way the manufacturer says. | PO, M | Product Owner rule, December 21, 2026; Mfr (JLG, Genie) | H-FP-024 |
 
 ## 5. Where this draft is stricter than OSHA
 
@@ -190,7 +193,7 @@ These are company policy or best practice. The records say so and never present 
 | C-000595 | Guardrails or personal fall arrest on most scaffolds over 10 feet (1926.451(g)(1)(vii)) | Rails first. Other fall protection only where the competent person has put it in place |
 | C-000620 | A leading edge crew may use a controlled access zone under a fall protection plan where the usual systems are infeasible or a greater hazard (1926.501(b)(2)(i)) | Guardrails, nets or tie-off, company policy P-000003 |
 | C-000603 | The letter of May 3, 2001 does not mention manufacturer approval for a transfer | Manufacturer and site approval first, through the gate |
-| C-000625 | Fall protection during the transfer: tied off to the lift, if it is designed for it, **or** to the structure (same letter) | Tied off to the structure, or to the manufacturer's outside anchor, **before** unhooking inside the platform, Product Owner rule |
+| C-000625 | Fall protection during the transfer: tied off to the lift, if it is designed for it, **or** to the structure (same letter) | 100% tied off the whole way, by the manufacturer's rule for that lift, Product Owner rule |
 | C-000626 | OSHA treats unhooking over water with a life vest as de minimis (letter, March 20, 2010) | Stay tied off, company policy P-000004. The letter is not used as permission to unhook |
 | C-000565 | Two snap hooks may connect if both are locking and designed for it (1926.502(d)(6)) | Never |
 | C-000568 | Two people may share a vertical lifeline during elevator shaft construction under listed conditions (1926.502(d)(10)(ii)) | One person per vertical lifeline |
@@ -205,11 +208,11 @@ These are company policy or best practice. The records say so and never present 
 2. **Open edges (H-FP-001).** Shows for a leading edge, open side, floor, slab, deck or platform edge, mezzanine, balcony, perimeter cable or metal decking. An excavation edge keeps the excavation lines instead.
 3. **Roofs.** The approved split stays (disposition PD-2). Roofing work shows H-FP-002. Other work on a roof shows H-BT-017 with the roof controls, and no roofing lines.
    - C-000562 (warning line) is offered only for **roofing work** on a roof named **low-slope or flat**. It is never offered for a leading edge, a steep roof, or other work on a roof.
-   - C-000619 is offered when roofing work names a steep roof.
+   - C-000619 is offered whenever a steep roof is named, for roofing work (H-FP-002) or any other work (H-BT-017). It brings no roofing or warning line suggestions with it.
    - C-000620 is offered when a step that is not low-slope roofing names a warning line, safety monitor or controlled access zone.
 4. **Installing or removing protection (H-FP-004).** Shows when guardrails, handrails, stair rails, toe boards, safety cable, covers, grating, nets, lifelines or warning lines are installed, set, built, welded, bolted, opened, moved or removed. Painting or cleaning a rail does not count.
 5. **Fall arrest gear (H-FP-005, H-FP-006, H-DF-043, H-DF-044).** Show when a harness, lanyard, SRL, lifeline, rope grab, beamer or tying off is named. If the step only inspects the gear, only H-FP-005 shows. H-FP-006 also shows for a rescue step. Rescue planning (C-000044) does not depend on these words: it is offered on every edge, opening, roof, scaffold and lift record.
-6. **Ladders (H-FP-007, H-FP-008).** Show when a ladder is used, climbed, set up or moved. "Climb" by itself no longer means a ladder. A fixed ladder does not show H-FP-008. "Ladder rack", "ladder tray" and "cable ladder" are not ladders. The extension ladder controls (C-000577, C-000627) need the words "extension ladder", and the 3-foot rule also needs a landing, roof or other level to climb to. C-000583 needs a climbing system, safety cable, rail or SRL named with the fixed ladder.
+6. **Ladders (H-FP-007, H-FP-008).** Show when a ladder is used, climbed, set up or moved. "Climb" by itself no longer means a ladder. A fixed ladder does not show H-FP-008. "Ladder rack", "ladder tray" and "cable ladder" are not ladders. The extension ladder controls (C-000577, C-000627) need the words "extension ladder", and the 3-foot rule also needs a landing, roof or other level to climb to. It carries OSHA's alternative for a ladder that is too short: top secured and a grab rail, or another way up. C-000583 needs a climbing system, safety cable, rail or SRL named with the fixed ladder.
 7. **Access (H-FP-009).** Shows with a ladder or scaffold, as today.
 8. **Stairs (H-FP-010).** Shows for stairs, stair towers, ramps and runways.
 9. **Scaffolds.**
@@ -219,8 +222,8 @@ These are company policy or best practice. The records say so and never present 
    - A rolling, Baker or mobile scaffold also shows H-FP-014. Moving one counts as moving a scaffold, so the competent person, access and fall protection controls show too.
    - A suspended scaffold or swing stage takes C-000600 instead of the base and tie controls, and instead of C-000595, because OSHA requires guardrails **and** personal fall arrest on it.
    - H-BT-018 keeps C-000047 and adds C-000609 on every scaffold step, so people below stay protected while the scaffold is in use.
-10. **Aerial and scissor lifts.** H-FP-015 to H-FP-018 show when a lift is used or driven. Any step that mentions leaving or boarding a lift platform or basket at height (exit, leave, step off, get off, climb out, transfer, return), or a halo, fall arrest bar or outside anchor on a lift, also shows H-FP-024 with C-000625 and C-000603, plus C-000629 and C-000630.
-   - This covers **every** lift platform: boom, scissor, or type not named. The Product Owner's rule names no lift type. OSHA's tie-off ban in 1926.453(b)(2)(iii) applies while working from an aerial lift, and its May 3, 2001 letter says that paragraph does not apply to scissor lifts, so neither blocks tying off to the structure for a transfer. P-000004 still holds because the worker stays tied to the platform until tied to the structure. C-000603 keeps out any lift whose manufacturer does not allow it. JLG's 1930ES and 1532E3 **scissor** lift manuals discourage transfers at height, but where one is necessary they allow it through the gate with two lanyards, one to the platform and one to the structure. Genie's transfer guidance was found for boom lifts only.
+10. **Aerial and scissor lifts.** H-FP-015 to H-FP-018 show when a lift is used or driven. Any step that mentions leaving or boarding a lift platform or basket at height (exit, leave, step off, get off, climb out, transfer, return), or a halo, fall arrest bar or outside anchor on a lift, also shows H-FP-024 with C-000603 and C-000625, plus C-000629. **Showing the hazard is not permission to transfer:** C-000603 comes first and says to stop and use another way up unless the manufacturer and the site allow it. C-000630 is added only when the step names a halo, fall arrest bar or outside anchor.
+   - This covers **every** lift platform: boom, scissor, or type not named. The Product Owner's rule names no lift type. OSHA's tie-off ban in 1926.453(b)(2)(iii) applies while working from an aerial lift, and its May 3, 2001 letter says that paragraph does not apply to scissor lifts, so neither blocks tying off to the structure for a transfer. P-000004 still holds because the worker is tied off to the platform while on it. C-000603 keeps out any lift whose manufacturer does not allow it. JLG's 1930ES and 1532E3 **scissor** lift manuals discourage transfers at height, but where one is necessary they allow it through the gate with two lanyards, one to the platform and one to the structure. Genie's transfer guidance was found for boom lifts only.
    - C-000040 and C-000041 stay on the step. T-23 keeps C-000041 true next to both methods: the worker hooks to the structure or the outside anchor to leave, not to work from the platform.
 11. **Electrical, two separate records.**
    - Overhead lines (H-FP-019): Explicit when overhead or power lines are named with a ladder, scaffold, lift or long material. Conditional for other extension ladder, scaffold erection and boom lift steps.
@@ -323,6 +326,7 @@ Read on www.osha.gov on December 21, 2026 through a page reader that returns quo
 | Letter, March 20, 2010 | Main points | Tie-off in aerial lifts over water (§5) |
 | Letter, March 10, 2004 (archived) | Main points | Trucks and trailers |
 | JLG manuals, copies on manualslib.com: 1930ES and 1532E3 (scissor lifts), 600SC (boom lift) | Platform-to-structure transfer rule | Transfers discouraged; gate only, platform within 1 foot of the structure, 100% tie-off with two lanyards, platform lanyard stays on until the transfer is complete |
+| JLG transfer guidance, jlg.com, May 6, 2021 | Transfer rule | Same rule as the manuals. It does not separate boom and scissor lifts |
 | JLG external fall arrest pages (400S and E600J manual copies; JLG accessory sheet, boom lifts) | Accessory rules | One person; lanyard no longer than 6 feet; no machine functions while outside the platform. No angle limit stated. The separate JLG supplement 3128935 could not be read |
 | Genie operator manual 233990, fall arrest guidance and fall arrest bar manual (boom lifts) | Exit rules | One person; an SRL is allowed with no more than 6 feet of free fall; don't operate the boom once the worker is out. No angle limit stated |
 | SHIB 03-24-2004 | Recommendations | Suspension after a fall (guidance, not a rule) |
@@ -354,3 +358,14 @@ Rebar, formwork, drill rigs, pile driving and ride vehicle testing were listed t
 | 6 | Water | Near-water, pontoon and lagoon wording added. C-000626 keeps the tie-off and sends an incomplete plan to site safety. Package 004 pairings unchanged. F-71 to F-73 |
 | 7 | Ladders and electrical | C-000577 split so the landing rule is C-000627. Neither is offered for a generic ladder. C-000583 needs an installed system. Overhead lines (H-FP-019) and energized parts (new H-FP-023, C-000628) are separate. C-000584 says the ladder won't protect against shock. F-31, F-34, F-35, F-74 to F-76 |
 | 8 | Scope and scenarios | The general ambiguity rule and its PR #17 attribution are gone. "Hole covers" is named. F-8, F-22, F-26, F-43 and W-2 now match §6. New N-8 and N-9. Counts recalculated |
+
+## 13. Architect review of `5012ba5` (CHANGES) and what changed in r3
+
+The review closed findings 3, 4 and 8 of the first review and asked for four more fixes.
+
+| # | Finding | Change |
+|---|---|---|
+| 1 | Lift transfer | C-000603 now comes first, covers the exact lift, landing and tie-off method, and says to stop and use another way up. C-000625 points to the manufacturer's rule for tie-off while transferring, the Product Owner's decision of December 22, 2026 (§3). The review asked for the approved model's sequence in the crew-facing control. It differs by lift, so the control sends the crew to it and does not spell out one order. C-000630 is offered only when an outside anchor is named, never as a default. The Product Owner's rule stays: 100% tied off, hazard shown both ways, any lift type. F-49, F-68 to F-70, F-77 to F-79, F-82 to F-84, W-11 |
+| 2 | Ladder to an exposed landing | C-000616 needs a guarded landing or a tie-off already connected, or another way up. C-000627 adds the option for a ladder that can't reach 3 feet. F-58, F-59, F-85, W-14 |
+| 3 | Other work on a steep roof | C-000619 also shows through H-BT-017. F-81 |
+| 4 | Rescue at the water | T-22 keeps the ring buoy within reach and the skiff available the whole time. C-000626 says "over or near water where someone could drown". P-000004 and the Package 004 rule are unchanged. F-54, F-71 to F-73 |

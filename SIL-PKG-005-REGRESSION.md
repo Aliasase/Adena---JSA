@@ -1,8 +1,8 @@
-> **Repository Record (AD-008 §6):** Regression scenarios for Package 005, r2, drafted by the Engineer for the Architect's review. **Not approved.** Nothing in the app is changed by this document.
+> **Repository Record (AD-008 §6):** Regression scenarios for Package 005, r3, drafted by the Engineer for the Architect's review. **Not approved.** Nothing in the app is changed by this document.
 
 # SIL-PKG-005: Regression Scenarios
 
-95 steps a foreman would write, for one crew at one location (`AGENTS.md`). Records and controls are in `SIL-PKG-005.md`. "Must show" lists the hazards and controls the test checks for; other applicable suggestions may show too.
+100 steps a foreman would write, for one crew at one location (`AGENTS.md`). Records and controls are in `SIL-PKG-005.md`. "Must show" lists the hazards and controls the test checks for; other applicable suggestions may show too.
 
 **Existing suites.** `sil-regression`, `sil-pkg003`, `sil-pkg004` and `sil-next-cycle` must keep passing. Only the two library counts in `sil-pkg003` change (141 hazards to 165, 540 controls to 620). If the build shows that any other approved check would have to change, the Engineer stops and brings it back for review instead of changing it.
 
@@ -59,7 +59,7 @@
 | F-46 | Erect scaffold near overhead power lines | H-FP-019 | C-000585, C-000478 | — |
 | F-47 | Work from scissor lift | H-FP-015, H-FP-016, H-FP-017, H-FP-018 | C-000040, C-000041, C-000044, C-000602, C-000604, C-000622 | H-FP-024 (nobody leaves the platform); lockout, crib and backing controls |
 | F-48 | Work from boom lift | H-FP-015, H-FP-016, H-FP-017, H-FP-018, H-FP-019 | C-000040, C-000041, C-000044, C-000622, C-000607, C-000585 | H-FP-024 (nobody leaves the platform); lockout, crib and backing controls |
-| F-49 | Exit boom lift at height onto steel | H-FP-024, H-FP-015 | C-000625, C-000603, C-000629, C-000040, C-000041 | The old C-000041 wording (T-23) |
+| F-49 | Exit boom lift at height onto steel | H-FP-024, H-FP-015 | C-000625, C-000603, C-000629, C-000040, C-000041 | C-000630 (no outside anchor is named); the old C-000041 wording (T-23) |
 | F-50 | Drive scissor lift | H-FP-016, H-FP-017, H-FP-018 | C-000605, C-000607, C-000608 | — |
 | F-51 | Bolt up beam connections from boom lift | H-BT-017, H-FP-015, H-FP-017 | C-000040, C-000041 | H-FP-024 (nobody leaves the platform). R-14 keeps passing |
 | F-52 | Tarp truck load | H-FP-020 | C-000610, C-000611 | — |
@@ -78,19 +78,24 @@
 | F-65 | Tie off low while installing deck | H-FP-001, H-FP-005, H-FP-006, H-DF-043, H-DF-044 | C-000416, C-000621, C-000567, C-000044, C-000572 | — |
 | F-66 | Work from scaffold over a walkway | H-FP-011, H-BT-018 | C-000047, C-000609 | H-FP-013 |
 | F-67 | Move the Baker scaffold to the next bay | H-FP-011, H-FP-012, H-FP-014 | C-000599, C-000590, C-000597, C-000623, C-000586 | The base plate and mud sill control; trench controls |
-| F-68 | Transfer from boom lift onto steel, then bolt up | H-FP-024, H-FP-015, H-BT-017 | C-000625, C-000603, C-000040, C-000041, C-000613 | The old C-000041 wording (T-23) |
-| F-69 | Return from steel to the boom lift | H-FP-024, H-FP-015 | C-000625, C-000603, C-000040, C-000041 | The old C-000041 wording (T-23) |
-| F-70 | Step off scissor lift onto mezzanine | H-FP-024, H-FP-015 | C-000625, C-000603, C-000040, C-000041 | The old C-000041 wording (T-23) |
+| F-68 | Transfer from boom lift onto steel, then bolt up | H-FP-024, H-FP-015, H-BT-017 | C-000625, C-000603, C-000040, C-000041, C-000613 | C-000630 (no outside anchor is named); the old C-000041 wording (T-23) |
+| F-69 | Return from steel to the boom lift | H-FP-024, H-FP-015 | C-000625, C-000603, C-000040, C-000041 | C-000630 (no outside anchor is named); the old C-000041 wording (T-23) |
+| F-70 | Step off scissor lift onto mezzanine | H-FP-024, H-FP-015 | C-000625, C-000603, C-000040, C-000041 | C-000630 (no outside anchor is named); the old C-000041 wording (T-23) |
 | F-71 | Set up scaffold near water | H-FP-021, H-FP-011, H-FP-012 | C-000549, C-000550, C-000592 | — |
 | F-72 | Paint from a pontoon | H-FP-021 | C-000549, C-000550 | — (the coating lines stay) |
 | F-73 | Work from a boom lift over the lagoon | H-FP-021, H-FP-015 | C-000549, C-000550, C-000040, C-000626 | H-RH-077, C-000508, C-000511 (crane personnel platforms only) |
 | F-74 | Drive scissor lift under overhead power lines | H-FP-019, H-FP-017 | C-000585, C-000478 | — |
 | F-75 | Climb fixed ladder | H-FP-007 | C-000575, C-000579 | C-000583 (no climbing system is named); maintenance lines |
 | F-76 | Pull wire from scissor lift | H-FP-023, H-FP-015 | C-000628, C-000040 | — (the electrical work lines stay) |
-| F-77 | Leave lift platform to connect steel | H-FP-024, H-FP-015, H-BT-017 | C-000625, C-000603, C-000040 | — |
-| F-78 | Climb out of lift basket onto roof | H-FP-024, H-FP-015 | C-000625, C-000603, C-000040 | Ladder lines (no ladder named) |
+| F-77 | Leave lift platform to connect steel | H-FP-024, H-FP-015, H-BT-017 | C-000625, C-000603, C-000040 | C-000630 |
+| F-78 | Climb out of lift basket onto roof | H-FP-024, H-FP-015 | C-000625, C-000603, C-000040 | C-000630; ladder lines (no ladder named) |
 | F-79 | Transfer from lift to roof using halo | H-FP-024, H-FP-015 | C-000625, C-000630, C-000603, C-000629, C-000040, C-000041 | The old C-000041 wording (T-23) |
 | F-80 | Install first-floor windows above the basement areaway | H-FP-022 | C-000614, C-000039 | Weather lines |
+| F-81 | Service a vent on a steep roof | H-BT-017 | C-000619, C-000557, C-000039 | C-000562; roofing lines (PD-2) |
+| F-82 | Transfer from boom lift to steel with two lanyards | H-FP-024, H-FP-015, H-FP-005 | C-000603, C-000625, C-000040 | C-000630; any hook and unhook order of our own (C-000625 points to the manufacturer's rule) |
+| F-83 | Return from roof to lift platform using fall arrest bar | H-FP-024, H-FP-015 | C-000603, C-000625, C-000630, C-000629 | — |
+| F-84 | Get off scissor lift at height | H-FP-024, H-FP-015 | C-000603, C-000625 | C-000630. No approved method is named, so C-000603 (stop and use another way up) comes first |
+| F-85 | Climb ladder to exposed roof edge | H-FP-007, H-FP-009, H-FP-022, H-BT-017 | C-000616, C-000557, C-000039 | Any wording that lets the worker step off before protection is in place |
 
 ## B. Ride track
 
@@ -129,6 +134,7 @@
 - W-8: on a suspended scaffold, C-000600 calls for guardrails and tie-off together, and C-000595 is not offered.
 - W-9: C-000044 is offered with H-FP-001, H-FP-002, H-FP-003, H-FP-004, H-FP-006, H-FP-011, H-FP-015 and H-FP-022, without the words "harness" or "rescue".
 - W-10: C-000562 is offered only when the step names roofing work on a low-slope or flat roof.
-- W-11: C-000625 is offered whenever a step mentions leaving or boarding a lift platform at height, for any lift type, and never when it doesn't. It names both methods as alternatives (an anchor on the structure, or the lift's approved outside anchor), and always puts hooking up outside before unhooking inside. C-000630 never offers an outside anchor that isn't the manufacturer's.
+- W-11: C-000625 is offered whenever a step mentions leaving or boarding a lift platform at height, for any lift type, and never when it doesn't. C-000603 always shows with it and comes first. C-000625 points to the manufacturer's rule and 100% tie-off, and states no hook and unhook order of our own. C-000630 is offered only when a halo, fall arrest bar or outside anchor is named.
+- W-14: C-000616 never lets a worker step off a ladder before protection is in place.
 - W-12: C-000577, C-000627 and C-000583 are never offered for a ladder whose type or system is not named.
 - W-13: on a crane personnel lift near water, H-RH-077 and its C-000508 and C-000511 pairings are unchanged.
