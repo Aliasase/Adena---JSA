@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg007.js` (new) — the 32 approved steps, the 11 pairs, the ordinary names, height, ground and mixed steps, steps that also inspect or name other work, two formwork jobs in one step, and the app's words and conditions compared with `SIL-PKG-007-RECONCILED.md` | 995 pass, 0 fail |
+| `tests/sil-pkg007.js` (new) — the 32 approved steps, the 11 pairs, the ordinary names, height, ground and mixed steps, steps that also inspect or name other work, two formwork jobs in one step, steps that name a place, and the app's words and conditions compared with `SIL-PKG-007-RECONCILED.md` | 1,054 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -49,7 +49,7 @@ No approved check changed its expectation. A side-by-side run of the 2,910 quote
 |---|---|---|
 | ED-P7-1 | The "Confirm first" notes are new crew-facing words. H-BT-017 "only if someone could fall to a lower level"; H-BT-018 "only if people work below"; H-FP-009 "only if the crew works up on the forms"; H-FP-001 "only if the edge is open above a lower level"; H-FP-003 "only if there are open bays or gaps in the deck"; H-FW-001 "only if material or concrete will load the forms"; deck shoring lines "only if the shoring holds up a deck, slab or beam"; trench lines "only if the shoring holds back a trench or excavation", or for footings "only if the forms are in a trench or excavation"; utilities "only if stakes go into ground that could have utilities"; form release "only if the form-release product is flammable; check its SDS". | §4: each note states its own condition. The last one is the Architect's wording. |
 | ED-P7-2 | Falls are definite when the step says "at height", gives 6 feet or more, or names an upper floor, elevated deck, roof, mezzanine or open edge. They don't show at ground level or on footings, curbs and pads. On a scaffold, ladder or lift, the Package 005 records cover the fall. | §4, and the Architect's decision on E-7. |
-| ED-P7-3 | A deck, slab or roof named as the place ("set wall forms on elevated deck") does not make the step deck forming. It makes the fall lines definite. | Wall and column forms keep their own lines. |
+| ED-P7-3 | When the crew names the forms ("wall forms", "deck forms"), another part in the step is only the place. "Set wall forms on elevated deck" is not deck forming, but its fall lines are definite, and "Set wall forms near slab edge" also shows the open edge (Codex review of `8e5f3ca`). | Wall and column forms keep their own lines. |
 | ED-P7-4 | "Oil forms" and "Apply form release" always offer C-000331 (goggles for splash). C-000336 (ventilation) shows when the step says spray, indoors or enclosed. | Oil can splash however it is put on, and the step rarely says so. |
 | ED-P7-5 | C-000055 (face shield) shows when deck or overhead forms are stripped, or form ties are broken off. | The two ordinary steps where fragments reach the face. |
 | ED-P7-6 | "Inspect forms" and "Check shoring before pour" show H-FW-001 as possible, with C-000647. | They are the check that C-000647 describes. The old library gave them nothing or trench lines. "Inspect and strip wall forms" is both, so the stripping lines stay (Codex review of `f0ae7a4`). |

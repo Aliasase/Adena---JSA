@@ -51,6 +51,7 @@ None. P4-U2 to P4-U5, P4-U8 and P4-U9 were closed by the Package 004 closeout (`
 | P6-U3 | Rebar wordings logged under the Package 006 wording rule (PR #24), not built: "steel" or "mat" alone meaning rebar ("place steel in footing", "tie slab steel", "tie bottom mat"), "rodbusting" and "stirrups" | Engineer |
 | P7-U1 | Package 007 (formwork): ACI 347 and ANSI/ASSP A10.9 not read. The controls labeled best practice stay labeled that way | Engineer |
 | P7-U2 | "Vibration exposure from jackhammer" (old library) shows on every concrete pour. Package 007 removes it from a formwork pour only (Architect review of `b39b49a`, finding 4). Other pours stay open | Engineer |
+| P7-U3 | Seen while testing Package 007, same as before it: "Install embeds in wall forms" shows nothing, and "Set forms for elevator pit" also shows mining lines, because the old library reads "pit" as a mine pit. Neither is on the approved step list | Engineer |
 
 ## Closed
 

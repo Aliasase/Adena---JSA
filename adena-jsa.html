@@ -5978,21 +5978,24 @@ function silP7Read(c, t){
   var SET = SIL_P7_SET, OFF = SIL_P7_OFF;
   var trench = /\btrench\w*|\bexcavat\w*|\bsoldier piles?\b|\bsheet pil\w*|\bspoils?\b|\bhydraulic shor\w*|\blagging\b|\bditch\w*/.test(u);
   c.p7Dig = trench || /\bdig\w*|\bholes?\b|\bbackfill\w*/.test(u);
-  /* the part of the structure the forms are for */
-  c.p7Wall = /\bwalls?\b|\bcolumns?\b|\bpiers?\b|\bpilasters?\b|\bgang\b/.test(u);
-  c.p7Foot = /\bfoot(?:ing|er)s?\b|\bfoundations?\b|\bpile caps?\b|\bgrade beams?\b|\bcurbs?\b|\bpads?\b|\bsidewalks?\b/.test(u) && !c.p7Wall;
-  /* wall, column or deck forms standing on a slab on grade are not slab on grade forms */
-  c.p7Sog = /\bsog\b/.test(u) && !/\b(?:walls?|columns?|piers?|decks?|beams?|soffits?|gang) (?:and [\w-]+ )?forms\b/.test(u);
-  c.p7Edge = /\bedges?\b(?= forms)|\bslabs?(?: edges?)?\b/.test(u);
+  /* the part of the structure the forms are for. When the crew names the forms ("wall forms", "deck forms"), any other part in
+     the step ("near slab edge", "on footing", "at east wall") is only the place */
+  var named = u.match(/\b(?:(?:walls?|columns?|piers?|pilasters?|gang|foot(?:ing|er)s?|foundations?|pile caps?|grade beams?|curbs?|pads?|sidewalks?|slabs?(?: edges?)?|edges?|decks?|soffits?|beams?) )(?:and [\w-]+ )?(?:forms|formlumber)\b/g),
+    w = named ? named.join(' ; ') : u;
+  c.p7Wall = /\bwalls?\b|\bcolumns?\b|\bpiers?\b|\bpilasters?\b|\bgang\b/.test(w);
+  c.p7Foot = /\bfoot(?:ing|er)s?\b|\bfoundations?\b|\bpile caps?\b|\bgrade beams?\b|\bcurbs?\b|\bpads?\b|\bsidewalks?\b/.test(w) && !c.p7Wall;
+  /* wall, column or deck forms, or deck shoring, standing on a slab on grade are not slab on grade forms */
+  c.p7Sog = /\bsog\b/.test(u) && !(named && !/\b(?:slabs?|edges?)\b/.test(w)) && !new RegExp('\\b(?:' + S + ')\\b').test(u);
+  c.p7Edge = /\bedges?\b(?= forms)|\bslabs?(?: edges?)?\b/.test(w);
   /* an open or leading edge, or work on a deck, roof or mezzanine, is a place above a lower level */
   var openEdge = /\b(?:leading|open|unprotected|unguarded|roof|deck|floor|building) edges?\b(?! forms)/.test(u);
   c.p7High = silP7HighPlace(u) || openEdge || /\bon (?:the )?(?:[\w-]+ )?(?:decks?|decking|roofs?|mezzanines?)\b(?! forms)/.test(u);
   c.p7Ground = /\b(?:at|from|on) (?:the )?(?:ground|grade)\b(?! ?(?:floor|beams?))|\bground[- ]level\b/.test(u) || c.p7Sog;
   var joist = /\bstringers and joists\b|\bjoists and stringers\b/.test(u) && !/\bsteel\b|\bstairs?\b|\bbar joists?\b|\bdecking\b/.test(u);
   c.p7Deck = !c.p7Foot && !c.p7Sog && (joist || /\b(?:decks?|soffits?|beams?|(?:elevated|suspended) slabs?) (?:and [\w-]+ )?(?:forms|formlumber)\b/.test(u) ||
-    (!c.p7Wall && !/\bedge forms\b/.test(u) && /\bdecks?\b|\bsoffits?\b|\bbeams?\b|\bstringers?\b|\b(?:elevated|suspended) slabs?\b/.test(u)));
+    (!c.p7Wall && !/\bedge forms\b/.test(u) && /\bdecks?\b|\bsoffits?\b|\bbeams?\b|\bstringers?\b|\b(?:elevated|suspended) slabs?\b/.test(w)));
   /* shores: "Install shoring" alone could hold up a deck or hold back a trench */
-  c.p7ShoreNamed = new RegExp('\\b(?:' + S + ')\\b').test(u) && !trench;
+  c.p7ShoreNamed = new RegExp('\\b(?:' + S + ')\\b').test(u) && (!trench || /\b(?:shoring|shores|deckshores|reshores) (?:under|for|below) (?:the )?(?:[\w-]+ )?(?:decks?|slabs?|beams?|floors?)\b/.test(u));
   c.p7ShoreDeck = c.p7ShoreNamed && (/\bdeckshores\b|\breshores\b|\bshores\b|\bdecks?\b|\bbeams?\b|\bslabs?\b|\bfloors?\b|\bforms\b|\bjacks\b|\bpour\w*/.test(u));
   c.p7Reshore = c.p7ShoreNamed && /\breshores\b/.test(u);
   var shoreOn = c.p7ShoreNamed && act(SET + '|adjust\\w*|brac(?:e|es|ing)', S), shoreOff = c.p7ShoreNamed && act(OFF, S);
@@ -6023,7 +6026,7 @@ function silP7Read(c, t){
   c.p7Build = act('build|builds|building|assembl\\w*|fram(?:e|es|ing)|nail\\w*');
   var nextPour = u.replace(/\b(?:to|for|before|after|until) (?:the )?(?:next |a |concrete )*pours?\b/g, ' ');
   c.p7Pour = /\bforms\b|\bshor(?:es|ing)\b|\bdeckshores\b/.test(u) && /\bpour\w*|\bplac(?:e|es|ing) (?:the )?concrete\b|\bpump\w* (?:the )?concrete\b|\bconcrete (?:placement|pour)\b/.test(nextPour);
-  c.p7Check = act('watch\\w*|monitor\\w*|inspect\\w*|check\\w*|walk', F + '|' + S) && !c.p7ShoreAmb && !trench;
+  c.p7Check = act('watch\\w*|monitor\\w*|inspect\\w*|check\\w*|walk', F + '|' + S) && !c.p7ShoreAmb && !(trench && !c.p7ShoreNamed);
   c.p7LoadDeck = /\b(?:land|lands|landing|stack|stacking|stag(?:e|es|ing)|load|loads|loading|plac(?:e|es|ing)|set|setting)\s+(?:[\w-]+\s+){1,3}?(?:on|onto) (?:the )?(?:[\w-]+ )?(?:deck|slab) ?forms\b/.test(u);
   /* "Inspect forms before stripping" and "Check building column forms" are inspections only. "Inspect and strip wall forms" is both */
   if(c.p7Check && !/\bwatch\w*|\bmonitor\w*/.test(u)){
@@ -6036,7 +6039,7 @@ function silP7Read(c, t){
     c.p7TieOff || c.p7Stakes || c.p7PullNails || c.p7Blockout || c.p7Pour || c.p7Check || c.p7LoadDeck;
   if(!c.p7Work){ c.p7 = false; return; }
   c.p7AnyFoot = c.p7Foot;
-  c.p7Low = c.p7Ground || c.p7Foot;                                     /* no lower level to fall to */
+  c.p7Low = c.p7Ground || c.p7Foot || (c.p7Edge && !c.p7Wall && !c.p7Deck && /\bfoot(?:ing|er)s?\b|\bfoundations?\b|\bpile caps?\b|\bgrade beams?\b/.test(u));                                     /* no lower level to fall to */
   c.p7Off = !!(c.p5Scaf || c.p5Lift || c.p5Ladder);                    /* the scaffold, lift and ladder records cover the fall */
   c.p7Crane = !!c.p4Crane || /\bcranes?\b/.test(u);
   c.p7Demo = /\bdemo\w*|\btear\w* (?:out|down)|\bgut\w*/.test(u);
@@ -6225,7 +6228,7 @@ function silP7ConfirmNotes(text){
   Object.keys(SIL_P7_NOTE).forEach(function(id){ if(SIL_RULES[id](c) === 'C') out[SIL_HZ[id].t] = SIL_P7_NOTE[id]; });
   if(c.p7Oil && !silP7OtherChem(c) && !silP7Flammable(c)) out[SIL_P7_FLAM] = 'Confirm first: only if the form-release product is flammable; check its SDS';
   if(!c.p7Dig){
-    if(c.p7Only && (c.p7ShoreUnk || c.p7AnyFoot)) TASK_TO_HAZARD[12].haz.forEach(function(h){ out[h] = c.p7ShoreUnk ? 'Confirm first: only if the shoring holds back a trench or excavation' : 'Confirm first: only if the forms are in a trench or excavation'; });
+    if(c.p7Only && (c.p7ShoreUnk || c.p7AnyFoot || /\bfoot(?:ing|er)s?\b|\bfoundations?\b/.test(c.p7Text))) TASK_TO_HAZARD[12].haz.forEach(function(h){ out[h] = c.p7ShoreUnk ? 'Confirm first: only if the shoring holds back a trench or excavation' : 'Confirm first: only if the forms are in a trench or excavation'; });
     if(c.p7Stakes) out[SIL_P7_UTIL] = 'Confirm first: only if stakes go into ground that could have utilities';
   }
   return out;

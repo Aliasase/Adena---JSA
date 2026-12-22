@@ -142,6 +142,11 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
   J.forEach(a => J.forEach(b => { if(a === b) return; const t = a + ' and ' + b[0].toLowerCase() + b.slice(1), m = get(t), lost = [a, b].reduce((l, s) => l.concat(get(s).filter(x => !m.includes(x) && !old.test(x))), []);
     check('"' + t + '" keeps the lines of both jobs', lost.length === 0, lost.join(' | ')); }));
   keeps('Oil forms', 'Strip forms, clean and oil');
+  /* the place is not the kind of forms (Codex review of 8e5f3ca) */
+  ['Set wall forms', 'Set column forms', 'Brace wall forms', 'Strip wall forms', 'Install deck forms', 'Strip deck forms', 'Set footing forms'].forEach(b => ['near slab edge', 'at building edge', 'on elevated slab', 'on second floor', 'on footing', 'next to steel columns', 'at east wall', 'near excavation'].forEach(p => {
+    const m = get(b + ' ' + p), lost = get(b).filter(x => !m.includes(x) && !/^(?:Use guardrails, covers, or barricades|Protect floor holes and openings|Use aerial lift)/.test(x)); check('"' + b + ' ' + p + '" keeps every line of "' + b + '"', lost.length === 0, lost.join(' | ')); }));
+  ['Set wall forms near slab edge', 'Set column forms at slab edge'].forEach(t => check(t + ' shows the open edge', get(t).includes(E.SIL_HZ['H-FP-001'].t)));
+  check('Set wall forms on elevated slab shows a definite fall', get('Set wall forms on elevated slab').includes(E.SIL_HZ['H-BT-017'].t) && !E.silP7ConfirmNotes('Set wall forms on elevated slab')[E.SIL_HZ['H-BT-017'].t]);
   keeps('Strip deck forms', 'Strip deck forms and shores'); keeps('Install deck forms', 'Install deck forms and shoring'); 
   [['Strip deck forms', 'and pull nails'], ['Strip wall forms', 'and pull nails']].forEach(([a, b]) => { const g = get(a + ' ' + b), ids = ['C-000649', 'C-000031'].concat(/deck/.test(a) ? ['C-000650'] : []); check(a + ' ' + b + ' keeps the stripping controls', ids.every(k => g.includes(E.SIL_DATA.controls[k]))); });
   ['Strip wall forms on slab on grade', 'Strip column forms on slab on grade'].forEach(t => check(t + ' keeps the concrete strength control', get(t).includes(E.SIL_DATA.controls['C-000649'])));
