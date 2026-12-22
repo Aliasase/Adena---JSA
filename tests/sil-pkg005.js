@@ -182,7 +182,13 @@ const EX = [
  ['EX-61', 'Cover holes drilled in slab', {inc: ['H-FP-003', 'H-FP-004']}],
  ['EX-62', 'Install steel columns on concrete footings', {inc: ['H-BT-017']}],
  ['EX-63', 'Climb onto truck bed beside boom lift', {inc: ['H-FP-020'], excH: ['H-FP-024']}],
- ['EX-64', 'Set precast columns with crane', {excC: ['C-000613']}]
+ ['EX-64', 'Set precast columns with crane', {excC: ['C-000613']}],
+ /* Codex review of 9c7e79c */
+ ['EX-65', 'Paint from boom lift over river beside crane man basket', {inc: ['H-FP-021', 'H-FP-015'], incC: ['C-000626', 'C-000549']}],
+ ['EX-66', 'Work from scaffold over lagoon next to crane personnel platform', {inc: ['H-FP-021', 'H-FP-011']}],
+ /* Engineer's own pass */
+ ['EX-67', 'Repair guardrail on mezzanine', {inc: ['H-FP-004', 'H-FP-001']}],
+ ['EX-68', 'Install roof deck on steep roof', {inc: ['H-FP-001'], incC: ['C-000619']}]
 ];
 EX.forEach(scenario);
 console.log('PASS ' + pass + ' FAIL ' + fail); fails.forEach(f => console.log(f));

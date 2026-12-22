@@ -5105,7 +5105,7 @@ var SIL_P5_GRATE = '(?:gratings?(?: panels?)?|(?:deck|floor|walkway|platform|sta
 var SIL_P5_NET = '(?:(?:safety|debris|personnel|fall) net(?:s|ting)?|nets|netting)';
 var SIL_P5_LINE = '(?:life ?lines?|warning lines?)';
 var SIL_P5_PROT = '(?:' + [SIL_P5_RAIL, SIL_P5_COVER, SIL_P5_GRATE, SIL_P5_NET, SIL_P5_LINE].join('|') + ')';
-var SIL_P5_SET = '(?:install\\w*|re-?install\\w*|set(?:s|ting)?(?: up)?|build\\w*|erect\\w*|weld\\w*|bolt\\w*|assembl\\w*|put(?:s|ting)? (?:up|in|on|back|down)|hang\\w*|string\\w*|rig\\w*|run\\w*|lay\\w*|plac\\w*|attach\\w*|secur\\w*|add\\w*|replac\\w*|fit\\w*|make|making|construct\\w*)';
+var SIL_P5_SET = '(?:install\\w*|re-?install\\w*|repair\\w*|adjust\\w*|rebuil\\w*|tighten\\w*|set(?:s|ting)?(?: up)?|build\\w*|erect\\w*|weld\\w*|bolt\\w*|assembl\\w*|put(?:s|ting)? (?:up|in|on|back|down)|hang\\w*|string\\w*|rig\\w*|run\\w*|lay\\w*|plac\\w*|attach\\w*|secur\\w*|add\\w*|replac\\w*|fit\\w*|make|making|construct\\w*)';
 var SIL_P5_OFF = '(?:remov\\w*|open\\w*|tak(?:e|es|ing) (?:down|off|out|up)|dismantl\\w*|disassembl\\w*|disconnect\\w*|pull\\w*|lift\\w*|mov(?:e|es|ed|ing)|relocat\\w*|reposition\\w*|demo\\w*|cut\\w* (?:out|away|down)|tear\\w* (?:down|out))';
 var SIL_RX5 = {
   protSet: new RegExp('\\b' + SIL_P5_SET + '\\s+' + SIL_P5_NP + SIL_P5_PROT + '\\b'),
@@ -5268,8 +5268,9 @@ var LP = '(?:(?:the|a|an|our)\\s+)?(?:(?!(?:to|from|onto|into|on|off|at)\\b)[\\w
   /* trucks and equipment (§6 rule 12) */
   c.p5Truck = X.truck.test(tx.replace(/\b(?:boom|bucket|crane|concrete|vac(?:uum)?|water|fuel|service|pump|dump|knuckle boom) trucks?\b/g, ' ').replace(/\b(?:office|job|gang|tool) trailers?\b/g, ' ')) && X.truckAct.test(tx);
   c.p5EquipClimb = h('equipClimb');
-  /* water (§6 rule 13): personnel lifts keep H-RH-077 */
-  c.p5Water = (h('waterNear') || h('waterBody')) && !c.p4Personnel;
+  /* water (§6 rule 13): crane personnel lifts keep H-RH-077; an aerial lift, scaffold or ladder named in the same step
+     keeps H-FP-021 too */
+  c.p5Water = (h('waterNear') || h('waterBody')) && (!c.p4Personnel || c.p5LiftNamed || c.p5Scaf || c.p5Ladder);
   /* steel (§6 rule 14) */
   /* judged on the member handled and on its own part of the step: a concrete slab below, a crew on the ground or a shop
      next door does not cancel steel named as the thing being set */
@@ -5317,7 +5318,7 @@ var LP = '(?:(?:the|a|an|our)\\s+)?(?:(?!(?:to|from|onto|into|on|off|at)\\b)[\\w
   add('H-FP-023', function(c){ if((c.p5Ladder || c.p5Scaf || c.p5Lift) && c.p5Elec) return 'E'; return c.p5Ladder ? 'C' : null; });
   add('H-FP-024', function(c){ return c.p5Transfer ? 'E' : null; });
   /* approved records that also show on fall protection and access steps */
-  add('H-BT-017', function(c){ if(c.p5Height) return 'E'; return c.p5SteelAct ? 'I' : null; });
+  add('H-BT-017', function(c){ if(c.p5Height) return 'E'; return (c.p5SteelAct || (c.p5Steep && !c.p5Roofing)) ? 'I' : null; });
   add('H-BT-018', function(c){ return (c.p5Scaf || c.p5Decking) ? 'E' : null; });
   add('H-DF-026', function(c){ return (c.p5Hll && !c.p5GearInspect) ? 'E' : null; });
   /* temporary beam anchorage connectors keep the Package 003 rules for these two records */
