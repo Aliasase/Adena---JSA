@@ -5115,7 +5115,7 @@ var SIL_RX5 = {
   protSet: new RegExp('\\b' + SIL_P5_SET + '\\s+' + SIL_P5_NP + SIL_P5_PROT + '\\b'),
   protOff: new RegExp('\\b' + SIL_P5_OFF + '\\s+' + SIL_P5_NP + SIL_P5_PROT + '\\b'),
   protNoun: new RegExp('\\b' + SIL_P5_PROT + '\\s+(?:(?:is|are|being|get|getting|gets|have been|has been)\\s+)?(?:install\\w*|erection|erected|remov\\w*|opened|moved|taken (?:down|off|out)|pulled|replac\\w*|set ?up)\\b'),
-  coverAct: /\b(?:cover|guard|protect|barricad)(?:e|s|es|ing)?\s+(?:up\s+)?(?:(?:the|a|an|all|any|open|new|existing|temporary)\s+)*(?:[\w-]+\s+){0,2}(?:holes?|openings?|skylights?|shafts?)\b/,
+  coverAct: /\b(?:cover|guard|protect|barricad)(?:e|s|es|ing)?\s+(?:up\s+)?(?:and\s+(?:mark|secur|label|guard|protect|barricad|tag|sign)\w*\s+)?(?:(?:the|a|an|all|any|open|new|existing|temporary)\s+)*(?:[\w-]+\s+){0,2}(?:holes?|openings?|skylights?|shafts?)\b/,
   railOff: new RegExp('\\b' + SIL_P5_OFF + '\\s+' + SIL_P5_NP + SIL_P5_RAIL + '\\b'),
   rail: new RegExp('\\b' + SIL_P5_RAIL + '\\b'),
   cover: new RegExp('\\b' + SIL_P5_COVER + '\\b'),
@@ -5305,17 +5305,19 @@ function silConceptsP5(c, t){
   /* fabricating rails, stairs or grating on a shop floor is not work at an open edge */
   var shopFab = /\b(?:in|at) (?:the |our |a )?(?:(?:fab\w*|weld\w*|steel|machine|metal|pipe) )?shop\b|\bshop (?:fab\w*|weld\w*)/.test(tx) && !h('upperFloor') &&
     !/\b(?:edges?|raised|elevated|height|roof\w*|mezzanines?|platforms?|openings?|holes?|pits?|scaffold\w*|ladders?|lifts?|catwalks?|balcon\w*|above|leading|open[- ]sided?)\b/.test(tx.replace(/\b(?:platform|floor|deck|walkway|stair) grat\w*/g, ' ')) && /\b(?:fabricat\w*|prefab\w*|weld\w*|grind\w*|build\w*|assembl\w*)\b/.test(tx) && !/\b(?:install\w*|remov\w*)\b/.test(tx);
-  /* protection installed, opened or removed (§6 rule 4) */
-  c.p5ProtOff = h('protOff') && !shopFab;
-  c.p5Prot = !shopFab && (h('protSet') || h('protOff') || h('protNoun') || h('coverAct'));
-  c.p5RailOff = h('railOff');
-  c.p5Rail = h('rail'); c.p5Cover = h('cover') || h('coverAct'); c.p5Grate = h('grate'); c.p5Net = h('net');
   /* openings (§6 rule 1): holes drilled, or named with bolts, anchors or screws, are not openings */
-  var to = tx.replace(/\b(?:re-?)?(?:drill|bor|cor|ream|tapp|punch|layout|lay out|mark)\w*\s+(?:[\w-]+\s+){0,4}holes?\b(?:\s+(?:in|through|into|on)\s+(?:the\s+|a\s+)?(?:[\w-]+\s+)?(?:slabs?|floors?|decks?|roofs?))?/g, ' zzdrilled ')
-    .replace(/\b(?:bolt|anchor|screw|pilot|tap|weep|dowel|fastener|stud|rod)\s+holes?\b(?:\s+(?:in|through|into|on)\s+(?:the\s+|a\s+)?(?:[\w-]+\s+)?(?:slabs?|floors?|decks?|roofs?))?/g, ' zzdrilled ');
+  var to = tx.replace(/\b(?:re-?)?(?:(?:drill|bor|cor|ream|tapp|punch)\w*\s+(?:(?!(?:and|then|cover\w*|guard\w*)\b)[\w-]+\s+){0,4}|(?:layout|lay out|mark)\w*\s+(?:(?!(?:and|then|cover\w*|floor|roof|open|slab|deck)\b)[\w-]+\s+){0,4})holes?\b(?!\s+covers?\b)(?:\s+(?:in|through|into|on)\s+(?:the\s+|a\s+)?(?:[\w-]+\s+)?(?:slabs?|floors?|decks?|roofs?))?/g, ' zzdrilled ')
+    .replace(/\b(?:bolt|anchor|screw|pilot|tap|weep|dowel|fastener|stud|rod|nail|rivet|lag|grout|base ?plate)\s+holes?\b(?:\s+(?:in|through|into|on)\s+(?:the\s+|a\s+)?(?:[\w-]+\s+)?(?:slabs?|floors?|decks?|roofs?))?/g, ' zzdrilled ');
+  /* the same holes covered or plugged are not protection being installed: read from the text without them */
+  function g(k){ return X[k].test(to); }
+  /* protection installed, opened or removed (§6 rule 4) */
+  c.p5ProtOff = g('protOff') && !shopFab;
+  c.p5Prot = !shopFab && (g('protSet') || g('protOff') || g('protNoun') || g('coverAct'));
+  c.p5RailOff = h('railOff');
+  c.p5Rail = h('rail'); c.p5Cover = g('cover') || g('coverAct'); c.p5Grate = h('grate'); c.p5Net = h('net');
   c.p5Skylight = h('skylight');
   c.p5Hatch = /\bhatch(?:es|ways?)?\b/.test(tx.replace(/\b(?:duct|truck|tank|vessel|equipment) (?:access )?hatch(?:es)?\b/g, ' '));
-  c.p5Opening = c.p5Skylight || c.p5Hatch || c.p5Grate || h('cover') || h('coverAct') ||
+  c.p5Opening = c.p5Skylight || c.p5Hatch || c.p5Grate || g('cover') || g('coverAct') ||
     /\b(?:floor|roof|deck|slab|mezzanine|shaft) (?:openings?|holes?)\b|\b(?:open|unprotected|uncovered) (?:holes?|openings?|shafts?)\b|\b(?:holes?|openings?) (?:in|through) (?:the |a )?(?:[\w-]+ )?(?:floors?|roofs?|decks?|slabs?|mezzanines?|grating)\b|\b(?:elevator|lift|stair|stairwell|mechanical|hoistway|vent|ventilation|utility|duct) shafts?\b|\bstair(?:well|case|way)? openings?\b|\b(?:open|unprotected|unguarded) stair ?wells?\b|\bhoistways?\b/.test(to);
   if(c.p5Opening && /\bcover(?:s|ed|ing)?\b/.test(tx)) c.p5Cover = true;
   /* open edges (§6 rule 2): an excavation edge or a slab on grade is not an open floor edge */

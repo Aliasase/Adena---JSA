@@ -409,7 +409,17 @@ const EX = [
  ['EX-272', 'Remove guardrails and toe boards', {inc: ['H-FP-004'], excLeg: [18]}],
  ['EX-273', 'Remove toe boards, midrails and guardrails', {inc: ['H-FP-004'], excLeg: [18]}],
  ['EX-274', 'Remove guardrails and store them', {inc: ['H-FP-004'], excLeg: [18]}],
- ['EX-275', 'Remove covers from floor openings', {inc: ['H-FP-004'], excLeg: [18]}]
+ ['EX-275', 'Remove covers from floor openings', {inc: ['H-FP-004'], excLeg: [18]}],
+ /* Codex review of 6945118: fastener holes that are covered are not floor openings; floor holes that are marked are */
+ ['EX-276', 'Cover anchor holes in slab', {excH: ['H-FP-003', 'H-FP-004']}],
+ ['EX-277', 'Cover bolt holes in base plate', {excH: ['H-FP-003', 'H-FP-004']}],
+ ['EX-278', 'Install bolt hole covers', {excH: ['H-FP-003', 'H-FP-004']}],
+ ['EX-279', 'Install cover over drilled holes in slab', {excH: ['H-FP-003', 'H-FP-004']}],
+ ['EX-280', 'Cover floor holes', {inc: ['H-FP-003', 'H-FP-004'], incC: ['C-000552', 'C-000553', 'C-000559']}],
+ ['EX-281', 'Cover floor openings and bolt holes', {inc: ['H-FP-003', 'H-FP-004']}],
+ ['EX-282', 'Cover anchor holes near floor opening', {inc: ['H-FP-003']}],
+ ['EX-283', 'Cover and mark floor holes', {inc: ['H-FP-003', 'H-FP-004'], incC: ['C-000552']}],
+ ['EX-284', 'Mark floor holes with paint', {inc: ['H-FP-003']}]
 ];
 EX.forEach(scenario);
 /* what else is at the location never takes an approved hazard or control off a step (Codex reviews of 687a84e, 9c7e79c
