@@ -5524,6 +5524,9 @@ function silFocusP5(id, c){
 }
 /* words read the wrong way (§7): only the false reading is masked, and only for the entry that misreads it */
 var SIL_P5_NODEMO = new RegExp('\\b(?:remov\\w*|dismantl\\w*|disassembl\\w*|tak(?:e|es|ing) (?:down|off|out|up)|tear(?:s|ing)? down)\\s+((?:(?:the|a|an|all|any|temporary|temp|hole|floor|section of|sections of|[\\w-]+)\\s+){0,4}?(?:' + SIL_P5_PROT.slice(3, -1) + '|(?:[\\w-]+ )?ladders?|(?:[\\w-]+ )?scaffold\\w*|swing ?stages?)\\b(?:(?:\\s*,\\s*|\\s+and\\s+)(?:the\\s+)?(?:' + SIL_P5_PROT.slice(3, -1) + '|ladders?|scaffold\\w*|planks?|braces?)\\b)*)', 'g');
+var SIL_P5_ISPROT = new RegExp('\\b(?:' + SIL_P5_PROT.slice(3, -1) + '|ladders?|scaffold\\w*|swing ?stages?|planks?|braces?)\\b');
+var SIL_P5_PROTALL = new RegExp('\\b(?:' + SIL_P5_PROT.slice(3, -1) + ')\\b', 'g');
+var SIL_P5_NEARPROT = /\b(?:next|near|beside|with|by|at|on|from|over|under|above|below|behind|to|in|inside|around|along|adjacent|against|holding|supporting|without)\b/;
 function silLegacyTextP5(entry, t, c){
   if(c.p5Text === undefined) return t;
   switch(entry){
@@ -5537,9 +5540,18 @@ function silLegacyTextP5(entry, t, c){
     case 18: case 39:
       if(/\bdemo\w*|\btear\w* out|\bwreck\w*|\bexisting\b|\bold\b|\bpermanent\b/.test(t)) return t;
       return t.replace(SIL_P5_NODEMO, function(m, obj, off, s){
-        /* another item removed with it ("remove guardrails and brick wall") is still removal work */
-        var rest = s.slice(off + m.length).match(/^\s*(?:,|and|&)\s+(?:the |a |an )?([\w-]+)/);
-        if(rest && !/^(?:then|re-?install|install|land|cover|cut|weld|set|move|lower|stack|store|replace|clean|haul|load|work|access|grind|bolt|paint|repair|inspect|put|tie|lift|hoist|open|close|place|secure)/.test(rest[1])) return m;
+        /* another item removed with it, named before or after ("remove brick wall and guardrails", "remove guardrails and
+           brick wall"), is still removal work. The next action in the step ("and store them") is not an item */
+        var inside = m.split(/,|\band\b/), after = [], tail = s.slice(off + m.length).split(/[.;]|\bthen\b/)[0], k;
+        if(/^\s*(?:,|and\b)/.test(tail)) after = tail.replace(/^\s*(?:,\s*)?(?:and\b)?/, '').split(/,\s*(?:and\b)?|\band\b/);
+        if(SIL_P5_NEARPROT.test(m.replace(/^\S+\s+(?:down|off|out|up)\b/, '').replace(SIL_P5_PROTALL, ' '))) return m; /* "remove brick wall next to guardrail" removes the wall */
+        for(k = 0; k < inside.length - 1; k++) if(inside[k].trim() && !SIL_P5_ISPROT.test(inside[k])) return m;
+        for(k = 0; k < after.length; k++){
+          var w = after[k].trim().replace(/^(?:the|a|an|all|any|old)\s+/, '');
+          if(!w) continue;
+          if(/^(?:then|re-?install|install|land|cover|cut|weld|set|move|lower|stack|store|replace|clean|haul|load|work|access|grind|bolt|paint|repair|inspect|put|tie|lift|hoist|open|close|place|secure|tag|barricade|guard|protect|rope|wear|use|stay|keep)\b/.test(w)) break;
+          if(!SIL_P5_ISPROT.test(w)) return m;
+        }
         return ' ' + obj;
       });
     default: return t;

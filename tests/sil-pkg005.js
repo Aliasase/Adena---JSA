@@ -400,7 +400,16 @@ const EX = [
  ['EX-265', 'Set extension ladder at wall and climb on it', {excH: ['H-FP-022']}],
  /* catwalk that crosses the equipment */
  ['EX-266', 'Inspect conveyor from the catwalk spanning it', {inc: ['H-BT-017'], incC: ['C-000113']}],
- ['EX-267', 'Inspect conveyor from floor while crane sets pipe over it', {excH: ['H-BT-017'], excC: ['C-000113']}]
+ ['EX-267', 'Inspect conveyor from floor while crane sets pipe over it', {excH: ['H-BT-017'], excC: ['C-000113']}],
+ /* Codex review of 34dcc08: demolition lines stay when another item is removed with the protection, in either order */
+ ['EX-268', 'Remove brick wall and guardrails', {inc: ['H-FP-004'], incLeg: [18]}],
+ ['EX-269', 'Remove guardrails, toe boards and brick wall', {inc: ['H-FP-004'], incLeg: [18]}],
+ ['EX-270', 'Remove brick wall next to guardrail', {incLeg: [18]}],
+ ['EX-271', 'Remove ductwork and floor grating', {inc: ['H-FP-004'], incLeg: [18]}],
+ ['EX-272', 'Remove guardrails and toe boards', {inc: ['H-FP-004'], excLeg: [18]}],
+ ['EX-273', 'Remove toe boards, midrails and guardrails', {inc: ['H-FP-004'], excLeg: [18]}],
+ ['EX-274', 'Remove guardrails and store them', {inc: ['H-FP-004'], excLeg: [18]}],
+ ['EX-275', 'Remove covers from floor openings', {inc: ['H-FP-004'], excLeg: [18]}]
 ];
 EX.forEach(scenario);
 /* what else is at the location never takes an approved hazard or control off a step (Codex reviews of 687a84e, 9c7e79c

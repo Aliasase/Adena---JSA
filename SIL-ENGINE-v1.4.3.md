@@ -29,7 +29,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg005.js` (new; steps in `tests/sil-pkg005-cases.js`) — the 100 approved scenarios, W-1 to W-14, the app's words and conditions compared with `SIL-PKG-005.md`, ranking, the approved scenarios again with other equipment or work named nearby (8 variations), and wording checks EX-1 to EX-267 | 4,923 pass, 0 fail |
+| `tests/sil-pkg005.js` (new; steps in `tests/sil-pkg005-cases.js`) — the 100 approved scenarios, W-1 to W-14, the app's words and conditions compared with `SIL-PKG-005.md`, ranking, the approved scenarios again with other equipment or work named nearby (8 variations), and wording checks EX-1 to EX-275 | 4,938 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts, as the approved scenarios allow |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -52,7 +52,7 @@ None adds a number or new crew-facing wording. Each is an applicability or wordi
 | ED-P5-4 | Parking, returning or leaving the machine, moving material from it, and getting on or off at ground level are not transfers. "Move from", "climb from", "access the roof from" and "basket" are. The ground counts only where the move itself happens: "exit onto the roof 20 feet above ground level" is a transfer (Codex review of `ca9f193`). | H-FP-024 is for a person leaving or boarding the platform at height (§6 rule 10). |
 | ED-P5-5 | Rails, stairs or grating fabricated or welded in a shop show no fall record unless the step installs or removes them, or names an edge, opening or height. | Nobody is at an open edge at a shop bench. |
 | ED-P5-6 | A roof slope written as a pitch counts: above 4 in 12 is a steep roof, 4 in 12 or less is low-slope. The number is never shown. | The dividing line is OSHA's definition (1926.500(b)). Foremen write "6/12 roof". |
-| ED-P5-7 | Another item removed with the protection ("Remove guardrails and brick wall") keeps the demolition lines. | Only the guardrail is not demolition. |
+| ED-P5-7 | Another item removed with the protection keeps the demolition lines, whichever is named first ("Remove guardrails and brick wall", "Remove brick wall and guardrails"). | Only the guardrail is not demolition. The second order is from the Codex review of `34dcc08`. |
 | ED-P5-8 | Temporary beam anchorage connectors keep their approved Package 003 rules for H-DF-043 and H-DF-044. | Those rules already say when swing fall and clearance apply to a connector. |
 | ED-P5-9 | "Electrical contact from boom" stays on a scissor or unnamed aerial lift step, because H-FP-019 does not show there (§6 rule 11 names boom lifts). If the crew picks it, it offers C-000585. | §7: a line is replaced only when the record that covers it shows. |
 | ED-P5-10 | H-BT-017 for steel needs the steel to be what is installed, set, erected, connected, climbed or landed on. Precast, wood, rebar, column covers, shop fabrication and work named "at ground level" don't count. | §6 rule 14. Two approved ground-level checks (R-33, P2-1) stay as they are. |
