@@ -5,7 +5,7 @@
 # and Andrew's own authorization of that exact SHA, recorded in the PR (GOVERNANCE.md section 4).
 #
 # "sha=none" means no deploy is authorized.
-sha=f8b200f13883c71dd801039e042ebeea71e2e57e
+sha=98c28200171aed0ea0bf3a41288f7e521360b506
 authorized_by=Andrew (Product Owner), recorded in the pull request that set this line
-date=2026-12-21
-record=Deploy v1.4.3-p1 (merge of PR #21; SIL Package 005 fall protection and access built into the app, with the ride track correction) to jsa.sentriqsi.com, replacing v1.4.2-p2 (25e0a75).
+date=2026-12-22
+record=Deploy v1.4.4-p1 (merge of PR #25; SIL Package 006 rebar built into the app) to jsa.sentriqsi.com, replacing v1.4.3-p1 (f8b200f).
