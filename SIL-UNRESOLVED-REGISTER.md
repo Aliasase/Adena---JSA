@@ -50,7 +50,7 @@ None. P4-U2 to P4-U5, P4-U8 and P4-U9 were closed by the Package 004 closeout (`
 | P6-U2 | **Closed** — "Install rebar in columns" shows H-BT-017 as possible, like "Install column rebar" and "Tie column rebar". Approved Package 005 check EX-33 changed from "must not show" to "shows" (Architect review of `088fc10`, finding 1; ED-P6-3) | — |
 | P6-U3 | Rebar wordings logged under the Package 006 wording rule (PR #24), not built: "steel" or "mat" alone meaning rebar ("place steel in footing", "tie slab steel", "tie bottom mat"), "rodbusting" and "stirrups" | Engineer |
 | P7-U1 | Package 007 (formwork): ACI 347 and ANSI/ASSP A10.9 not read. The controls labeled best practice stay labeled that way | Engineer |
-| P7-U2 | "Vibration exposure from jackhammer" (old library) shows on every concrete pour. Found while mapping Package 007, outside its scope | Engineer |
+| P7-U2 | "Vibration exposure from jackhammer" (old library) shows on every concrete pour. Package 007 removes it from a formwork pour only (Architect review of `b39b49a`, finding 4). Other pours stay open | Engineer |
 
 ## Closed
 
