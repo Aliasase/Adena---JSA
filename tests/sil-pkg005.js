@@ -203,7 +203,13 @@ const EX = [
  ['EX-79', 'Get in lift and go up to steel', {inc: ['H-FP-015'], excH: ['H-FP-024']}],
  ['EX-80', 'Drive boom lift onto trailer', {excH: ['H-FP-024']}],
  ['EX-81', 'Lower material to the ground from boom lift', {excH: ['H-FP-024']}],
- ['EX-82', 'Work out of boom lift', {excH: ['H-FP-024']}]
+ ['EX-82', 'Work out of boom lift', {excH: ['H-FP-024']}],
+ /* Codex review of 6e1da49 (EX-83): inspecting something else from a scaffold, or in a harness, is not an inspection of it */
+ ['EX-83', 'Inspect facade from scaffold', {incC: ['C-000595', 'C-000594', 'C-000591', 'C-000596'], excC: ['C-000624']}],
+ ['EX-84', 'Inspect welds from swing stage', {incC: ['C-000600', 'C-000591'], excC: ['C-000624']}],
+ ['EX-85', 'Inspect roof with harness', {inc: ['H-FP-005', 'H-FP-006', 'H-DF-044'], incC: ['C-000564']}],
+ ['EX-86', 'Scaffold inspection', {incC: ['C-000624'], excC: ['C-000591']}],
+ ['EX-87', 'Inspect harness and scaffold', {incC: ['C-000624', 'C-000571'], excH: ['H-FP-006']}]
 ];
 EX.forEach(scenario);
 console.log('PASS ' + pass + ' FAIL ' + fail); fails.forEach(f => console.log(f));

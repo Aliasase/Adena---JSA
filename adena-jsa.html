@@ -5180,7 +5180,12 @@ function silConceptsP5(c, t){
   var ti = tx.replace(/\b(?:before|prior to|for) (?:(?:each|every|first|daily|the|crew|its)\s+)*use\b/g, ' ');
   var inspectV = /\b(?:inspect\w*|check\w*|examin\w*)\b/.test(tx),
       otherV = /\b(?:us(?:e|es|ing)|wear\w*|put(?:s|ting)? on|don(?:s|ning)?|install\w*|work\w*|climb\w*|connect\w*|then|build\w*|erect\w*|mov(?:e|ing)|dismantl\w*|remov\w*|repair\w*|paint\w*|set(?:ting)?|tie|tying|hook\w*|weld\w*|bolt\w*|pull\w*|stock\w*|load(?:s|ing)?|lay|laying|grind\w*|cut|cutting|drill\w*|finish\w*|clean\w*|hang\w*|carry\w*|start\w*|begin\w*|adjust\w*|driv\w*|replac\w*|caulk\w*)\b/.test(ti);
-  c.p5InspectOnly = inspectV && !otherV;
+  /* inspection only means the gear or the scaffold itself is what is inspected: "Inspect facade from scaffold" is
+     scaffold use (§6 rules 5 and 9) */
+  function inspects(obj){
+    return inspectV && !otherV && (new RegExp('\\b(?:inspect\\w*|check\\w*|examin\\w*)\\s+' + SIL_P5_NP + '(?:' + obj + ')').test(ti) || new RegExp('(?:' + obj + ')\\s+(?:[\\w-]+\\s+)?(?:inspect\\w*|check\\w*)').test(ti)) &&
+      !new RegExp('\\b(?:from|on|off|in|with|wearing)\\s+(?:the\\s+|a\\s+)?(?:[\\w-]+\\s+){0,2}(?:' + obj + ')').test(ti);
+  }
   /* fabricating rails, stairs or grating on a shop floor is not work at an open edge */
   var shopFab = /\b(?:in|at) (?:the |our |a )?(?:(?:fab\w*|weld\w*|steel|machine|metal|pipe) )?shop\b|\bshop (?:fab\w*|weld\w*)/.test(tx) && !h('upperFloor') && /\b(?:fabricat\w*|prefab\w*|weld\w*|grind\w*|build\w*|assembl\w*)\b/.test(tx) && !/\b(?:install\w*|remov\w*)\b/.test(tx);
   /* protection installed, opened or removed (§6 rule 4) */
@@ -5209,7 +5214,7 @@ function silConceptsP5(c, t){
   c.p5WarnLine = /\bwarning lines?\b|\bsafety monitor\w*|\bcontrolled access zones?\b|\bcaz\b/.test(tx);
   /* fall arrest gear and rescue (§6 rule 5) */
   c.p5Gear = h('gear');
-  c.p5GearInspect = c.p5Gear && c.p5InspectOnly;
+  c.p5GearInspect = c.p5Gear && inspects(X.gear.source);
   c.p5Rescue = /\brescu\w*/.test(tx.replace(/\b(?:confined space|trench|water|swift ?water|excavation|permit space) rescue\b|\brescue (?:drills?|plans?)\b/g, ' '));
   c.p5Hll = /\bhorizontal (?:life ?lines?|cable)\b|\bhlls?\b/.test(tx);
   /* ladders (§6 rule 6) */
@@ -5233,7 +5238,7 @@ function silConceptsP5(c, t){
     new RegExp('\\b(?:add|remov|replac|chang|mov)\\w*\\s+' + SIL_P5_NP + SC + '\\s+(?:planks?|boards?|guard ?rails?|braces?|ties?|levels?|bays?|sections?)\\b').test(tx)));
   c.p5ScafBuild = c.p5Scaf && (new RegExp('\\b(?:' + SIL_P5_SET.slice(3, -1) + '|' + SIL_P5_OFF.slice(3, -1) + '|strip\\w*)\\s+' + SIL_P5_NP + SC).test(tx) || new RegExp('\\b' + SC + '\\s+(?:erect\\w*|dismantl\\w*|remov\\w*|assembl\\w*|build\\w*|install\\w*|modif\\w*|tie-?ins?)\\b').test(tx) || /\btak(?:e|es|ing) (?:the )?(?:[\w-]+ )?scaffold\w* down\b/.test(tx));
   c.p5ScafChange = c.p5ScafMove || c.p5ScafBuild;
-  c.p5ScafInspect = c.p5Scaf && !c.p5ScafChange && c.p5InspectOnly;
+  c.p5ScafInspect = c.p5Scaf && !c.p5ScafChange && inspects('[\\w-]*scaffold\\w*|' + X.scaf.source);
   c.p5ScafUse = c.p5Scaf && !c.p5ScafChange && !c.p5ScafInspect && new RegExp('\\b(?:from|on|onto|off|in|us(?:e|es|ing)|with|climb\\w*|access\\w*|work\\w*)\\b[^.;]*' + SC).test(tx);
   /* aerial and scissor lifts (§6 rule 10) */
   /* a lift named by type, or a person getting on or off "the lift", is a lift whatever else is at the location. A brand
@@ -5408,7 +5413,7 @@ function silLegacyTextP5(entry, t, c){
   }
 }
 /* Package 005 relationship conditions ('p5:'), worded as SIL-PKG-005.md §3 */
-function silP5Cond(label, c){
+function silP5Cond(label, c, hid){
   var cond = label.slice(3).trim().replace(/^if /, ''), t = c.p5Text || c.text || '';
   switch(cond){
     case '': return true;
@@ -5428,8 +5433,8 @@ function silP5Cond(label, c){
     case 'a rail is opened or removed, or material is landed': return c.p5RailOff || /\bland(?:s|ed|ing)?\s+(?:[\w-]+\s+){0,3}(?:materials?|loads?|bundles?|steel|equipment)\b/.test(t);
     case 'covers or grating': return c.p5Cover || c.p5Grate;
     case 'safety net': return c.p5Net;
-    case 'not inspection only': return !c.p5InspectOnly;
-    case 'not inspection only, and an edge, roof, deck or steel is named': return !c.p5InspectOnly && (c.p5Edge || c.p5Roof || /\bedges?\b|\bdeck(?:ing)?\b|\bsteel\b|\bbeams?\b/.test(t));
+    case 'not inspection only': return hid === 'H-FP-005' ? !c.p5GearInspect : !c.p5ScafInspect;
+    case 'not inspection only, and an edge, roof, deck or steel is named': return !c.p5GearInspect && (c.p5Edge || c.p5Roof || /\bedges?\b|\bdeck(?:ing)?\b|\bsteel\b|\bbeams?\b/.test(t));
     case 'horizontal lifeline': return c.p5Hll;
     case 'hot work': return !!(c.hotWork || c.hotWorkPossible);
     case 'rescue': return c.p5Rescue;
@@ -5512,7 +5517,7 @@ function silCondOne(l, c, hid){
   if(l.indexOf('rel:') === 0){ return silRelOn(l.slice(4), c); }
   if(l.indexOf('p3') === 0){ return silP3Cond(l, c); }
   if(l.indexOf('p4') === 0){ return silP4Cond(l, c, hid); }
-  if(l.indexOf('p5') === 0){ return silP5Cond(l, c); }
+  if(l.indexOf('p5') === 0){ return silP5Cond(l, c, hid); }
   l = l.replace(/^if /, '');
   switch(l){
     case 'fire watch duties': return true;
