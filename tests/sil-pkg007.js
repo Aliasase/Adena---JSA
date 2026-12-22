@@ -162,6 +162,9 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
     ['Remove ties from wall forms', 'Remove form ties before stripping', 'Remove form ties', 'Loosen form ties', 'Remove snap ties from column forms', 'Break ties from wall forms', 'Remove wall ties'].forEach(t => { has(t, ['H-BT-013', 'H-FW-002', 'H-FW-003'], ['649', '651', '652', '054', '055']); no(t, [DEMO]); });
     ['Break off form tie ends', 'Break off tie ends after stripping', 'Snap ties', 'Remove form ties after stripping'].forEach(t => { has(t, ['H-FW-003'], ['654', '054', '055']); no(t, ['H-BT-013', 'H-FW-002', DEMO], ['649']); });
     ['Hammer forms loose', 'Hammer wall forms loose with sledge'].forEach(t => has(t, ['H-BT-013', 'H-FW-002', 'H-FW-003', 'H-BT-030'], ['649', '651', '652', '054', '055', '079']));
+    /* the same work in other words (Architect review of c9b80cc) */
+    ['Hammer forms loose', 'Strip wall forms with hammer', 'Strip forms with hammer', 'Knock wall forms loose with hammer', 'Strip deck forms with sledgehammer'].forEach(t => { has(t, ['H-BT-013', 'H-FW-002', 'H-BT-030'], ['649', '651', '652', '079']); no(t, [], ['656']); });
+    no('Strip wall forms', ['H-BT-030'], ['079']); has('Drive form stakes', ['H-BT-030'], ['656']); no('Drive form stakes', [], ['079']);
     no('Hammer nails into forms', ['H-BT-013', 'H-FW-002']); has('Hammer nails into forms', ['H-BT-030'], ['656']); no('Install brick wall ties', ['H-BT-013', 'H-FW-003']); has('Check form ties before pour', ['H-FW-001'], ['647']);
     /* 2. steel or metal is the material; ground level shows no worker fall */
     ['Install metal forms', 'Set steel forms', 'Set steel wall forms', 'Strip steel forms'].forEach(t => { FALL.split(' ').forEach(i => cf(t, 'H-' + i, true)); no(t, [STEEL, 'H-FP-001']); has(t, ['H-BT-013', 'H-FW-002', 'H-BT-002'], ['004']); no(t, [], ['005', '006']); });

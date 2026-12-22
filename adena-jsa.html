@@ -6234,7 +6234,7 @@ function silP7CtlOK(hid, cid, label, c){
   if(hid === 'H-BT-013') return !(c.p7Up || c.p7ShoreSet || c.p7ShoreAmb || c.p7Strip) || label.indexOf('p7:') === 0;
   if(hid === 'H-DF-021' && (!c.p7Oil || c.p7Other)) return true;
   if(hid === 'H-FP-003' || hid === 'H-BT-017') return cid !== 'C-000555' || /\bsky ?lights?\b|\bsmoke (?:domes?|hatch\w*|vents?)\b|\bfragile\b|\bon (?:the )?(?:[\w-]+ )?roofs?\b(?! ?forms)|\bloose (?:decking|grating)\b/.test(c.p7Text);
-  if(hid === 'H-BT-030' && c.p7Hammer && !c.p7Stakes && !c.p7Nail) return true;
+  if(hid === 'H-BT-030' && (c.p7Strip || (!c.p7Stakes && !c.p7Nail))) return true; /* a hammer used on the forms, not only on stakes or nails, keeps the strike zone control */
   if(hid === 'H-BT-002' && (!c.p7SteelForms || c.p7Other)) return true;
   return !SIL_P7_KEEP[hid] || SIL_P7_KEEP[hid].indexOf(cid) !== -1;
 }
