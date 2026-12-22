@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 005 content, drafted by the Engineer for the Architect's review. **Not approved.** Nothing in the app is changed by this document. The Product Owner started the package on December 21, 2026 ("Fall protection", in reply to "Which area do you want for 005?"). That starts the work; it does not authorize a merge or a deployment.
+> **Repository Record (AD-008 §6):** Package 005 content, r3. **Approved:** Architect review of `03fd343`: APPROVE; merged by the PO as `840d8a6`, December 22, 2026 ("Merge PR 20 and build"). Implemented in build v1.4.3-p1 (`SIL-ENGINE-v1.4.3.md`). The text below is the approved r3, unchanged; "draft" and "proposed" describe its state when it was reviewed.
 
 # SIL-PKG-005: Fall Protection and Access
 
