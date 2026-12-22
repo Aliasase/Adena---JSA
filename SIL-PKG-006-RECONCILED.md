@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 006, Rebar, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-006.md`) with the live app (v1.4.3-p1) and the registries. **Not approved.** Needs the Architect's review and the Product Owner's authorization on the exact commit. Records only; the app is not changed.
+> **Repository Record (AD-008 §6):** Package 006, Rebar, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-006.md`) with the app (v1.4.3-p1) and the registries. **Approved:** Architect review of `0575ae8`: APPROVE; merged by the PO as `fb602db`, December 22, 2026 ("Merge PR 24 and build"). Implemented in build v1.4.4-p1 (`SIL-ENGINE-v1.4.4.md`). The text below is the approved r2, unchanged.
 
 # SIL Package 006 — Rebar: Reconciled, r2
 

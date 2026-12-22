@@ -47,6 +47,8 @@ None. P4-U2 to P4-U5, P4-U8 and P4-U9 were closed by the Package 004 closeout (`
 |---|---|---|
 | P5-U1 | References not verified for Package 005: MSHA Part 56 fall protection and ladder rules, 29 CFR 1910 Subpart D, ANSI Z359, ANSI A92, ANSI A14, manufacturer manuals other than the JLG and Genie lift pages in `SIL-PKG-005.md` §9 (still open there: the JLG external fall arrest supplement 3128935 and any angle limit for an outside lift anchor). No control rests on them alone. | Architect |
 | P6-U1 | Package 006 (rebar): no source read for C-000643 (never lift a bundle by its bands or tie wire); ANSI/ASSP A10.9 and CRSI guidance not read. The control stays labeled best practice | Engineer |
+| P6-U2 | "Install rebar in columns" does not show H-BT-017. The approved Package 005 check EX-33 says it must not; Package 006 shows it as possible on "Tie column rebar" and "Install column rebar". The Engineer kept EX-33 (ED-P6-3). Say whether EX-33 should give way so this wording shows the same possible fall line | Architect |
+| P6-U3 | Rebar wordings logged under the Package 006 wording rule (PR #24), not built: "steel" or "mat" alone meaning rebar ("place steel in footing", "tie slab steel", "tie bottom mat"), "rodbusting", "stirrups", and "bolt cutters" read as bolting on "cut rebar with bolt cutters" | Engineer |
 
 ## Closed
 
