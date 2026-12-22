@@ -258,7 +258,28 @@ const EX = [
  ['EX-130', 'Install metal stud track between ride track and wall', {excH: ['H-BT-014', 'H-RH-002'], excT: [/overhead steel/i]}],
  ['EX-131', 'Beside the ride track, install metal stud track', {excH: ['H-BT-014', 'H-RH-002'], excT: [/overhead steel/i]}],
  ['EX-132', 'Near the building, install ride track', {inc: ['H-BT-014', 'H-BT-017'], incC: ['C-000613']}],
- ['EX-133', 'Bolt splice plates between ride track sections', {inc: ['H-BT-017'], excT: [/stilts/i, /joint compound/i]}]
+ ['EX-133', 'Bolt splice plates between ride track sections', {inc: ['H-BT-017'], excT: [/stilts/i, /joint compound/i]}],
+ /* Codex review of 7015cc5: suspended platforms are suspended scaffolds; a crane platform is not */
+ ['EX-134', 'Work from suspended platform', {inc: ['H-FP-011', 'H-FP-012'], incC: ['C-000600'], excC: ['C-000595']}],
+ ['EX-135', 'Work from suspended access platform', {inc: ['H-FP-011', 'H-FP-012'], incC: ['C-000600']}],
+ ['EX-136', 'Work from suspended work platform near crane', {inc: ['H-FP-011', 'H-FP-012'], incC: ['C-000600']}],
+ ['EX-137', 'Work from swing scaffold', {inc: ['H-FP-011'], incC: ['C-000600']}],
+ ['EX-138', 'Inspect suspended platform', {inc: ['H-FP-011', 'H-FP-012'], incC: ['C-000624']}],
+ ['EX-139', 'Hoist crew in crane suspended platform', {excH: ['H-FP-011'], excC: ['C-000600']}],
+ ['EX-140', 'Work from baker tower', {inc: ['H-FP-011', 'H-FP-014']}],
+ ['EX-141', 'Set up mobile light tower', {excH: ['H-FP-011', 'H-FP-014']}],
+ ['EX-142', 'Install HLL on steel', {inc: ['H-FP-004', 'H-FP-005'], incC: ['C-000569']}],
+ /* Engineer synonym check of every record group */
+ ['EX-143', 'Work from genie boom', {inc: ['H-FP-015', 'H-FP-019']}],
+ ['EX-144', 'Work from slab scissor', {inc: ['H-FP-015']}],
+ ['EX-145', 'Work from A-frame', {inc: ['H-FP-007', 'H-FP-008'], incC: ['C-000578']}],
+ ['EX-146', 'Set A-frame gantry', {excH: ['H-FP-007']}],
+ ['EX-147', 'Climb ext ladder to roof', {inc: ['H-FP-022'], incC: ['C-000627']}],
+ ['EX-148', 'Use PFAS', {inc: ['H-FP-005', 'H-FP-006']}],
+ ['EX-149', 'Hang iron', {inc: ['H-BT-017'], incC: ['C-000613']}],
+ ['EX-150', 'Install angle iron', {excH: ['H-BT-017']}],
+ ['EX-151', 'Work near open edge', {inc: ['H-FP-001'], incC: ['C-000557']}],
+ ['EX-152', 'Work near open edge of trench', {excH: ['H-FP-001']}]
 ];
 EX.forEach(scenario);
 /* what else is at the location never takes an approved hazard or control off a step (Codex reviews of 687a84e, 9c7e79c

@@ -29,7 +29,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg005.js` (new; steps in `tests/sil-pkg005-cases.js`) — the 100 approved scenarios, W-1 to W-14, the app's words and conditions compared with `SIL-PKG-005.md`, ranking, the approved scenarios again with other equipment or work named nearby (8 variations), and wording checks EX-1 to EX-133 | 4,653 pass, 0 fail |
+| `tests/sil-pkg005.js` (new; steps in `tests/sil-pkg005-cases.js`) — the 100 approved scenarios, W-1 to W-14, the app's words and conditions compared with `SIL-PKG-005.md`, ranking, the approved scenarios again with other equipment or work named nearby (8 variations), and wording checks EX-1 to EX-152 | 4,694 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts, as the approved scenarios allow |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -62,3 +62,4 @@ None adds a number or new crew-facing wording. Each is an applicability or wordi
 | ED-P5-14 | Work over or above a conveyor, crusher, mixer, machinery, an open vat or tank, or equipment named as running, moving or energized is "work over dangerous equipment" and offers C-000113. Working beside it, reaching over it, moving a load over it or setting a guard over it is not. "Near dangerous equipment" no longer shows H-BT-017. | Architect review of `2930915`, finding 3. §6 rule 16 says "over". |
 | ED-P5-15 | Ride track named only as the place ("beside the ride track", "near the coaster track") is not read as the steel being set. With no other object in the step ("work under ride track", "bolt up at ride track"), or with a part of the track itself ("bolt splice plates between ride track sections"), it still is. | Architect review of `2930915`, finding 4. §8. |
 | ED-P5-16 | Standing on, straddling or walking out on steel counts as climbing it. An open stairwell counts as a floor opening, and plywood or a plate over a hole counts as its cover. | Engineer's own check of everyday wordings. §6 rules 1, 4 and 14. |
+| ED-P5-17 | Other names for the same equipment count: a suspended platform or suspended access is a suspended scaffold (one hung from a crane is a crane personnel platform and is not), a Baker or mobile tower is a rolling scaffold, "HLL" is a horizontal lifeline, "PFAS" is fall arrest gear, "A-frame" and "ext ladder" are ladders, and "iron" that is hung or connected is steel. | Codex review of `7015cc5` and the Engineer's synonym check. §6 rules 2, 5, 6, 9, 10 and 14. |
