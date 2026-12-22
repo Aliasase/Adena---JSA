@@ -5956,6 +5956,7 @@ function silConceptsP7(c, t){
   silP7Read(c, t);
   c.p7Jobs = [];
   if(!c.p7) return;
+  c.p7Other = t.split(SIL_P7_JOIN).some(function(p, i){ return i % 2 === 0 && silP7OtherWork(p); });
   var verb = '', jobs = c.p7Text.split(/\s*(?:,|;|&|\band then\b|\band\b|\bthen\b)\s*/).map(function(part){
     var j = Object.assign({}, base), m = part.match(new RegExp('^(?:' + SIL_P7_SET + '|' + SIL_P7_OFF + ')\\b'));
     if(m) verb = m[0];
@@ -6134,9 +6135,23 @@ function silFocusP7(id, c){
   if(id === 'H-FW-001') return 8.2;
   return id === 'H-FW-002' ? 8 : 0;
 }
+/* "Patch concrete wall and set wall forms": the first part is other work and keeps its own words. "Set footing and wall forms" is
+   all formwork: a part that only names what the forms are for is not other work */
+var SIL_P7_JOIN = /(\s*[,;&]\s*|\s+and then\s+|\s+and\s+|\s+then\s+)/;
+function silP7OtherWork(part){
+  if(/\bforms?\b|\bform ?works?\b|\bforming\b|\bfalsework\b|\b(?:re-?)?shor(?:es?|ing)\b|\bsono-?\s?tubes?\b|\bwh?alers?\b|\bstringers?\b|\bform ?ties\b|\bstakes?\b|\bblock[- ]?outs?\b|\bnails?\b|\bplywood\b/.test(part)) return false;
+  var w = part.trim().split(/\s+/), noun = /^(?:the|a|an|all|new|old|up|down|in|on|at|of|for|to|and|walls?|columns?|foot(?:ing|er)s?|foundations?|slabs?|edges?|decks?|beams?|joists?|piers?|pads?|curbs?|stairs?|grade|caps?|pile|sidewalks?|elevated|suspended|upper|first|second|third|\w*\d\w*|floors?|levels?|roof|ties|brac(?:e|es|ing)|kickers?)$/;
+  if(w.length < 2 || noun.test(w[0])) return false;
+  return !new RegExp('^(?:' + SIL_P7_SET + '|' + SIL_P7_OFF + '|brac\\w*|plumb\\w*|align\\w*|oil\\w*|clean\\w*|stack\\w*|mov\\w*|carry\\w*|inspect\\w*|check\\w*)$').test(w[0]) || w.slice(1).some(function(x){ return !noun.test(x); });
+}
 /* words read the wrong way on a formwork step */
 function silLegacyTextP7(entry, t, c){
   if(!c.p7) return t;
+  var parts = t.split(SIL_P7_JOIN);
+  if(parts.length < 3 || !parts.some(function(p, i){ return i % 2 === 0 && silP7OtherWork(p); })) return silP7Mask(entry, t, c);
+  return parts.map(function(p, i){ return i % 2 || silP7OtherWork(p) ? p : silP7Mask(entry, p, c); }).join('');
+}
+function silP7Mask(entry, t, c){
   var form = "(?:forms?|form ?works?|forming|falsework|sono-?\\s?tubes?|shor(?:es?|ing)|re-?shor(?:es?|ing))";
   switch(entry){
     case 7: return t.replace(/^\s*form(?:ing)?(?: up)? (?:the |and pour (?:the )?)?(?:[\w-]+ )?(?:columns?|beams?)\b/, ' ').replace(new RegExp('\\b(?:beams?|columns?|joists?|decking|metal decks?)\\b(?=\\s+' + (/\bsteel\b/.test(t) ? '' : '(?:and\\s+)?') + '(?:[\\w-]+\\s+)?' + form + '\\b)', 'g'), ' ')
@@ -6192,7 +6207,7 @@ var SIL_P7_KEEP = {'H-BT-001': ['C-000376'], 'H-BT-030': ['C-000656'], 'H-DF-021
 function silP7CtlOK(hid, cid, label, c){
   if(!c.p7 || !c.p7Only) return true;
   if(hid === 'H-BT-013') return !(c.p7Up || c.p7ShoreSet || c.p7ShoreAmb || c.p7Strip) || label.indexOf('p7:') === 0;
-  if(hid === 'H-DF-021' && !c.p7Oil) return true;
+  if(hid === 'H-DF-021' && (!c.p7Oil || c.p7Other)) return true;
   if(hid === 'H-FP-003' || hid === 'H-BT-017') return cid !== 'C-000555';
   return !SIL_P7_KEEP[hid] || SIL_P7_KEEP[hid].indexOf(cid) !== -1;
 }
@@ -6216,7 +6231,7 @@ function silP7CtlLine(line, c){
   if(h && /^H-BT-(?:001|013|030)$/.test(h.id)) return '';
   if(c.p7Crane || c.p4Lift || /\b(?:cranes?|fork ?lifts?|telehandlers?|loaders?|excavators?|equipment|trucks?|trailers?|carts?)\b/.test(c.p7Text)) return line;
   if(h && h.id === 'H-BT-018') return line.replace(/\bequipment\b/gi, 'items');
-  if(/^(?:crush hazard from dropped material|struck-by from shifting material|pinch points from material handling)$/.test(n)) return '';
+  if(!c.p7Other && /^(?:crush hazard from dropped material|struck-by from shifting material|pinch points from material handling)$/.test(n)) return '';
   return line;
 }
 /* conditional lines carry a note in the drawer that states their own condition */
