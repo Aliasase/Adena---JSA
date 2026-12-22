@@ -94,6 +94,9 @@ step('P7', 'Set steel column with crane', {def: 'FP-001', txt: [/overhead steel/
 /* ---------- controls that depend on the step ---------- */
 step('c', 'Work above exposed rebar', {def: 'RB-001', on: {'RB-001': '631 039'}});
 step('c', 'Unload rebar with forklift and slings', {def: 'RB-003', on: {'RB-003': '634 643 547'}});
+step('c', 'Uncap rebar for pour', {def: 'RB-001 BT-002', on: {'RB-001': '631 632'}});
+step('c', 'Install rebar for equipment pad', {def: 'RB-001 RB-002', off: 'BT-017'});
+step('c', 'Remove rebar bundles from truck', {def: 'RB-003', not: [DEMO]});
 step('c', 'Remove bracing from rebar wall', {def: 'BT-013', on: {'BT-013': '641 642 031'}, not: [DEMO]});
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
