@@ -251,7 +251,14 @@ const EX = [
  ['EX-124', 'Install ride track beside the building', {inc: ['H-BT-017', 'H-BT-014']}],
  ['EX-125', 'Straddle beam to make connection', {inc: ['H-BT-017'], incC: ['C-000613']}],
  ['EX-126', 'Work around open stairwell', {inc: ['H-FP-010', 'H-FP-003'], incC: ['C-000551']}],
- ['EX-127', 'Remove plywood from floor hole', {inc: ['H-FP-004', 'H-FP-003'], incC: ['C-000559']}]
+ ['EX-127', 'Remove plywood from floor hole', {inc: ['H-FP-004', 'H-FP-003'], incC: ['C-000559']}],
+ /* more wordings of ride track as the place, and work on the track itself */
+ ['EX-128', 'Install walkway beside ride track', {excH: ['H-BT-014', 'H-RH-002']}],
+ ['EX-129', 'Install metal stud track within 5 feet of ride track', {excH: ['H-BT-014', 'H-RH-002'], excT: [/overhead steel/i]}],
+ ['EX-130', 'Install metal stud track between ride track and wall', {excH: ['H-BT-014', 'H-RH-002'], excT: [/overhead steel/i]}],
+ ['EX-131', 'Beside the ride track, install metal stud track', {excH: ['H-BT-014', 'H-RH-002'], excT: [/overhead steel/i]}],
+ ['EX-132', 'Near the building, install ride track', {inc: ['H-BT-014', 'H-BT-017'], incC: ['C-000613']}],
+ ['EX-133', 'Bolt splice plates between ride track sections', {inc: ['H-BT-017'], excT: [/stilts/i, /joint compound/i]}]
 ];
 EX.forEach(scenario);
 /* what else is at the location never takes an approved hazard or control off a step (Codex reviews of 687a84e, 9c7e79c

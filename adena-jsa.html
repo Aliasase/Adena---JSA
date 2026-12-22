@@ -5175,15 +5175,19 @@ var SIL_P5_NOTRIDE = '(?:metal|stud|studs|deflection|top|bottom|head|wall|runner
 var SIL_P5_RIDETRACK1 = new RegExp('\\b' + SIL_P5_RIDE + '\\s+(?:(?!' + SIL_P5_NOTRIDE + '\\b)[\\w-]+\\s+){0,2}tracks?\\b', 'g'); /* "ride track", "coaster launch track" */
 var SIL_P5_RIDETRACK2 = new RegExp('(\\b' + SIL_P5_NOTRIDE + '\\s+(?:and\\s+)?)?\\btracks?\\b(\\s+and\\s+(?:metal\\s+)?studs?\\b)?(?=\\s+(?:[\\w-]+\\s+){0,3}' + SIL_P5_RIDE + '\\b)', 'g'); /* "track from the coaster" */
 /* ride track named only as the place ("Install metal stud track beside the ride track") is not what the crew is setting.
-   With no other object ("Work under ride track", "Bolt up at ride track") it stays structural steel */
-var SIL_P5_RIDEPLACE = new RegExp('(?:^|\\s)([\\w-]+,?)\\s+(?:(?:directly|right|just|immediately|close|closely|\\d+|ft|feet|foot|inches)\\s+)*(beside|near|nearby|next to|adjacent to|close to|alongside|along|around|by|past|behind|opposite|across from|in front of|at|above|over|below|under|underneath|beneath)\\s+(?:(?!(?:and|then|to|from|while)\\b|' + SIL_P5_SET + '\\b|' + SIL_P5_OFF + '\\b)[\\w-]+\\s+){0,4}$');
-var SIL_P5_BAREVERB = /^(?:work|walk|climb|crawl|stand|weld|bolt|paint|grind|drill|cut|torch|clean|connect|inspect|rig|lift|access|travel|driv|pass)\w*$|^(?:up|out|down|off|crews?|people|workers?|and|then)$/;
+   With no other object, or with a part of the track ("Work under ride track", "Bolt up at ride track") it stays structural steel */
+var SIL_P5_RIDEPLACE = new RegExp('(?:^|\\s)(?:([\\w-]+,?)\\s+)?(?:(?:directly|right|just|immediately|close|closely|\\d+|ft|feet|foot|inches)\\s+)*(beside|within (?:\\d+|a few) ?(?:ft|feet|foot|inches|yards?) of|parallel to|outside(?: of)?|between|against|facing|clear of|away from|near|nearby|next to|adjacent to|close to|alongside|along|around|by|past|behind|opposite|across from|in front of|at|above|over|below|under|underneath|beneath)\\s+(?:(?!(?:and|then|to|from|while)\\b|' + SIL_P5_SET + '\\b|' + SIL_P5_OFF + '\\b)[\\w-]+\\s+){0,4}$');
+var SIL_P5_BAREVERB = /^(?:work|walk|climb|crawl|stand|weld|bolt|paint|grind|drill|cut|cutt|torch|clean|connect|inspect|rig|rigg|travel|driv|pass)(?:e|ed|ing)?$|^(?:up|out|down|off|crews?|people|workers?|and|then)$/;
+var SIL_P5_TRACKPART = /^(?:splices?|splice plates?|plates?|bolts?|pins?|shims?|ties|brac(?:e|es|ing)|brackets?|clips?|clamps?|fins?|spacers?|connections?|connectors?|joints?|welds?|rails?|spine|supports?|columns?|bents?),?$/; /* parts of the track itself: the crew is on the track */
+var SIL_P5_OTHERWORK = new RegExp('\\b' + SIL_P5_SET + '\\s+(?!(?:up|it|in|on|at)\\b)[\\w-]+');
 var SIL_P5_STUDTRACK = new RegExp('\\b(?:' + SIL_P5_NOTRIDE + ')\\s+(?:and\\s+)?tracks?\\b|\\btracks?\\s+and\\s+(?:metal\\s+)?studs?\\b');
 function silP5RideNorm(t){
   function word(m, off, s){
     var before = s.slice(0, off).split(/[;.,]|\bthen\b/).pop(), after = s.slice(off + m.length), p = SIL_P5_RIDEPLACE.exec(' ' + before);
     if(/^\s+(?:areas?|buildings?|rooms?|tunnels?|enclosures?|bays?|zones?|side)\b/.test(after)) return 'structure';
-    if(p && !SIL_P5_BAREVERB.test(p[1])) return /^(?:below|under|underneath|beneath)$/.test(p[2]) ? 'overhead steel' : 'structure';
+    /* "Near ride track, install conduit": the work is in another part of the step */
+    if(p && !p[1] && !SIL_P5_OTHERWORK.test(s.slice(0, off - before.length) + ' ; ' + after)) p = null;
+    if(p && !(p[1] && (SIL_P5_BAREVERB.test(p[1]) || (SIL_P5_TRACKPART.test(p[1]) && !/^(?:beside|near|nearby|next to|adjacent to|close to|alongside|by|past|behind|opposite|across from|in front of|outside|parallel to|within)/.test(p[2]))))) return /^(?:below|under|underneath|beneath)$/.test(p[2]) ? 'overhead steel' : 'structure';
     if(SIL_P5_STUDTRACK.test(before) && /\b(?:to|on|onto|from|in|with)\s+(?:[\w-]+\s+){0,3}$/.test(before)) return 'structure';
     return 'structural steel';
   }
