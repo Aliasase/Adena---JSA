@@ -5700,7 +5700,7 @@ function silConceptsP6(c, t){
   var lifted = !!c.p4Crane || /\bcranes?\b/.test(t);
   c.p6CageSet = c.p6Cage && /\b(?:set|sets|setting|hoist\w*|fly|flying|plac(?:e|es|ed|ing)|install\w*|stand|standing|lift\w*|pick\w*|lower\w*|tilt\w*)\b/.test(t);
   c.p6Place = !c.p6CageSet && act('install\\w*|plac(?:e|es|ed|ing)|set|sets|setting|lay|lays|laying|position\\w*|run|running|lay(?:s|ing)? out|layout|splic(?:e|es|ed|ing)', 'install\\w*|placement|placing|setting|work(?! areas?)');
-  c.p6Mesh = silP6Act(t, 'install\\w*|plac(?:e|es|ed|ing)|set|sets|setting|lay|lays|laying|unroll\\w*|roll\\w*|cut|cuts|cutting|t(?:ie|ies|ied|ying)|position\\w*|carry\\w*', 'install\\w*|placement', m) || (c.p6Bands && new RegExp('\\b(?:' + m + ')\\b').test(t));
+  c.p6Mesh = silP6Act(t, 'install\\w*|plac(?:e|es|ed|ing)|set|sets|setting|lay|lays|laying|unroll\\w*|roll\\w*|cut|cuts|cutting|t(?:ie|ies|ied|ying)|position\\w*|carry\\w*|bend\\w*', 'install\\w*|placement', m) || (c.p6Bands && new RegExp('\\b(?:' + m + ')\\b').test(t));
   c.p6MeshSet = silP6Act(t, 'install\\w*|plac(?:e|es|ed|ing)|set|sets|setting|lay|lays|laying|t(?:ie|ies|ied|ying)', '', m);
   var machine = lifted || /\b(?:fork ?lifts?|forks|telehandlers?|lulls?|loaders?|excavators?|skid ?steers?|trucks?)\b/.test(t), moved = act('carry\\w*|haul\\w*|mov(?:e|es|ed|ing)|hand carry\\w*|pack\\w*', '', all);
   c.p6Carry = moved && !machine;
@@ -5708,11 +5708,13 @@ function silConceptsP6(c, t){
   c.p6OffTruck = /\b(?:remov\w*|tak(?:e|es|ing))\s+(?:[\w-]+\s+){0,2}?(?:rebar|dowels?)(?: bundles?)?\s+(?:from|off)\s+(?:of\s+)?(?:the\s+)?(?:[\w-]+\s+)?(?:trucks?|trailers?|flatbeds?)\b/.test(t);
   c.p6Unload = c.p6Unload || c.p6OffTruck;
   c.p6Stage = act('stag(?:e|es|ed|ing)|stack\\w*|stor(?:e|es|ed|ing)|sort\\w*|shake ?out|shaking out', 'staging|storage|laydown');
+  c.p6StageMesh = silP6Act(t, 'stag(?:e|es|ed|ing)|stack\\w*|stor(?:e|es|ed|ing)', 'staging|storage', m);
   c.p6Bend = act('bend\\w*|bent|shear\\w*', 'bend\\w*|shear\\w*') || (bar.test(t) && /\brebar (?:benders?|shears?|cutters?)\b|\bbenders?\b|\bshears?\b/.test(t));
   c.p6Brace = act('brac(?:e|es|ed|ing)|guy|guying|support\\w*|shor(?:e|ing)', 'brac(?:e|es|ing)');
   c.p6BraceNamed = c.p6Brace || /\bbrac(?:e|es|ed|ing)\b|\bguy(?:s|ed|ing| wires?)?\b/.test(t);
   c.p6Climb = act('climb\\w*', '', b);
-  c.p6Inspect = act('inspect\\w*|check\\w*|verif\\w*|walk ?down', 'inspection|check');
+  c.p6Inspect = act('inspect\\w*|check\\w*|verif\\w*|walk ?down', 'inspection|check', all);
+  c.p6Bar = bar.test(t);
   c.p6Pour = /\bpour\w*|\bplac(?:e|es|ing) (?:the )?concrete\b|\bpump\w* (?:the )?concrete\b|\bconcrete (?:placement|pour)\b/.test(t);
   c.p6Exposed = new RegExp('\\b(?:exposed|protruding|uncapped|unprotected|vertical) (?:' + b + '|bars?|bar ends?)\\b').test(t);
   c.p6Around = new RegExp('\\b(?:work|walk|stand)\\w*\\s+(?:around|near|over|above|by|on|next to|between|in|across)\\s+(?:(?:the|exposed|vertical|tied|placed)\\s+){0,3}(?:' + all + ')\\b').test(t);
@@ -5720,7 +5722,7 @@ function silConceptsP6(c, t){
   var hands = c.p6Tie || c.p6Place || c.p6Build || c.p6CageSet || c.p6Brace || c.p6Climb || c.p6Around;
   /* where the bars go. A column line or a neighbouring wall is only a location */
   var at = t.replace(/\bcolumn lines?\b/g, ' ').replace(/\b(?:near|next to|beside|along|alongside|by|behind|past|against|adjacent to|close to) (?:the |a |an )?(?:[\w-]+ )?(?:walls?|columns?|piers?|slabs?|footings?)\b/g, ' ');
-  c.p6High = /\b(?:elevated|suspended|upper|raised|metal|roof|bridge|(?:second|third|fourth|fifth|2nd|3rd|[4-9]th)[- ](?:floor|level)) (?:deck\w*|slabs?|floors?|levels?)\b|\b(?:second|third|fourth|fifth|2nd|3rd|[4-9]th)[- ](?:floor|level)\b|\bdeck(?:ing)?\b/.test(at);
+  c.p6High = /\b(?:elevated|suspended|upper|raised|metal|roof|bridge|(?:second|third|fourth|fifth|2nd|3rd|[4-9]th)[- ](?:floor|level)) (?:deck\w*|slabs?|floors?|levels?)\b|\b(?:second|third|fourth|fifth|2nd|3rd|[4-9]th)[- ](?:floor|level)\b|\bdeck(?:ing)?\b|\broofs?(?:tops?)?\b|\bmezzanines?\b|\bat heights?\b/.test(at);
   c.p6Slab = /\bslabs?\b|\b(?:equipment|housekeeping|concrete) pads?\b/.test(at);
   c.p6Footing = /\bfoot(?:ing|er)s?\b|\bfoundations?\b|\bpile caps?\b|\bgrade beams?\b/.test(at);
   c.p6Vert = /\bwalls?\b|\bcolumns?\b|\bpiers?\b|\bpilasters?\b/.test(at) && !/\bretaining wall footings?\b/.test(at);
@@ -5731,7 +5733,9 @@ function silConceptsP6(c, t){
   c.p6Hands = hands;
   /* dowels are drilled into concrete, whether or not the step says so */
   if(c.p6Dowel && (c.drill || c.coreDrill) && !/\b(?:wood\w*|timber|steel|metal|plates?)\b/.test(t)){ c.surface = true; c.silicaMat = true; c.silicaMaybe = false; }
-  if((c.p6Climb || c.p6High) && hands) c.elevated = true;
+  /* any rebar or mesh work on an elevated deck or upper floor is work at height, whatever the crew does there */
+  c.p6Up = c.p6High && !!(hands || c.p6Mesh || c.p6Caps || c.p6Carry || c.p6Stage || c.p6StageMesh || c.p6Inspect || c.p6Bands || c.p6Bend || c.p6Exposed);
+  if((c.p6Climb && hands) || c.p6Up) c.elevated = true;
   /* only rebar work in the step: nothing else is being set, bolted, welded, cut, drilled or poured */
   var rest = at.replace(new RegExp('\\b(?:(?:wall|column|beam|slab|footing|footer|foundation|grade beam|pier|deck|mat|cage|steel|vertical|horizontal|exposed)s? ){0,3}(?:' + all + ')(?: (?:cages?|mats?|walls?|columns?|caps?|bundles?|bands?|guards?|covers?|placement|installation))?\\b', 'g'), ' ')
     .replace(/\b(?:in|into|on|onto|for|at|around|inside|to|from|of|over|under|through)\s+(?:(?!(?:and|then|while)\b)[\w-]+\s+){0,4}?(?:walls?|columns?|beams?|piers?|decks?|decking|footings?|footers?|foundations?|slabs?|pads?|caps?|forms?|formwork|steel)\b/g, ' ');
@@ -5750,14 +5754,14 @@ function silConceptsP6(c, t){
     if(c.p6Pour) return 'E';
     if(c.anchorAdh || (c.p6Dowel && c.drill)) return 'E'; /* bars drilled and epoxied in stand up out of the concrete */
     if(!(c.p6Tie || c.p6Place || c.p6Brace && !c.p6Cage || c.p6Climb || c.p6Around || c.p6Inspect) || c.p6Cage) return null;
-    if(c.p6Inspect) return 'C';
+    if(c.p6Inspect) return c.p6Bar ? 'C' : null;
     if(c.p6Dowel || c.p6Footing || c.p6Slab) return 'E';
     if(c.p6Mat || c.p6High || c.p6Vert || c.p6Rock || c.p6Climb || c.p6Around) return 'C';
     return c.p6Off ? null : 'C';
   });
   add('H-RB-002', function(c){
     if(c.p6Cage) return null;
-    if(c.p6Stage || c.p6Carry || (c.p6Mesh && !(/\bunroll\w*/.test(c.p6Text) && !c.p6Tie && !c.p6MeshSet))) return 'E';
+    if(c.p6Stage || c.p6StageMesh || c.p6Carry || (c.p6Mesh && !(/\bunroll\w*/.test(c.p6Text) && !c.p6Tie && !c.p6MeshSet))) return 'E';
     if((c.p6Tie || c.p6Place) && (c.p6Mat || c.p6Slab || c.p6Footing || c.p6High)) return 'E';
     if(c.p6Place && !c.p6Vert && !c.p6Off) return 'E';
     if(c.p6Tie && !c.p6Vert && !c.p6Off && !c.p6Rock) return 'E';
@@ -5773,7 +5777,7 @@ function silConceptsP6(c, t){
   add('H-RB-005', function(c){ return E(c.p6Bend); });
   add('H-RB-006', function(c){ return E(c.p6Carry || c.p6Place || c.p6Tie || c.p6Build); });
   add('H-BT-001', function(c){ return E(c.p6Tie || c.p6Place || c.p6Build); });
-  add('H-BT-002', function(c){ return E(c.p6Tie || c.p6Place || c.p6Build || c.p6Carry || c.p6Stage || c.p6Bands || c.p6Bend || c.p6BraceNamed || c.p6Caps || c.p6Mesh || c.p6Inspect || c.p6Around || c.p6Exposed); });
+  add('H-BT-002', function(c){ return E(c.p6Tie || c.p6Place || c.p6Build || c.p6Carry || c.p6Stage || c.p6StageMesh || c.p6Bands || c.p6Bend || c.p6BraceNamed || c.p6Caps || c.p6Mesh || c.p6Inspect || c.p6Around || c.p6Exposed); });
   add('H-BT-008', function(c){ return E(c.p6Tie || c.p6Build); });
   add('H-BT-012', function(c){ return c.p6CageSet ? 'E' : c.p6Place ? 'C' : null; });
   add('H-BT-013', function(c){
@@ -5782,15 +5786,15 @@ function silConceptsP6(c, t){
     return c.p6Build ? 'C' : null;
   });
   add('H-BT-017', function(c){
-    if(!c.p6Hands || c.p6Off) return null;
-    if(c.p6High || c.p6Climb) return 'E';
+    if(c.p6Off) return null;
+    if(c.p6Up || c.p6Climb) return 'E';
     if(c.p6Cage) return null;
     /* approved Package 005 check EX-33 keeps this line off "Install rebar in columns" */
     if(c.p6Place && !c.p6Tie && /\brebar in (?:the )?columns?\b/.test(c.p6Text)) return null;
     if(c.p6Vert && (c.p6Tie || c.p6Place)) return 'C';
     return c.p6Place && !c.p6Slab && !c.p6Footing && !c.p6Mat && !c.p6Rock ? 'C' : null;
   });
-  add('H-BT-018', function(c){ return E(c.p6High && (c.p6Tie || c.p6Place)); });
+  add('H-BT-018', function(c){ return E(c.p6Up); });
   SIL_CONSEQ['H-RB-001'] = 3; SIL_CONSEQ['H-RB-003'] = 3;
   ['H-RB-002', 'H-RB-004', 'H-RB-005', 'H-RB-006'].forEach(function(id){ SIL_CONSEQ[id] = 2; });
   /* there is no wood in the cut: "Flying particles, sparks and fragments" says it, and otherwise the line says "Flying debris" */
@@ -5820,10 +5824,11 @@ function silLegacyTextP6(entry, t, c){
 }
 /* Package 006 relationship conditions ('p6:'), worded as SIL-PKG-006-RECONCILED.md §2 and §3 */
 function silP6Cond(label, c){
-  if(!c.p6) return false;
+  if(!label.slice(3).trim()) return true; /* a rebar hazard typed or tapped on any step keeps its always-on controls */
+  /* the step names no rebar, so it can't say whether bars are carried or tied: a rebar strain hazard keeps both controls */
+  if(!c.p6) return label === 'p6:if bars are carried or placed' || label === 'p6:if rebar is tied or a cage is built';
   var t = c.p6Text || '', fork = /\bfork ?(?:lifts?|s|trucks?)\b|\bforks\b|\btelehandlers?\b|\blulls?\b/.test(t);
   switch(label.slice(3).trim().replace(/^if /, '')){
-    case '': return true;
     case 'caps are handled, or concrete is poured over or around named rebar': return c.p6Caps || c.p6Pour;
     case 'work above exposed bars is named': return c.p6Above || (c.p6Climb && c.p6Exposed);
     case 'bands are cut': return c.p6Bands;

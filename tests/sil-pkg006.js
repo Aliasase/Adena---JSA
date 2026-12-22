@@ -99,6 +99,13 @@ step('c', 'Install rebar for equipment pad', {def: 'RB-001 RB-002', off: 'BT-017
 step('c', 'Remove rebar bundles from truck', {def: 'RB-003', not: [DEMO]});
 step('c', 'Remove bracing from rebar wall', {def: 'BT-013', on: {'BT-013': '641 642 031'}, not: [DEMO]});
 
+/* Codex review of 01ff040: mesh laid at height keeps its fall lines; a rebar hazard entered on a step that names no
+   rebar keeps its controls */
+step('c', 'Install welded wire mesh on elevated deck', {def: 'BT-017 BT-018 RB-002 BT-002', cond: 'RB-004', c: '039', not: [WELD]});
+E.SIL_DATA.hazards.filter(h => /^H-RB-/.test(h.id)).forEach(h => { const got = E.getSuggestions('control', h.t, {task: 'Prepare work area'}).map(x => ctlId[norm(x)]);
+  const want = h.id === 'H-RB-006' ? ['C-000639', 'C-000640'] : h.c.filter(r => r[1] === 'p6:').map(r => r[0]);
+  check(h.id + ' entered on another step keeps its controls', want.length > 0 && got.join() === want.join(), got.join()); });
+
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000631'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-RB-/.test(h.id));
 check('171 hazards, 6 of them H-RB', E.SIL_DATA.hazards.length === 171 && NEWH.length === 6);
@@ -108,7 +115,7 @@ check('634 controls, 14 of them new', Object.keys(E.SIL_DATA.controls).length ==
   NEWH.forEach(h => { const row = (spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '').replace('only if slings', 'if slings').replace(', its approved scope', '');
     const rels = h.c.map(([k, l]) => { const q = l.replace(/^p6:(if )?/, ''); return k + (q ? ' *(if ' + q + ')*' : ''); }).join('; ');
     check('approved record and conditions ' + h.id, row.trim().endsWith('| ' + rels + ' |'), rels); });
-  const src = String(E.silP6Cond); E.SIL_DATA.hazards.forEach(h => h.c.forEach(r => { if(/^p6:/.test(r[1])) check('known condition ' + r[1], src.includes("case '" + r[1].slice(3).replace(/^if /, '') + "':")); }));
+  const src = String(E.silP6Cond); E.SIL_DATA.hazards.forEach(h => h.c.forEach(r => { if(/^p6:if /.test(r[1])) check('known condition ' + r[1], src.includes("case '" + r[1].slice(3).replace(/^if /, '') + "':")); }));
   check('no citation in crew text', !NEWC.some(k => /\b19(26|10)\b|\bCFR\b|\bOSHA\b|\bANSI\b|§/.test(C(k))) && !NEWH.some(h => /OSHA|CFR/.test(h.t))); }
 check('conditional rebar notes reach the drawer', html.includes('silP6ConfirmNotes(sourceText)'));
 { const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8'), v = (html.match(/var APP_VERSION = '([\d.]+)'/) || [])[1], p = (html.match(/var APP_BUILD\s*=\s*'(\w+)'/) || [])[1];

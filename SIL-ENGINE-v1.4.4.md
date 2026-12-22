@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg006.js` (new) — the 30 approved steps, the 7 pairs, the ordinary names, and the app's words and conditions compared with `SIL-PKG-006-RECONCILED.md` | 437 pass, 0 fail |
+| `tests/sil-pkg006.js` (new) — the 30 approved steps, the 7 pairs, the ordinary names, and the app's words and conditions compared with `SIL-PKG-006-RECONCILED.md` | 446 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -54,3 +54,5 @@ A side-by-side run of the 2,729 quoted phrases in the existing suites against v1
 | ED-P6-6 | Where rebar is cut with a saw, the old line "Flying debris / wood chips" leaves if "Flying particles, sparks and fragments" shows, and otherwise reads "Flying debris". | Step 6. |
 | ED-P6-7 | The slab, footing, wall, column or deck is where the bars go: on a rebar step those words bring up no wet cement, silica, demolition or steel erection lines. If the step also pours, chips, drills, welds, bolts, demolishes or sets steel, that work keeps all its lines and controls. | §4 "Must not show" and the §5 pairs. When wording is unclear the hazards stay (PO decision, December 19, 2026). |
 | ED-P6-8 | Everyday forms of the approved names also count: "rebar placement", "rebar inspection", "wall cage" and "column cage", "WWF", "remesh", "mesh sheets", "SOG", "equipment pad" (a slab), "uncap", and taking rebar off a truck (unloading, not demolition). | Ordinary foreman wording. Anything odder is logged in P6-U3, not built. |
+| ED-P6-9 | Rebar or mesh work of any kind on an elevated deck, upper floor, roof or mezzanine, or "at height", shows H-BT-017 and H-BT-018. On a scaffold, ladder or lift, the Package 005 fall records cover it. | Codex review of `01ff040`, finding 1. |
+| ED-P6-10 | A rebar hazard entered on a step that names no rebar still offers its always-on controls. H-RB-006 offers both of its controls, because the step can't say whether bars are carried or tied. | Codex review of `01ff040`, finding 2. |
