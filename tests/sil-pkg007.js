@@ -136,6 +136,16 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
     const l = b[0].toLowerCase() + b.slice(1);
     keeps(b, 'Inspect and ' + l); keeps(b, b + ' and place rebar'); keeps(b, b + ' and tie rebar'); keeps(b, 'Tie rebar and ' + l); keeps(b, b + ' and install anchor bolts'); });
   keeps('Remove shoring under deck', 'Inspect and remove shoring under deck'); keeps('Set wall forms with crane', 'Set wall forms with crane and check plumb'); keeps('Set wall forms with crane', 'Inspect and set wall forms with crane');
+  /* two formwork jobs in one step (Codex review of 163b714) */
+  const J = ['Set wall forms', 'Set column forms', 'Set footing forms', 'Set edge forms', 'Install deck forms', 'Install shoring under deck', 'Set reshores', 'Brace wall forms', 'Strip wall forms', 'Strip deck forms', 'Strip footing forms', 'Strip edge forms', 'Remove shoring under deck', 'Oil forms', 'Drive form stakes'],
+    old = /^(?:Use guardrails, covers, or barricades|Protect floor holes and openings)/;
+  J.forEach(a => J.forEach(b => { if(a === b) return; const t = a + ' and ' + b[0].toLowerCase() + b.slice(1), m = get(t), lost = [a, b].reduce((l, s) => l.concat(get(s).filter(x => !m.includes(x) && !old.test(x))), []);
+    check('"' + t + '" keeps the lines of both jobs', lost.length === 0, lost.join(' | ')); }));
+  keeps('Oil forms', 'Strip forms, clean and oil');
+  keeps('Strip deck forms', 'Strip deck forms and shores'); keeps('Install deck forms', 'Install deck forms and shoring'); 
+  [['Strip deck forms', 'and pull nails'], ['Strip wall forms', 'and pull nails']].forEach(([a, b]) => { const g = get(a + ' ' + b), ids = ['C-000649', 'C-000031'].concat(/deck/.test(a) ? ['C-000650'] : []); check(a + ' ' + b + ' keeps the stripping controls', ids.every(k => g.includes(E.SIL_DATA.controls[k]))); });
+  ['Strip wall forms on slab on grade', 'Strip column forms on slab on grade'].forEach(t => check(t + ' keeps the concrete strength control', get(t).includes(E.SIL_DATA.controls['C-000649'])));
+  check('Strip slab on grade forms leaves it off', !get('Strip slab on grade forms').includes(E.SIL_DATA.controls['C-000649']));
   ['Inspect wall forms', 'Inspect forms before stripping', 'Check forms before setting', 'Inspect wall forms before stripping forms'].forEach(t => { const h = E.getSuggestions('hazard', t, {}).map(x => (E.SIL_HZ_BY_TEXT[E.silNorm(x)] || {}).id);
     check('"' + t + '" is an inspection only', h.includes('H-FW-001') && !h.includes('H-BT-013') && !h.includes('H-FW-002'), h.join()); }); }
 
@@ -156,7 +166,7 @@ check('647 controls, 13 of them new', Object.keys(E.SIL_DATA.controls).length ==
     const rels = h.c.map(([k, l]) => { const q = l.replace(/^p7:(if )?/, ''); return k + (q ? ' *(if ' + q + ')*' : ''); }).join('; ');
     check('approved record and conditions ' + h.id, row.trim().endsWith('| ' + rels + ' |'), rels); });
   E.SIL_HZ['H-BT-013'].c.filter(r => /^p7:/.test(r[1])).forEach(([k, l]) => check('approved condition on H-BT-013 ' + k, spec.includes(k + ' *(' + l.slice(3) + ')*'), l));
-  const src = String(E.silP7Cond); E.SIL_DATA.hazards.forEach(h => h.c.forEach(r => { if(/^p7:if /.test(r[1])) check('known condition ' + r[1], src.includes("case '" + r[1].slice(3).replace(/^if /, '') + "':")); }));
+  const src = String(E.silP7CondOf); E.SIL_DATA.hazards.forEach(h => h.c.forEach(r => { if(/^p7:if /.test(r[1])) check('known condition ' + r[1], src.includes("case '" + r[1].slice(3).replace(/^if /, '') + "':")); }));
   check('no citation in crew text', !NEWC.some(k => /\b19(26|10)\b|\bCFR\b|\bOSHA\b|\bANSI\b|§/.test(C(k))) && !NEWH.some(h => /OSHA|CFR/.test(h.t))); }
 check('conditional formwork notes reach the drawer', html.includes('silP7ConfirmNotes(sourceText)'));
 { const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8'), v = (html.match(/var APP_VERSION = '([\d.]+)'/) || [])[1], p = (html.match(/var APP_BUILD\s*=\s*'(\w+)'/) || [])[1];

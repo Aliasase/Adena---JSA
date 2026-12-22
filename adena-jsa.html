@@ -5945,7 +5945,31 @@ function silP7Own(u){
 function silP7HighPlace(t){
   return /\b(?:elevated|suspended|upper|raised|metal|roof|bridge|(?:second|third|fourth|fifth|2nd|3rd|[4-9]th|\d\dth)[- ](?:floor|level|story)) ?(?:deck\w*|slabs?|floors?|levels?)?\b|\bmezzanines?\b|\b(?:at|from) heights?\b|\babove (?:the )?(?:ground|grade)\b|\b(?:at|above|over|to|up) (?:\w+ )?(?:[6-9]|[1-9]\d)(?: ?'| ?ft| ?feet| ?foot)/.test(t);
 }
+/* "Strip wall forms and set edge forms" is two jobs: the step is read whole, and each job is also read by itself, so
+   neither one takes a line from the other. A stated height, scaffold, lift or ladder counts for both */
 function silConceptsP7(c, t){
+  var base = Object.assign({}, c);
+  silP7Read(c, t);
+  c.p7Jobs = [];
+  if(!c.p7) return;
+  var verb = '', jobs = c.p7Text.split(/\s*(?:,|;|&|\band then\b|\band\b|\bthen\b)\s*/).map(function(part){
+    var j = Object.assign({}, base), m = part.match(new RegExp('^(?:' + SIL_P7_SET + '|' + SIL_P7_OFF + ')\\b'));
+    if(m) verb = m[0];
+    silP7Read(j, part);
+    if(!j.p7 && verb && /^(?:[\w-]+ )?(?:forms|shoring|shores|reshores|deckshores|formties)\b/.test(part)){ j = Object.assign({}, base); silP7Read(j, verb + ' ' + part); }
+    return j;
+  }).filter(function(j){ return j.p7; });
+  if(!jobs.length || !/,|;|&|\band\b|\bthen\b/.test(c.p7Text)) return;
+  jobs.forEach(function(j){
+    j.p7High = j.p7High || c.p7High;
+    j.p7Only = c.p7Only;
+    if(c.p7Low && !(j.p7Wall || j.p7Deck || j.p7Edge)) j.p7Falls = false; /* "Set footing forms and install form ties" */
+    c.p7DeckWork = c.p7DeckWork || j.p7DeckWork;
+    c.p7AnyFoot = c.p7AnyFoot || j.p7Foot;
+  });
+  c.p7Jobs = jobs;
+}
+function silP7Read(c, t){
   var u = silP7Norm(t), F = 'forms|formwork', S = 'shoring|shores|deckshores|reshores';
   c.p7 = new RegExp('\\b(?:' + F + '|formlumber|formties|formstakes|formoil|blockouts|' + S + ')\\b').test(u) || /\bstringers and joists\b|\bjoists and stringers\b/.test(u);
   if(!c.p7) return;
@@ -5957,7 +5981,8 @@ function silConceptsP7(c, t){
   /* the part of the structure the forms are for */
   c.p7Wall = /\bwalls?\b|\bcolumns?\b|\bpiers?\b|\bpilasters?\b|\bgang\b/.test(u);
   c.p7Foot = /\bfoot(?:ing|er)s?\b|\bfoundations?\b|\bpile caps?\b|\bgrade beams?\b|\bcurbs?\b|\bpads?\b|\bsidewalks?\b/.test(u) && !c.p7Wall;
-  c.p7Sog = /\bsog\b/.test(u);
+  /* wall, column or deck forms standing on a slab on grade are not slab on grade forms */
+  c.p7Sog = /\bsog\b/.test(u) && !/\b(?:walls?|columns?|piers?|decks?|beams?|soffits?|gang) (?:and [\w-]+ )?forms\b/.test(u);
   c.p7Edge = /\bedges?\b(?= forms)|\bslabs?(?: edges?)?\b/.test(u);
   /* an open or leading edge, or work on a deck, roof or mezzanine, is a place above a lower level */
   var openEdge = /\b(?:leading|open|unprotected|unguarded|roof|deck|floor|building) edges?\b(?! forms)/.test(u);
@@ -5972,6 +5997,8 @@ function silConceptsP7(c, t){
   c.p7Reshore = c.p7ShoreNamed && /\breshores\b/.test(u);
   var shoreOn = c.p7ShoreNamed && act(SET + '|adjust\\w*|brac(?:e|es|ing)', S), shoreOff = c.p7ShoreNamed && act(OFF, S);
   c.p7ShoreUnk = c.p7ShoreNamed && !c.p7ShoreDeck;
+  /* "Strip deck forms and shores" works the forms too; "Install shoring under deck forms" doesn't */
+  c.p7ShoreOnly = c.p7ShoreNamed && !act(SET + '|' + OFF + '|brac(?:e|es|ing)');
   c.p7ShoreAmb = (shoreOn || shoreOff) && c.p7ShoreUnk;
   c.p7ShoreSet = shoreOn && c.p7ShoreDeck;
   c.p7ShoreOff = shoreOff;
@@ -5983,7 +6010,7 @@ function silConceptsP7(c, t){
   c.p7Move = act('carry\\w*|mov(?:e|es|ing)|haul\\w*|handl\\w*|pass|passing|unload\\w*|load|loading|stag(?:e|es|ing)|receiv\\w*', F + '|formlumber|deckshores|reshores|shores');
   c.p7Stack = act('stack\\w*|stor(?:e|es|ing)|bundl(?:e|es|ing)|band|banding', F + '|formlumber|plywood|lumber|deckshores|reshores|shores') || (/\bstack\w*\b/.test(u) && act('clean\\w*|strip\\w*'));
   c.p7Clean = act('clean\\w*|scrap(?:e|es|ing)', F + '|formlumber|deckshores|reshores|shores');
-  c.p7Oil = /\bformoil\b/.test(u) || act('oil|oils|oiling|spray\\w*|grease|greasing');
+  c.p7Oil = /\bformoil\b/.test(u) || act('oil|oils|oiling|spray\\w*|grease|greasing') || /\bforms\b[^.]*\b(?:oil|oiling)\b/.test(u);
   c.p7Brace = act('brac(?:e|es|ed|ing)|kick\\w*|support\\w*') || /\bforms brac(?:es?|ing)\b/.test(u) || (/\bbrac(?:e|es|ing)\b/.test(u) && /\bforms\b/.test(u));
   if(c.p7BraceOff) c.p7Brace = false;
   c.p7Plumb = act('plumb\\w*|align\\w*|adjust\\w*|straighten\\w*|level|leveling');
@@ -6008,6 +6035,7 @@ function silConceptsP7(c, t){
   c.p7Work = c.p7Up || c.p7ShoreSet || c.p7ShoreAmb || c.p7Strip || c.p7Plywood || c.p7Move || c.p7Stack || c.p7Clean || c.p7Oil ||
     c.p7TieOff || c.p7Stakes || c.p7PullNails || c.p7Blockout || c.p7Pour || c.p7Check || c.p7LoadDeck;
   if(!c.p7Work){ c.p7 = false; return; }
+  c.p7AnyFoot = c.p7Foot;
   c.p7Low = c.p7Ground || c.p7Foot;                                     /* no lower level to fall to */
   c.p7Off = !!(c.p5Scaf || c.p5Lift || c.p5Ladder);                    /* the scaffold, lift and ladder records cover the fall */
   c.p7Crane = !!c.p4Crane || /\bcranes?\b/.test(u);
@@ -6023,15 +6051,15 @@ function silConceptsP7(c, t){
   if(c.p7Edge && !c.p7Deck && !c.p7High && !openEdge && c.p7Only) c.p5Edge = false;
   /* other work in the same step doesn't take away the fall lines of the forms. A beam counts there only as beam forms */
   c.p7DeckForms = c.p7Deck && (c.p7Only || joist || /\b(?:decks?|soffits?|beams?|(?:elevated|suspended) slabs?) (?:and [\w-]+ )?(?:forms|formlumber)\b|\bdecks?\b|\bsoffits?\b|\b(?:elevated|suspended) slabs?\b/.test(u));
-  c.p7DeckWork = c.p7DeckForms && !c.p7Ground && !c.p7ShoreNamed && !!(c.p7Up || c.p7Plywood || c.p7LoadDeck || c.p7Strip);
-  c.p7Falls = !c.p7Off && !c.p7Low && !c.p7Deck && !c.p7Edge && !c.p7ShoreNamed && !!(c.p7Up || c.p7Strip); /* wall, column and unnamed forms */
+  c.p7DeckWork = c.p7DeckForms && !c.p7Ground && !c.p7ShoreOnly && !!(c.p7Up || c.p7Plywood || c.p7LoadDeck || c.p7Strip);
+  c.p7Falls = !c.p7Off && !c.p7Low && !c.p7Deck && !c.p7Edge && !c.p7ShoreOnly && !!(c.p7Up || c.p7Strip); /* wall, column and unnamed forms */
 }
 var SIL_P7_FLAM = 'Flammable liquid and vapor hazard', SIL_P7_UTIL = 'Underground utility strike (gas, electric, water, communications)'; /* old-library lines reused (§3) */
 (function(){
-  function add(id, fn){ var old = SIL_RULES[id]; SIL_RULES[id] = function(c){ var r = c.p7 ? fn(c) : null; return old ? silBest(old(c), r) : r; }; }
+  function add(id, fn){ var old = SIL_RULES[id]; SIL_RULES[id] = function(c){ var r = c.p7 ? c.p7Jobs.reduce(function(b, j){ return silBest(b, fn(j)); }, fn(c)) : null; return old ? silBest(old(c), r) : r; }; }
   function E(x){ return x ? 'E' : null; }
   add('H-BT-013', function(c){
-    if(c.p7Up || c.p7ShoreSet || (c.p7Strip && !c.p7PullNails)) return 'E';
+    if(c.p7Up || c.p7ShoreSet || c.p7Strip) return 'E';
     return c.p7ShoreAmb ? 'C' : null;
   });
   add('H-FW-001', function(c){
@@ -6059,11 +6087,11 @@ var SIL_P7_FLAM = 'Flammable liquid and vapor hazard', SIL_P7_UTIL = 'Undergroun
   add('H-BT-018', function(c){
     if(c.p7Falls) return c.p7High ? 'E' : 'C';
     if(c.p7DeckWork) return c.p7Strip && !c.p7High ? 'C' : 'E';
-    return E(c.p7Edge && c.p7High && !c.p7Wall && !c.p7ShoreNamed && (c.p7Up || c.p7Strip));
+    return E(c.p7Edge && c.p7High && !c.p7Wall && !c.p7ShoreOnly && (c.p7Up || c.p7Strip));
   });
   add('H-FP-009', function(c){ return c.p7Falls ? (c.p7High ? 'E' : 'C') : null; });
   add('H-FP-001', function(c){
-    if(c.p7Off || c.p7ShoreNamed) return null;
+    if(c.p7Off || c.p7ShoreOnly) return null;
     if(c.p7Deck) return !c.p7DeckWork ? null : c.p7Strip && !c.p7High ? 'C' : 'E';
     if(c.p7Edge && !c.p7Wall && !c.p7Low && (c.p7Up || c.p7Strip)) return c.p7High ? 'E' : 'C';
     return null;
@@ -6084,8 +6112,8 @@ var SIL_P7_FLAM = 'Flammable liquid and vapor hazard', SIL_P7_UTIL = 'Undergroun
   confirm('20|' + SIL_P7_FLAM, function(c){ return c.p7Oil && !silP7OtherChem(c) && !silP7Flammable(c); });
   /* trench lines: footing forms and unnamed shoring may or may not be in a trench */
   TASK_TO_HAZARD[12].haz.forEach(function(h){
-    confirm('13|' + h, function(c){ return c.p7 && (c.p7Only || (c.p7Stakes && !c.p7Foot)) && !c.p7Dig; });
-    if(h !== SIL_P7_UTIL) drop('13|' + h, function(c){ return c.p7Stakes && !c.p7Dig && !c.p7Foot; });
+    confirm('13|' + h, function(c){ return c.p7 && (c.p7Only || (c.p7Stakes && !c.p7AnyFoot)) && !c.p7Dig; });
+    if(h !== SIL_P7_UTIL) drop('13|' + h, function(c){ return c.p7Stakes && !c.p7Dig && !c.p7AnyFoot; });
   });
 })();
 /* another chemical in the same step keeps the old chemical lines */
@@ -6109,7 +6137,7 @@ function silLegacyTextP7(entry, t, c){
     case 11: return c.p7Pour || c.p6Concrete || /\b(?:pour\w*|grout\w*|finish\w*|screed\w*|vibrat\w*|chip\w*|jack ?hammer\w*|mortar|trowel\w*|saw\w*|grind\w*|break\w*|mix\w*|mason\w*|brick\w*)\b/.test(t.replace(/\b(?:to|for|before|after|until) (?:the )?(?:next |a |concrete )*pours?\b|\bbreak\w* off\b/g, ' ')) ? t :
       t.replace(/\b(?:concrete|slabs?|foot(?:ing|er)s?|foundations?|grade beams?|block[- ]?outs?|flat ?work)\b/g, ' ');
     case 13:
-      if(c.p7ShoreNamed && c.p7ShoreDeck && !c.p7Dig) return t.replace(/\b(?:re-?)?shoring\b|\bfoot(?:ing|er)s?\b/g, ' ');
+      if(c.p7ShoreNamed && c.p7ShoreDeck && !c.p7Dig) return t.replace(c.p7AnyFoot ? /\b(?:re-?)?shoring\b/g : /\b(?:re-?)?shoring\b|\bfoot(?:ing|er)s?\b/g, ' ') + (c.p7Stakes ? ' utility locate' : '');
       return c.p7Stakes && !c.p7Dig ? t + ' utility locate' : t;
     case 15: return t.replace(/\b(form(?:s|ing|work)?|gang) panels?\b/g, '$1').replace(/\bpanels?\b(?=[^.;]*\bforms?\b)/g, c.p7Only ? ' ' : '$&').replace(/\bblock[- ]?outs?\b/g, ' ');
     case 18: case 39: return c.p7Demo ? t : t.replace(new RegExp('\\b(?:remov\\w*|dismantl\\w*|strip out|break out|tear down)\\b(?=\\s+(?:[\\w-]+\\s+){0,5}?(?:' + form + '|nails?|stakes?|bracing|braces|ties)\\b)', 'g'), ' ').replace(/\bblock[- ]?outs?\b/g, ' ');
@@ -6121,6 +6149,9 @@ function silLegacyTextP7(entry, t, c){
 }
 /* Package 007 relationship conditions ('p7:'), worded as SIL-PKG-007-RECONCILED.md §2 and §3 */
 function silP7Cond(label, c){
+  return silP7CondOf(label, c) || (c.p7Jobs || []).some(function(j){ return silP7CondOf(label, j); });
+}
+function silP7CondOf(label, c){
   var l = label.slice(3).trim().replace(/^if /, '');
   if(!l) return true; /* a formwork hazard typed or tapped on any step keeps its always-on controls */
   /* the step names no formwork, so it can't say how the forms are loaded: the hazard keeps both controls */
@@ -6166,7 +6197,7 @@ function silP7CtlExact(line, c){
   if(!c.p7) return null;
   var n = silNorm(line);
   if(n === silNorm(SIL_P7_FLAM)) return c.p7Oil && !silP7OtherChem(c) ? SIL_P7_ONLYCTL[n] : null;
-  if(n === silNorm(SIL_P7_UTIL)) return c.p7Stakes && !c.p7Dig && !c.p7Foot ? SIL_P7_ONLYCTL[n] : null;
+  if(n === silNorm(SIL_P7_UTIL)) return c.p7Stakes && !c.p7Dig && !c.p7AnyFoot ? SIL_P7_ONLYCTL[n] : null;
   return null;
 }
 function silP7CtlLine(line, c){
@@ -6194,7 +6225,7 @@ function silP7ConfirmNotes(text){
   Object.keys(SIL_P7_NOTE).forEach(function(id){ if(SIL_RULES[id](c) === 'C') out[SIL_HZ[id].t] = SIL_P7_NOTE[id]; });
   if(c.p7Oil && !silP7OtherChem(c) && !silP7Flammable(c)) out[SIL_P7_FLAM] = 'Confirm first: only if the form-release product is flammable; check its SDS';
   if(!c.p7Dig){
-    if(c.p7Only && (c.p7ShoreUnk || c.p7Foot)) TASK_TO_HAZARD[12].haz.forEach(function(h){ out[h] = c.p7ShoreUnk ? 'Confirm first: only if the shoring holds back a trench or excavation' : 'Confirm first: only if the forms are in a trench or excavation'; });
+    if(c.p7Only && (c.p7ShoreUnk || c.p7AnyFoot)) TASK_TO_HAZARD[12].haz.forEach(function(h){ out[h] = c.p7ShoreUnk ? 'Confirm first: only if the shoring holds back a trench or excavation' : 'Confirm first: only if the forms are in a trench or excavation'; });
     if(c.p7Stakes) out[SIL_P7_UTIL] = 'Confirm first: only if stakes go into ground that could have utilities';
   }
   return out;
