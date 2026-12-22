@@ -154,6 +154,28 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
   /* shores beside an excavation (Codex review of 4d2dfa0) */
   [['Install reshores', 'Install reshores near excavation'], ['Remove reshores', 'Remove reshores near excavation'], ['Install shoring under deck', 'Install shoring under deck near trench']].forEach(([a, b]) => { keeps(a, b); check(b + ' shows the excavation', E.getSuggestions('hazard', b, {}).some(x => TRENCH.test(x))); });
   check('Install trench shoring stays trench work', !get('Install trench shoring').includes(E.SIL_HZ['H-BT-013'].t));
+  /* Architect review of 2479dcf */
+  { const hz = t => E.getSuggestions('hazard', t, {}), H = i => E.SIL_HZ[i].t, K = i => E.SIL_DATA.controls['C-000' + i], has = (t, hs, cs) => { const g = get(t); hs.forEach(i => check('AR1 ' + t + ' shows ' + i, g.includes(H(i)))); (cs || []).forEach(i => check('AR1 ' + t + ' shows C-000' + i, g.includes(K(i)))); },
+      no = (t, hs, cs) => { const g = get(t); hs.forEach(i => check('AR1 ' + t + ' leaves out ' + (i.source || i), !hz(t).some(x => i.source ? i.test(x) : x === H(i)))); (cs || []).forEach(i => check('AR1 ' + t + ' leaves out C-000' + i, !g.includes(K(i)))); },
+      cf = (t, i, want) => check('AR1 ' + t + ' shows ' + i + (want ? ' as possible' : ' as definite'), hz(t).includes(H(i)) && !!E.silP7ConfirmNotes(t)[H(i)] === want);
+    /* 1. ties off standing forms, tie ends after stripping, forms hammered loose */
+    ['Remove ties from wall forms', 'Remove form ties before stripping', 'Remove form ties', 'Loosen form ties', 'Remove snap ties from column forms', 'Break ties from wall forms', 'Remove wall ties'].forEach(t => { has(t, ['H-BT-013', 'H-FW-002', 'H-FW-003'], ['649', '651', '652', '054', '055']); no(t, [DEMO]); });
+    ['Break off form tie ends', 'Break off tie ends after stripping', 'Snap ties', 'Remove form ties after stripping'].forEach(t => { has(t, ['H-FW-003'], ['654', '054', '055']); no(t, ['H-BT-013', 'H-FW-002', DEMO], ['649']); });
+    ['Hammer forms loose', 'Hammer wall forms loose with sledge'].forEach(t => has(t, ['H-BT-013', 'H-FW-002', 'H-FW-003', 'H-BT-030'], ['649', '651', '652', '054', '055', '079']));
+    no('Hammer nails into forms', ['H-BT-013', 'H-FW-002']); has('Hammer nails into forms', ['H-BT-030'], ['656']); no('Install brick wall ties', ['H-BT-013', 'H-FW-003']); has('Check form ties before pour', ['H-FW-001'], ['647']);
+    /* 2. steel or metal is the material; ground level shows no worker fall */
+    ['Install metal forms', 'Set steel forms', 'Set steel wall forms', 'Strip steel forms'].forEach(t => { FALL.split(' ').forEach(i => cf(t, 'H-' + i, true)); no(t, [STEEL, 'H-FP-001']); has(t, ['H-BT-013', 'H-FW-002', 'H-BT-002'], ['004']); no(t, [], ['005', '006']); });
+    ['Install metal forms at 12 feet', 'Install metal forms on second floor'].forEach(t => FALL.split(' ').forEach(i => cf(t, 'H-' + i, false)));
+    ['Install deck forms from ground level', 'Strip deck forms from ground level'].forEach(t => { no(t, ['H-FP-001', 'H-FP-003', 'H-BT-017', 'H-FP-009']); has(t, ['H-BT-013', 'H-FW-002', 'H-BT-018'], ['047']); });
+    no('Set wall forms', ['H-BT-002']); no('Install deck forms at ground level and place rebar', ['H-FP-001']);
+    /* 3. forms stripped with a crane are rigged and lowered */
+    ['Strip wall forms with crane', 'Take down wall forms with crane', 'Strip deck forms with crane', 'Remove column forms with crane'].forEach(t => has(t, ['H-BT-013', 'H-FW-002', 'H-BT-014', 'H-RH-016'], ['457', '471', '512', '649', '651', '652']));
+    has('Strip and fly wall forms', ['H-BT-013', 'H-FW-002', 'H-BT-014', 'H-RH-016'], ['649', '651', '652']);
+    ['Strip wall forms', 'Strip deck forms', 'Remove form ties'].forEach(t => no(t, ['H-BT-014', 'H-RH-016'], ['457', '471', '512']));
+    /* 4. the flammable line follows what the step says about the product */
+    ['Oil forms with non-flammable release agent', 'Oil forms with nonflammable form oil', 'Apply non flammable form release'].forEach(t => { no(t, [FLAM]); has(t, ['H-FW-005', 'H-DF-021'], ['065', '334', '335', '331', '337']); });
+    check('AR1 unknown product stays possible', !!E.silP7ConfirmNotes('Oil forms')['Flammable liquid and vapor hazard']);
+    check('AR1 flammable product is definite', hz('Oil forms with flammable release agent').some(x => FLAM.test(x)) && !E.silP7ConfirmNotes('Oil forms with flammable release agent')['Flammable liquid and vapor hazard']); }
   /* the place is not the kind of forms (Codex review of 8e5f3ca) */
   ['Set wall forms', 'Set column forms', 'Brace wall forms', 'Strip wall forms', 'Install deck forms', 'Strip deck forms', 'Set footing forms'].forEach(b => ['near slab edge', 'at building edge', 'on elevated slab', 'on second floor', 'on footing', 'next to steel columns', 'at east wall', 'near excavation'].forEach(p => {
     const m = get(b + ' ' + p), lost = get(b).filter(x => !m.includes(x) && !/^(?:Use guardrails, covers, or barricades|Protect floor holes and openings|Use aerial lift)/.test(x)); check('"' + b + ' ' + p + '" keeps every line of "' + b + '"', lost.length === 0, lost.join(' | ')); }));
