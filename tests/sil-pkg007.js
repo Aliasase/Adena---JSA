@@ -179,6 +179,10 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
   /* a named skylight keeps its own control (Codex review of c9bca67) */
   ['Set wall forms on roof near skylight', 'Install deck forms around skylight', 'Strip deck forms near smoke dome', 'Set wall forms on roof'].forEach(t => check('"' + t + '" keeps C-000555', get(t).includes(E.SIL_DATA.controls['C-000555'])));
   check('Install deck forms leaves out C-000555', !get('Install deck forms').includes(E.SIL_DATA.controls['C-000555']));
+  keeps('Install deck forms', 'Install deck forms on second floor from ground level'); /* two heights named: the fall lines stay */
+  /* above ground level is height (Codex review of e335896) */
+  ['above ground level', 'above grade', '10 feet above ground level', 'off the ground'].forEach(p => { keeps('Install deck forms', 'Install deck forms ' + p);
+    check('Set wall forms ' + p + ' shows a definite fall', get('Set wall forms ' + p).includes(E.SIL_HZ['H-BT-017'].t) && !E.silP7ConfirmNotes('Set wall forms ' + p)[E.SIL_HZ['H-BT-017'].t]); });
   /* the place is not the kind of forms (Codex review of 8e5f3ca) */
   ['Set wall forms', 'Set column forms', 'Brace wall forms', 'Strip wall forms', 'Install deck forms', 'Strip deck forms', 'Set footing forms'].forEach(b => ['near slab edge', 'at building edge', 'on elevated slab', 'on second floor', 'on footing', 'next to steel columns', 'at east wall', 'near excavation'].forEach(p => {
     const m = get(b + ' ' + p), lost = get(b).filter(x => !m.includes(x) && !/^(?:Use guardrails, covers, or barricades|Protect floor holes and openings|Use aerial lift)/.test(x)); check('"' + b + ' ' + p + '" keeps every line of "' + b + '"', lost.length === 0, lost.join(' | ')); }));

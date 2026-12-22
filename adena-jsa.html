@@ -5956,7 +5956,7 @@ function silP7Own(u){
     .replace(/\b(inspect\w*|check\w*|walk) (?:the )?(?:building|standing|set|installed|erected|placed|assembled)\b/g, '$1');
 }
 function silP7HighPlace(t){
-  return /\b(?:elevated|suspended|upper|raised|roof|bridge|(?:second|third|fourth|fifth|2nd|3rd|[4-9]th|\d\dth)[- ](?:floor|level|story)) ?(?:deck\w*|slabs?|floors?|levels?)?\b|\bmezzanines?\b|\bmetal deck\w*\b|\b(?:at|from) heights?\b|\babove (?:the )?(?:ground|grade)\b|\b(?:at|above|over|to|up) (?:\w+ )?(?:[6-9]|[1-9]\d)(?: ?'| ?ft| ?feet| ?foot)/.test(t);
+  return /\b(?:elevated|suspended|upper|raised|roof|bridge|(?:second|third|fourth|fifth|2nd|3rd|[4-9]th|\d\dth)[- ](?:floor|level|story)) ?(?:deck\w*|slabs?|floors?|levels?)?\b|\bmezzanines?\b|\bmetal deck\w*\b|\b(?:at|from) heights?\b|\b(?:above|over|off|up from|higher than) (?:the )?(?:ground|grade)\b|\b(?:at|above|over|to|up) (?:\w+ )?(?:[6-9]|[1-9]\d)(?: ?'| ?ft| ?feet| ?foot)/.test(t);
 }
 /* "Strip wall forms and set edge forms" is two jobs: the step is read whole, and each job is also read by itself, so
    neither one takes a line from the other. A stated height, scaffold, lift or ladder counts for both */
@@ -6004,7 +6004,8 @@ function silP7Read(c, t){
   /* an open or leading edge, or work on a deck, roof or mezzanine, is a place above a lower level */
   var openEdge = /\b(?:leading|open|unprotected|unguarded|roof|deck|floor|building) edges?\b(?! forms)/.test(u);
   c.p7High = silP7HighPlace(u) || openEdge || /\bon (?:the )?(?:[\w-]+ )?(?:decks?|decking|roofs?|mezzanines?)\b(?! forms)/.test(u);
-  c.p7Ground = /\b(?:at|from|on) (?:the )?(?:ground|grade)\b(?! ?(?:floor|beams?))|\bground[- ]level\b/.test(u) || c.p7Sog;
+  var UP = /\b(?:above|over|off|up from|higher than) (?:the )?(?:ground|grade)\b(?:[- ]level)?/g; /* "above ground level" is height */
+  c.p7Ground = !c.p7High && (/\b(?:at|from|on) (?:the )?(?:ground|grade)\b(?! ?(?:floor|beams?))|\bground[- ]level\b/.test(u.replace(UP, ' '))) || c.p7Sog;
   var joist = /\bstringers and joists\b|\bjoists and stringers\b/.test(u) && !/\bsteel\b|\bstairs?\b|\bbar joists?\b|\bdecking\b/.test(u);
   /* "slab forms on second floor" are deck forms; slab edge forms are not */
   c.p7Deck = !c.p7Foot && !c.p7Sog && (joist || (c.p7High && /\bslabs? (?:and [\w-]+ )?forms\b/.test(w)) || /\b(?:decks?|soffits?|beams?|(?:elevated|suspended) slabs?) (?:and [\w-]+ )?(?:forms|formlumber)\b/.test(u) ||
