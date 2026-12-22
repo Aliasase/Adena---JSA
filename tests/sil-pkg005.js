@@ -209,8 +209,19 @@ const EX = [
  ['EX-84', 'Inspect welds from swing stage', {incC: ['C-000600', 'C-000591'], excC: ['C-000624']}],
  ['EX-85', 'Inspect roof with harness', {inc: ['H-FP-005', 'H-FP-006', 'H-DF-044'], incC: ['C-000564']}],
  ['EX-86', 'Scaffold inspection', {incC: ['C-000624'], excC: ['C-000591']}],
- ['EX-87', 'Inspect harness and scaffold', {incC: ['C-000624', 'C-000571'], excH: ['H-FP-006']}]
+ ['EX-87', 'Inspect harness and scaffold', {incC: ['C-000624', 'C-000571'], excH: ['H-FP-006']}],
+ /* Codex review of 05ec747 (EX-88): shop work at an open edge or height keeps the protection records */
+ ['EX-88', 'Weld guardrail at raised platform edge in shop', {inc: ['H-FP-004', 'H-FP-001'], incC: ['C-000559', 'C-000558', 'C-000561']}],
+ ['EX-89', 'Install steel beams in shop', {inc: ['H-BT-017']}],
+ ['EX-90', 'Set steel beams in the yard', {excC: ['C-000613']}],
+ ['EX-91', 'Climb ladder beside fixed ladder', {inc: ['H-FP-007', 'H-FP-008']}],
+ ['EX-92', 'Build scaffold beside swing stage', {incC: ['C-000592', 'C-000593', 'C-000595', 'C-000600']}],
+ ['EX-93', 'Return from roof to lift platform using fall arrest bar near crane', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000630']}]
 ];
 EX.forEach(scenario);
+/* what else is at the location never takes an approved hazard or control off a step (Codex reviews of 687a84e, 9c7e79c
+   and 05ec747): every Package 005 scenario keeps what it must show with each of these added */
+['next to telehandler', 'near crane', 'beside concrete slab', 'above crew on the ground', 'beside loading dock', 'next to boom lift', 'near storage tank', 'beside swing stage'].forEach(x =>
+  CASES.filter(k => /^F-|^T-[1-4]$/.test(k[0])).forEach(([id, t, s]) => scenario([id + ' ' + x, t + ' ' + x, {inc: s.inc, incC: s.incC}])));
 console.log('PASS ' + pass + ' FAIL ' + fail); fails.forEach(f => console.log(f));
 process.exit(fail ? 1 : 0);
