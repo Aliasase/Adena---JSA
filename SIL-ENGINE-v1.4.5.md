@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg007.js` (new) — the 32 approved steps, the 11 pairs, the ordinary names, height, ground and mixed steps, steps that also inspect or name other work, two formwork jobs in one step, steps that name a place, the steps of the Architect's review of `2479dcf`, and the app's words and conditions compared with `SIL-PKG-007-RECONCILED.md` | 1,547 pass, 0 fail |
+| `tests/sil-pkg007.js` (new) — the 32 approved steps, the 11 pairs, the ordinary names, height, ground and mixed steps, steps that also inspect or name other work, two formwork jobs in one step, steps that name a place, the steps of the Architect's review of `2479dcf`, and the app's words and conditions compared with `SIL-PKG-007-RECONCILED.md` | 1,552 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |

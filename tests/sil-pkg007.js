@@ -176,6 +176,9 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
     ['Oil forms with non-flammable release agent', 'Oil forms with nonflammable form oil', 'Apply non flammable form release'].forEach(t => { no(t, [FLAM]); has(t, ['H-FW-005', 'H-DF-021'], ['065', '334', '335', '331', '337']); });
     check('AR1 unknown product stays possible', !!E.silP7ConfirmNotes('Oil forms')['Flammable liquid and vapor hazard']);
     check('AR1 flammable product is definite', hz('Oil forms with flammable release agent').some(x => FLAM.test(x)) && !E.silP7ConfirmNotes('Oil forms with flammable release agent')['Flammable liquid and vapor hazard']); }
+  /* a named skylight keeps its own control (Codex review of c9bca67) */
+  ['Set wall forms on roof near skylight', 'Install deck forms around skylight', 'Strip deck forms near smoke dome', 'Set wall forms on roof'].forEach(t => check('"' + t + '" keeps C-000555', get(t).includes(E.SIL_DATA.controls['C-000555'])));
+  check('Install deck forms leaves out C-000555', !get('Install deck forms').includes(E.SIL_DATA.controls['C-000555']));
   /* the place is not the kind of forms (Codex review of 8e5f3ca) */
   ['Set wall forms', 'Set column forms', 'Brace wall forms', 'Strip wall forms', 'Install deck forms', 'Strip deck forms', 'Set footing forms'].forEach(b => ['near slab edge', 'at building edge', 'on elevated slab', 'on second floor', 'on footing', 'next to steel columns', 'at east wall', 'near excavation'].forEach(p => {
     const m = get(b + ' ' + p), lost = get(b).filter(x => !m.includes(x) && !/^(?:Use guardrails, covers, or barricades|Protect floor holes and openings|Use aerial lift)/.test(x)); check('"' + b + ' ' + p + '" keeps every line of "' + b + '"', lost.length === 0, lost.join(' | ')); }));

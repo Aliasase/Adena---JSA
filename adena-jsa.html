@@ -6232,7 +6232,7 @@ function silP7CtlOK(hid, cid, label, c){
   if(!c.p7 || !c.p7Only) return true;
   if(hid === 'H-BT-013') return !(c.p7Up || c.p7ShoreSet || c.p7ShoreAmb || c.p7Strip) || label.indexOf('p7:') === 0;
   if(hid === 'H-DF-021' && (!c.p7Oil || c.p7Other)) return true;
-  if(hid === 'H-FP-003' || hid === 'H-BT-017') return cid !== 'C-000555';
+  if(hid === 'H-FP-003' || hid === 'H-BT-017') return cid !== 'C-000555' || /\bsky ?lights?\b|\bsmoke (?:domes?|hatch\w*|vents?)\b|\bfragile\b|\bon (?:the )?(?:[\w-]+ )?roofs?\b(?! ?forms)|\bloose (?:decking|grating)\b/.test(c.p7Text);
   if(hid === 'H-BT-030' && c.p7Hammer && !c.p7Stakes && !c.p7Nail) return true;
   if(hid === 'H-BT-002' && (!c.p7SteelForms || c.p7Other)) return true;
   return !SIL_P7_KEEP[hid] || SIL_P7_KEEP[hid].indexOf(cid) !== -1;
@@ -6255,7 +6255,7 @@ function silP7CtlLine(line, c){
   if(!c.p7Only) return line;
   var h = SIL_HZ_BY_TEXT[silNorm(line)], n = silNorm(line);
   if(h && /^H-BT-(?:001|013|030)$/.test(h.id)) return '';
-  if(c.p7Crane || c.p4Lift || /\b(?:cranes?|fork ?lifts?|telehandlers?|loaders?|excavators?|equipment|trucks?|trailers?|carts?)\b/.test(c.p7Text)) return line;
+  if(c.p7Crane || c.p4Lift || /\b(?:cranes?|fork ?lifts?|telehandlers?|loaders?|excavators?|equipment|power ?lines?|trucks?|trailers?|carts?)\b/.test(c.p7Text)) return line;
   if(h && h.id === 'H-BT-018') return line.replace(/\bequipment\b/gi, 'items');
   if(!c.p7Other && /^(?:crush hazard from dropped material|struck-by from shifting material|pinch points from material handling)$/.test(n)) return '';
   return line;
