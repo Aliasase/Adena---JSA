@@ -129,6 +129,16 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
   const want = h.id === 'H-FW-001' ? ['C-000647', 'C-000648'] : h.c.filter(r => r[1] === 'p7:').map(r => r[0]);
   check(h.id + ' entered on another step keeps its controls', want.length > 0 && got.join() === want.join(), got.join()); });
 
+/* ---------- other work or an inspection in the same step takes nothing away from the formwork (Codex review of f0ae7a4) ---------- */
+{ const get = t => { const h = E.getSuggestions('hazard', t, {}); return h.concat(E.getSuggestions('control', h.join('\n'), {task: t})); };
+  const keeps = (base, task) => { const m = get(task), lost = get(base).filter(x => !m.includes(x)); check('"' + task + '" keeps every line of "' + base + '"', lost.length === 0, lost.join(' | ')); };
+  ['Set wall forms', 'Strip wall forms', 'Set column forms', 'Set deck forms', 'Strip deck forms', 'Set edge forms', 'Brace wall forms', 'Drive form stakes', 'Oil forms', 'Apply form release'].forEach(b => {
+    const l = b[0].toLowerCase() + b.slice(1);
+    keeps(b, 'Inspect and ' + l); keeps(b, b + ' and place rebar'); keeps(b, b + ' and tie rebar'); keeps(b, 'Tie rebar and ' + l); keeps(b, b + ' and install anchor bolts'); });
+  keeps('Remove shoring under deck', 'Inspect and remove shoring under deck'); keeps('Set wall forms with crane', 'Set wall forms with crane and check plumb'); keeps('Set wall forms with crane', 'Inspect and set wall forms with crane');
+  ['Inspect wall forms', 'Inspect forms before stripping', 'Check forms before setting', 'Inspect wall forms before stripping forms'].forEach(t => { const h = E.getSuggestions('hazard', t, {}).map(x => (E.SIL_HZ_BY_TEXT[E.silNorm(x)] || {}).id);
+    check('"' + t + '" is an inspection only', h.includes('H-FW-001') && !h.includes('H-BT-013') && !h.includes('H-FW-002'), h.join()); }); }
+
 /* ---------- each note states its own condition ---------- */
 { const n = E.silP7ConfirmNotes('Set wall forms'), T = i => E.SIL_HZ[i].t, sh = E.silP7ConfirmNotes('Install shoring'), oil = E.silP7ConfirmNotes('Oil forms');
   check('note on H-BT-017', /could fall to a lower level/.test(n[T('H-BT-017')])); check('note on H-BT-018', /people work below/.test(n[T('H-BT-018')])); check('note on H-FP-009', /up on the forms/.test(n[T('H-FP-009')]));

@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg007.js` (new) — the 32 approved steps, the 11 pairs, the ordinary names, height, ground and mixed steps, and the app's words and conditions compared with `SIL-PKG-007-RECONCILED.md` | 720 pass, 0 fail |
+| `tests/sil-pkg007.js` (new) — the 32 approved steps, the 11 pairs, the ordinary names, height, ground and mixed steps, steps that also inspect or name other work, and the app's words and conditions compared with `SIL-PKG-007-RECONCILED.md` | 777 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -52,10 +52,10 @@ No approved check changed its expectation. A side-by-side run of the 2,910 quote
 | ED-P7-3 | A deck, slab or roof named as the place ("set wall forms on elevated deck") does not make the step deck forming. It makes the fall lines definite. | Wall and column forms keep their own lines. |
 | ED-P7-4 | "Oil forms" and "Apply form release" always offer C-000331 (goggles for splash). C-000336 (ventilation) shows when the step says spray, indoors or enclosed. | Oil can splash however it is put on, and the step rarely says so. |
 | ED-P7-5 | C-000055 (face shield) shows when deck or overhead forms are stripped, or form ties are broken off. | The two ordinary steps where fragments reach the face. |
-| ED-P7-6 | "Inspect forms" and "Check shoring before pour" show H-FW-001 as possible, with C-000647. | They are the check that C-000647 describes. The old library gave them nothing or trench lines. |
+| ED-P7-6 | "Inspect forms" and "Check shoring before pour" show H-FW-001 as possible, with C-000647. | They are the check that C-000647 describes. The old library gave them nothing or trench lines. "Inspect and strip wall forms" is both, so the stripping lines stay (Codex review of `f0ae7a4`). |
 | ED-P7-7 | "Lower shoring" and "set form panels" are not read as crane picks unless the step names lifting gear. | Without this they brought up load and rigging lines. |
 | ED-P7-8 | Removing braces from forms counts as stripping: C-000649, C-000031 and C-000651, not C-000645. | The form loses its support. |
 | ED-P7-9 | "Set shores", "shoring towers", "post shores" and any step that names forms, a deck, slab, beam, floor or pour mean deck shoring. "Shoring" alone keeps both sets. | §1 and §4. |
-| ED-P7-10 | On a step that names other work (rebar, steel, welding, drilling, demolition, a pour), that work keeps all its lines and controls beside the formwork lines. | When wording is unclear the hazards stay (PO decision, December 19, 2026). |
+| ED-P7-10 | On a step that names other work (rebar, steel, welding, drilling, demolition, a pour), that work keeps all its lines and controls beside the formwork lines, and the formwork keeps its own, fall lines included (Codex review of `f0ae7a4`). | When wording is unclear the hazards stay (PO decision, December 19, 2026). |
 | ED-P7-11 | Everyday forms of the approved names also count: "form footings", "form up walls", "gang forms", "sonotubes", "snap ties", "box outs", "walers", "falsework". Paper forms ("fill out permit forms") don't. | Ordinary foreman wording. |
 | ED-P7-12 | "Pull nails from form lumber" and "Carry form panels" keep the old material handling lines, without the equipment and suspended load controls. | The approved table keeps the fitting lines, and ED-P6-5 did the same for rebar. |
