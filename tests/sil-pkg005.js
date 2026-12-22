@@ -44,8 +44,8 @@ CASES.forEach(scenario);
 const C = id => E.SIL_DATA.controls[id] || '', H = id => E.SIL_HZ[id];
 const NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000551' && k <= 'C-000630');
 const NEWH = E.SIL_DATA.hazards.filter(h => /^H-FP-/.test(h.id));
-check('165 hazards, 24 of them H-FP', E.SIL_DATA.hazards.length === 165 && NEWH.length === 24);
-check('620 controls, 80 of them new', Object.keys(E.SIL_DATA.controls).length === 620 && NEWC.length === 80);
+check('171 hazards with Package 006, 24 of them H-FP', E.SIL_DATA.hazards.length === 171 && NEWH.length === 24);
+check('634 controls with Package 006, 80 of them Package 005', Object.keys(E.SIL_DATA.controls).length === 634 && NEWC.length === 80);
 /* the app's words, records and conditions are the approved ones (SIL-PKG-005.md §3, §4) */
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-005.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
@@ -149,7 +149,7 @@ const EX = [
  ['EX-30', 'Take scaffold down', {inc: ['H-FP-013'], incC: ['C-000590', 'C-000592'], excLeg: [18, 39]}],
  ['EX-31', 'Work under mezzanine', {excH: ['H-FP-001']}],
  ['EX-32', 'Install crane runway beams', {inc: ['H-BT-017'], excH: ['H-FP-010']}],
- ['EX-33', 'Install rebar in columns', {excH: ['H-BT-017']}],
+ ['EX-33', 'Install rebar in columns', {inc: ['H-BT-017']}] /* conditional since Package 006 (Architect review of 088fc10, finding 1); tests/sil-pkg006.js checks that it is not definite */,
  ['EX-34', 'Confined space rescue standby', {excH: ['H-FP-006']}],
  ['EX-35', 'Weld beam near floor opening at ground level', {inc: ['H-FP-003']}],
  /* Codex review of ca9f193 (EX-36, EX-43 to EX-46) and the Engineer's follow-up on the same kinds of wording */
