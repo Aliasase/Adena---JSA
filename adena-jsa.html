@@ -5110,6 +5110,7 @@ var SIL_P5_OFF = '(?:remov\\w*|un(?:bolt|hook|clip|fasten|screw|pin|latch)\\w*|d
 var SIL_P5_LEVEL = '(?!(?:install|remov|repair|replac|chang|hang|set|bolt|weld|cut|drill|attach|adjust|tighten|fasten|measur|read|pull|run|connect|disconnect|unload|load|carry|mov|lift|finish|caulk|seal|patch|mark|build|erect|secur|hook|grind|demo|service|fix|hold|support|apply|spray|strip|tak|put|check|get)(?:e|s|es|ing)?\\s)' +
   '(?:(?!(?:at|on|onto|from|near|by|with|using|over|under|above|below|beneath|along|to|in|into|for|before|after|and|or|then|while|behind|inside|through|around|beside|of|against|ground|paint\\w*|clean\\w*|inspect\\w*|touch\\w*|check\\w*|wash\\w*|work\\w*|ladders?)\\b)[\\w-]+\\s+){0,5}' +
   '(?:roof\\w*|landings?|hatch\\w*|mezzanines?|platforms?|decks?|decking|balcon(?:y|ies)|galler(?:y|ies)|lofts?|walkways?|ledges?|parapets?|(?:upper|next|second|third|fourth|fifth|sixth|2nd|3rd|[4-9]th|\\d\\d+th)[- ](?:floor|level|deck|stor(?:y|ey))|(?:floor|level) (?:above|[2-9]|\\d\\d+)|attic|catwalks?|top of|edge)';
+var SIL_P5_LEVELNAMED = new RegExp('\\b(?:at|to|against|near|by|on|up to|beside)\\s+' + SIL_P5_LEVEL + '\\b');
 var SIL_RX5 = {
   protSet: new RegExp('\\b' + SIL_P5_SET + '\\s+' + SIL_P5_NP + SIL_P5_PROT + '\\b'),
   protOff: new RegExp('\\b' + SIL_P5_OFF + '\\s+' + SIL_P5_NP + SIL_P5_PROT + '\\b'),
@@ -5230,7 +5231,7 @@ function silP5LiftWord(t){
 }
 /* working over equipment that would hurt someone who falls onto it (§6 rule 16). Beside it, reaching over it, moving a load
    over it, or setting a guard over it is not that exposure */
-var SIL_P5_OVER = '\\b(?:over|above|on top of|directly over|overtop(?: of)?)\\s+(?:(?!(?:at|on|onto|from|near|by|with|using|under|below|to|in|into|for|before|after|and|or|then|while|beside|ground|grade|water)\\b)[\\w-]+\\s+){0,4}';
+var SIL_P5_OVER = '\\b(?:over|above|atop|on top of|directly over|overtop(?: of)?)\\s+(?:(?!(?:at|on|onto|from|near|by|with|using|under|below|to|in|into|for|before|after|and|or|then|while|beside|ground|grade|water)\\b)[\\w-]+\\s+){0,4}';
 var SIL_P5_HAZEQ = '(?:dangerous (?:equipment|machin\\w*)|conveyors?|crushers?|pulveri[sz]ers?|shredders?|grinding mills?|ball mills?|augers?|screw feeders?|agitators?|mixers?|hoppers?|vats?|(?:acid|pickling|galvanizing|quench|dip|plating|chemical|degreas\\w*|open|open[- ]top(?:ped)?)\\s+(?:[\\w-]+\\s+)?tanks?|machinery' +
   '|(?:running|operating|moving|rotating|turning|spinning|energized|live|exposed|hazardous)\\s+(?:[\\w-]+\\s+){0,2}(?:equipment|machin\\w*|motors?|pumps?|fans?|belts?|rollers?|shafts?|gears?|drives?|saws?|press(?:es)?|blades?|parts|switchgear|gear|bus(?: ?bars?)?|transformers?|lines?|process(?:es)?))';
 var SIL_P5_OVEREQ = new RegExp(SIL_P5_OVER + SIL_P5_HAZEQ + '\\b(?!\\s+(?:guards?|covers?|hoods?|checklists?|manuals?|procedures?|hazards?|training|plans?|permits?))');
@@ -5246,8 +5247,32 @@ var SIL_P5_HOISTER = /\b(?:cranes?|derricks?|telehandlers?|fork ?lifts?|boom tru
 var SIL_P5_FROMGROUND = /\bfrom (?:the )?(?:ground|grade|floor)(?: level)?\b(?! (?:up|to)\b)/;
 var SIL_P5_ONGROUND = /\b(?:at|on|from) (?:the )?(?:ground|grade)(?: level)?\b|\bground (?:crew|level)\b/;
 var SIL_P5_CLAUSE = /[,;.]|\b(?:then|while|as|when|and|before|after)\b/;
+/* the equipment can be named once and then be "it", be left out ("from the catwalk above"), or be named as what is below
+   the crew ("with the conveyor running below"). Each is read as over the equipment named */
+var SIL_P5_WALK = '(?:platforms?|catwalks?|walkways?|scaffold\\w*|galler(?:y|ies)|mezzanines?|bridges?|crossovers?|landings?|decks?|ladders?|(?:man|boom |scissor |aerial )?lifts?|baskets?)';
+var SIL_P5_EQNAMED = new RegExp('\\b' + SIL_P5_HAZEQ + '\\b(?!\\s+(?:guards?|covers?|hoods?))', 'g');
+var SIL_P5_OVERIT = new RegExp('\\b(over|above|atop|on top of|overtop(?: of)?)\\s+(?:it|them|those|these|that|this)\\b(?!\\s+[a-z]+s?\\s+(?:is|are)\\b)|\\b(?:from|on)\\s+(?:the\\s+|an?\\s+)?(?:[\\w-]+\\s+){0,2}' + SIL_P5_WALK + '\\s+(?:(?:directly|right|just|immediately|located|up)\\s+)*(?:above|overhead)(?=\\s*(?:$|[,.;]|(?:and|to|while|with|then)\\b))|\\b(?:from|on)\\s+(?:the\\s+|an?\\s+)?overhead\\s+' + SIL_P5_WALK + '\\b', 'g');
+var SIL_P5_EQBELOW = new RegExp('(?:\\bwith\\s+|[,;]\\s*)(?:(?:the|an?|live|active|running|operating|moving)\\s+)*(' + SIL_P5_HAZEQ + ')\\s+(?:(?:is|are|still|running|operating|moving|directly|right|just|immediately)\\s+)*(?:below|beneath|underneath|under(?:neath)?\\s+(?:it|them|us|you|the\\s+(?:crew|workers?|' + SIL_P5_WALK + '))|below\\s+(?:it|them|us|you|the\\s+(?:crew|workers?|' + SIL_P5_WALK + ')))\\b', 'g');
+/* "Inspect ride track and climb it", "set extension ladder at roof and climb onto it": "it" is the thing named before */
+var SIL_P5_STEELIT = /\b((?:climb|walk|stand|straddl|crawl|connect|erect)(?:e|es|s|ed|ing)?\s+(?:(?:up|out|on|onto|across)\s+){0,3})(?:it|them)\b/g;
+var SIL_P5_STEELNAMED = /(?:\b(?:concrete|precast|pre-cast|formwork|rebar|wood\w*|timber|glulam|lumber|structural|steel|angle|cast)\s+)?\b(?:steel|iron|beams?|columns?|girders?|joists?|purlins?|truss(?:es)?)\b(?!\s+(?:clamps?|toes?|forms?|plates?|pipes?|studs?|doors?|frames?|toed))/g;
+function silP5NameSteel(t){
+  return t.replace(SIL_P5_STEELIT, function(m, verb, off, s){
+    var named = s.slice(0, off).match(SIL_P5_STEELNAMED);
+    return named && !/\bladders?\b/.test(s.slice(0, off)) ? verb + named[named.length - 1] : m;
+  });
+}
+var SIL_P5_LANDIT = /\b(?:step|climb|get|exit|transfer|go)\w*\s+(?:(?:off|up|out)\s+)?(?:to|onto|on to|off at|out on)\s+it\b/;
+var SIL_P5_SPAN = new RegExp('\\b(' + SIL_P5_WALK + ')\\s+(?:(?:that|which)\\s+)?(?:cross|span|overlook)\\w*\\s+(?=(?:the\\s+|an?\\s+)?[\\w-]+)', 'g');
+function silP5NameOver(t){
+  return t.replace(SIL_P5_SPAN, '$1 over ').replace(SIL_P5_EQBELOW, function(m, eq){ return ' over ' + eq + ' '; })
+    .replace(SIL_P5_OVERIT, function(m, prep, off, s){
+      var named = s.slice(0, off).match(SIL_P5_EQNAMED);
+      return named ? (prep || m + ' over') + ' ' + named[named.length - 1] : m;
+    });
+}
 function silP5OverEquip(tx){
-  var t = tx.replace(SIL_P5_NOTOVER, ' zzx ').replace(/ zzx (?:over|above|on top of)\b/g, ' zzx '), re = new RegExp(SIL_P5_OVEREQ.source, 'g'), m;
+  var t = silP5NameOver(tx).replace(SIL_P5_NOTOVER, ' zzx ').replace(/ zzx (?:over|above|on top of)\b/g, ' zzx '), re = new RegExp(SIL_P5_OVEREQ.source, 'g'), m;
   while((m = re.exec(t))){
     var pre = t.slice(0, m.index).split(SIL_P5_CLAUSE).pop(), post = t.slice(m.index + m[0].length).split(SIL_P5_CLAUSE)[0], part = pre + ' ' + post;
     var craneWork = /\b(?:cranes?|telehandlers?|fork ?lifts?|booms?|loads?)\s+(?:is |are )?(?:work|travel|walk|swing)\w*\s*$/.test(pre);
@@ -5319,7 +5344,7 @@ function silConceptsP5(c, t){
   c.p5LadFixed = h('ladFixed') && !/ladders?\b/.test(tx.replace(new RegExp(X.ladFixed.source, 'g'), ' ')); /* no other ladder in the step */
   c.p5LadSys = h('ladFixed') && h('ladSys');
   c.p5LadScaf = /\bscaffold ladders?\b/.test(tx);
-  c.p5LadLand = c.p5Ladder && (h('landTo') || c.p5Hatch);
+  c.p5LadLand = c.p5Ladder && (h('landTo') || c.p5Hatch || (SIL_P5_LANDIT.test(tx) && SIL_P5_LEVELNAMED.test(tx.slice(0, tx.search(SIL_P5_LANDIT)))));
   /* stairs, ramps and runways (§6 rule 8) */
   c.p5Ramp = /\bramps?\b|\brunways?\b/.test(tx.replace(/\b(?:boat|on|off|exit|entrance|highway|interstate)[- ]ramps?\b/g, ' '));
   c.p5Stairs = !shopFab && /\bstair\w*|\bstep treads?\b/.test(tx.replace(/\bstair(?:well)? pressuri[sz]ation\b/g, ' '));
@@ -5394,7 +5419,7 @@ var LP = '(?:(?:the|a|an|our)\\s+)?(?:(?!(?:to|from|onto|into|on|off|at)\\b)[\\w
   /* steel (§6 rule 14) */
   /* judged on the member handled and on its own part of the step: a concrete slab below, a crew on the ground or a shop
      next door does not cancel steel named as the thing being set */
-  c.p5SteelAct = tx.split(/[,;.]|\bthen\b/).some(function(part){
+  c.p5SteelAct = silP5NameSteel(tx).split(/[,;.]|\bthen\b/).some(function(part){
     var place = silP5Around(part);
     if(/\bfabricat\w*|\bprefab\w*/.test(part) && !/\binstall\w*|\berect\w*|\bclimb\w*/.test(part)) return false;
     if(/\b(?:at|on) (?:the )?(?:ground(?: level)?|grade)\b/.test(place.replace(/\b(?:above|over|crews?|people|workers?|spotters?|others) (?:on|at) the ground\b/g, ' ').replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' '))) return false;
