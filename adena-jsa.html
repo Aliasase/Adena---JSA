@@ -5230,7 +5230,31 @@ var SIL_P5_OVER = '\\b(?:over|above|on top of|directly over|overtop(?: of)?)\\s+
 var SIL_P5_HAZEQ = '(?:dangerous (?:equipment|machin\\w*)|conveyors?|crushers?|pulveri[sz]ers?|shredders?|grinding mills?|ball mills?|augers?|screw feeders?|agitators?|mixers?|hoppers?|vats?|(?:acid|pickling|galvanizing|quench|dip|plating|chemical|degreas\\w*|open|open[- ]top(?:ped)?)\\s+(?:[\\w-]+\\s+)?tanks?|machinery' +
   '|(?:running|operating|moving|rotating|turning|spinning|energized|live|exposed|hazardous)\\s+(?:[\\w-]+\\s+){0,2}(?:equipment|machin\\w*|motors?|pumps?|fans?|belts?|rollers?|shafts?|gears?|drives?|saws?|press(?:es)?|blades?|parts|switchgear|gear|bus(?: ?bars?)?|transformers?|lines?|process(?:es)?))';
 var SIL_P5_OVEREQ = new RegExp(SIL_P5_OVER + SIL_P5_HAZEQ + '\\b(?!\\s+(?:guards?|covers?|hoods?|checklists?|manuals?|procedures?|hazards?|training|plans?|permits?))');
-var SIL_P5_NOTOVER = new RegExp('\\b(?:reach|lean|bend|look|go|went|talk|review|read|flip|turn|hand)\\w*\\s+(?=over\\b)|\\b(?:loads?|picks?|materials?|guards?|covers?|hoods?|shrouds?|screens?|tarps?|plastic|poly|canopy)\\s+(?=(?:over|above|on top of)\\b)', 'g');
+var SIL_P5_NOTOVER = new RegExp('\\b(?:reach|lean|bend|look|go|went|talk|review|read|flip|turn|hand)\\w*\\s+(?=over\\b)|\\b(?:guards?|covers?|hoods?|shrouds?|screens?|tarps?|plastic|poly|canopy)\\s+(?=(?:over|above|on top of)\\b)', 'g');
+/* who is over the equipment, the crew or only the load? The crew is when the step says they work, stand or walk there, or
+   work from a platform, scaffold, ladder or lift. A load is when a crane, telehandler or forklift sets, swings or lowers
+   it there, or the crew handles it from the ground. Anything else keeps the fall hazard */
+var SIL_P5_ONPERCH = '(?:the\\s+|an?\\s+)?(?:(?!(?:to|over|above|with|by|near|beside|and)\\b)[\\w-]+\\s+){0,3}(?:platforms?|scaffold\\w*|catwalks?|ladders?|stepladders?|walkways?|mezzanines?|galler(?:y|ies)|bridges?|manlifts?|(?:aerial|boom|scissors?|man) lifts?|lifts?|bucket trucks?|baskets?|jlgs?|genies?|steel|beams?|structure|roof|height|above)\\b';
+var SIL_P5_CREWOVER = new RegExp('\\b(?:from|off)\\s+' + SIL_P5_ONPERCH);
+var SIL_P5_CREWON = new RegExp('\\b(?:work|stand|walk|climb|sit|kneel|crawl|straddl|cross|balanc|ti(?:e|ed)[- ]off)\\w*\\b|\\b(?:on|in)\\s+(?:the\\s+|an?\\s+)?(?:[\\w-]+\\s+)?(?:scaffold\\w*|ladders?|manlifts?|(?:aerial|boom|scissors?|man) lifts?|catwalks?|bucket trucks?|baskets?)\\b|\\b(?:crews?|workers?|employees?|connectors?|ironworkers?|people|person(?:nel)?)\\s*$');
+var SIL_P5_MOVELOAD = /\b(?:set|sett|lift|hoist|swing|fly|flies|pick|mov|lower|rais|land|plac|position|pass|guid|tag|deliver|transfer|rotat|spot|hold|carr|travel|boom|bring|handl|unload|load|walk)(?:e|es|s|ed|ing|ting|y|ies|ying)?\b/;
+var SIL_P5_HOISTER = /\b(?:cranes?|derricks?|telehandlers?|fork ?lifts?|boom trucks?|helicopters?|lulls?|sky ?traks?|excavators?|suspended loads?|loads?|picks?)\b/;
+var SIL_P5_FROMGROUND = /\bfrom (?:the )?(?:ground|grade|floor)(?: level)?\b(?! (?:up|to)\b)/;
+var SIL_P5_ONGROUND = /\b(?:at|on|from) (?:the )?(?:ground|grade)(?: level)?\b|\bground (?:crew|level)\b/;
+var SIL_P5_CLAUSE = /[,;.]|\b(?:then|while|as|when|and|before|after)\b/;
+function silP5OverEquip(tx){
+  var t = tx.replace(SIL_P5_NOTOVER, ' zzx ').replace(/ zzx (?:over|above|on top of)\b/g, ' zzx '), re = new RegExp(SIL_P5_OVEREQ.source, 'g'), m;
+  while((m = re.exec(t))){
+    var pre = t.slice(0, m.index).split(SIL_P5_CLAUSE).pop(), post = t.slice(m.index + m[0].length).split(SIL_P5_CLAUSE)[0], part = pre + ' ' + post;
+    var craneWork = /\b(?:cranes?|telehandlers?|fork ?lifts?|booms?|loads?)\s+(?:is |are )?(?:work|travel|walk|swing)\w*\s*$/.test(pre);
+    if(SIL_P5_CREWOVER.test(part) || (!craneWork && SIL_P5_CREWON.test(pre))) return true;
+    if(craneWork || /\b(?:loads?|picks?)\s*$/.test(pre)) continue;
+    if(SIL_P5_FROMGROUND.test(part)) continue;
+    if(SIL_P5_MOVELOAD.test(pre) && (SIL_P5_HOISTER.test(t) || SIL_P5_ONGROUND.test(t) || /\b(?:hoist|swing|fly|flies|pick)\w*\b/.test(pre))) continue;
+    return true;
+  }
+  return false;
+}
 function silConceptsP5(c, t){
   var X = SIL_RX5, tx = silP5Norm(t);
   function h(k){ return X[k].test(tx); }
@@ -5363,7 +5387,7 @@ var LP = '(?:(?:the|a|an|our)\\s+)?(?:(?!(?:to|from|onto|into|on|off|at)\\b)[\\w
   c.p5WallOpen = h('wallOpen') && (!ground || drop) ? 'E' : null;
   if(!c.p5WallOpen && h('wallItem') && !shopFab && !(ground && !drop)) c.p5WallOpen = (upper || drop) ? 'E' : 'C';
   /* work at height with nothing more specific (§6 rule 16) */
-  c.p5OverEquip = SIL_P5_OVEREQ.test(tx.replace(SIL_P5_NOTOVER, ' zzx ').replace(/ zzx (?:over|above|on top of)\b/g, ' zzx ')) ||
+  c.p5OverEquip = silP5OverEquip(tx) ||
     /\bfall(?:s|ing)? (?:into|onto|in|on) (?:[\w-]+ ){0,3}(?:equipment|machin\w*|conveyors?)\b/.test(tx);
   c.p5Height = c.p5OverEquip || /\bwork\w* at (?:a )?heights?\b|\bat heights?\b|\belevated work\b/.test(tx) || (c.p5Rescue && /\b(?:suspended|hanging|height|harness|lift|roof|steel|scaffold\w*|elevated|fallen)\b/.test(tx));
 }
