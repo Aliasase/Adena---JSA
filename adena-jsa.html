@@ -6001,7 +6001,7 @@ function silP7Read(c, t){
   c.p7Deck = !c.p7Foot && !c.p7Sog && (joist || (c.p7High && /\bslabs? (?:and [\w-]+ )?forms\b/.test(w)) || /\b(?:decks?|soffits?|beams?|(?:elevated|suspended) slabs?) (?:and [\w-]+ )?(?:forms|formlumber)\b/.test(u) ||
     (!c.p7Wall && !/\bedge forms\b/.test(u) && /\bdecks?\b|\bsoffits?\b|\bbeams?\b|\bstringers?\b|\b(?:elevated|suspended) slabs?\b/.test(w)));
   /* shores: "Install shoring" alone could hold up a deck or hold back a trench */
-  c.p7ShoreNamed = new RegExp('\\b(?:' + S + ')\\b').test(u) && (!trench || /\b(?:shoring|shores|deckshores|reshores) (?:under|for|below) (?:the )?(?:[\w-]+ )?(?:decks?|slabs?|beams?|floors?)\b/.test(u));
+  c.p7ShoreNamed = new RegExp('\\b(?:' + S + ')\\b').test(u) && (!trench || /\breshores\b|\bdeckshores\b|\b(?:near|beside|next to|by|along|above) (?:an? |the )?(?:open )?(?:trench|excavation|ditch)/.test(u) || /\b(?:shoring|shores|deckshores|reshores) (?:under|for|below) (?:the )?(?:[\w-]+ )?(?:decks?|slabs?|beams?|floors?)\b/.test(u));
   c.p7ShoreDeck = c.p7ShoreNamed && (/\bdeckshores\b|\breshores\b|\bshores\b|\bdecks?\b|\bbeams?\b|\bslabs?\b|\bfloors?\b|\bforms\b|\bjacks\b|\bpour\w*/.test(u));
   c.p7Reshore = c.p7ShoreNamed && /\breshores\b/.test(u);
   var shoreOn = c.p7ShoreNamed && act(SET + '|adjust\\w*|brac(?:e|es|ing)', S), shoreOff = c.p7ShoreNamed && act(OFF, S);

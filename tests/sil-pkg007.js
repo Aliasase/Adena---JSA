@@ -151,6 +151,9 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
     ['set wall forms', 'strip deck forms', 'install shoring under deck', 'set footing forms', 'oil forms'].forEach(f => [o + ' and ' + f, f[0].toUpperCase() + f.slice(1) + ' and ' + o[0].toLowerCase() + o.slice(1)].forEach(t => {
       const m = get(t), lost = get(o).filter(x => !m.includes(x) && !old.test(x)); check('"' + t + '" keeps every line of "' + o + '"', lost.length === 0, lost.join(' | ')); })));
   ['Set wall and footing forms', 'Set footing and wall forms', 'Form walls and slab'].forEach(t => check(t + ' shows no concrete pour lines', !E.getSuggestions('hazard', t, {}).some(x => CONCRETE.test(x))));
+  /* shores beside an excavation (Codex review of 4d2dfa0) */
+  [['Install reshores', 'Install reshores near excavation'], ['Remove reshores', 'Remove reshores near excavation'], ['Install shoring under deck', 'Install shoring under deck near trench']].forEach(([a, b]) => { keeps(a, b); check(b + ' shows the excavation', E.getSuggestions('hazard', b, {}).some(x => TRENCH.test(x))); });
+  check('Install trench shoring stays trench work', !get('Install trench shoring').includes(E.SIL_HZ['H-BT-013'].t));
   /* the place is not the kind of forms (Codex review of 8e5f3ca) */
   ['Set wall forms', 'Set column forms', 'Brace wall forms', 'Strip wall forms', 'Install deck forms', 'Strip deck forms', 'Set footing forms'].forEach(b => ['near slab edge', 'at building edge', 'on elevated slab', 'on second floor', 'on footing', 'next to steel columns', 'at east wall', 'near excavation'].forEach(p => {
     const m = get(b + ' ' + p), lost = get(b).filter(x => !m.includes(x) && !/^(?:Use guardrails, covers, or barricades|Protect floor holes and openings|Use aerial lift)/.test(x)); check('"' + b + ' ' + p + '" keeps every line of "' + b + '"', lost.length === 0, lost.join(' | ')); }));
