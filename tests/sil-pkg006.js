@@ -94,6 +94,17 @@ step('P7', 'Set steel column with crane', {def: 'FP-001', txt: [/overhead steel/
 /* ---------- controls that depend on the step ---------- */
 step('c', 'Work above exposed rebar', {def: 'RB-001', on: {'RB-001': '631 039'}});
 step('c', 'Unload rebar with forklift and slings', {def: 'RB-003', on: {'RB-003': '634 643 547'}});
+/* Architect review of 088fc10 */
+['Install rebar in columns', 'Install column rebar', 'Tie column rebar'].forEach(t => step('a1', t, {cond: 'BT-017'}));
+['Install rebar in columns at ground level', 'Install column rebar at ground level', 'Tie column rebar from ground level'].forEach(t => step('a1', t, {def: 'BT-013', off: 'BT-017'}));
+['Install rebar in columns at height', 'Install column rebar at height', 'Tie column rebar at height', 'Climb column rebar from ground level'].forEach(t => step('a1', t, {def: 'BT-017', c: '039'}));
+const BOLTFIRE = [/fire from|fire watch|extinguish|combust|hot work|torch|spark|weld|wrench|socket|torque|\bbolts?\b|bolting|loto|energy|fall protection/i];
+['Cut rebar with bolt cutters', 'Use bolt cutters to cut rebar'].forEach(t => step('a2', t, {def: 'BT-002 HW-032 BT-008', c: '004 021 054 230 231', notC: '020 039', not: BOLTFIRE, notCT: BOLTFIRE}));
+step('a2', 'Cut bands on rebar bundles with bolt cutters', {def: 'RB-003 BT-002', on: {'RB-003': '634 635 054 055'}, not: BOLTFIRE});
+step('a2', 'Cut rebar with bolt cutters or torch', {def: 'HW-001 HW-007'});
+{ const n = E.silP6ConfirmNotes('Tie column rebar'), T = i => E.SIL_HZ[i].t;
+  check('a3 note on H-RB-001', n[T('H-RB-001')] === 'Confirm first: only if someone could fall onto exposed bar ends', n[T('H-RB-001')]);
+  check('a3 note on H-BT-017', n[T('H-BT-017')] === 'Confirm first: only if the crew is exposed to a fall to a lower level', n[T('H-BT-017')]); }
 step('c', 'Uncap rebar for pour', {def: 'RB-001 BT-002', on: {'RB-001': '631 632'}});
 step('c', 'Install rebar for equipment pad', {def: 'RB-001 RB-002', off: 'BT-017'});
 step('c', 'Remove rebar bundles from truck', {def: 'RB-003', not: [DEMO]});

@@ -149,7 +149,7 @@ const EX = [
  ['EX-30', 'Take scaffold down', {inc: ['H-FP-013'], incC: ['C-000590', 'C-000592'], excLeg: [18, 39]}],
  ['EX-31', 'Work under mezzanine', {excH: ['H-FP-001']}],
  ['EX-32', 'Install crane runway beams', {inc: ['H-BT-017'], excH: ['H-FP-010']}],
- ['EX-33', 'Install rebar in columns', {excH: ['H-BT-017']}],
+ ['EX-33', 'Install rebar in columns', {inc: ['H-BT-017']}] /* conditional since Package 006 (Architect review of 088fc10, finding 1); tests/sil-pkg006.js checks that it is not definite */,
  ['EX-34', 'Confined space rescue standby', {excH: ['H-FP-006']}],
  ['EX-35', 'Weld beam near floor opening at ground level', {inc: ['H-FP-003']}],
  /* Codex review of ca9f193 (EX-36, EX-43 to EX-46) and the Engineer's follow-up on the same kinds of wording */
