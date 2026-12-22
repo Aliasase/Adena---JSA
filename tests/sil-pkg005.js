@@ -151,7 +151,25 @@ const EX = [
  ['EX-32', 'Install crane runway beams', {inc: ['H-BT-017'], excH: ['H-FP-010']}],
  ['EX-33', 'Install rebar in columns', {excH: ['H-BT-017']}],
  ['EX-34', 'Confined space rescue standby', {excH: ['H-FP-006']}],
- ['EX-35', 'Weld beam near floor opening at ground level', {inc: ['H-FP-003']}]
+ ['EX-35', 'Weld beam near floor opening at ground level', {inc: ['H-FP-003']}],
+ /* Codex review of ca9f193 (EX-36, EX-43 to EX-46) and the Engineer's follow-up on the same kinds of wording */
+ ['EX-36', 'Exit boom lift onto roof 20 feet above ground level', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000625', 'C-000629']}],
+ ['EX-37', 'Leave boom lift at height', {inc: ['H-FP-024']}],
+ ['EX-38', 'Leave lift at second floor', {inc: ['H-FP-024']}],
+ ['EX-39', 'Return to lift from roof', {inc: ['H-FP-024', 'H-FP-015']}],
+ ['EX-40', 'Exit boom lift onto roof then clean up on the ground', {inc: ['H-FP-024']}],
+ ['EX-41', 'Work at ground level then transfer from lift to steel', {inc: ['H-FP-024']}],
+ ['EX-42', 'Lower boom lift to the ground and exit', {excH: ['H-FP-024']}],
+ ['EX-43', 'Replace drain grating', {excH: ['H-FP-003', 'H-FP-004']}],
+ ['EX-44', 'Install drain grating in parking lot', {excH: ['H-FP-003', 'H-FP-004']}],
+ ['EX-45', 'Install grating over trench drain', {excH: ['H-FP-003', 'H-FP-004']}],
+ ['EX-46', 'Replace floor grating', {inc: ['H-FP-003', 'H-FP-004']}],
+ ['EX-47', 'Weld handrail at gift shop mezzanine', {inc: ['H-FP-004', 'H-FP-001']}],
+ ['EX-48', 'Install metal deck over foundation wall', {inc: ['H-FP-001']}],
+ ['EX-49', 'Inspect scaffold before use', {inc: ['H-FP-012'], incC: ['C-000624'], excC: ['C-000591'], excH: ['H-FP-013']}],
+ ['EX-50', 'Inspect scaffold and stock with block', {incC: ['C-000591']}],
+ ['EX-51', 'Install windows above ground level', {inc: ['H-FP-022']}],
+ ['EX-52', 'Bend knees to lift', {excH: ['H-FP-015']}]
 ];
 EX.forEach(scenario);
 console.log('PASS ' + pass + ' FAIL ' + fail); fails.forEach(f => console.log(f));

@@ -29,7 +29,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg005.js` (new; steps in `tests/sil-pkg005-cases.js`) — the 100 approved scenarios, W-1 to W-14, the app's words and conditions compared with `SIL-PKG-005.md`, ranking, and wording checks EX-1 to EX-35 | 1,118 pass, 0 fail |
+| `tests/sil-pkg005.js` (new; steps in `tests/sil-pkg005-cases.js`) — the 100 approved scenarios, W-1 to W-14, the app's words and conditions compared with `SIL-PKG-005.md`, ranking, and wording checks EX-1 to EX-52 | 1,147 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts, as the approved scenarios allow |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -49,10 +49,11 @@ None adds a number or new crew-facing wording. Each is an applicability or wordi
 | ED-P5-1 | The four old fall control lines in §7 (guardrails and covers; floor holes; aerial lift or scaffold; ladder angle) leave a step when a control that replaces them is offered there, whichever hazard brought them. The ladder line is also not shown on a step that names no ladder. Otherwise they stay. | H-BT-017 brings up the same four lines beside the H-FP records, so the crew would read the same protection twice. F-20 and F-41 say no ladder-angle line. |
 | ED-P5-2 | On an edge, opening, ladder, scaffold or lift step that names no vehicle, crane or equipment, "Dropped tools, equipment…" (H-BT-018) and the old line "Struck-by from overhead steel" bring up no backing, swing-radius or operator lines. | F-16, F-31, F-39, F-41, F-47 and F-48 say those lines must not show. They came from the words "equipment" and "struck-by". The dropped-object controls stay. |
 | ED-P5-3 | "Lift platform" and "lift basket" after a word such as leave, exit, from or to are read as the machine, not as lifting a platform. | "Leave lift platform to connect steel" brought up suspended-load and rigging hazards. |
-| ED-P5-4 | Parking, returning or leaving the machine, moving material from it, and getting on or off at ground level are not transfers. "Move from", "climb from", "access the roof from" and "basket" are. | H-FP-024 is for a person leaving or boarding the platform at height (§6 rule 10). |
+| ED-P5-4 | Parking, returning or leaving the machine, moving material from it, and getting on or off at ground level are not transfers. "Move from", "climb from", "access the roof from" and "basket" are. The ground counts only where the move itself happens: "exit onto the roof 20 feet above ground level" is a transfer (Codex review of `ca9f193`). | H-FP-024 is for a person leaving or boarding the platform at height (§6 rule 10). |
 | ED-P5-5 | Rails, stairs or grating fabricated or welded in a shop show no fall record unless the step also installs or removes them. "Install" in a shop still shows them. | Nobody is at an open edge at a shop bench. |
 | ED-P5-6 | A roof slope written as a pitch counts: above 4 in 12 is a steep roof, 4 in 12 or less is low-slope. The number is never shown. | The dividing line is OSHA's definition (1926.500(b)). Foremen write "6/12 roof". |
 | ED-P5-7 | Another item removed with the protection ("Remove guardrails and brick wall") keeps the demolition lines. | Only the guardrail is not demolition. |
 | ED-P5-8 | Temporary beam anchorage connectors keep their approved Package 003 rules for H-DF-043 and H-DF-044. | Those rules already say when swing fall and clearance apply to a connector. |
 | ED-P5-9 | "Electrical contact from boom" stays on a scissor or unnamed aerial lift step, because H-FP-019 does not show there (§6 rule 11 names boom lifts). If the crew picks it, it offers C-000585. | §7: a line is replaced only when the record that covers it shows. |
 | ED-P5-10 | H-BT-017 for steel needs the steel to be what is installed, set, erected, connected, climbed or landed on. Precast, wood, rebar, column covers, shop fabrication and work named "at ground level" don't count. | §6 rule 14. Two approved ground-level checks (R-33, P2-1) stay as they are. |
+| ED-P5-11 | Drain, storm, trench, tree, inlet and parking lot grating is not floor grating for any fall record, including H-FP-004 (Codex review of `ca9f193`). | §6 rule 1 names ground-level grates as not openings. |
