@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 007, Formwork, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-007.md`) with the app (v1.4.4-p1) and the registries. **Not approved.** Nothing here is in the app. It needs the Architect's review and the Product Owner's authorization on the exact commit.
+> **Repository Record (AD-008 §6):** Package 007, Formwork, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-007.md`) with the app (v1.4.4-p1) and the registries. **Approved:** Architect review of `1c5c0cd`: APPROVE; merged by the PO as `9658587`, December 22, 2026 ("Merge PR 28 and build"). Implemented in build v1.4.5-p1 (`SIL-ENGINE-v1.4.5.md`). The text below is the approved r2, unchanged.
 
 # SIL Package 007 — Formwork: Reconciled, r2
 
