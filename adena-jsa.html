@@ -5910,6 +5910,8 @@ function silP7Norm(t){
     .replace(/\bsono-?\s?tubes?\b/g, 'column forms')
     /* "Form footings", "Form up walls", "Form and pour slab" */
     .replace(/^\s*(?:lay ?out and )?form(?:ing)?(?: up)? (?:the )?(and (?:pour|place) (?:the )?)?((?:[\w-]+ ){0,2}?(?:walls?|columns?|foot(?:ing|er)s?|slabs?(?: edges?)?|curbs?|decks?|beams?|piers?|pads?|stairs?|foundations?))\b(?! forms?)/, function(m, pour, what){ return 'set ' + what + ' forms ' + (pour ? 'and pour ' + what + ' ' : ''); })
+    /* "Shore deck", "Shore up slab" */
+    .replace(/(^\s*|\band |\bthen |, )(re-?)?shore (?:up )?(?:the )?((?:[\w-]+ ){0,2}?(?:decks?|slabs?|beams?|floors?|soffits?))\b/g, '$1set $2shores under $3')
     .replace(/\bform (?:lumber|plywood|wood|boards?)\b/g, 'formlumber')
     .replace(/\b(?:form|snap|she-?bolt) ties?(?: ends?)?\b|\bform tie ends?\b/g, 'formties')
     .replace(/\bform(?:ing)? stakes?\b/g, 'formstakes')
@@ -5992,7 +5994,8 @@ function silP7Read(c, t){
   c.p7High = silP7HighPlace(u) || openEdge || /\bon (?:the )?(?:[\w-]+ )?(?:decks?|decking|roofs?|mezzanines?)\b(?! forms)/.test(u);
   c.p7Ground = /\b(?:at|from|on) (?:the )?(?:ground|grade)\b(?! ?(?:floor|beams?))|\bground[- ]level\b/.test(u) || c.p7Sog;
   var joist = /\bstringers and joists\b|\bjoists and stringers\b/.test(u) && !/\bsteel\b|\bstairs?\b|\bbar joists?\b|\bdecking\b/.test(u);
-  c.p7Deck = !c.p7Foot && !c.p7Sog && (joist || /\b(?:decks?|soffits?|beams?|(?:elevated|suspended) slabs?) (?:and [\w-]+ )?(?:forms|formlumber)\b/.test(u) ||
+  /* "slab forms on second floor" are deck forms; slab edge forms are not */
+  c.p7Deck = !c.p7Foot && !c.p7Sog && (joist || (c.p7High && /\bslabs? (?:and [\w-]+ )?forms\b/.test(w)) || /\b(?:decks?|soffits?|beams?|(?:elevated|suspended) slabs?) (?:and [\w-]+ )?(?:forms|formlumber)\b/.test(u) ||
     (!c.p7Wall && !/\bedge forms\b/.test(u) && /\bdecks?\b|\bsoffits?\b|\bbeams?\b|\bstringers?\b|\b(?:elevated|suspended) slabs?\b/.test(w)));
   /* shores: "Install shoring" alone could hold up a deck or hold back a trench */
   c.p7ShoreNamed = new RegExp('\\b(?:' + S + ')\\b').test(u) && (!trench || /\b(?:shoring|shores|deckshores|reshores) (?:under|for|below) (?:the )?(?:[\w-]+ )?(?:decks?|slabs?|beams?|floors?)\b/.test(u));
@@ -6053,7 +6056,7 @@ function silP7Read(c, t){
   /* the edge of a slab form is an open edge only when the step puts it above a lower level */
   if(c.p7Edge && !c.p7Deck && !c.p7High && !openEdge && c.p7Only) c.p5Edge = false;
   /* other work in the same step doesn't take away the fall lines of the forms. A beam counts there only as beam forms */
-  c.p7DeckForms = c.p7Deck && (c.p7Only || joist || /\b(?:decks?|soffits?|beams?|(?:elevated|suspended) slabs?) (?:and [\w-]+ )?(?:forms|formlumber)\b|\bdecks?\b|\bsoffits?\b|\b(?:elevated|suspended) slabs?\b/.test(u));
+  c.p7DeckForms = c.p7Deck && (c.p7Only || joist || (c.p7High && /\bslabs? forms\b/.test(u)) || /\b(?:decks?|soffits?|beams?|(?:elevated|suspended) slabs?) (?:and [\w-]+ )?(?:forms|formlumber)\b|\bdecks?\b|\bsoffits?\b|\b(?:elevated|suspended) slabs?\b/.test(u));
   c.p7DeckWork = c.p7DeckForms && !c.p7Ground && !c.p7ShoreOnly && !!(c.p7Up || c.p7Plywood || c.p7LoadDeck || c.p7Strip);
   c.p7Falls = !c.p7Off && !c.p7Low && !c.p7Deck && !c.p7Edge && !c.p7ShoreOnly && !!(c.p7Up || c.p7Strip); /* wall, column and unnamed forms */
 }
