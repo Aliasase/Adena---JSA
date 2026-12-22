@@ -188,7 +188,22 @@ const EX = [
  ['EX-66', 'Work from scaffold over lagoon next to crane personnel platform', {inc: ['H-FP-021', 'H-FP-011']}],
  /* Engineer's own pass */
  ['EX-67', 'Repair guardrail on mezzanine', {inc: ['H-FP-004', 'H-FP-001']}],
- ['EX-68', 'Install roof deck on steep roof', {inc: ['H-FP-001'], incC: ['C-000619']}]
+ ['EX-68', 'Install roof deck on steep roof', {inc: ['H-FP-001'], incC: ['C-000619']}],
+ /* Codex review of c2d4d0e (EX-69, EX-70) and other ways a crew says it, both directions */
+ ['EX-69', 'Step back onto boom lift from roof', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000625', 'C-000629']}],
+ ['EX-70', 'Get back into boom lift from steel', {inc: ['H-FP-024'], incC: ['C-000603', 'C-000625', 'C-000629']}],
+ ['EX-71', 'Get back in the lift from the roof', {inc: ['H-FP-024']}],
+ ['EX-72', 'Climb back into lift basket from steel', {inc: ['H-FP-024']}],
+ ['EX-73', 'Walk out onto roof from scissor lift', {inc: ['H-FP-024']}],
+ ['EX-74', 'Go back to boom lift from steel', {inc: ['H-FP-024']}],
+ ['EX-75', 'Access to roof from boom lift', {inc: ['H-FP-024']}],
+ ['EX-76', 'Egress from boom lift to mezzanine', {inc: ['H-FP-024']}],
+ ['EX-77', 'Get workers off lift onto roof', {inc: ['H-FP-024']}],
+ ['EX-78', 'Exit cherry picker onto steel', {inc: ['H-FP-024', 'H-FP-015']}],
+ ['EX-79', 'Get in lift and go up to steel', {inc: ['H-FP-015'], excH: ['H-FP-024']}],
+ ['EX-80', 'Drive boom lift onto trailer', {excH: ['H-FP-024']}],
+ ['EX-81', 'Lower material to the ground from boom lift', {excH: ['H-FP-024']}],
+ ['EX-82', 'Work out of boom lift', {excH: ['H-FP-024']}]
 ];
 EX.forEach(scenario);
 console.log('PASS ' + pass + ' FAIL ' + fail); fails.forEach(f => console.log(f));

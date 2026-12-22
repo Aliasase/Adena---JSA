@@ -29,7 +29,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg005.js` (new; steps in `tests/sil-pkg005-cases.js`) — the 100 approved scenarios, W-1 to W-14, the app's words and conditions compared with `SIL-PKG-005.md`, ranking, and wording checks EX-1 to EX-68 | 1,176 pass, 0 fail |
+| `tests/sil-pkg005.js` (new; steps in `tests/sil-pkg005-cases.js`) — the 100 approved scenarios, W-1 to W-14, the app's words and conditions compared with `SIL-PKG-005.md`, ranking, and wording checks EX-1 to EX-82 | 1,198 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts, as the approved scenarios allow |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |

@@ -5127,10 +5127,10 @@ var SIL_RX5 = {
   scaf: /\bscaffold\w*|\bswing ?stages?\b|\bmast climbers?\b|\bpump jacks?\b|\blayher\b|\brolling towers?\b/,
   scafRoll: /\b(?:rolling|baker|perry|mobile|wheeled|caster(?:ed)?)(?:[- ]type| style)? (?:\w+ )?(?:scaffold\w*|towers?)\b|\bscaffold\w* on (?:wheels|casters)\b/,
   scafSusp: /\bswing ?stages?\b|\bsuspended (?:\w+ )?(?:scaffold\w*|platforms?|stages?|access)\b|\b(?:two|2)[- ]point (?:\w+ )?scaffold\w*/,
-  liftName: /\b(?:aerial|boom|scissors?|man|mast|personnel|articulating|telescopic|knuckle boom) ?lifts?\b|\bmewps?\b|\baerial (?:work )?platforms?\b|\bbucket trucks?\b|\blift baskets?\b/,
+  liftName: /\b(?:aerial|boom|scissors?|man|mast|personnel|articulating|telescopic|knuckle boom) ?lifts?\b|\bmewps?\b|\bawps?\b|\bcherry pickers?\b|\baerial (?:work )?platforms?\b|\bbucket trucks?\b|\blift baskets?\b/,
   basket: /\b(?:from|off|out of|in|into|leav\w*|exit\w*|board\w*|enter\w*)\s+(?:the\s+|a\s+)?(?:lift\s+)?baskets?\b/,
   liftBrand: /\bjlgs?\b|\bgenies?\b/,
-  liftLeave: /\b(?:exit\w*|leav\w*|board\w*|enter\w*|(?:step|get|climb|mov|go|transfer|return)\w*\s+(?:back\s+)?(?:from|off|off of|out of|in|into|onto))\s+(?:the\s+|a\s+)?(?:lift|lift platform|lift basket)\b(?!\s+(?:plan|points?|lugs?|stations?|slings?|eyes?|area|zone|radius)\b)/,
+  liftLeave: /\b(?:exit\w*|leav\w*|board\w*|enter\w*|(?:step|get|climb|mov|go|com|walk|cross|transfer|return)\w*\s+(?:(?:back|down|over|up)\s+){0,2}(?:from|off|off of|out of|in|into|onto|to))\s+(?:the\s+|a\s+)?(?:lift|lift platform|lift basket)\b(?!\s+(?:plan|points?|lugs?|stations?|slings?|eyes?|area|zone|radius)\b)/,
   liftPlain: /\b(?:(?:from|off|out of|in|inside|leav\w*|exit\w*|board\w*|enter\w*|driv\w*)\s+(?:of\s+)?(?:the\s+|a\s+)?|(?:into|on|onto|to|with|using|use)\s+(?:the|a)\s+|(?:return\w*|transfer\w*|back|climb\w*|step\w*|get\w*|mov\w*)\s+(?:(?:[\w-]+\s+){0,4})(?:to|on|onto|into)\s+(?=lift (?:platforms?|baskets?))|(?:return\w*|back|step\w*)\s+(?:to|onto|into)\s+(?=lift\s*(?:$|[,;.]|(?:from|and|then|using)\b)))lift(?: platforms?)?\b(?!\s+(?:the|a|an|of|plan|points?|lugs?|stations?|slings?|eyes?|material|beams?|steel|loads?|panels?|sections?|into place)\b)/,
   halo: /\bhalos?\b|\bfall arrest bars?\b|\b(?:outside|external) (?:fall arrest |tie[- ]?off )?anchors?\b/,
   lines: /power ?lines?|overhead (?:electrical |electric |utility |distribution |transmission )?lines|energized (?:overhead )?lines|high[- ]voltage lines|utility lines overhead/,
@@ -5240,7 +5240,7 @@ function silConceptsP5(c, t){
      name beside a telehandler, or a bare "lift" beside a crane or rigging, can mean something else */
   c.p5LiftNamed = X.liftName.test(c.p4Personnel ? tx.replace(/\bpersonnel lifts?\b|\blift baskets?\b/g, ' ') : tx) || (h('liftBrand') && !c.p4Tele);
   c.p5Lift = c.p5LiftNamed || (h('liftLeave') && !c.p4Personnel) || ((h('liftPlain') || h('basket')) && !c.p4Crane && !c.p4HoistDev && !c.p4Gear && !c.p4Fork && !c.p4Tele);
-  c.p5BoomLift = c.p5Lift && /\bboom ?lifts?\b|\barticulat\w*|\btelescopic\b|\bman ?lifts?\b|\bjlg\b|\bbucket trucks?\b|\bknuckle\b/.test(tx);
+  c.p5BoomLift = c.p5Lift && /\bboom ?lifts?\b|\barticulat\w*|\btelescopic\b|\bman ?lifts?\b|\bjlg\b|\bbucket trucks?\b|\bcherry pickers?\b|\bknuckle\b/.test(tx);
   c.p5Halo = c.p5Lift && h('halo');
   /* leaving or boarding the platform at height. Parking, returning or leaving the machine itself, moving material and
      getting on or off at ground level are not a transfer */
@@ -5250,10 +5250,20 @@ var LP = '(?:(?:the|a|an|our)\\s+)?(?:(?!(?:to|from|onto|into|on|off|at)\\b)[\\w
     .replace(/\btransfer\w*\s+(?:(?:the|a|all|new|steel)\s+)*(?:materials?|tools?|loads?|pipes?|conduits?|beams?|panels?|supplies|equipment|parts?|duct\w*|bolts?)\b/g, ' zzmaterial ')
     .replace(/\babove (?:the )?(?:ground|grade)(?: level)?\b/g, ' above ')
     .replace(/\b(?:beside|next to|near|past|around|under|alongside) (?:the |a )?(?:[\w-]+ )?lifts?\b/g, ' zznearby ');
-  var leaveV = /\bexit(?:s|ed|ing)?\b|\bleav(?:e|es|ing)\b|\bstep(?:s|ped|ping)? (?:off|out|onto|over|from)\b|\bget(?:s|ting)? (?:off|out|on|onto|back on|into)\b|\bclimb\w* (?:off|out|onto|over|back|into|from)\b|\b(?:mov(?:e|es|ing)|go(?:es|ing)?|cross\w*)\s+(?:from|out of|off)\b|\b(?:access\w*|enter\w*)\s+(?:the\s+|a\s+)?(?:upper\s+)?(?:roof|steel|structure|deck|mezzanine|landing|platform|catwalk|floor|level|building|beam)s?\b[^.;]*\bfrom\b|\btransfer\w*|\breturn\w*|\bboard(?:s|ed|ing)? (?:the |a )?(?:[\w-]+ )?(?:lift|jlg|genie|platform|basket)\b|\bre-?enter\w*|\bdisembark\w*|\bdismount\w*/;
+  /* how a crew says it: exit, leave, step (back) off, get (back) onto, climb over from, walk out onto, go back to, access
+     the roof from, transfer, return, board, egress */
+  var AWAY = '(?:(?:back|up|down|out|over|across|right|straight)\\s+){0,2}';
+  var leaveV = new RegExp('\\b(?:re-?)?exit(?:s|ed|ing)?\\b|\\bleav(?:e|es|ing)\\b' +
+    '|\\b(?:step|get|climb|cross|walk|hop|jump|com|crawl)\\w*\\s+' + AWAY + '(?:off|out|onto|into|over|from|across)\\b' +
+    '|\\bget(?:s|ting)?\\s+' + AWAY + 'on\\b' +
+    '|\\b(?:mov(?:e|es|ing)|go(?:es|ing)?|unload(?:s|ing)?)\\s+' + AWAY + '(?:from|out of|off|onto|across)\\b' +
+    '|\\b(?:go|com|head|walk|climb|step|get|mov)\\w*\\s+back\\s+(?:in|on|to)\\b' +
+    '|\\b(?:access\\w*|enter\\w*|reach\\w*)\\s+(?:to\\s+)?(?:the\\s+|a\\s+)?(?:upper\\s+)?(?:roof|steel|structure|deck|mezzanine|landing|platform|catwalk|floor|level|building|beam)s?\\b[^.;]*\\bfrom\\b' +
+    '|\\b(?:workers?|crews?|people|connectors?|ironworkers?|employees?|person(?:nel)?)\\s+(?:off|out|onto)\\b' +
+    '|\\btransfer\\w*|\\breturn\\w*|\\b(?:re-?)?board(?:s|ed|ing)?\\s+(?:the |a )?(?:[\\w-]+ )?(?:lift|jlg|genie|platform|basket)\\b|\\bre-?enter\\w*|\\bdisembark\\w*|\\bdismount\\w*|\\begress\\w*');
   /* getting on or off on the ground counts only when the ground is where that move happens */
   var atGround = /\b(?:at|on|to) (?:the )?(?:ground|grade)\b(?! ?(?:floor|crew))|\bground level\b|\bfully lowered\b/, upHigh = /\b(?:roof|steel|structure|beam|column|mezzanine|catwalk|height|elevat\w*)\b/;
-  var liftUsed = /\blifts?\b|\bjlg\b|\bgenie\b|\bmewps?\b|\bbucket truck\b|\baerial\b|\bbaskets?\b/.test(tl); /* a lift the crew only works beside is not the one they leave */
+  var liftUsed = /\blifts?\b|\bjlg\b|\bgenie\b|\bmewps?\b|\bbucket truck\b|\bcherry pickers?\b|\bawps?\b|\baerial\b|\bbaskets?\b/.test(tl); /* a lift the crew only works beside is not the one they leave */
   var parts = tl.split(/[,;.]|\bthen\b|\band\b/);
   c.p5Transfer = c.p5Lift && (c.p5Halo || liftUsed && parts.some(function(part, i){
     if(!leaveV.test(part)) return false;
