@@ -31,7 +31,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg009.js` (new) — the 32 approved ride steps, every line on them picked alone, the 23 excavation steps with each of the five lines picked alone, the pairs of §7, other names for the same work, words that only look like ride testing, ride steps joined with each other and with 18 other jobs, the notes, and the app's words and conditions compared with `SIL-PKG-009-RECONCILED.md` | 5,525 pass, 0 fail |
+| `tests/sil-pkg009.js` (new) — the 32 approved ride steps, every line on them picked alone, the 23 excavation steps with each of the five lines picked alone, the pairs of §7, other names for the same work, words that only look like ride testing, ride steps joined with each other and with 18 other jobs, the notes, and the app's words and conditions compared with `SIL-PKG-009-RECONCILED.md` | 5,538 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -59,7 +59,7 @@ A side-by-side run of the 3,698 quoted phrases in the earlier suites against v1.
 | ED-P9-7 | "Install track before testing" and "Install lift hill track" show the ride track installation lines, not drywall and not test lines. | §5: track with testing is ride track. |
 | ED-P9-8 | Weld, bolt, soil, concrete, pressure, electrical and alarm tests are not ride tests. "Load test crane with water bags" and "Test ride track welds" are read as before. | The word "test" alone doesn't mean the ride runs. |
 | ED-P9-9 | "Install ride vehicle on track" is read as "Set ride vehicle on track", so it gains H-RH-018 (hands caught at the landing). | Same work. |
-| ED-P9-10 | "Remove" is read as taking something off only for a ride vehicle and its parts, test weights, tools, debris, barriers, sensors and locks. Removing anything else, such as steel bracing, keeps the removal and demolition lines. Other work done while the ride is tested keeps every line it has today (Codex review of `5f9fd09`). The five hand material lines of E-7 leave only where a vehicle or gauge is pushed, pulled or recovered. | E-7 and the "must not show" column are about the ride work, not other work beside it. |
+| ED-P9-10 | "Remove" is read as taking something off only for a ride vehicle and its parts, test weights, tools, debris, barriers, sensors and locks. Removing anything else, such as steel bracing, keeps the removal and demolition lines. Other work done while the ride is tested keeps every line it has today (Codex review of `5f9fd09`). The five hand material lines of E-7 leave only where a vehicle or gauge is pushed, pulled or recovered. "At ground level" takes no fall line off when the step names an edge, pit, trench, platform or other place to fall (Codex review of `55c7e63`). | E-7 and the "must not show" column are about the ride work, not other work beside it. |
 | ED-P9-11 | When several trench hazards are picked together, C-000681 and C-000682 show as well as the old trench controls, each once. | They belong to those lines. |
 
 ## 5. Still open
