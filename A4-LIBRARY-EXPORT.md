@@ -1092,7 +1092,7 @@ cave-in, excavation, trench, collapse, shoring, sloping, benching, soil, footer,
 - Provide safe access and egress every 25 linear feet of trench
 - Do not enter any unprotected excavation 5 feet or deeper
 - Call 811 and verify all utilities located before any digging
-- Hand dig or hydrovac within 18 inches of marked utilities
+- Hand dig or hydrovac within 24 inches of either outside edge of a marked utility, or a wider zone the state or site requires, to find its exact location. Supervise any machine digging in that zone. Stop if the clearance is uncertain.
 - Competent person must classify soil and determine protection method
 
 ---

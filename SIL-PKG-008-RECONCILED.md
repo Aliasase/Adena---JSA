@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 008, Drill Rigs, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-008.md`) with the app (v1.4.5-p1) and the registries. **Proposed, not approved.** Nothing here is in the app.
+> **Repository Record (AD-008 §6):** Package 008, Drill Rigs, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-008.md`) with the app (v1.4.5-p1) and the registries. **Approved:** Architect review of `3c48f7c`: APPROVE; merged by the PO as `b41ac5a`, December 23, 2026 ("Merge PR 32 and build", given with the 24-inch hand dig wording on every step that shows it named in the question). Implemented in build v1.4.6-p1 (`SIL-ENGINE-v1.4.6.md`). The text below is the approved r2, unchanged.
 
 # SIL Package 008 — Drill Rigs: Reconciled, r2
 
