@@ -31,7 +31,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg009.js` (new) — the 32 approved ride steps, every line on them picked alone, the 23 excavation steps with each of the five lines picked alone, the pairs of §7, other names for the same work, words that only look like ride testing, ride steps joined with each other and with 18 other jobs, the notes, and the app's words and conditions compared with `SIL-PKG-009-RECONCILED.md` | 5,165 pass, 0 fail |
+| `tests/sil-pkg009.js` (new) — the 32 approved ride steps, every line on them picked alone, the 23 excavation steps with each of the five lines picked alone, the pairs of §7, other names for the same work, words that only look like ride testing, ride steps joined with each other and with 18 other jobs, the notes, and the app's words and conditions compared with `SIL-PKG-009-RECONCILED.md` | 5,483 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -55,11 +55,12 @@ A side-by-side run of the 3,698 quoted phrases in the earlier suites against v1.
 | ED-P9-3 | The lifting lines shown as possible on "Remove ride vehicle from track" and "Recover stalled ride vehicle" are the ones "Set ride vehicle on track" shows as definite. With a crane, forklift, slings or rigging named they are definite. | §4 says "lifting lines" without naming them. |
 | ED-P9-4 | "Struck-by from overhead steel" and H-BT-002 stay on the steps that name ride track today. | §4 doesn't take them off. Both bring controls. |
 | ED-P9-5 | The show lines are Confirm first on any ride part that brings them, such as "LOTO ride system", unless the part names show equipment. | Same reason as E-10. |
-| ED-P9-6 | Ordinary steps next to the 32 follow the closest one: "Run ride" and "Coaster test runs" are test runs; "Load test dummies in train" on a coaster is step 5; "Rope off test area for ride" is step 13; "Work on lift hill" and "Grease lift hill chain" are step 27; "Inspect ride vehicle", "Clean ride vehicle" and "Install seats on ride vehicle" are step 29, with fall lines definite if the track or lift hill is named; other work done during a ride test, such as "Weld bracket during ride testing", is step 25 plus its own lines. | They showed nothing, or the wrong work. No new words except the notes. |
+| ED-P9-6 | Ordinary steps next to the 32 follow the closest one: "Run ride" and "Coaster test runs" are test runs; "Load test dummies in train" on a coaster is step 5; "Rope off test area for ride" is step 13; "Work on lift hill" and "Grease lift hill chain" are step 27; "Inspect ride vehicle", "Clean ride vehicle", "Chock ride vehicle", "Tie down ride vehicle", "Jack up ride vehicle" and "Install seats on ride vehicle" are step 29, with fall lines definite if the track or lift hill is named; other work done during a ride test, such as "Weld bracket during ride testing", is step 25 plus its own lines. | They showed nothing, or the wrong work. No new words except the notes. |
 | ED-P9-7 | "Install track before testing" and "Install lift hill track" show the ride track installation lines, not drywall and not test lines. | §5: track with testing is ride track. |
 | ED-P9-8 | Weld, bolt, soil, concrete, pressure, electrical and alarm tests are not ride tests. "Load test crane with water bags" and "Test ride track welds" are read as before. | The word "test" alone doesn't mean the ride runs. |
 | ED-P9-9 | "Install ride vehicle on track" is read as "Set ride vehicle on track", so it gains H-RH-018 (hands caught at the landing). | Same work. |
-| ED-P9-10 | When several trench hazards are picked together, C-000681 and C-000682 show as well as the old trench controls, each once. | They belong to those lines. |
+| ED-P9-10 | "Remove" is read as taking something off only for a ride vehicle and its parts, test weights, tools, debris, barriers, sensors and locks. Removing anything else, such as steel bracing, keeps the removal and demolition lines. Other work done while the ride is tested keeps every line it has today (Codex review of `5f9fd09`). The five hand material lines of E-7 leave only where a vehicle or gauge is pushed, pulled or recovered. | E-7 and the "must not show" column are about the ride work, not other work beside it. |
+| ED-P9-11 | When several trench hazards are picked together, C-000681 and C-000682 show as well as the old trench controls, each once. | They belong to those lines. |
 
 ## 5. Still open
 
