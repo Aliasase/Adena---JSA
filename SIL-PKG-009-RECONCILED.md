@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 009, Ride Testing and Trench Controls, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-009.md`) with the app (v1.4.6-p1) and the registries. **Proposed, not approved.** Nothing here is in the app.
+> **Repository Record (AD-008 §6):** Package 009, Ride Testing and Trench Controls, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-009.md`) with the app (v1.4.6-p1) and the registries. **Approved:** Architect review of `d6dd158`: APPROVE; merged by the PO as `7d09015`, December 23, 2026 ("Merge PR 36 and build", given with the "Call in utility locates" change named in the question). Implemented in build v1.4.7-p1 (`SIL-ENGINE-v1.4.7.md`). The text below is the approved r2, unchanged.
 
 # SIL Package 009 — Ride Testing and Trench Controls: Reconciled, r2
 
