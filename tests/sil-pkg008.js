@@ -165,6 +165,18 @@ step('o', 'Pour auger cast piles', {def: 'DR-001 DF-022', not: [/jackhammer/i]})
   step('b', 'Drill piers beside excavator', {def: 'DR-002', cond: 'DR-003 DF-017', c: '664 665'}); step('b', 'Drill piers with excavator auger', {def: 'DR-001', off: 'DR-002'}); step('b', 'Drill piers near concrete wall', {cond: 'DF-017'});
   step('b', 'Drill piers with drill rig beside skid steer', {def: 'DR-002'}); step('b', 'Dig post holes with auger on skid steer', {def: 'DR-001', off: 'DR-002'}); }
 
+/* ---------- covering a drilled opening is a cover task, not drilling (Architect review of d849ec9, finding 1) ---------- */
+{ const get = t => { const h = E.getSuggestions('hazard', t, {}); return {h, c: E.getSuggestions('control', h.join('\n'), {task: t})}; };
+  const same = (a, b) => a.length === b.length && a.every(x => b.includes(x)), ref = get('Cover holes in deck'), hole = get('Cover hole');
+  ['Cover open drilled holes', 'Cover open drill casing', 'Cover drilled holes', 'Cover drill holes', 'Cover open casing', 'Cap casing', 'Cover drilled openings', 'Guard drilled pier holes'].forEach(t => { const g = get(t);
+    check('"' + t + '" shows the same hazards as "Cover holes in deck"', same(g.h, ref.h), g.h.join(' | ')); check('"' + t + '" keeps every control of "Cover holes in deck"', ref.c.every(x => g.c.includes(x)), ref.c.filter(x => !g.c.includes(x)).join(' | '));
+    step('b', t, {c: '666 552 553 559 039 618'}); });
+  const hand = get('Drill holes in steel beam'), both = get('Cover drilled holes and drill holes in steel beam');
+  check('covering plus real hand drilling keeps every hand drilling hazard', hand.h.every(x => both.h.includes(x)), hand.h.filter(x => !both.h.includes(x)).join(' | ')); check('and every hand drilling control', hand.c.every(x => both.c.includes(x)), hand.c.filter(x => !both.c.includes(x)).join(' | ')); check('and the cover hazards', hole.h.every(x => both.h.includes(x)));
+  /* what the rig stands on takes nothing away from setting it up (Codex review of 84821df) */
+  [['Set up drill rig near power lines', 'Set up drill rig on mats near power lines'], ['Set up drill rig', 'Set up drill rig on cribbing'], ['Set up drill rig', 'Set up drill rig on timber mats'], ['Move drill rig to next hole', 'Move drill rig on mats to next hole']].forEach(([a, b]) => { const x = get(a), y = get(b);
+    check('"' + b + '" keeps every hazard of "' + a + '"', x.h.every(z => y.h.includes(z)), x.h.filter(z => !y.h.includes(z)).join(' | ')); check('"' + b + '" keeps every control of "' + a + '"', x.c.every(z => y.c.includes(z)), x.c.filter(z => !y.c.includes(z)).join(' | ')); }); }
+
 /* ---------- a drill rig hazard entered on a step that names no rig keeps its controls ---------- */
 E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id)).forEach(h => { const got = E.getSuggestions('control', h.t, {task: 'Prepare work area'}).map(x => ctlId[norm(x)]);
   const want = h.c.filter(r => !/named|reach the face/.test(r[1])).map(r => r[0]); check(h.id + ' entered on another step keeps its controls', want.length > 0 && got.join() === want.join(), got.join()); });
