@@ -55,6 +55,7 @@ None. P4-U2 to P4-U5, P4-U8 and P4-U9 were closed by the Package 004 closeout (`
 | P8-U1 | Package 008 (drill rigs): ANSI/ASSP A10.19, A10.23 and A10.30, the ADSC working platform guidance, the National Drilling Association guide and rig manuals not read. The controls labeled best practice stay labeled that way | Engineer |
 | P8-U2 | The old lines "Underground utility strike" and "Strains and sprains from improper lifting" bring no control by themselves on ordinary steps outside Package 008 | Engineer |
 | P8-U3 | **Live wording to correct:** the old library control "Hand dig or hydrovac within 18 inches of marked utilities" is too narrow for Florida, where the zone is 24 inches from the outer edge of either side of the marked line (Florida Statutes 556.102(15), 2026). New wording proposed in `SIL-PKG-008-RECONCILED.md` E-1, for the Package 008 build. Other states not checked | Architect / PO |
+| P8-U4 | Which MSHA silica rule governs drilling on a mine site (30 CFR Part 60 not read). C-000668 is labeled best practice there | Engineer / Architect |
 
 ## Closed
 
