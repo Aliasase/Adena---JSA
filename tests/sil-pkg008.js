@@ -185,6 +185,14 @@ step('o', 'Pour auger cast piles', {def: 'DR-001 DF-022', not: [/jackhammer/i]})
       if(/drill rig/.test(p)) check('"' + t + '" also shows the rig beside it', m.h.some(x => /drill rig/i.test(x)), ''); }); });
   step('b', 'Drill piers with drill rig near auger', {def: 'DR-001 DR-002'}); step('b', 'Drill holes with auger', {def: 'DR-001 DR-002'}); step('b', 'Drill holes by drill rig', {def: 'DR-001 DR-002'}); }
 
+/* ---------- fueling the rig or calling in locates never takes a line from other work in the step (Codex review of 12ad7f2) ---------- */
+{ const get = t => { const h = E.getSuggestions('hazard', t, {}); return {h, c: E.getSuggestions('control', h.join('\n'), {task: t})}; };
+  [['Fuel drill rig', ['mix hardener', 'change oil', 'mix epoxy', 'apply adhesive', 'handle solvent', 'grease fittings', 'clean parts with acid']],
+   ['Call in utility locates', ['excavate footings', 'set trench box', 'slope excavation', 'install sheet pile', 'dig test holes', 'mix hardener', 'pour slab']],
+   ['Fuel drill rig', ['weld embeds', 'cut rebar', 'tie rebar', 'set forms']]].forEach(([a, l]) => l.forEach(o => { const m = get(a + ' and ' + o);
+    [a, o].forEach(b => { const x = get(b), lost = x.h.filter(z => !m.h.includes(z)).concat(b === o ? x.c.filter(z => !m.c.includes(z) && !(/24 inches/.test(z) && m.c.some(y => /24 inches/.test(y)))) : []); /* the 24-inch line shows once, in either wording */ check('"' + a + ' and ' + o + '" keeps the lines of "' + b + '"', lost.length === 0, lost.join(' | ')); }); }));
+  const f = get('Fuel drill rig'); check('"Fuel drill rig" alone shows no chemical mixing lines', !f.h.includes('Incompatible chemical reaction'), f.h.join(' | ')); }
+
 /* ---------- a drill rig hazard entered on a step that names no rig keeps its controls ---------- */
 E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id)).forEach(h => { const got = E.getSuggestions('control', h.t, {task: 'Prepare work area'}).map(x => ctlId[norm(x)]);
   const want = h.c.filter(r => !/named|reach the face/.test(r[1])).map(r => r[0]); check(h.id + ' entered on another step keeps its controls', want.length > 0 && got.join() === want.join(), got.join()); });

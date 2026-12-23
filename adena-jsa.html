@@ -6337,7 +6337,7 @@ function silP8Norm(t, c){
     var pc = {}, by = silP8Beside(p), q = silP8Part(by ? by[0] : p, rig, pc, c.p8Raw);
     if(by){ if(/\bzzrig\b/.test(by[1])) pc.p8Near = true; else if(/\bdrilled\b|\bcaisson/.test(by[1])) pc.p8AtHole = true; }
     Object.keys(pc).forEach(function(k){ c[k] = c[k] || pc[k]; });
-    if(!Object.keys(pc).length && /\s/.test(p.trim()) && !/^(?:the |new |old )?(?:zzrods|augers?|casings?|spoils|cuttings|piers?|shafts?)\b/.test(q.trim())) c.p8Other = true; /* work that has nothing to do with the rig */
+    if(!Object.keys(pc).length && (/\s/.test(p.trim()) || TASK_TO_HAZARD.some(function(e){ return e.keys.some(function(k){ return silKeyMatch(p, k); }); })) && !/^(?:the |new |old )?(?:zzrods|augers?|casings?|spoils|cuttings|piers?|shafts?)\b/.test(q.trim())) c.p8Other = true; /* work that has nothing to do with the rig */
     if(!pc.p8Pour) rest.push(q);
     return by ? q + by[1] : q;
   }).join('');
@@ -6498,10 +6498,12 @@ function silConceptsP8(c, t){
   drop('11|Fall into form or excavation', function(c){ return c.p8Pour && !c.p7 && !silP8OtherPour(c); });
   TASK_TO_HAZARD[12].haz.forEach(function(h){ if(h !== SIL_P8_UTIL) drop('13|' + h, function(c){ return c.p8Locate && silP8OnlyLocate(c); }); });
   ['Chemical exposure through skin or inhalation', 'Eye injury from splash', 'Respiratory exposure from vapor or mist', 'Incompatible chemical reaction', 'Inadequate ventilation during use'].forEach(function(h){
-    drop('20|' + h, function(c){ return c.p8Fuel && !/\b(?:chemicals?|cleaners?|solvents?|epoxy|adhesives?|acids?|resins?|caustic|grease|hazmat)\b/.test(c.p8Raw); }); });
+    drop('20|' + h, function(c){ return c.p8Fuel && !silP8OtherChem(c); }); });
 })();
 /* other concrete work in the step keeps every old pour line */
 function silP8OtherPour(c){ return TASK_TO_HAZARD[10].keys.some(function(k){ return silKeyMatch(c.p8NoPour, k); }) || /jack ?hammer|\bchip|\bbreak|\bdemo/.test(c.p8Raw); }
+/* a chemical named besides the fuel keeps the chemical lines ("Fuel drill rig and mix hardener") */
+function silP8OtherChem(c){ var t = c.p8Raw.replace(/\b(?:re)?fuel\w*|\bdiesel\b|\bgas(?:oline|sing)?\b/g, ' '); return TASK_TO_HAZARD[19].keys.some(function(k){ return silKeyMatch(t, k); }); }
 /* the step without the words that could be other work */
 function silP8Rest(c, mastOnly){
   var k = mastOnly ? 'p8RestM' : 'p8RestC';
@@ -6515,7 +6517,11 @@ function silP8Rest(c, mastOnly){
 function silP8SoftNote(c, fromDrill){ return c.p8SoftM && !(c.p8SoftD && fromDrill) ? 'Confirm first: only if a load is lifted' : 'Confirm first: only if a handheld drill is used'; }
 function silP8SoftOnly(p){ return !SIL_P8_HAND.test(p) && !SIL_P8_HARDWARE.test(p) && /\brock\b|\bbed ?rock\b|\blimestone\b|\bboulders?\b|\bpost/.test(p); }
 function silP8RestHas(c, entry, h, mastOnly){ var r = silP8Rest(c, mastOnly); return silLegacy('hazard', r.text, r).some(function(o){ return o.entry === entry && o.text === h; }); }
-function silP8OnlyLocate(c){ return !/\b(?:excavat(?!or)\w*|trench\w*|dig|digs|digging|backfill\w*|shor(?:e|ing)|hydro ?vac\w*|pothol\w*|foot(?:ing|er)s?|hand dig\w*)\b/.test(c.p8Raw.replace(SIL_P8_BEFORE, ' ').replace(SIL_P8_NEAR, ' ')); }
+function silP8OnlyLocate(c){
+  var t = c.p8Raw.replace(SIL_P8_BEFORE, ' ').replace(SIL_P8_NEAR, ' ').replace(/\b(?:underground|buried)\b/g, ' ');
+  if(/\b(?:excavat(?!or)\w*|trench\w*|dig|digs|digging|backfill\w*|shor(?:e|ing)|hydro ?vac\w*|pothol\w*|foot(?:ing|er)s?|hand dig\w*)\b/.test(t)) return false;
+  return !TASK_TO_HAZARD[12].keys.some(function(k){ return !/\b811\b|locate|call before/.test(k) && silKeyMatch(t, k); });
+}
 /* old-library lines used on rig steps (§3, §4): E definite, C to confirm, with the note that states its condition */
 function silP8Lines(c){
   if(!c.p8) return [];
