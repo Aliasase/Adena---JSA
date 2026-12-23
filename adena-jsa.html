@@ -7256,7 +7256,6 @@ function silP9All(r){
       if((t === SIL_P9_STRAIN || t === SIL_P9_TRIP) && f.winch && !SIL_P9_EXPOSE.test(f.t)) return;
       if((T.move || T.recover) && !lifted && SIL_P9_HANG.indexOf(i) !== -1) return;
       if(f.ground && (i === 'H-BT-017' || i === 'H-FP-001')) return;
-      if((i === 'H-FP-001' || i === 'H-BT-017' || i === 'H-BT-018' || t === 'Struck-by from overhead steel') && f.fall && !f.fallE && !f.lifted){ e = false; n = 'Confirm first: only if ' + SIL_P9_NOTE.fall; }
       if(T.off && !f.crane && !/\b(?:lift|hoist)\w* (?:the )?/.test(f.t.replace(/\blift hills?\b/g, ' ')) && SIL_P9_LIFTING.indexOf(i) !== -1){ e = false; n = 'Confirm first: only if ' + SIL_P9_NOTE.liftoff; }
       if(have[SIL_P9_SHOW] && silP9IsShow(t) && !/\b(?:show|shows|animatronics?|animated|theatrical|stage|pyro\w*|truss\w*|lighting|audio)\b/.test(f.t)){ if(at[silNorm(t)]) return; e = false; n = 'Confirm first: only if ' + SIL_P9_NOTE[T.run ? 'show' : 'shown']; }
       add(t, e, n);
