@@ -177,6 +177,14 @@ step('o', 'Pour auger cast piles', {def: 'DR-001 DF-022', not: [/jackhammer/i]})
   [['Set up drill rig near power lines', 'Set up drill rig on mats near power lines'], ['Set up drill rig', 'Set up drill rig on cribbing'], ['Set up drill rig', 'Set up drill rig on timber mats'], ['Move drill rig to next hole', 'Move drill rig on mats to next hole']].forEach(([a, b]) => { const x = get(a), y = get(b);
     check('"' + b + '" keeps every hazard of "' + a + '"', x.h.every(z => y.h.includes(z)), x.h.filter(z => !y.h.includes(z)).join(' | ')); check('"' + b + '" keeps every control of "' + a + '"', x.c.every(z => y.c.includes(z)), x.c.filter(z => !y.c.includes(z)).join(' | ')); }); }
 
+/* ---------- and the other way round: an ordinary step beside the rig, an auger or a drilled shaft keeps all of its own lines (Codex review of 3b5a37e) ---------- */
+{ const get = t => { const h = E.getSuggestions('hazard', t, {}), n = E.silP8ConfirmNotes(t); return {h, c: E.getSuggestions('control', h.join('\n'), {task: t}), n}; };
+  ['Drill holes in steel beam', 'Drill anchor bolt holes in slab', 'Drill dowel holes', 'Core drill slab', 'Drill holes', 'Drill rock', 'Dig trench', 'Pour slab', 'Place concrete', 'Tie rebar', 'Weld embeds', 'Set forms', 'Move material with forklift', 'Set up scaffold', 'Backfill trench', 'Demo wall'].forEach(a => { const b = get(a);
+    ['near auger', 'beside auger', 'next to auger', 'near drill rig', 'beside drill rig', 'behind drill rig', 'away from drill rig', 'near drilled shaft', 'beside caisson'].forEach(p => { const t = a + ' ' + p, m = get(t);
+      const lost = b.h.filter(x => !m.h.includes(x)).concat(b.c.filter(x => !m.c.includes(x)), b.h.filter(x => !b.n[x] && m.n[x])); check('"' + t + '" keeps every hazard and control of "' + a + '"', lost.length === 0, lost.join(' | '));
+      if(/drill rig/.test(p)) check('"' + t + '" also shows the rig beside it', m.h.some(x => /drill rig/i.test(x)), ''); }); });
+  step('b', 'Drill piers with drill rig near auger', {def: 'DR-001 DR-002'}); step('b', 'Drill holes with auger', {def: 'DR-001 DR-002'}); step('b', 'Drill holes by drill rig', {def: 'DR-001 DR-002'}); }
+
 /* ---------- a drill rig hazard entered on a step that names no rig keeps its controls ---------- */
 E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id)).forEach(h => { const got = E.getSuggestions('control', h.t, {task: 'Prepare work area'}).map(x => ctlId[norm(x)]);
   const want = h.c.filter(r => !/named|reach the face/.test(r[1])).map(r => r[0]); check(h.id + ' entered on another step keeps its controls', want.length > 0 && got.join() === want.join(), got.join()); });

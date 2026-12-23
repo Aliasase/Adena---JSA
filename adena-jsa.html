@@ -6311,6 +6311,14 @@ var SIL_P8_HAND = /\bcore[- ]?drill\w*|\bcoring\b|\bcore rigs?\b|\bhammer[- ]?dr
 /* holes and posts for hardware are not foundation work */
 var SIL_P8_HARDWARE = /\b(?:anchors?|bolts?|dowels?|rebar dowels?|epoxy|embeds?|conduits?|hangers?|brackets?|fasteners?|screws?|sleeves?)\b/;
 var SIL_P8_OBJ = '(?:drilled |bridge |building |new |test |all |the |two |three |four |\\d+[\\w\'"/-]* |inch |foot |ft |in |diameter |deep )*(?:(?:foundations?|footings?|footers?|piers?|piles?|pilings?|shafts?|caissons?|borings?|(?:light )?poles?|light poles?|sign) (?:holes?|bases?|foundations?|footings?)|piers?(?! caps?)|drill(?:ed)? shafts?|shafts?|caissons?|(?:auger[- ]?cast |augercast |cfa |soldier |bored |grout )?(?:piles?|pilings?)(?! caps?)|(?:soil |test |geotech\\w* |exploratory )?borings?|test holes?)';
+/* ordinary work next to the rig ("Drill holes in steel beam near auger", "Pour slab near drilled shaft") is read without the
+   place it stands in, so what is only nearby cannot change what the work is. Returns [the work, where it stands] or null. */
+function silP8Beside(p){
+  var m = /^(.*?\S)(\s+(?:near|beside|next to|around|behind|alongside|close to|adjacent to|past|away from|in front of|across from)\b.*)$/.exec(p);
+  if(!m || !/\S\s+\S/.test(m[1].trim()) || /\b(?:with|using)\b/.test(m[2]) || /\bzzrig\b|\bauger|\bspoils?\b|\bcuttings\b|\bdirt\b|\bmud\b|\bsoil\b|\bclay\b|\bcages?\b/.test(m[1])) return null;
+  if(/\bzzrig\b|\bauger/.test(m[2])) return [m[1], m[2]];
+  return /\bdrilled (?:shafts?|piers?|holes?)\b|\bcaissons?\b/.test(m[2]) && /\b(?:pour|plac|pump|finish)\w*\b/.test(m[1]) && !/\bshafts?\b|\bcaissons?\b|\bholes?\b|\bpiers?\b/.test(m[1]) ? [m[1], m[2]] : null;
+}
 function silP8Norm(t, c){
   c.p8Raw = t;
   if(!/drill|\bbore ?holes?\b|\bspt\b|\bsplit spoon\b|\baugers?\b|auger|\bbor(?:e|es|ing|ings)\b|\brigs?\b|\bmast\b|\bspoils?\b|\bcuttings\b|\bcasings?\b|\bshafts?\b|\bcaissons?\b|\bcages?\b|\bsoil samples?\b|\bsamples?\b|\blocates?\b|\b811\b|\butilit|\bholes?\b|\bgeoprobe\b/.test(t)) return t;
@@ -6322,15 +6330,16 @@ function silP8Norm(t, c){
   if(/\bholes?\b|\bdrill|\bauger|\bpiers?\b|\bshafts?\b|\bcaissons?\b|\bborings?\b|\bmast\b|\bspoils?\b/.test(t)) t = t.replace(/\b((?:move|moving|walk|walking|track|tracking|tram|level|leveling|operate|operating|run|running|reposition|fuel|refuel|mobilize|set up|setting up|setup|position|unload|load|back|shut down|on|with|from|of|near|by|behind) (?:the )?)rig\b(?=$|[,;.&]| (?:to|onto|on|off|from|over|at|with|and|into|near|between|mast)\b)/g, '$1zzrig');
   t = t.replace(/\brig (?=(?:set ?up|setup|move)\b)/g, /\bdrill|\bholes?\b|\bpiers?\b|\bshafts?\b/.test(t) ? 'zzrig ' : '$&').replace(/\b(?:de-?)?mob(?:iliz\w*)?(?=(?: (?:out|the))* zzrig\b)/g, 'mobilize')
     .replace(/\b((?:back)?fill|grout|cover|cap|plug|log|measur|inspect|check|guard|barricad)(\w*) (the |all |open )?bore ?holes?\b/g, '$1$2 $3holes');
-  var rig = /\bzzrig\b/.test(t);
   var parts = t.split(SIL_P8_JOIN), rest = [];
+  var rig = parts.some(function(p){ var b = silP8Beside(p); return /\bzzrig\b/.test(b && !/\bmasts?\b|\brods?\b|\bbits?\b/.test(b[0]) ? b[0] : p); });
   t = parts.map(function(p, i){
     if(i % 2) return p;
-    var pc = {}, q = silP8Part(p, rig, pc, c.p8Raw);
+    var pc = {}, by = silP8Beside(p), q = silP8Part(by ? by[0] : p, rig, pc, c.p8Raw);
+    if(by){ if(/\bzzrig\b/.test(by[1])) pc.p8Near = true; else if(/\bdrilled\b|\bcaisson/.test(by[1])) pc.p8AtHole = true; }
     Object.keys(pc).forEach(function(k){ c[k] = c[k] || pc[k]; });
     if(!Object.keys(pc).length && /\s/.test(p.trim()) && !/^(?:the |new |old )?(?:zzrods|augers?|casings?|spoils|cuttings|piers?|shafts?)\b/.test(q.trim())) c.p8Other = true; /* work that has nothing to do with the rig */
     if(!pc.p8Pour) rest.push(q);
-    return q;
+    return by ? q + by[1] : q;
   }).join('');
   c.p8NoPour = rest.join(' ; ');
   return t;
