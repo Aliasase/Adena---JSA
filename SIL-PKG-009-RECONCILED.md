@@ -80,7 +80,7 @@ Old library lines reused on ride steps, each with the controls that fit:
 | 8 | Pull ride vehicle along track with come-along | H-RT-002, H-RT-003, pull lines, strain, slip and trip; fall lines | Lines in E-7, hanging load lines |
 | 9 | Pull test ride vehicle | Same as step 7 | Lines in E-7 |
 | 10 | Winch ride vehicle up lift hill | H-RT-002, H-RT-003, pull lines, fall lines | Hanging load lines, aerial lift lines |
-| 11 | Check ride clearances | H-RT-003, energization; H-RT-002 (CF, only if a vehicle is on the track); fall lines (CF); test lines (CF, only if the ride runs under power) | |
+| 11 | Check ride clearances | H-RT-003, energization; H-RT-002 (CF, only if a vehicle is on the track); fall lines (CF); test lines (CF, only if a ride vehicle moves during the check, under power or by gravity) | |
 | 12 | Pull clearance gauge through track | Step 11, with C-000676 on H-RT-002, strain, slip and trip, and fall lines definite | Drywall lines, lines in E-7 |
 | 13 | Barricade ride area for testing | H-RT-001, unauthorized access; energization (CF, only if someone has to go onto the track) | |
 | 14 | Clear track before testing | H-RT-001, H-RT-004, unauthorized access, energization, fall lines; H-RT-002 and H-RT-003 (CF, only if a vehicle is on the track) | Drywall lines |
