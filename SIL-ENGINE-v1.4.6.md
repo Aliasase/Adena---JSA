@@ -32,7 +32,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg008.js` (new) — the 32 approved steps, the 14 pairs, the 24-inch line, the ordinary names, words that only look like rig work, rig steps joined with each other and with 15 other jobs, rig steps with a place, the notes, and the app's words and conditions compared with `SIL-PKG-008-RECONCILED.md` | 2,956 pass, 0 fail |
+| `tests/sil-pkg008.js` (new) — the 32 approved steps, the 14 pairs, the 24-inch line, the ordinary names, words that only look like rig work, rig steps joined with each other and with 15 other jobs, rig steps with a place, the notes, and the app's words and conditions compared with `SIL-PKG-008-RECONCILED.md` | 3,181 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -62,7 +62,7 @@ No approved check changed its expectation. A side-by-side run of the 3,268 quote
 | ED-P8-10 | "Pour auger cast piles" shows the drilling lines and the pour lines. "Pour concrete in pier holes" is the same as "Place concrete in drilled shaft". When other concrete work is named in the step, the jackhammer and form lines stay. | The grout goes in while the auger comes out. |
 | ED-P8-11 | "Set outriggers on drill rig" shows the setup lines, not the old crane lines, unless a crane is named. A "track drill rig" is not stud track. | The old library read "outrigger" as a crane and "track" as drywall. |
 | ED-P8-12 | The lab page, the demo page and the library export get the 24-inch control too. Nothing else on them changes. | A wrong utility distance shouldn't stay on a page that people can open. |
-| ED-P8-13 | Rig work and other work in the same step each keep their own lines, tested in both orders. A line that other work makes certain carries no "Confirm first" note: "Drill piers beside operating forklift" shows caught-between as definite (Codex review of `2b1f9a8`). A screw auger in a conveyor or hopper, a door or pump casing, a pump shaft, a mast climber and "drill rods" in a storage rack are not rig work. | When wording is unclear the hazards stay (PO decision, December 19, 2026). |
+| ED-P8-13 | Rig work and other work in the same step each keep their own lines, tested in both orders. A line that other work makes certain carries no "Confirm first" note: "Drill piers beside operating forklift" shows caught-between as definite (Codex review of `2b1f9a8`). What only stands beside the work changes nothing about it: "Drill piers beside excavator" is still rig drilling, and only a machine that carries the auger is read as a skid steer auger (Codex review of `d849ec9`). A screw auger in a conveyor or hopper, a door or pump casing, a pump shaft, a mast climber and "drill rods" in a storage rack are not rig work. | When wording is unclear the hazards stay (PO decision, December 19, 2026). |
 
 ## 5. Still open
 

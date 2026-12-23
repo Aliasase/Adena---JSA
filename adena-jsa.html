@@ -6301,8 +6301,10 @@ var SIL_P8_FALL = 'Falls into open excavation', SIL_P8_UTIL = 'Underground utili
   SIL_P8_HANDDIG = 'Hand dig or hydrovac within 24 inches of either outside edge of a marked utility, or a wider zone the state or site requires, to find its exact location. Supervise any machine digging in that zone. Stop if the clearance is uncertain.';
 var SIL_P8_RIGGING = ['H-BT-014', 'H-RH-002', 'H-RH-016'];
 var SIL_P8_NEAR = /\b(?:near|beside|by|next to|along|alongside|close to|around) (?:an? |the )?(?:open )?(?:trench|excavation|ditch)(?:es|s)?\b/g;
-var SIL_P8_BEFORE = /\bbefore (?:you |any |we )?(?:dig\w*|excavat\w*|trench\w*|drill\w*)\b/g;
+var SIL_P8_BEFORE = /\bbefore (?:you |any |we )?(?:dig\w*|excavat(?!or)\w*|trench\w*|drill\w*)\b/g;
 var silP8OtherSilica, SIL_P8_OWNRIG = false;
+var SIL_P8_CARRIER = '(?:skid[- ]?steers?|mini[- ]?(?:excavators?|ex)|excavators?|backhoes?|tractors?|loaders?|bobcats?|telehandlers?|dingos?)';
+var SIL_P8_BESIDE = /\b(?:near|beside|next to|around|behind|alongside|close to|adjacent to|past|away from|under|underneath|below|beneath|by|in front of|across from)\b(?:(?! (?:with|using|for|into|onto)\b).)*/g;
 var SIL_P8_JOIN = /(\s*[,;&]\s*|\s+and then\s+|\s+and\s+|\s+then\s+)/;
 /* tools that stay with Package 003 */
 var SIL_P8_HAND = /\bcore[- ]?drill\w*|\bcoring\b|\bcore rigs?\b|\bhammer[- ]?drill\w*|\brotary hammer|\bmag(?:netic)? drill\w*|\bdrill ?press|\bcordless\b|\bhand[- ]?held\b|\bhand drill\w*|\bby hand\b|\bhand augers?\b|\b(?:one|two|1|2)[- ](?:man|person)\b|\bjack ?legs?\b|\bjack ?hammer\w*/;
@@ -6312,12 +6314,11 @@ var SIL_P8_OBJ = '(?:drilled |bridge |building |new |test |all |the |two |three 
 function silP8Norm(t, c){
   c.p8Raw = t;
   if(!/drill|\bbore ?holes?\b|\bspt\b|\bsplit spoon\b|\baugers?\b|auger|\bbor(?:e|es|ing|ings)\b|\brigs?\b|\bmast\b|\bspoils?\b|\bcuttings\b|\bcasings?\b|\bshafts?\b|\bcaissons?\b|\bcages?\b|\bsoil samples?\b|\bsamples?\b|\blocates?\b|\b811\b|\butilit|\bholes?\b|\bgeoprobe\b/.test(t)) return t;
-  if(/\b(?:directional|horizontal)(?:ly)? (?:bor|drill)\w*|\bhdd\b|\bjack (?:and|&) bore|\btunnel\w*|\bhelical\b|\boil (?:and gas |& gas )?(?:drill\w* )?rigs?\b/.test(t)) return t; /* outside the package */
   c.p8 = true;
   if(/\bdrill\w* (?:and|&) blast/.test(t)) c.p8Blast = true;
   t = t.replace(/\btripp?(?:ing)? (?:out |in )?(?:the )?(?=(?:drill )?(?:rods?|pipe|steel)\b)/g, 'pull ');
   /* the machine, by the names crews use */
-  t = t.replace(/\b(core[- ]?|mag(?:netic)? |stand[- ])?((?:(?:truck|track|buggy)[- ]mounted )?(?:(?:drill(?:ing)?|auger|boring|caisson|pier|geoprobe) ?rigs?|(?:drill(?:ing)?|auger|boring) ?trucks?|geoprobe))\b/g, function(m, own){ return own ? m : 'zzrig'; });
+  t = t.replace(/\b(core[- ]?|mag(?:netic)? |stand[- ]|directional |horizontal |hdd |tunnel |oil |gas )?((?:(?:truck|track|buggy)[- ]mounted )?(?:(?:drill(?:ing)?|auger|boring|caisson|pier|geoprobe) ?rigs?|(?:drill(?:ing)?|auger|boring) ?trucks?|geoprobe))\b/g, function(m, own){ return own ? m : 'zzrig'; });
   if(/\bholes?\b|\bdrill|\bauger|\bpiers?\b|\bshafts?\b|\bcaissons?\b|\bborings?\b|\bmast\b|\bspoils?\b/.test(t)) t = t.replace(/\b((?:move|moving|walk|walking|track|tracking|tram|level|leveling|operate|operating|run|running|reposition|fuel|refuel|mobilize|set up|setting up|setup|position|unload|load|back|shut down|on|with|from|of|near|by|behind) (?:the )?)rig\b(?=$|[,;.&]| (?:to|onto|on|off|from|over|at|with|and|into|near|between|mast)\b)/g, '$1zzrig');
   t = t.replace(/\brig (?=(?:set ?up|setup|move)\b)/g, /\bdrill|\bholes?\b|\bpiers?\b|\bshafts?\b/.test(t) ? 'zzrig ' : '$&').replace(/\b(?:de-?)?mob(?:iliz\w*)?(?=(?: (?:out|the))* zzrig\b)/g, 'mobilize')
     .replace(/\b((?:back)?fill|grout|cover|cap|plug|log|measur|inspect|check|guard|barricad)(\w*) (the |all |open )?bore ?holes?\b/g, '$1$2 $3holes');
@@ -6335,10 +6336,14 @@ function silP8Norm(t, c){
   return t;
 }
 function silP8Part(p, rig, c, raw){
-  if(/\baugers?\b/.test(p) && /\b(?:screw|feed|grain) augers?\b|\bconveyors?\b|\bhoppers?\b|\bsilos?\b|\bbins?\b|\bmixers?\b|\bchutes?\b|\bfeeders?\b/.test(p)) return p; /* a screw auger that moves material */
-  var hand = SIL_P8_HAND.test(p), hardware = SIL_P8_HARDWARE.test(p), rigHere = /\bzzrig\b/.test(p), hadAuger = /\bauger\w*/.test(p),
-    material = /\b(?:in|into|through|thru) (?:the |an? |existing |new |old )*(?:[\w-]+ )?(?:steel|metal|beams?|columns?|plates?|decks?|decking|slabs?|concrete|walls?|floors?|wood|lumber|studs?|flanges?|pipe|block|masonry|brick|ceiling|curbs?|(?:footings?|foundations?|pier)(?! holes?)|equipment)\b|\bon (?:the |an? )?(?:[\w-]+ )?(?:steel|metal|beams?|columns?|plates?|walls?|studs?|flanges?|pipe|equipment)\b/.test(p),
-    skid = /\bskid[- ]?steers?\b|\bmini[- ]?(?:excavators?|ex)\b|\bexcavators?\b|\bbackhoes?\b|\btractors?\b|\bloaders?\b|\bbobcats?\b|\btelehandlers?\b|\bdingo\b/.test(p);
+  /* what is only beside the work ("near conveyor", "beside excavator") says nothing about how the hole is drilled */
+  var own = p.replace(SIL_P8_BESIDE, ' ');
+  if(/\b(?:directional|horizontal)(?:ly)? (?:bor|drill)\w*|\bhdd\b|\bbore under\b|\btunnel\w*|\bhelical\b/.test(own) || /\bjack (?:and|&) bore/.test(raw)) return p; /* outside the package */
+  if(/\baugers?\b/.test(p) && /\b(?:screw|feed|grain) augers?\b|\bconveyors?\b|\bhoppers?\b|\bsilos?\b|\bbins?\b|\bmixers?\b|\bchutes?\b|\bfeeders?\b/.test(own)) return p; /* a screw auger that moves material */
+  var hand = SIL_P8_HAND.test(own), hardware = SIL_P8_HARDWARE.test(own), rigHere = /\bzzrig\b/.test(p), hadAuger = /\bauger\w*/.test(p),
+    material = /\b(?:in|into|through|thru) (?:the |an? |existing |new |old )*(?:[\w-]+ )?(?:steel|metal|beams?|columns?|plates?|decks?|decking|slabs?|concrete|walls?|floors?|wood|lumber|studs?|flanges?|pipe|block|masonry|brick|ceiling|curbs?|(?:footings?|foundations?|pier)(?! holes?)|equipment)\b|\bon (?:the |an? )?(?:[\w-]+ )?(?:steel|metal|beams?|columns?|plates?|walls?|studs?|flanges?|pipe|equipment)\b/.test(own),
+    /* the machine that carries the auger: "skid steer auger", "auger on skid steer", "with excavator" */
+    skid = !rigHere && new RegExp('\\b(?:with|using|on|from|via) (?:an? |the )?(?:[\\w-]+ ){0,2}?' + SIL_P8_CARRIER + '\\b|\\b' + SIL_P8_CARRIER + '(?: [\\w-]+){0,2}? (?:augers?|drill\\w*|attachments?)\\b|\\b' + SIL_P8_CARRIER + ' with (?:an? )?auger').test(own);
   /* blast holes: the mining lines read these words, so they stay */
   if(/\bblast ?holes?\b|\bdrill (?:and|&) blast\b/.test(p) && /\bdrill/.test(p)){ c.p8Blast = true; return p; }
   /* rods, augers and bits of the rig as things the crew handles */
@@ -6365,7 +6370,7 @@ function silP8Part(p, rig, c, raw){
     if(/\b(?:take|taking|perform\w*|advanc\w*|do|doing|make|making|complet\w*|collect\w*) (?:the |[\w-]+ )?(?:soil |test |geotech\w* |exploratory )?borings\b/.test(p) || /^\s*(?:soil|test|geotech\w*|exploratory) borings?\s*$/.test(p)) bore = true;
     if(/\b(?:install|plac|put|pour|pump|grout|excavat|dig)\w* (?:in )?(?:the |new )?(?:auger[- ]?cast|augercast|cfa) (?:piles?|pilings?|piers?)\b|\b(?:install|excavat|dig)\w* (?:the |new )?(?:drilled (?:shafts?|piers?)|caissons?)\b/.test(p)) bore = true;
     p = p.replace(/\bauger[- ]?cast (?=pil)/g, 'zzcast ').replace(/\bzzbore for (?:the |new )?(?:[\w-]+ ){0,2}?(?:columns?|buildings?|bridges?|footings?|foundations?|canop(?:y|ies)|steel)\b(?: columns?\b)?/g, 'zzbore'); /* what the holes are for */
-    if(skid && /\b(?:with|using|by|from) (?:an? |the )?(?:[\w-]+ )?(?:skid|mini|excavator|backhoe|tractor|loader|bobcat|dingo)/.test(p) && /\bdrill(?:s|ing)?\b/.test(p) && !material && !hardware){ p = p.replace(/\bdrill(?:s|ing)?\b/g, 'zzbore'); bore = true; }
+    if(skid && !hadAuger && /\bdrill(?:s|ing)?\b/.test(p) && !material && !hardware){ p = p.replace(/\bdrill(?:s|ing)?\b/g, 'zzbore'); bore = true; }
     if((rigHere && /\b(?:operat\w*|run|runs|running|use|using|dig\w*|bor(?:e|ing)|start\w*)\b/.test(p)) || /\b(?:operat\w*|run|running) (?:the )?auger\b|\b(?:dig|digging) .*\bwith (?:an? |the )?(?:[\w-]+ ){0,3}augers?\b/.test(p)) bore = true;
     if(skid && /\baugers?\b/.test(p) && !/\b(?:chang|clean|clear|install|attach|remov|unload|load)\w*\b/.test(p)) bore = true;
     if(bore){ if(skid) c.p8Skid = true; else c.p8Bore = true; }
@@ -6404,7 +6409,7 @@ function silP8Part(p, rig, c, raw){
   }
   if(/\bzzmast\b/.test(p) && /\b(?:climb|servic|repair|greas|inspect)\w*/.test(p)) c.p8Service = true;
   /* the hole and what comes out of it */
-  var trench = /\btrench\w*|\bexcavat\w*|\bditch\w*/.test(raw.replace(SIL_P8_NEAR, ' ')) && !/\bholes?\b|\bshafts?\b|\bpiers?\b|\bcaissons?\b|\bauger\w*|\bdrill\w*/.test(raw), hole = /\bholes?\b|\bshafts?\b|\bpiers?\b|\bcaissons?\b|\bauger|\bborings?\b|\bzz(?:rig|bore|cast)\b/;
+  var trench = /\btrench\w*|\bexcavat(?!or)\w*|\bditch\w*/.test(raw.replace(SIL_P8_NEAR, ' ')) && !/\bholes?\b|\bshafts?\b|\bpiers?\b|\bcaissons?\b|\bauger\w*|\bdrill\w*/.test(raw), hole = /\bholes?\b|\bshafts?\b|\bpiers?\b|\bcaissons?\b|\bauger|\bborings?\b|\bzz(?:rig|bore|cast)\b/;
   if(trench) c.p8Trench = true;
   if(/\b(?:tak|collect|pull|log|bag|get|gather)\w* (?:the |[\w-]+ )?(?:soil|dirt|core|split spoon|spt) samples?\b|\b(?:soil|spt|split spoon) sampling\b|\bsample soils?\b/.test(p) && !/\bconcrete samples?\b/.test(p)) c.p8Sample = true;
   if(/\b(?:holes?|shafts?|borings?) (?:depths?|bottoms?)\b|\bbottom of (?:the )?(?:drilled )?(?:hole|shaft|pier)\b|\b(?:clean|bail|muck|pump)\w* (?:out )?(?:the )?(?:drilled |pier )(?:holes?|shafts?)\b|\bclean\w* out (?:the )?(?:holes?|shafts?)\b|\b(?:inspect|measur|check|sound|prob)\w* (?:the )?(?:drilled |pier |caisson )(?:holes?|shafts?)\b/.test(p) && !/\b(?:bolts?|anchors?|elevator|pump|motor|fan)\b/.test(p)) c.p8AtHole = true;
@@ -6425,7 +6430,7 @@ function silP8Part(p, rig, c, raw){
   }
   if(/\b(?:cover|coverin|guard|barricad|plat|protect|cap|flag|fence)\w* (?:off |up )?(?:the |all |open |exposed |any )*(?:drill(?:ed)? |pier |post |pile |bore ?|boring |auger |shaft |foundation |caisson )?(?:holes?|shafts?|caissons?|borings?)\b/.test(p) &&
     !/\b(?:floors?|decks?|decking|roofs?|slabs?|walls?) (?:holes?|openings?)\b|\b(?:in|on|through) (?:the |an? )?(?:[\w-]+ )?(?:floors?|decks?|decking|roofs?|slabs?|walls?|mezzanine)\b/.test(p)) c.p8Cover = true;
-  if(!/\bexcavat\w*|\btrench\w*|\bdig\w*/.test(p.replace(SIL_P8_BEFORE, ' ').replace(SIL_P8_NEAR, ' ')) && (/\b811\b|\butility locates?\b|\butility locat(?:ing|ion)\b|\blocat\w* (?:the |all |underground |buried )*utilit\w*|\b(?:mark|verify|verif\w*|confirm\w*|check\w*|flag\w*) (?:the |all |underground |buried )*utilit\w*(?: (?:marks?|markings?|locates?|locations?))?(?= *$| (?:before|near|on|at|for|and|with|along)\b)|\bcall (?:for |in )?(?:the )?locates?\b/.test(p))) c.p8Locate = true;
+  if(!/\bexcavat(?!or)\w*|\btrench\w*|\bdig\w*/.test(p.replace(SIL_P8_BEFORE, ' ').replace(SIL_P8_NEAR, ' ')) && (/\b811\b|\butility locates?\b|\butility locat(?:ing|ion)\b|\blocat\w* (?:the |all |underground |buried )*utilit\w*|\b(?:mark|verify|verif\w*|confirm\w*|check\w*|flag\w*) (?:the |all |underground |buried )*utilit\w*(?: (?:marks?|markings?|locates?|locations?))?(?= *$| (?:before|near|on|at|for|and|with|along)\b)|\bcall (?:for |in )?(?:the )?locates?\b/.test(p))) c.p8Locate = true;
   return p;
 }
 /* flags that need the other packages' reading of the step */
@@ -6435,11 +6440,11 @@ function silConceptsP8(c, t){
     c.p8Sample || c.p8Shovel || c.p8Spoils || c.p8Cage || c.p8Pour || c.p8Cover || c.p8Locate || c.p8Ground || c.p8AtHole);
   if(!c.p8Any){ c.p8 = false; return; }
   var u = c.p8Raw;
-  c.p8Rock = /\b(?:bed ?rock|rock|limestone|boulders?|concrete|shale|granite|sandstone)\b/.test(u) && !!(c.p8Bore || c.p8Skid || c.p8SoftD);
-  if(c.p8Rock && !c.p8SoftD && (c.p8Pour || c.p8Cage) && !/\b(?:rock|limestone|boulders?|shale|granite|sandstone)\b|\bdrill\w* (?:[\w-]+ ){0,3}concrete\b/.test(u)) c.p8Rock = false; /* the concrete is what goes in the hole */
+  var ur = u.replace(SIL_P8_BESIDE, ' '); /* what is drilled, not what stands nearby or is poured later */
+  c.p8Rock = !!(c.p8Bore || c.p8Skid || c.p8SoftD) && (/\b(?:bed ?rock|rock|limestone|boulders?|shale|granite|sandstone)\b/.test(ur) || /\bdrill\w* (?:(?!and\b|then\b)[\w-]+ ){0,4}?(?:in|into|through|thru) (?:[\w-]+ ){0,2}?concrete\b|\bdrill\w* (?:the |old |existing )?concrete\b/.test(ur));
   c.p8Lines = !!c.p4Lines || /\b(?:power|overhead|electric(?:al)?|energized|utility) (?:lines?|wires?)\b(?!.*\bburied\b)/.test(u) && !/\b(?:buried|underground) (?:power|electric|utility)/.test(u);
   c.p8Buried = /\b(?:buried|underground)\b|\b(?:gas|water|sewer|fiber|communication|utility) (?:lines?|mains?)\b|\butilit(?:y|ies)\b/.test(u);
-  c.p8EdgeNear = /\bedges?\b|\btrench\w*|\bexcavat\w*|\bslopes?\b|\bditch\w*|\bbanks?\b|\bembankment/.test(u);
+  c.p8EdgeNear = /\bedges?\b|\btrench\w*|\bexcavat(?!or)\w*|\bslopes?\b|\bditch\w*|\bbanks?\b|\bembankment/.test(u);
   c.p8Lift = !!c.p4Lift || !!c.p4Crane;
   c.p8Machine = /\b(?:skid[- ]?steers?|loaders?|excavators?|mini[- ]?ex\w*|backhoes?|bobcats?|dozers?|dump trucks?|telehandlers?|fork ?lifts?|tractors?|dingo)\b/.test(u);
   if(c.p8Mats) c.p8Pinch = true;
@@ -6496,7 +6501,7 @@ function silP8Rest(c, mastOnly){
 function silP8SoftNote(c, fromDrill){ return c.p8SoftM && !(c.p8SoftD && fromDrill) ? 'Confirm first: only if a load is lifted' : 'Confirm first: only if a handheld drill is used'; }
 function silP8SoftOnly(p){ return !SIL_P8_HAND.test(p) && !SIL_P8_HARDWARE.test(p) && /\brock\b|\bbed ?rock\b|\blimestone\b|\bboulders?\b|\bpost/.test(p); }
 function silP8RestHas(c, entry, h, mastOnly){ var r = silP8Rest(c, mastOnly); return silLegacy('hazard', r.text, r).some(function(o){ return o.entry === entry && o.text === h; }); }
-function silP8OnlyLocate(c){ return !/\b(?:excavat\w*|trench\w*|dig|digs|digging|backfill\w*|shor(?:e|ing)|hydro ?vac\w*|pothol\w*|foot(?:ing|er)s?|hand dig\w*)\b/.test(c.p8Raw.replace(SIL_P8_BEFORE, ' ').replace(SIL_P8_NEAR, ' ')); }
+function silP8OnlyLocate(c){ return !/\b(?:excavat(?!or)\w*|trench\w*|dig|digs|digging|backfill\w*|shor(?:e|ing)|hydro ?vac\w*|pothol\w*|foot(?:ing|er)s?|hand dig\w*)\b/.test(c.p8Raw.replace(SIL_P8_BEFORE, ' ').replace(SIL_P8_NEAR, ' ')); }
 /* old-library lines used on rig steps (§3, §4): E definite, C to confirm, with the note that states its condition */
 function silP8Lines(c){
   if(!c.p8) return [];
