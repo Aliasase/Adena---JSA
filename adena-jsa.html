@@ -6488,7 +6488,7 @@ function silP8Rest(c, mastOnly){
   var k = mastOnly ? 'p8RestM' : 'p8RestC';
   if(!c[k]){
     var u = c.p8Raw.replace(/\b(?:rais|lower)\w* (?:the )?mast\b/g, ' ');
-    if(!mastOnly && c.p8SoftD) u = u.split(SIL_P8_JOIN).map(function(p, i){ return i % 2 || !/\bdrill\w*/.test(p) || !silP8SoftOnly(p) ? p : ' '; }).join('');
+    if(!mastOnly && c.p8SoftD) u = u.split(SIL_P8_JOIN).map(function(p, i){ return i % 2 || !/\bdrill\w*/.test(p) || !silP8SoftOnly(p) ? p : p.replace(/\bdrill\w*.*?\b(?:bed ?rock|rock|limestone|boulders?|post ?holes?|posts?)\b/, ' '); }).join('');
     c[k] = silConcepts(u);
   }
   return c[k];
@@ -6512,6 +6512,13 @@ function silP8Lines(c){
   if(c.p8Shovel || c.p8Spoils) put(SIL_P8_TRIP, true);
   if(c.p8Mats) put(SIL_P8_PINCH, true);
   if(c.p8Spoils && !c.p8Machine) TASK_TO_HAZARD[15].haz.forEach(function(h){ put(h, false, 'Confirm first: only if equipment loads or hauls the spoils'); });
+  return out;
+}
+/* old-library lines that other work in the step brings as definite */
+function silP8Sure(c){
+  var out = {};
+  silLegacy('hazard', c.text, c).forEach(function(o){ var k = o.entry + '|' + o.text;
+    if(!SIL_SUPERSEDE[k] && !(SIL_LEGACY_DROP[k] && SIL_LEGACY_DROP[k](c)) && !(SIL_LEGACY_CONFIRM[k] && SIL_LEGACY_CONFIRM[k](c)) && !SIL_LEGACY_METHOD_TEXT[k] && !SIL_LINEBREAK_ENTRIES[o.entry]) out[o.text] = 1; });
   return out;
 }
 /* what leads the step */
@@ -6570,7 +6577,7 @@ function silP8Ctl(line, c){
   if(is(SIL_P8_FALL)) return hot || c.p8Shovel || c.p8Spoils || c.p8Sample || c.p8AtHole || c.p8Casing || c.p8Cage || c.p8Pour ?
     {ids: ['C-000666', 'C-000113', 'C-000039'].concat(/\bcover/.test(c.p8Raw) ? ['C-000552', 'C-000553'] : [], /\bcover/.test(c.p8Raw) && c.p8Machine ? ['C-000618'] : []), only: !silP8Dig(c)} : null;
   if(is(SIL_P8_STRUCK) || is(SIL_P8_CAUGHT)) return (c.p8Load || c.p8Move || c.p8Setup || c.p8Bore || c.p8SoftD || c.p8Near) ?
-    {ids: ['C-000469'], old: ['Use spotters when equipment is operating near workers', 'Keep workers out of equipment swing radius at all times', 'Wear high-visibility clothing in all equipment and traffic areas'], only: !c.p8Machine && !c.p8Spoils && !c.p8Other} : null;
+    {ids: ['C-000469'], old: ['Use spotters when equipment is operating near workers', 'Keep workers out of equipment swing radius at all times', 'Wear high-visibility clothing in all equipment and traffic areas'], only: !c.p8Machine && !c.p8Spoils && !c.p8Other && !silP8Sure(c)[is(SIL_P8_CAUGHT) ? SIL_P8_CAUGHT : SIL_P8_STRUCK]} : null;
   if(is(SIL_P8_STRAIN)) return c.p8Sample || c.p8Shovel || c.p8Spoils ? {ids: ['C-000671']} : null;
   if(is(SIL_P8_TRIP)) return c.p8Shovel || c.p8Spoils ? {old: ['Keep all walkways and access routes clear of debris, cords, and materials', 'Wear proper slip-resistant footwear for conditions'], only: !c.p8Other} : null;
   if(is(SIL_P8_PINCH)) return c.p8Mats ? {ids: ['C-000376'], only: !c.p8Other} : null;
@@ -6612,7 +6619,9 @@ function silP8ConfirmNotes(text){
   var lines = silP8Lines(c);
   if(c.p8Soft) silLegacy('hazard', c.text, c).forEach(function(o){ if(!SIL_SUPERSEDE[o.entry + '|' + o.text] && !silP8RestHas(c, o.entry, o.text)) out[o.text] = silP8SoftNote(c, silP8RestHas(c, o.entry, o.text, true)); });
   lines.forEach(function(x){ if(x.note) out[x.text] = x.note; });
-  lines.forEach(function(x){ if(!x.note) delete out[x.text]; });
+  /* a line that the rig work, or other work in the step, makes certain carries no note ("Drill piers beside operating forklift") */
+  var sure = silP8Sure(c); lines.forEach(function(x){ if(!x.note) sure[x.text] = 1; });
+  Object.keys(sure).forEach(function(t){ out[t] = ''; });
   return out;
 }
 

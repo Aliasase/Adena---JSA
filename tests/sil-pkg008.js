@@ -109,7 +109,7 @@ step('P14', 'Excavate trench', {ctxt: [DIG24, /supervise any machine digging in 
 ['adena-jsa.html', 'lab/sentriq-jsa.html', 'lab/sentriq-jsa-demo.html', 'A4-LIBRARY-EXPORT.md'].forEach(f => { const x = fs.readFileSync(path.join(__dirname, '..', f), 'utf8'); check('no 18-inch utility line in ' + f, !/within 18 inches of marked utilities/.test(x) && DIG24.test(x)); });
 
 /* ---------- ordinary names count as the same work (§4) ---------- */
-{ const same = (a, list) => { const base = run(a); list.forEach(t => { const r = run(t); check('same lines: ' + t, r.hz.slice().sort().join() === base.hz.slice().sort().join() && Object.keys(r.notes).sort().join() === Object.keys(base.notes).sort().join(), r.ids.join()); }); };
+{ const same = (a, list) => { const base = run(a); list.forEach(t => { const r = run(t); check('same lines: ' + t, r.hz.slice().sort().join() === base.hz.slice().sort().join() && r.hz.filter(h => r.notes[h]).sort().join() === base.hz.filter(h => base.notes[h]).sort().join(), r.ids.join()); }); };
   same('Drill piers', ['Drill drilled shafts', 'Drill shafts', 'Drill caissons', 'Install auger cast piles', 'Install drilled shafts', 'Take soil borings', 'Drill test borings', 'Soil borings', 'Auger holes', 'Auger pier holes', 'Bore holes for foundations', 'Drill holes for foundations',
     'Drill holes for light pole bases', 'Drill 24 inch pier holes', 'Drill holes with auger', 'Drill holes with truck auger', 'Run drill rig', 'Drill soldier piles', 'Drill pier foundations', 'Drill for light pole foundations', 'Drill piers for building columns', 'Drill test holes']);
   same('Move drill rig to next hole', ['Track drill rig to next pier', 'Reposition drill rig', 'Move rig to next hole', 'Drive drill rig to site', 'Tram drill rig to next hole']);
@@ -149,6 +149,13 @@ step('o', 'Pour auger cast piles', {def: 'DR-001 DF-022', not: [/jackhammer/i]})
   /* one utility instruction on rig steps, two only if trench work has its own */
   check('Drill piers shows one utility distance', get('Drill piers').c.filter(x => /24 inches/.test(x)).length === 1);
   ['Excavate trench and drill piers', 'Drill piers near trench'].forEach(t => { check(t + ' keeps the trench lines', get(t).h.some(x => CAVE.test(x)) && get(t).c.some(x => /sloping, shoring/i.test(x))); check(t + ' shows one utility distance', get(t).c.filter(x => /24 inches/.test(x)).length === 1); }); }
+
+/* ---------- a line that other work makes certain carries no "Confirm first" note (Codex review of 2b1f9a8) ---------- */
+{ const sure = (t, re) => { const r = run(t), m = r.hz.filter(h => re.test(h)); check('definite in "' + t + '": ' + re, m.length > 0 && m.every(h => !r.notes[h]), m.map(h => r.notes[h]).join(' | ')); };
+  const JOBS = {'operate forklift': MOBILE, 'excavate trench': [FALLIN, UTIL, CAVE], 'run excavator': MOBILE, 'unload material from truck': [STRAIN, TRIP, /^pinch points/i], 'demo old wall': [/^falling debris/i], 'lift beam with crane': [/^struck by, or caught between, a suspended/i]};
+  ['Drill piers', 'Drill rock', 'Drill post holes', 'Take soil samples', 'Remove spoils', 'Work near drill rig', 'Raise mast', 'Drill blast holes', 'Set casing', 'Add drill rods'].forEach(a => Object.entries(JOBS).forEach(([j, l]) => l.forEach(re => sure(a + ' and ' + j, re))));
+  ['Drill piers beside operating forklift', 'Drill rock near operating loader', 'Take soil samples beside excavator'].forEach(t => { sure(t, CAUGHT); check(t + ' keeps the equipment controls', run(t).ctl.some(x => /^keep body parts out of all crush zones/i.test(x))); });
+  sure('Drill piers and set footing forms', FALLIN); sure('Drill piers and set footing forms', UTIL); step('n', 'Set footing forms', {cf: [FALLIN, UTIL]}); }
 
 /* ---------- a drill rig hazard entered on a step that names no rig keeps its controls ---------- */
 E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id)).forEach(h => { const got = E.getSuggestions('control', h.t, {task: 'Prepare work area'}).map(x => ctlId[norm(x)]);
