@@ -57,6 +57,9 @@ None. P4-U2 to P4-U5, P4-U8 and P4-U9 were closed by the Package 004 closeout (`
 | P8-U3 | **Corrected in v1.4.6-p1, released December 23, 2026.** The old library control said to hand dig "within 18 inches of marked utilities". Florida's zone is 24 inches from the outer edge of either side of the marked line (Florida Statutes 556.102(15), 2026). The approved 24-inch wording (`SIL-PKG-008-RECONCILED.md` E-1) replaces it on every step that shows it. The Product Owner deployed it on December 23, 2026 (`8e79cca`, run #13), so the live app now suggests 24 inches. Text already saved in a JSA is unchanged. Other states not checked | Architect / PO |
 | P8-U4 | Which MSHA silica rule governs drilling on a mine site (30 CFR Part 60 not read). C-000668 is labeled best practice there | Engineer / Architect |
 | P8-U5 | Drill rig wordings logged while building Package 008, not built: "Drill monitoring wells" and "Drill tieback holes" (outside the approved scope) and a hole named only by its size, such as "Drill 36 inch holes", still show the hand drill lines; "Set up rig" with nothing else in the step still shows rigging lines, because it could be rigging | Engineer |
+| P9-U1 | Package 009 (ride testing): ASTM F770, F1193 and F2291, EN 13814 and ride manufacturer manuals not read. The controls labeled best practice stay labeled that way | Engineer |
+| P9-U2 | Old lines that still bring no control by themselves outside Package 009: "Overhead work exposure" on ride track installation, "Vibration exposure from jackhammer" and "Musculoskeletal strain" on footings, "Hidden utilities in walls and floors" on demolition | Engineer |
+| P9-U3 | Animated figures, show sets, ride platforms, ride doors and turntables show nothing on test steps. Not in the approved Package 009 scope | Engineer |
 
 ## Closed
 

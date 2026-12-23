@@ -161,7 +161,7 @@ Drill rig steps keep C-000669. Driving form stakes keeps the 811 control alone, 
 
 **A related point to decide.** "Locate underground utilities" and "Call in utility locates" name no drilling, but show C-000669, which speaks of drilling and the auger. On a trench JSA that reads oddly. The Engineer suggests the two old controls above on a locate step that names no drilling. This changes one approved Package 008 check, so the Architect should say yes or no.
 
-**Same fault, not in the Product Owner's pick.** Four other lines on the same steps also bring no control by themselves: "Water accumulation and hydrostatic pressure", "Spoil pile surcharge causing wall failure", "Inadequate access and egress" and "Undermining adjacent structures". Old controls exist for the first three (inspect after rain, spoils 2 feet back, access every 25 feet). None is written for undermining. The Engineer is asking the Product Owner whether to include them. **Leave them out of the candidate unless he says yes.**
+**Same fault, not in the Product Owner's pick.** Four other lines on the same steps also bring no control by themselves: "Water accumulation and hydrostatic pressure", "Spoil pile surcharge causing wall failure", "Inadequate access and egress" and "Undermining adjacent structures". Old controls exist for the first three (inspect after rain, spoils 2 feet back, access every 25 feet). None is written for undermining. The Engineer is asking the Product Owner whether to include them. **Leave them out of the candidate unless he says yes.** **Update, December 23, 2026 (18:46 UTC):** he said "Yes, add them". They are in scope; see `SIL-PKG-009-RECONCILED.md` §6.
 
 # Both parts
 
