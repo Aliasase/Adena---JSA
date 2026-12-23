@@ -7181,7 +7181,9 @@ function silP9Read(text){
   if(!/\brides?\b|\bcoasters?\b|\brollercoasters?\b|\btracks?\b|\blift hills?\b|\blaunch|\bbrakes?\b|\bdumm(?:y|ies)\b|\bvalleyed\b/.test(raw)) return null;
   var seg = raw.split(SIL_P9_JOIN), P = [], i;
   for(i = 0; i < seg.length; i += 2) P.push({t: seg[i], sep: seg[i + 1] || ''});
-  /* "Before testing, clear track" and "Inspect and adjust sensors" are one job each */
+  /* "Install and test ride vehicle on track with crane" is two jobs on the same thing, each read whole */
+  for(i = P.length - 2; i >= 0; i--){ var w = P[i].t.trim(), v2 = SIL_P9_LEAD.exec(P[i + 1].t); if(/^[a-z-]+$/.test(w) && /and|&|\/|,/.test(P[i].sep) && SIL_P9_LEAD.test(w) && v2 && P[i + 1].t.trim().length > v2[0].trim().length && !(/^lock/.test(w) && /^\s*tag/.test(P[i + 1].t))) P[i].t = w + ' ' + P[i + 1].t.slice(v2[0].length).trim(); }
+  /* "Before testing, clear track" is one job, and "Inspect or adjust sensors" too */
   for(i = 0; i < P.length - 1; i++){
     if(/^\s*(?:before|after|prior to|during|while|when|once)\b/.test(P[i].t) && /,/.test(P[i].sep)){ P[i + 1].t = P[i + 1].t + ' ' + P[i].t.trim(); P[i].t = ''; P[i].gone = true; }
     else if(/^\s*[a-z-]+\s*$/.test(P[i].t) && /and|&|\/|,/.test(P[i].sep) && /\S\s+\S/.test(P[i + 1].t) && (SIL_P9_RX.fix.test(P[i].t) || SIL_P9_RX.go.test(P[i].t) || SIL_P9_RX.track.test(P[i].t) || /\b(?:push|pull|set|load|lock|move|roll)\b/.test(P[i].t))){ P[i + 1].t = P[i].t + P[i].sep + P[i + 1].t; P[i].t = ''; P[i].gone = true; }
@@ -7217,8 +7219,9 @@ function silP9TrackAs(t, word){
   var keep = [];
   return t.replace(SIL_P9_NOTTRACK, function(m){ keep.push(m); return 'zzkeep' + (keep.length - 1) + 'z'; }).replace(/\btracks?\b/g, word).replace(/zzkeep(\d+)z/g, function(m, i){ return keep[+i]; });
 }
-function silP9Take(o){ return new RegExp('\\bremov\\w*(?= (?:(?!(?:from|on|onto|off|in|into|to|for|with|before|after|during|while|and|' + SIL_P9_PLACE + ')\\b)[\\w-]+ ){0,3}?(?:' + o + ')\\b)', 'g'); }
-var SIL_P9_TAKE = silP9Take('zzweights?|ride vehicle|tools?|debris|trash|loose (?:parts|items|objects|material)|objects|obstructions?|cones?|barricades?|barriers?|sensors?|switch(?:es)?|people|personnel|weights?|locks?|tags?|chocks?|snow|water|leaves'), SIL_P9_TAKEPART = silP9Take(SIL_P9_PARTS);
+var SIL_P9_ENDS = '(?= *$| *[^\\w\\s]| (?:above|across|after|again|along|alongside|around|as|at|away|back|before|behind|below|beneath|beside|between|by|down|during|first|for|from|in|inside|into|near|next|of|off|on|onto|or|out|over|per|prior|so|then|through|to|under|until|up|using|when|while|with|without)\\b)'; /* "ride vehicle bracing" or "sensor bracket" is something else */
+function silP9Take(o){ return new RegExp('\\bremov\\w*(?= (?:(?!(?:from|on|onto|off|in|into|to|for|with|before|after|during|while|and|' + SIL_P9_PLACE + ')\\b)[\\w-]+ ){0,3}?(?:' + o + ')\\b' + SIL_P9_ENDS + ')', 'g'); }
+var SIL_P9_TAKE = silP9Take('zzweights?|zzbrakes?|zzchains?|brakes?(?: (?:pads?|calipers?|fins?|units?|shoes?|linings?))?|ride vehicle|tools?|debris|trash|loose (?:parts|items|objects|material)|objects|obstructions?|cones?|barricades?|barriers?|sensors?|switch(?:es)?|people|personnel|weights?|locks?|tags?|chocks?|snow|water|leaves'), SIL_P9_TAKEPART = silP9Take(SIL_P9_PARTS);
 function silP9Base(f){
   var T = f.types, steel = T.set || T.off || T.move || T.lock || T.erect || f.glift || f.sensor, t = silP9Words(f.t);
   if(T.stand || f.only) return t; /* other work done while the ride is tested keeps its own reading, every word of it */
@@ -7230,8 +7233,8 @@ function silP9Base(f){
   /* test weights go in or out on a crane or hoist: a load that is lifted and landed. By hand it is not */
   if(T.load && /\b(?:by hand|manually)\b|\bhand[- ](?:load|lift|carr)/.test(t) && !/\b(?:cranes?|hoists?|slings?|rigging)\b/.test(t)) t = t.replace(/\b(?:lift|lower)\w*(?= )/, 'handle');
   if(T.load && /\bhoist\w* /.test(t) && !/\b(?:with|using|by|on) /.test(t)) t += ' with hoist';
-  if(T.load && /\b(?:cranes?|boom trucks?|gantr(?:y|ies)|hoist\w*|chain ?falls?|slings?|rigging)\b/.test(t)) t = t.replace(/\b(?:re-?|un|off)?(?:load|put|plac|install|add|lift|hoist|carr|mov|stag|remov|tak|lower|land|fly)\w*(?= )/, 'set').replace(/\bgantr(?:y|ies)\b(?! cranes?)/, 'gantry crane');
-  if(T.off) t = t.replace(/\b(?:remov|tak|uninstall|unload|pull|pick)\w*(?= (?:[\w-]+ )*?ride vehicle\b)/g, 'set').replace(/ride vehicle (?:back )?(?:off|from)(?: of)?\b/, 'ride vehicle on');
+  if(T.load && /\b(?:cranes?|boom trucks?|gantr(?:y|ies)|hoist\w*|chain ?falls?|slings?|rigging)\b/.test(t)) t = t.replace(/\b(?:re-?|un|off)?(?:load|put|plac|install|add|lift|hoist|secur|strap|carr|mov|stag|remov|tak|lower|land|fly)\w*(?= )/, 'set').replace(/\bgantr(?:y|ies)\b(?! cranes?)/, 'gantry crane');
+  if(T.off) t = t.replace(/\b(?:remov|tak|uninstall|unload|pull|pick)\w*(?= (?:[\w-]+ )*?ride vehicle\b(?! (?:[\w-]+ )?(?:brac|support|shor|stand|beam|column|platform|structur|frame|cribb|scaffold)))/g, 'set').replace(/ride vehicle (?:back )?(?:off|from)(?: of)?\b/, 'ride vehicle on');
   else if(T.set) t = t.replace(/\b(?:install|plac|position|land|put)\w*(?= (?:[\w-]+ )*?ride vehicle\b)/, 'set');
   else t = t.replace(SIL_P9_TAKE, 'zztake'); if(!T.set && !T.off && f.veh) t = t.replace(SIL_P9_TAKEPART, 'zztake'); /* taking off a wheel, a weight or a tool is not demolition; removing steel still is */
   if((T.set || T.off) && !silP9Track(t)) t += ' on ride track';
