@@ -7034,7 +7034,7 @@ var SIL_P9_NOTE = {
   moves: 'a ride vehicle moves during the check, under power or by gravity', enter: 'someone has to go onto the track', show: 'show equipment is part of the test', shown: 'show equipment is part of the work',
   launch: 'a ride vehicle or train is launched', cycled: 'the ride could still be cycled', pull: 'the vehicle is pulled', lift: 'the vehicle is lifted', liftoff: 'the vehicle is lifted off'
 };
-var SIL_P9_JOIN = /(\s*[,;&\n]\s*|\s*[.:]\s+|\s+\/\s+|\s+and then\s+|\s+and\s+|\s+then\s+)/;
+var SIL_P9_JOIN = /(\s*[,;&\n]\s*(?:(?:and then|and|then)\s+)?|\s*[.:]\s+|\s+\/\s+|\s+and then\s+|\s+and\s+|\s+then\s+)/;
 var SIL_P9_WHEN = /\b(?:before|after|prior to|ahead of|following|during|while|between|until|once|when|for|in preparation for)\b/;
 var SIL_P9_CUE = /\b(?:rides?(?! (?:elevators?|hoists?|lifts?|home)\b)|roller ?coasters?|coasters?|lift hills?|block brakes?|brake runs?|valleyed)\b/;
 var SIL_P9_PLACEONLY = /\b(?:rides?|coasters?) (?:buildings?|stations?|queues?|offices?|shops?|entrances?|exits?|sites?|projects?|areas?|parking|foundations?|footings?|canop(?:y|ies)|facades?)\b/g;
@@ -7140,8 +7140,12 @@ function silP9Part(p, cue, on, laterTest, stepTest){
   f.elec = SIL_P9_ELEC.test(p); f.pressure = /\b(?:hydraulic\w*|pneumatic\w*|air (?:pressure|lines?|cylinders?)|compressed air|accumulators?)\b/.test(p);
   return f;
 }
+/* words that open a job, and the ride parts that only look like one ("test weights", "block brakes") */
+var SIL_P9_LEAD = new RegExp('^\\s*((?:hand |re-?|pre-?|un)?(?:' + 'access|add|adjust|advanc|align|anchor|announc|appl|assembl|assist|attach|attend|back|backfill|balanc|barricad|bleed|block|bolt|bor|brac|break|bring|brush|build|bump|call|calibrat|carr|cart|chang|check|chip|chock|clamp|clean|clear|climb|clos|coat|commission|complet|conduct|confirm|connect|control|coordinat|core|cover|crib|cut|cycl|de-?energiz|deliver|demo|demolish|detach|dig|disassembl|disconnect|dismantl|dispatch|do|drag|drain|dril|driv|dry|dump|eas|empt|energiz|enter|erect|evacuat|excavat|extend|fabricat|fasten|feed|fill|finish|fir|fit|fix|flag|flush|fly|form|free|fuel|gather|get|go|greas|grind|ground|grout|guard|guid|hammer|handl|hang|haul|help|hoist|hold|hook|hydrat|inspect|insert|insulat|install|isolat|jack|jog|join|label|land|launch|lay|lead|level|lift|listen|load|locat|lockout|loto|lock|look|loosen|lower|lubricat|maintain|make|mark|measur|mix|mobiliz|monitor|mount|mov|observ|offload|open|operat|order|organiz|paint|park|patch|perform|pick|pin|plac|plan|plumb|polish|position|post|pour|power|prepar|prep|press|pressur|prim|program|protect|pull|pump|push|put|rais|ream|record|recover|releas|reliev|remov|repair|replac|reset|restart|restor|retract|retriev|review|rig|rins|roll|rop|run|sand|scan|scrap|screw|seal|secur|send|servic|set|shak|shim|shor|shovel|shut|sign|slid|sort|splic|spot|spray|spread|stabiliz|stack|stag|stand|start|stop|stor|strap|strip|survey|swap|sweep|swing|tack|tag|tak|tap|tension|terminat|test|thread|tie|ty|tighten|torch|torqu|touch|tow|track|transfer|transport|trial|trim|troubleshoot|tug|tun|turn|unbolt|uncoupl|unhook|unload|unpack|unstick|updat|us|vacuum|verif|vent|wait|walk|wash|watch|weld|roof(?= with)|caulk|nail|saw|sandblast|hydroblast|winch|wip|wir|witness|work|wrap' + ')(?:e|s|es|ed|ing|y|ies|ying|[a-z]?ing|[a-z]?ed)?(?: (?:up|out|down|off|in|back|away))?)(?=\\s|$)');
+var SIL_P9_NOUN = /^\s*(?:test (?:weights?|dumm(?:y|ies)|sleds?|cars?|equipment|vehicles?|trains?)|block (?:brakes?|zones?|walls?|sections?|\d)|lift (?:hills?|chains?|motors?|stations?)|launch (?:motors?|tracks?|systems?|area)|drive (?:tires?|units?|motors?|wheels?)|track(?! (?:mounted|drill|the drill))|power (?:lines?|tools?|cords?|cables?|supply)|hand (?:tools?|rails?)|work (?:platforms?|areas?|lights?|zones?)|control(?:s)? (?:panels?|boxes|cabinets?|wir)|ground (?:wires?|rods?)|forms?\b|braces?\b|bracing\b|rigging\b|bolts?\b|pins?\b|shims?\b|clamps?\b|anchors?\b|chocks?\b|blocks?\b|straps?\b|tags?\b|covers?\b|guards?\b|screws?\b|wires?\b|wiring\b|supports?\b|paint\b(?=\s*$)|stands?\b(?! by)|barricades?\b(?=\s*(?:$|(?:on|at|near|for|from|around)\b))|jacks?\b(?! up)|hooks?\b(?! up)|hangers?\b|mounts?\b|ropes?\b(?! off)|marks?\b(?=\s*$)|trims?\b|spreaders?\b|(?:pumps?|hammers?|drills?|loads?|tracks?|rigs?|fuel|tape|hangers?|seals?|labels?|filters?)\b(?=\s*(?:$|(?:with|on|in|at|to|for|from|near|before|after|during|while)\b))|grease\b(?=\s*$))/;
+var SIL_P9_TAIL = /\s(?:with|using|from|off|on|onto|before|after|during|while|for|at)\s.*$/;
 var SIL_P9_LAST = {t: null, r: null};
-/* the ride work in a step and everything else in it: {parts, other} or null */
+/* the ride work in a step and everything else in it: {parts, others} or null */
 function silP9Read(text){
   var raw = (text || '').toLowerCase();
   if(SIL_P9_LAST.t === raw) return SIL_P9_LAST.r;
@@ -7155,17 +7159,29 @@ function silP9Read(text){
     else if(/^\s*[a-z-]+\s*$/.test(P[i].t) && /and|&|\/|,/.test(P[i].sep) && /\S\s+\S/.test(P[i + 1].t) && (SIL_P9_RX.fix.test(P[i].t) || SIL_P9_RX.go.test(P[i].t) || SIL_P9_RX.track.test(P[i].t) || /\b(?:push|pull|set|load|lock|move|roll)\b/.test(P[i].t))){ P[i + 1].t = P[i].t + P[i].sep + P[i + 1].t; P[i].t = ''; P[i].gone = true; }
   }
   P = P.filter(function(x){ return !x.gone; });
+  /* "Remove ride vehicle and steel bracing": the second thing shares the action of the first */
+  P.forEach(function(x, j){
+    var t = x.t.trim(), v = SIL_P9_LEAD.exec(t), verb = v && !SIL_P9_NOUN.test(t);
+    if(verb) x.v = v[1];
+    if(!verb && j && P[j - 1].v && /and|&|,|\//.test(P[j - 1].sep) && !/then|;/.test(P[j - 1].sep) && /^[a-z0-9]/.test(t) && !/^(?:with|on|in|at|to|for|from|near|by|before|after|during|while|as|if|when|until|using|not|no)\b/.test(t)){ x.v = P[j - 1].v; x.alt = x.v + ' ' + t; } /* read both ways, with the action and without it */
+  });
+  /* "Load, secure and test ride vehicle": the first actions share the thing named last */
+  for(i = P.length - 2; i >= 0; i--){ var nx = P[i + 1].alt || P[i + 1].t.trim(), nv = SIL_P9_LEAD.exec(nx); if(P[i].v && !P[i].alt && P[i].t.trim() === P[i].v && P[i].v !== 'stand by' && nv && /and|&|,|\//.test(P[i].sep) && nx.length > nv[0].length) P[i].alt = P[i].v + nx.slice(nv[0].length); }
+  /* and "with crane" or "from track" at the end belongs to both */
+  for(i = P.length - 1; i > 0; i--){ var tail = P[i].alt && SIL_P9_TAIL.exec(P[i].t); if(tail && !SIL_P9_TAIL.test(P[i - 1].t)) P[i - 1].t = P[i - 1].t.trim() + tail[0]; if(tail && P[i - 1].alt && !SIL_P9_TAIL.test(P[i - 1].alt)) P[i - 1].alt += tail[0]; }
   var cue = P.some(function(x){ return silP9Cue(x.t); }), stepTest = SIL_P9_TEST.test(silP9Strip(raw)) || /\blaunch/.test(raw);
-  function pass(on){ P.forEach(function(x, j){ if(!x.f && x.t.trim()) x.f = silP9Part(x.t.trim(), cue, on, on && P.slice(j + 1).some(function(y){ return y.f && (y.f.types.run || y.f.types.stand); }), stepTest); }); }
+  function pass(on){ P.forEach(function(x, j){ if(!x.t.trim() || (x.f && (x.fa || !x.alt))) return; var later = on && P.slice(j + 1).some(function(y){ return y.f && (y.f.types.run || y.f.types.stand); }); x.f = x.f || silP9Part(x.t.trim(), cue, on, later, stepTest); if(x.alt && !x.fa) x.fa = silP9Part(x.alt, cue, on, later, stepTest); }); }
   pass(false);
-  if(!P.some(function(x){ return x.f; })) return null;
+  if(!P.some(function(x){ return x.f || x.fa; })) return null;
   pass(true);
-  var other = '';
-  P.forEach(function(x, j){ if(!x.f && x.t.trim()) other += (!other ? '' : P[j - 1].f ? ', ' : P[j - 1].sep || ', ') + x.t.trim(); });
+  var other = '', alts = [];
+  P.forEach(function(x, j){ if(!x.f && x.t.trim()) other += (!other ? '' : P[j - 1].f ? ', ' : P[j - 1].sep || ', ') + (x.fa ? silP9Words(x.t.trim()) : x.t.trim()); if(!x.f && !x.fa && x.alt) alts.push(x.alt); });
   /* "Bolt track and test ride": the ride is named, so the track is ride track */
-  if(cue && !/\bstuds?\b|\bdrywall\b|\bframing\b|\bsheetrock\b/.test(other)) other = silP9TrackAs(other, 'ride track');
-  return (SIL_P9_LAST = {t: raw, r: {parts: P.filter(function(x){ return x.f; }).map(function(x){ return x.f; }), other: other}}).r;
+  var others = [other, alts.join(' ; ')].filter(function(t){ return t.trim(); }).map(function(t){ return cue && !/\bstuds?\b|\bdrywall\b|\bframing\b|\bsheetrock\b/.test(t) ? silP9TrackAs(t, 'ride track') : t; });
+  return (SIL_P9_LAST = {t: raw, r: {parts: P.reduce(function(a, x){ return a.concat(x.f || [], x.fa || []); }, []), others: others, other: others.join(' ; ')}}).r;
 }
+/* ride parts under one word each */
+function silP9Words(t){ return t.replace(/\b(?:block|trim) brakes?\b/g, 'zzbrake').replace(/\blift (?:hill )?chains?\b/g, 'zzchain').replace(/\b(?:water|test) dumm(?:y|ies)\b|\bsand ?bags?\b/g, 'zzweight'); }
 /* the words the other packages read in a ride part: ride parts are not masonry, a drywall track, a dragline or demolition */
 /* bare "track" in a ride part; a drywall, crane or other track keeps its name */
 function silP9TrackAs(t, word){
@@ -7176,8 +7192,7 @@ function silP9TrackAs(t, word){
 function silP9Take(o){ return new RegExp('\\bremov\\w*(?= (?:(?!(?:from|on|off|in|at|before|after|during|while|and)\\b)[\\w-]+ ){0,3}?(?:' + o + ')\\b)', 'g'); }
 var SIL_P9_TAKE = silP9Take('zzweights?|ride vehicle|tools?|debris|trash|loose (?:parts|items|objects|material)|objects|obstructions?|cones?|barricades?|barriers?|sensors?|switch(?:es)?|people|personnel|weights?|locks?|tags?|chocks?|snow|water|leaves'), SIL_P9_TAKEPART = silP9Take(SIL_P9_PARTS);
 function silP9Base(f){
-  var T = f.types, steel = T.set || T.off || T.move || T.lock || T.erect || f.glift || f.sensor, t = f.t;
-  t = t.replace(/\b(?:block|trim) brakes?\b/g, 'zzbrake').replace(/\blift (?:hill )?chains?\b/g, 'zzchain').replace(/\b(?:water|test) dumm(?:y|ies)\b|\bsand ?bags?\b/g, 'zzweight');
+  var T = f.types, steel = T.set || T.off || T.move || T.lock || T.erect || f.glift || f.sensor, t = silP9Words(f.t);
   if(T.stand) return t; /* other work done while the ride is tested keeps its own reading, every word of it */
   if(/\bzzbrake|\bzzchain|\blift hill/.test(t) && /\b(?:with|using|by) (?:a |an |the )?(?:cranes?|boom trucks?|fork ?lifts?|telehandlers?)\b/.test(t)) t += ' and lift load'; /* the load is lifted, whatever it is called */
   t = t.replace(/\blift hills?\b/g, 'zzhill');
@@ -7261,7 +7276,7 @@ function silP9All(r){
       add(t, e, n);
     });
   });
-  if(r.other){ seg = {}; r.segs.push({task: r.other, shown: seg}); var on = silP9LibNotes(r.other); silHazardsLib(r.other).forEach(function(t){ add(t, !on[t], on[t]); }); }
+  r.others.forEach(function(o){ seg = {}; r.segs.push({task: o, shown: seg, own: true}); var on = silP9LibNotes(o); silHazardsLib(o).forEach(function(t){ add(t, !on[t], on[t]); }); });
   return (r.all = rows.filter(function(x){ return x.e; }).concat(rows.filter(function(x){ return !x.e; })));
 }
 function silP9IsShow(t){ return TASK_TO_HAZARD.some(function(e){ return e.haz.indexOf(SIL_P9_SHOW) !== -1 && (e.haz.indexOf(t) !== -1 || (t === SIL_HZ['H-BT-018'].t)); }); }
@@ -7328,7 +7343,7 @@ function silP9LibCtl(rest, r, taskText, iso){
   var out = [], id = function(i){ return SIL_DATA.controls[i]; }, left = rest.filter(function(l){ return !r.segs.some(function(g){ return g.shown[silNorm(l)]; }); });
   r.segs.forEach(function(g){
     var c = lib(rest.filter(function(l){ return g.shown[silNorm(l)]; }), g.task);
-    if(iso && g.task !== r.other) c = c.filter(function(s){ return s !== id('C-000242'); }); /* one isolation instruction on ride lines (E-3) */
+    if(iso && !g.own) c = c.filter(function(s){ return s !== id('C-000242'); }); /* one isolation instruction on ride lines (E-3) */
     out = out.concat(c);
   });
   out = out.concat(lib(left, r.segs.map(function(g){ return g.task; }).join(' ; ')));
