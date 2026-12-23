@@ -5,7 +5,7 @@
 # and Andrew's own authorization of that exact SHA, recorded in the PR (GOVERNANCE.md section 4).
 #
 # "sha=none" means no deploy is authorized.
-sha=0aeb881591928a9a79d7449d14ae898587b3d019
+sha=8e79cca71c93a22891b1796c7b82c9fba8aa2019
 authorized_by=Andrew (Product Owner), recorded in the pull request that set this line
-date=2026-12-22
-record=Deploy v1.4.5-p1 (merge of PR #29; SIL Package 007 formwork built into the app) to jsa.sentriqsi.com, replacing v1.4.4-p1 (98c2820).
+date=2026-12-23
+record=Deploy v1.4.6-p1 (merge of PR #33; SIL Package 008 drill rigs built into the app) to jsa.sentriqsi.com, replacing v1.4.5-p1 (0aeb881).
