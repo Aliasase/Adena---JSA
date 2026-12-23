@@ -7045,7 +7045,8 @@ var SIL_P9_TEST = /\b(?:tests?|testing|tested|cycl(?:e|es|ed|ing)|commission\w*|
 var SIL_P9_OTHERTEST = /\b(?:welds?|ndt|ut|mt|pt|x-?ray|ultrasonic|dye penetrant|particle|torque|bolts?|pull[- ]?out|proof|leak|pressure|hydro(?:static)?|soils?|compaction|concrete|slump|gas|air quality|alarms?|megger|continuity|insulation|sprinklers?|lead|paint|asbestos) tests?(?:ing)?\b|\btest\w* (?:the |all )?(?:(?:ride|coaster) )?(?:track )?(?:steel|welds?|bolts?|anchors?|foundations?|footings?|columns?|concrete|soils?|wir(?:e|es|ing)|cables?|conduits?|circuits?|panels?|outlets?|alarms?|gfcis?|cords?|slings?|rigging|cranes?|hoists?|lifts?(?! hill| chain)|atmosphere|air|gas|sprinklers?|lights?|lighting|equipment ground\w*)\b|\btest cylinders?\b|\bload[- ]tests?(?:ing)?\b(?! (?:the |of )?(?:ride|coaster|train|vehicle))/g;
 var SIL_P9_VEHS = '(?:(?:rides?|coaster|roller ?coaster|dark ride)(?: test)? (?:vehicles?|trains?|cars?|carts?|boats?|sleds?|bogies|chassis)(?! (?:maintenance|storage|transfer|lifts?|racks?|platforms?|barn|garage|bays?|pits?|shop|parts|access)\\b))';
 var SIL_P9_VEHW = '(?:' + SIL_P9_VEHS + '|(?:(?:test|empty|loaded|stalled|stuck|valleyed|dead|disabled|stranded|maintenance|lead|first|second|last|next) )*(?:vehicles?|trains?|cars?|test sleds?)(?! (?:maintenance|storage|transfer|lifts?|racks?|platforms?|barn|garage|bays?|pits?|shop|parts|access|stations?|crews?|operators?|new|employees|workers)\\b))';
-var SIL_P9_FILL = '(?: (?!(?:with|on|onto|in|into|from|to|for|before|after|during|while|near|by|under|and|beside)\\b)[\\w-]+){0,3}?';
+var SIL_P9_PLACE = 'above|against|along|alongside|around|at|behind|below|beneath|beside|between|by|inside|near|next|opposite|outside|over|through|under|underneath|within|without'; /* what follows says where the work is, not what it is done to */
+var SIL_P9_FILL = '(?: (?!(?:with|on|onto|in|into|from|to|for|before|after|during|while|and|' + SIL_P9_PLACE + ')\\b)[\\w-]+){0,3}?';
 var SIL_P9_PARTS = '(?:wheels?|wheel assembl(?:y|ies)|brakes?|bogies|harness(?:es)?|restraints?|lap ?bars?|seats?|seat ?belts?|bearings?|tires?|bumpers?|axles?|doors?|motors?|lights?|speakers?|batter(?:y|ies)|panels?|covers?|bolts?|bodies|body|shells?|frames?|skins?|guards?|couplers?|hitch(?:es)?)';
 var SIL_P9_WEIGHTS = /\b(?:(?:water|test) dumm(?:y|ies)|dumm(?:y|ies)|water bags?|sand ?bags?|(?:test )?weights?|ballast)\b/;
 var SIL_P9_DEVICE = /\b(?:come[- ]?alongs?|winch\w*|tuggers?|chain ?(?:falls?|hoists?)|lever hoists?|grip ?hoists?|cable pullers?|hoists?|capstans?)\b/;
@@ -7215,7 +7216,7 @@ function silP9TrackAs(t, word){
   var keep = [];
   return t.replace(SIL_P9_NOTTRACK, function(m){ keep.push(m); return 'zzkeep' + (keep.length - 1) + 'z'; }).replace(/\btracks?\b/g, word).replace(/zzkeep(\d+)z/g, function(m, i){ return keep[+i]; });
 }
-function silP9Take(o){ return new RegExp('\\bremov\\w*(?= (?:(?!(?:from|on|off|in|at|before|after|during|while|and)\\b)[\\w-]+ ){0,3}?(?:' + o + ')\\b)', 'g'); }
+function silP9Take(o){ return new RegExp('\\bremov\\w*(?= (?:(?!(?:from|on|onto|off|in|into|to|for|with|before|after|during|while|and|' + SIL_P9_PLACE + ')\\b)[\\w-]+ ){0,3}?(?:' + o + ')\\b)', 'g'); }
 var SIL_P9_TAKE = silP9Take('zzweights?|ride vehicle|tools?|debris|trash|loose (?:parts|items|objects|material)|objects|obstructions?|cones?|barricades?|barriers?|sensors?|switch(?:es)?|people|personnel|weights?|locks?|tags?|chocks?|snow|water|leaves'), SIL_P9_TAKEPART = silP9Take(SIL_P9_PARTS);
 function silP9Base(f){
   var T = f.types, steel = T.set || T.off || T.move || T.lock || T.erect || f.glift || f.sensor, t = silP9Words(f.t);
@@ -7377,7 +7378,7 @@ function silP9LibCtl(rest, r, taskText, iso){
     SIL_P9_LOAD = !!g.load;
     var c = lib(rest.filter(function(l){ return g.shown[silNorm(l)]; }), g.task);
     SIL_P9_LOAD = false;
-    if(iso && !g.own) c = c.filter(function(s){ return s !== id('C-000242'); }); /* one isolation instruction on ride lines (E-3) */
+    if(iso && !g.own && !/\b(?:pumps?|conveyors?|tanks?|vessels?|agitators?|mixers?|compressors?|fans?|generators?|transformers?|boilers?|valves?|exhausters?|blowers?)\b/.test(g.task)) c = c.filter(function(s){ return s !== id('C-000242'); }); /* one isolation instruction on ride lines (E-3); other equipment named beside the ride keeps its own */
     out = out.concat(c);
   });
   out = out.concat(lib(left, r.segs.map(function(g){ return g.task; }).join(' ; ')));
