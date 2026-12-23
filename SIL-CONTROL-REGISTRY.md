@@ -24,6 +24,7 @@
 | C-000551 to C-000630 | Package 005 r3 (`SIL-PKG-005.md`, fall protection and access; Architect review of `03fd343`: APPROVE; merged by the PO as `840d8a6`, December 22, 2026; implemented v1.4.3-p1). |
 | C-000631 to C-000644 | Package 006 r2 (`SIL-PKG-006-RECONCILED.md`, rebar; Architect review of `0575ae8`: APPROVE; merged by the PO as `fb602db`, December 22, 2026; implemented v1.4.4-p1). |
 | C-000645 to C-000657 | Package 007 r2 (`SIL-PKG-007-RECONCILED.md`, formwork; Architect review of `1c5c0cd`: APPROVE; merged by the PO as `9658587`, December 22, 2026; implemented v1.4.5-p1). Next available: **C-000658**. |
+| C-000658 to C-000670 | **Proposed, not approved** — Package 008 r1 (`SIL-PKG-008-RECONCILED.md`, drill rigs; PR #32). Reserved so the numbers are not reused. |
 | C-000406 to C-000407 | PO field testing of v1.4.1-dev1 (ED-1 clamp-type anchors); C-000406 revised and C-000407 accepted by the Architect disposition of dev2 |
 | C-000408 to C-000418 | Architect supplemental directive — temporary fall protection anchorage connectors (v1.4.1-dev4) |
 

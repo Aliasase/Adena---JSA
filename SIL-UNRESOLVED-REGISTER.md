@@ -52,6 +52,9 @@ None. P4-U2 to P4-U5, P4-U8 and P4-U9 were closed by the Package 004 closeout (`
 | P7-U1 | Package 007 (formwork): ACI 347 and ANSI/ASSP A10.9 not read. The controls labeled best practice stay labeled that way | Engineer |
 | P7-U2 | "Vibration exposure from jackhammer" (old library) shows on every concrete pour. Package 007 removes it from a formwork pour only (Architect review of `b39b49a`, finding 4). Other pours stay open | Engineer |
 | P7-U3 | Seen while testing Package 007, same as before it: "Install embeds in wall forms" shows nothing, and "Set forms for elevator pit" also shows mining lines, because the old library reads "pit" as a mine pit. Neither is on the approved step list | Engineer |
+| P8-U1 | Package 008 (drill rigs): ANSI/ASSP A10.19, A10.23 and A10.30, the ADSC working platform guidance, the National Drilling Association guide and rig manuals not read. The controls labeled best practice stay labeled that way | Engineer |
+| P8-U2 | The old lines "Underground utility strike" and "Strains and sprains from improper lifting" bring no control by themselves on ordinary steps outside Package 008 | Engineer |
+| P8-U3 | **Live wording to correct:** the old library control "Hand dig or hydrovac within 18 inches of marked utilities" is too narrow for Florida, where the zone is 24 inches from the outer edge of either side of the marked line (Florida Statutes 556.102(15), 2026). New wording proposed in `SIL-PKG-008-RECONCILED.md` E-1, for the Package 008 build. Other states not checked | Architect / PO |
 
 ## Closed
 
