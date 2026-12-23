@@ -7045,7 +7045,8 @@ var SIL_P9_TEST = /\b(?:tests?|testing|tested|cycl(?:e|es|ed|ing)|commission\w*|
 var SIL_P9_OTHERTEST = /\b(?:welds?|ndt|ut|mt|pt|x-?ray|ultrasonic|dye penetrant|particle|torque|bolts?|pull[- ]?out|proof|leak|pressure|hydro(?:static)?|soils?|compaction|concrete|slump|gas|air quality|alarms?|megger|continuity|insulation|sprinklers?|lead|paint|asbestos) tests?(?:ing)?\b|\btest\w* (?:the |all )?(?:(?:ride|coaster) )?(?:track )?(?:steel|welds?|bolts?|anchors?|foundations?|footings?|columns?|concrete|soils?|wir(?:e|es|ing)|cables?|conduits?|circuits?|panels?|outlets?|alarms?|gfcis?|cords?|slings?|rigging|cranes?|hoists?|lifts?(?! hill| chain)|atmosphere|air|gas|sprinklers?|lights?|lighting|equipment ground\w*)\b|\btest cylinders?\b|\bload[- ]tests?(?:ing)?\b(?! (?:the |of )?(?:ride|coaster|train|vehicle))/g;
 var SIL_P9_VEHS = '(?:(?:rides?|coaster|roller ?coaster|dark ride)(?: test)? (?:vehicles?|trains?|cars?|carts?|boats?|sleds?|bogies|chassis)(?! (?:maintenance|storage|transfer|lifts?|racks?|platforms?|barn|garage|bays?|pits?|shop|parts|access)\\b))';
 var SIL_P9_VEHW = '(?:' + SIL_P9_VEHS + '|(?:(?:test|empty|loaded|stalled|stuck|valleyed|dead|disabled|stranded|maintenance|lead|first|second|last|next) )*(?:vehicles?|trains?|cars?|test sleds?)(?! (?:maintenance|storage|transfer|lifts?|racks?|platforms?|barn|garage|bays?|pits?|shop|parts|access|stations?|crews?|operators?|new|employees|workers)\\b))';
-var SIL_P9_PLACE = 'above|against|along|alongside|around|at|behind|below|beneath|beside|between|by|inside|near|next|opposite|outside|over|through|under|underneath|within|without'; /* what follows says where the work is, not what it is done to */
+var SIL_P9_PLACE = 'above|against|along|alongside|around|at|behind|below|beneath|beside|between|by|inside|near|next|opposite|outside|over|through|under|underneath|within|without|of|that|which|where|used|'
+  + '(?!(?:existing|remaining|testing|rolling|operating|running)\\b)[\\w-]+ing|brac(?:es?|ing)|columns?|beams?|girders?|supports?|shor(?:es?|ing)|framing|walls?|handrails?|guardrails?|decking|scaffold\\w*|stands?|structures?|platforms?|towers?|falsework|formwork|forms|stairs?|posts?|struts?|cribbing|truss(?:es)?|slabs?|roofs?'; /* what follows says where the work is or what the thing does for the ride, or the thing itself is not the ride: the action is on that thing */
 var SIL_P9_FILL = '(?: (?!(?:with|on|onto|in|into|from|to|for|before|after|during|while|and|' + SIL_P9_PLACE + ')\\b)[\\w-]+){0,3}?';
 var SIL_P9_PARTS = '(?:wheels?|wheel assembl(?:y|ies)|brakes?|bogies|harness(?:es)?|restraints?|lap ?bars?|seats?|seat ?belts?|bearings?|tires?|bumpers?|axles?|doors?|motors?|lights?|speakers?|batter(?:y|ies)|panels?|covers?|bolts?|bodies|body|shells?|frames?|skins?|guards?|couplers?|hitch(?:es)?)';
 var SIL_P9_WEIGHTS = /\b(?:(?:water|test) dumm(?:y|ies)|dumm(?:y|ies)|water bags?|sand ?bags?|(?:test )?weights?|ballast)\b/;
@@ -7105,7 +7106,7 @@ function silP9Part(p, cue, on, laterTest, stepTest){
   rest = p.slice(0, st.index) + p.slice(st.index + st[0].length); why = /^(.*?)\b(?:for|before|prior to|ahead of|so|to|while|when|until|and)\s+(.+)$/.exec(p.slice(st.index + st[0].length));
   if(why) g = silP9Kind(named((why[2] + ' ' + why[1]).trim()), true, true, false, stepTest);
   else if(/\b(?:vehicles?|trains?|cars?|boats?|sleds?)\b/.test(st[0]) && (g = silP9Kind(p, cue, on, laterTest, stepTest))) return g; /* "Stop ride vehicle with block brakes" is the test itself */
-  if(!g || g.types.run || g.types.bar) g = {t: p, types: {}, any: true, track: silP9Track(rest), elec: SIL_P9_ELEC.test(rest), pressure: SIL_P9_PRESS.test(rest), ground: silP9Ground(rest)};
+  if(!g || g.types.run || g.types.bar) g = {t: p, types: {}, any: true, only: true, track: silP9Track(rest), elec: SIL_P9_ELEC.test(rest), pressure: SIL_P9_PRESS.test(rest), ground: silP9Ground(rest)};
   g.types.stop = true;
   return g;
 }
@@ -7220,7 +7221,7 @@ function silP9Take(o){ return new RegExp('\\bremov\\w*(?= (?:(?!(?:from|on|onto|
 var SIL_P9_TAKE = silP9Take('zzweights?|ride vehicle|tools?|debris|trash|loose (?:parts|items|objects|material)|objects|obstructions?|cones?|barricades?|barriers?|sensors?|switch(?:es)?|people|personnel|weights?|locks?|tags?|chocks?|snow|water|leaves'), SIL_P9_TAKEPART = silP9Take(SIL_P9_PARTS);
 function silP9Base(f){
   var T = f.types, steel = T.set || T.off || T.move || T.lock || T.erect || f.glift || f.sensor, t = silP9Words(f.t);
-  if(T.stand) return t; /* other work done while the ride is tested keeps its own reading, every word of it */
+  if(T.stand || f.only) return t; /* other work done while the ride is tested keeps its own reading, every word of it */
   if(/\bzzbrake|\bzzchain|\blift hill/.test(t) && /\b(?:with|using|by) (?:a |an |the )?(?:cranes?|boom trucks?|fork ?lifts?|telehandlers?)\b/.test(t)) t += ' and lift load'; /* the load is lifted, whatever it is called */
   t = t.replace(/\blift hills?\b/g, 'zzhill');
   if(T.run || T.move) t = t.replace(/\bblocks?(?! (?:walls?|masonry|work))(?: (?:zones?|sections?|\d+|[a-d]))?\b/g, 'zzstop');
@@ -7286,7 +7287,7 @@ function silP9All(r){
   function add(t, e, n){ var k = silNorm(t); seg[k] = 1; if(at[k]){ if(e){ at[k].e = true; at[k].note = ''; } return; } rows.push(at[k] = {text: t, e: !!e, note: e ? '' : n || ''}); }
   r.segs = [];
   r.parts.forEach(function(f){
-    seg = {}; r.segs.push({task: silP9Base(f), shown: seg, load: silP9Load(f)});
+    seg = {}; r.segs.push({task: silP9Base(f), shown: seg, load: silP9Load(f), own: f.only});
     var T = f.types, mine = silP9Lines(f), base = silP9Base(f), notes = silP9LibNotes(base), lib = silHazardsLib(base), have = {};
     lib.forEach(function(t){ have[id(t)] = 1; });
     /* the open side line takes the place of the elevated work line where the step already shows it */
@@ -7295,7 +7296,7 @@ function silP9All(r){
     var lifted = f.lifted || f.glift, keepHand = !(T.move || T.recover || f.gmove) || SIL_P9_EXPOSE.test(f.t) || f.glift;
     lib.forEach(function(t){
       var i = id(t), e = notes[t] ? false : true, n = notes[t];
-      if(T.stand && !have[SIL_P9_SHOW]){ add(t, e, n); return; }
+      if((T.stand || f.only) && !have[SIL_P9_SHOW]){ add(t, e, n); return; }
       if(t === 'Overhead work exposure' && !T.stand && !/\boverhead\b/.test(f.t)) return; /* E-8 */
       if(t === 'Improper grounding' && !f.elec && !T.stand) return;
       if(t === SIL_P9_SHOW) return; /* E-10 */
