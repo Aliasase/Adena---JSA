@@ -2,7 +2,7 @@
 
 # SIL Package 008 — Drill Rigs: Reconciled, r1
 
-The Architect's five hazards, 13 controls, classifications and scope are kept. The Engineer's changes are in §1, each for the Architect to accept or refuse. Totals: **5 new hazards, 13 new controls, no new policy, no change to the text of any numbered control.** One old library control, which has no number, gets new wording (E-1).
+The Architect's five hazards, 13 controls, classifications and scope are kept, and the Engineer proposes one more control (E-15). The Engineer's changes are in §1, each for the Architect to accept or refuse. Totals: **5 new hazards, 14 new controls, no new policy, no change to the text of any numbered control.** One old library control, which has no number, gets new wording (E-1).
 
 ## 1. Engineer changes for the Architect's decision
 
@@ -22,7 +22,7 @@ The Architect's five hazards, 13 controls, classifications and scope are kept. T
 | E-12 | Drilling steps add "Caught-between equipment and fixed object" as Confirm first | Track rigs swing to throw spoils off the auger. The candidate covers swing only while the rig travels |
 | E-13 | H-DR-004 is not used for the rebar cage. The cage keeps H-BT-012 and H-BT-013 | H-DR-004 names rods, augers, casing and mast, not cages |
 | E-14 | On rig steps H-DF-017 offers C-000668 and C-000316, not C-000315 | C-000315's examples are handheld drills and core drills. C-000668 is written for the rig |
-| E-15 | No strain line on "Take soil samples", "Shovel spoils away from hole" or "Remove spoils" | The old line "Strains and sprains from improper lifting" has no control of its own in the app today, and C-000661 is about rods and casing. A hazard with no control doesn't help a crew. **If the Architect wants it, please name the control** |
+| E-15 | **One control added, C-000671**, for strain on "Take soil samples", "Shovel spoils away from hole" and "Remove spoils". The hazard is the old line "Strains and sprains from improper lifting" | The candidate asks for strain on these steps but names no control that fits. The old line has no control of its own in the app today, and C-000661 is about rods and casing. This makes 14 new controls, one over the size the Engineer asked for |
 | E-16 | "Raise mast" and "Lower mast" alone follow §5 of the candidate (both sets Confirm first), not §4 (definite). "Raise drill mast" is added as step 31 and is definite, with no hoisting lines | §4 and §5 of the candidate differ on these two steps |
 | E-17 | On "Drill blast holes" every old mining line stays, and the H-DR lines are added. No utility line. C-000668 joins the old mining silica line instead of adding a second silica line | P3-U16 says to preserve the mining coverage. OSHA's silica table doesn't govern a mine site, so C-000668 is best practice there |
 
@@ -55,6 +55,7 @@ The Architect's five hazards, 13 controls, classifications and scope are kept. T
 | C-000668 | Follow the task's silica control plan. For vehicle-mounted rock or concrete drilling, collect dust at the bit with a shroud and wet the collector discharge, or use an enclosed cab with water at the bit. | OSHA requirement: 1926.1153 Table 1 (ix), or an assessed method under (d). Not a default for soil. On a mine site: best practice |
 | C-000669 | Confirm the utility marks before drilling. If any part of the hole is within 24 inches of a marked line, or farther if the state or site requires it, expose the line by hand digging or hydrovac before the auger goes in. Stop if a location is uncertain. | OSHA requirement: 1926.651(b)(1) to (b)(3). Florida law: 24-inch zone, 556.102(15), and careful methods such as hand digging or vacuum excavation inside it, 556.105(5)(c). Elsewhere 24 inches is best practice unless the state sets it. Stop: best practice |
 | C-000670 | Shut off the engine for fueling, keep ignition sources away and have an extinguisher available. Clean spilled fuel before restarting. | OSHA requirement: 1926.152(g)(8), (10), (11) where it applies. Spills: best practice |
+| C-000671 | Keep shovel loads small, turn with your feet instead of twisting, and trade off on long jobs. Get help or use equipment for heavy loads. | Best practice |
 
 Old library lines reused on these steps, each with only the controls that fit:
 
@@ -63,6 +64,7 @@ Old library lines reused on these steps, each with only the controls that fit:
 | "Underground utility strike (gas, electric, water, communications)" | "Call 811 and verify all utilities located before any digging"; C-000669. Today this line brings no control by itself |
 | "Falls into open excavation" | C-000666; C-000113; C-000039 |
 | **Rig travel:** "Struck-by from equipment" and "Caught-between equipment and fixed object" | C-000469; "Use spotters when equipment is operating near workers"; "Keep workers out of equipment swing radius at all times"; "Wear high-visibility clothing in all equipment and traffic areas" |
+| "Strains and sprains from improper lifting" on steps 16, 22 and 23 | C-000671 |
 | "Slip and trip from material in path" | "Keep all walkways and access routes clear of debris, cords, and materials"; "Wear proper slip-resistant footwear for conditions" |
 | "Flammable liquid and vapor hazard" on step 30 | C-000670 |
 
@@ -93,13 +95,13 @@ Old library lines reused on these steps, each with only the controls that fit:
 | 13 | Auger holes for foundations | Drilling lines | Pump hose, wet cement, jackhammer |
 | 14 | Drill auger cast piles | Drilling lines | Hand drill lines |
 | 15 | Drill soil borings | Drilling lines | Hand drill lines |
-| 16 | Take soil samples | H-DR-001 (CF, only if near a running rig); "Falls into open excavation" (CF, only if a hole is open) | |
+| 16 | Take soil samples | H-DR-001 (CF, only if near a running rig); "Falls into open excavation" (CF, only if a hole is open); "Strains and sprains from improper lifting" | |
 | 17 | Drill post holes with skid steer auger | H-DR-001, H-DR-005, utility strike, "Falls into open excavation", H-BT-019; mobile equipment lines, as today | Hand drill lines, H-DR-002, H-DR-003 |
 | 18 | Add drill rods | H-DR-001, H-DR-004 with C-000661, H-BT-002, H-BT-007 with C-000661; rigging lines (CF, only if a hoist line lifts them) | Hand drill lines |
 | 19 | Add auger sections | Same as step 18. "Remove auger sections" is the same | Demolition lines |
 | 20 | Change auger | Same as step 18 | |
 | 21 | Clean auger | H-DR-001 with C-000660, H-DR-004, H-DR-005, H-BT-002 | |
-| 22 | Shovel spoils away from hole | H-DR-001 (CF, only if near a running rig); H-DR-005 (CF, same); "Falls into open excavation"; "Slip and trip from material in path" | |
+| 22 | Shovel spoils away from hole | H-DR-001 (CF, only if near a running rig); H-DR-005 (CF, same); "Falls into open excavation"; "Slip and trip from material in path"; "Strains and sprains from improper lifting" | |
 | 23 | Remove spoils | Step 22 with every line CF; mobile equipment lines (CF, only if equipment loads or hauls them) | Demolition lines |
 | 24 | Load spoils into dump truck | Mobile equipment lines, as today | Drilling lines |
 | 25 | Set casing | H-DR-004 with C-000661, "Falls into open excavation", H-BT-002; rigging lines (CF, only if lifted) | |
@@ -129,6 +131,7 @@ The 32 steps above, plus these pairs, and nothing else unless an ordinary step f
 | Pour footing (wet cement) | Drill foundation holes (wet cement) |
 | Set rebar cage with crane (rigging lines, definite) | Set rebar cage in hole (rigging lines, definite; they show as CF) |
 | Conduct fire drill (as today) | Conduct fire drill (H-DR-001) |
+| Shovel spoils away from hole (C-000671) | Add drill rods (C-000671) |
 | Clean auger (H-DR-001) | Clean and stack forms (H-DR-001) |
 | Excavate trench (24 inches) | Excavate trench (18 inches) |
 
