@@ -193,6 +193,23 @@ step('o', 'Pour auger cast piles', {def: 'DR-001 DF-022', not: [/jackhammer/i]})
     [a, o].forEach(b => { const x = get(b), lost = x.h.filter(z => !m.h.includes(z)).concat(b === o ? x.c.filter(z => !m.c.includes(z) && !(/24 inches/.test(z) && m.c.some(y => /24 inches/.test(y)))) : []); /* the 24-inch line shows once, in either wording */ check('"' + a + ' and ' + o + '" keeps the lines of "' + b + '"', lost.length === 0, lost.join(' | ')); }); }));
   const f = get('Fuel drill rig'); check('"Fuel drill rig" alone shows no chemical mixing lines', !f.h.includes('Incompatible chemical reaction'), f.h.join(' | ')); }
 
+/* ---------- mixed steps: each clause keeps its own reading, hazards, controls and certainty (Codex review of 79c22d5) ---------- */
+{ const get = t => { const h = E.getSuggestions('hazard', t, {}), n = E.silP8ConfirmNotes(t); return {h, c: E.getSuggestions('control', h.join('\n'), {task: t}), n}; };
+  const same = x => /24 inches/.test(x), weak = /^(?:Use wet cutting|Use HEPA vacuum attachment|Review SDS for silica)/; /* shown once; the drilling silica controls take their place */
+  ['Drill concrete wall', 'Drill steel plate', 'Drill concrete slab', 'Drill curb', 'Drill masonry wall', 'Grind steel', 'Tie rebar', 'Inspect slings', 'Mix grout', 'Pour footing', 'Install metal decking', 'Clean up debris near trench', 'Drill holes in steel beam'].forEach(o => { const x = get(o);
+    ['Set up rig over hole', 'Set up drill rig near trench', 'Drill piers', 'Drill caissons near auger', 'Call in utility locates', 'Change auger', 'Set mats for drill rig'].forEach(a => [a + ' and ' + o[0].toLowerCase() + o.slice(1), o + ', ' + a[0].toLowerCase() + a.slice(1)].forEach(t => { const m = get(t);
+      check('"' + t + '" keeps every hazard of "' + o + '"', x.h.every(z => m.h.includes(z)), x.h.filter(z => !m.h.includes(z)).join(' | '));
+      check('"' + t + '" adds no doubt to a hazard of "' + o + '"', x.h.every(z => x.n[z] || !m.n[z]), x.h.filter(z => !x.n[z] && m.n[z]).join(' | ')); })); });
+  ['Drill concrete wall', 'Drill steel plate'].forEach(o => { const x = get(o), m = get('Set up rig over hole and ' + o.toLowerCase()); check('"Set up rig over hole and ' + o.toLowerCase() + '" keeps every control of "' + o + '"', x.c.every(z => m.c.includes(z) || weak.test(z)), x.c.filter(z => !m.c.includes(z)).join(' | ')); });
+  [['Set up drill rig near trench and drill piers through rock', true], ['Set up drill rig near trench and drill piers', false], ['Drill piers through rock near trench', true], ['Drill piers near rock wall', false]].forEach(([t, sure]) => { const m = get(t), k = m.h.find(z => /silica/i.test(z)); check('"' + t + '" shows silica as ' + (sure ? 'certain' : 'to confirm'), !!k && !m.n[k] === sure, String(m.n[k])); });
+  step('b', 'Drill column footings with drill rig', {def: 'DR-001 DR-002'}); step('b', 'Drill concrete with drill rig', {def: 'DR-001 DR-002'}); }
+
+/* ---------- odd word orders never stop the app ---------- */
+{ const W = 'drill drilling auger rig drill rig mast raise lower rock post holes pier casing spoils remove set and then , near beside cage rebar crane bit rods concrete trench for in the foundation locates cover shaft samples fuel work clear'.split(' '); let s = 11, bad = ''; const r = n => { s = (s * 1103515245 + 12345) % 2147483648; return Math.floor(s / 65536) % n; };
+  ['Drill and blast rock', 'Drill and blast rock and grind steel', 'Drill and shoot'].forEach(t => { let n = 0; try { n = E.getSuggestions('hazard', t, {}).length; E.silP8ConfirmNotes(t); } catch(e){ n = -1; } check('"' + t + '" returns without an error', n >= 0, String(n)); });
+  for(let i = 0; i < 400 && !bad; i++){ const t = Array.from({length: 3 + r(8)}, () => W[r(W.length)]).join(' '); try { const h = E.getSuggestions('hazard', t, {}); E.silP8ConfirmNotes(t); E.getSuggestions('control', h.join('\n'), {task: t}); } catch(e){ bad = t + ' :: ' + e.message; } }
+  check('400 odd word orders all return suggestions without an error', !bad, bad); }
+
 /* ---------- a drill rig hazard entered on a step that names no rig keeps its controls ---------- */
 E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id)).forEach(h => { const got = E.getSuggestions('control', h.t, {task: 'Prepare work area'}).map(x => ctlId[norm(x)]);
   const want = h.c.filter(r => !/named|reach the face/.test(r[1])).map(r => r[0]); check(h.id + ' entered on another step keeps its controls', want.length > 0 && got.join() === want.join(), got.join()); });

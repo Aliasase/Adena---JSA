@@ -6330,18 +6330,19 @@ function silP8Norm(t, c){
   if(/\bholes?\b|\bdrill|\bauger|\bpiers?\b|\bshafts?\b|\bcaissons?\b|\bborings?\b|\bmast\b|\bspoils?\b/.test(t)) t = t.replace(/\b((?:move|moving|walk|walking|track|tracking|tram|level|leveling|operate|operating|run|running|reposition|fuel|refuel|mobilize|set up|setting up|setup|position|unload|load|back|shut down|on|with|from|of|near|by|behind) (?:the )?)rig\b(?=$|[,;.&]| (?:to|onto|on|off|from|over|at|with|and|into|near|between|mast)\b)/g, '$1zzrig');
   t = t.replace(/\brig (?=(?:set ?up|setup|move)\b)/g, /\bdrill|\bholes?\b|\bpiers?\b|\bshafts?\b/.test(t) ? 'zzrig ' : '$&').replace(/\b(?:de-?)?mob(?:iliz\w*)?(?=(?: (?:out|the))* zzrig\b)/g, 'mobilize')
     .replace(/\b((?:back)?fill|grout|cover|cap|plug|log|measur|inspect|check|guard|barricad)(\w*) (the |all |open )?bore ?holes?\b/g, '$1$2 $3holes');
-  var parts = t.split(SIL_P8_JOIN), rest = [];
+  var parts = t.split(SIL_P8_JOIN), rest = [], other = []; /* other: the parts of the step that are not rig work */
   var rig = parts.some(function(p){ var b = silP8Beside(p); return /\bzzrig\b/.test(b && !/\bmasts?\b|\brods?\b|\bbits?\b/.test(b[0]) ? b[0] : p); });
   t = parts.map(function(p, i){
     if(i % 2) return p;
     var pc = {}, by = silP8Beside(p), q = silP8Part(by ? by[0] : p, rig, pc, c.p8Raw);
+    var mine = Object.keys(pc).length; /* this part is rig work itself, whatever stands beside it */
     if(by){ if(/\bzzrig\b/.test(by[1])) pc.p8Near = true; else if(/\bdrilled\b|\bcaisson/.test(by[1])) pc.p8AtHole = true; }
     Object.keys(pc).forEach(function(k){ c[k] = c[k] || pc[k]; });
-    if(!Object.keys(pc).length && (/\s/.test(p.trim()) || TASK_TO_HAZARD.some(function(e){ return e.keys.some(function(k){ return silKeyMatch(p, k); }); })) && !/^(?:the |new |old )?(?:zzrods|augers?|casings?|spoils|cuttings|piers?|shafts?)\b/.test(q.trim())) c.p8Other = true; /* work that has nothing to do with the rig */
+    if(!mine && (/\s/.test(p.trim()) || TASK_TO_HAZARD.some(function(e){ return e.keys.some(function(k){ return silKeyMatch(p, k); }); })) && !/^(?:the |new |old )?(?:zzrods|augers?|casings?|spoils|cuttings|piers?|shafts?)\b/.test(q.trim())) { c.p8Other = true; other.push(by ? by[0] : p); } /* work that has nothing to do with the rig */
     if(!pc.p8Pour) rest.push(q);
     return by ? q + by[1] : q;
   }).join('');
-  c.p8NoPour = rest.join(' ; ');
+  c.p8NoPour = rest.join(' ; '); c.p8OtherT = other.join(' and ');
   return t;
 }
 function silP8Part(p, rig, c, raw){
@@ -6350,7 +6351,8 @@ function silP8Part(p, rig, c, raw){
   if(/\b(?:directional|horizontal)(?:ly)? (?:bor|drill)\w*|\bhdd\b|\bbore under\b|\btunnel\w*|\bhelical\b/.test(own) || /\bjack (?:and|&) bore/.test(raw)) return p; /* outside the package */
   if(/\baugers?\b/.test(p) && /\b(?:screw|feed|grain) augers?\b|\bconveyors?\b|\bhoppers?\b|\bsilos?\b|\bbins?\b|\bmixers?\b|\bchutes?\b|\bfeeders?\b/.test(own)) return p; /* a screw auger that moves material */
   var hand = SIL_P8_HAND.test(own), hardware = SIL_P8_HARDWARE.test(own), rigHere = /\bzzrig\b/.test(p), hadAuger = /\bauger\w*/.test(p),
-    material = /\b(?:in|into|through|thru) (?:the |an? |existing |new |old )*(?:[\w-]+ )?(?:steel|metal|beams?|columns?|plates?|decks?|decking|slabs?|concrete|walls?|floors?|wood|lumber|studs?|flanges?|pipe|block|masonry|brick|ceiling|curbs?|(?:footings?|foundations?|pier)(?! holes?)|equipment)\b|\bon (?:the |an? )?(?:[\w-]+ )?(?:steel|metal|beams?|columns?|plates?|walls?|studs?|flanges?|pipe|equipment)\b/.test(own),
+    material = /\b(?:in|into|through|thru) (?:the |an? |existing |new |old )*(?:[\w-]+ )?(?:steel|metal|beams?|columns?|plates?|decks?|decking|slabs?|concrete|walls?|floors?|wood|lumber|studs?|flanges?|pipe|block|masonry|brick|ceiling|curbs?|(?:footings?|foundations?|pier)(?! holes?)|equipment)\b|\bon (?:the |an? )?(?:[\w-]+ )?(?:steel|metal|beams?|columns?|plates?|walls?|studs?|flanges?|pipe|equipment)\b/.test(own) ||
+      /\bdrill(?:s|ed|ing)? (?:out )?(?:the |an? |existing |new |old |precast |poured )*(?:(?:[\w-]+ )?(?:walls?|slabs?|beams?|plates?|columns?|decks?|decking|studs?|flanges?|curbs?|joists?|angles?|channels?|ceilings?)(?! (?:holes?|foundations?|footings?|footers?|piers?|bases?|pads?))|(?:concrete|masonry|block|brick|metal|wood|lumber)(?! (?:piers?|piles?|shafts?|caissons?|pads?|footings?|foundations?)))\b/.test(own),
     /* the machine that carries the auger: "skid steer auger", "auger on skid steer", "with excavator" */
     skid = !rigHere && new RegExp('\\b(?:with|using|on|from|via) (?:an? |the )?(?:[\\w-]+ ){0,2}?' + SIL_P8_CARRIER + '\\b|\\b' + SIL_P8_CARRIER + '(?: [\\w-]+){0,2}? (?:augers?|drill\\w*|attachments?)\\b|\\b' + SIL_P8_CARRIER + ' with (?:an? )?auger').test(own);
   /* blast holes: the mining lines read these words, so they stay */
@@ -6454,7 +6456,7 @@ function silConceptsP8(c, t){
     c.p8Sample || c.p8Shovel || c.p8Spoils || c.p8Cage || c.p8Pour || c.p8Cover || c.p8Locate || c.p8Ground || c.p8AtHole);
   if(!c.p8Any){ c.p8 = false; return; }
   var u = c.p8Raw;
-  var ur = u.replace(SIL_P8_BESIDE, ' '); /* what is drilled, not what stands nearby or is poured later */
+  var ur = u.split(SIL_P8_JOIN).map(function(p, i){ return i % 2 ? p : p.replace(SIL_P8_BESIDE, ' '); }).join(''); /* what is drilled, not what stands nearby or is poured later */
   c.p8Rock = !!(c.p8Bore || c.p8Skid || c.p8SoftD) && (/\b(?:bed ?rock|rock|limestone|boulders?|shale|granite|sandstone)\b/.test(ur) || /\bdrill\w* (?:(?!and\b|then\b)[\w-]+ ){0,4}?(?:in|into|through|thru) (?:[\w-]+ ){0,2}?concrete\b|\bdrill\w* (?:the |old |existing )?concrete\b/.test(ur));
   c.p8Lines = !!c.p4Lines || /\b(?:power|overhead|electric(?:al)?|energized|utility) (?:lines?|wires?)\b(?!.*\bburied\b)/.test(u) && !/\b(?:buried|underground) (?:power|electric|utility)/.test(u);
   c.p8Buried = /\b(?:buried|underground)\b|\b(?:gas|water|sewer|fiber|communication|utility) (?:lines?|mains?)\b|\butilit(?:y|ies)\b/.test(u);
@@ -6518,7 +6520,8 @@ function silP8SoftNote(c, fromDrill){ return c.p8SoftM && !(c.p8SoftD && fromDri
 function silP8SoftOnly(p){ return !SIL_P8_HAND.test(p) && !SIL_P8_HARDWARE.test(p) && /\brock\b|\bbed ?rock\b|\blimestone\b|\bboulders?\b|\bpost/.test(p); }
 function silP8RestHas(c, entry, h, mastOnly){ var r = silP8Rest(c, mastOnly); return silLegacy('hazard', r.text, r).some(function(o){ return o.entry === entry && o.text === h; }); }
 function silP8OnlyLocate(c){
-  var t = c.p8Raw.replace(SIL_P8_BEFORE, ' ').replace(SIL_P8_NEAR, ' ').replace(/\b(?:underground|buried)\b/g, ' ');
+  /* "Mark utilities along trench" is still locating; "Clean up debris near trench" in the same step is not */
+  var t = c.p8Raw.split(SIL_P8_JOIN).map(function(p, i){ return i % 2 ? p : p.replace(SIL_P8_BEFORE, ' ').replace(/\blocat|\b811\b|\butilit/.test(p) ? SIL_P8_NEAR : /$^/, ' '); }).join('').replace(/\b(?:underground|buried)\b/g, ' ');
   if(/\b(?:excavat(?!or)\w*|trench\w*|dig|digs|digging|backfill\w*|shor(?:e|ing)|hydro ?vac\w*|pothol\w*|foot(?:ing|er)s?|hand dig\w*)\b/.test(t)) return false;
   return !TASK_TO_HAZARD[12].keys.some(function(k){ return !/\b811\b|locate|call before/.test(k) && silKeyMatch(t, k); });
 }
@@ -6600,7 +6603,7 @@ function silP8Ctl(line, c){
   function is(t){ return n === silNorm(t); }
   if(is(SIL_P8_UTIL)) return hot || c.p8Locate || c.p8Ground ? {old: [SIL_P8_811], ids: ['C-000669'], only: true} : null;
   if(is(SIL_P8_FALL)) return hot || c.p8Shovel || c.p8Spoils || c.p8Sample || c.p8AtHole || c.p8Casing || c.p8Cage || c.p8Pour ?
-    {ids: ['C-000666', 'C-000113', 'C-000039'].concat(/\bcover/.test(c.p8Raw) ? ['C-000552', 'C-000553'] : [], /\bcover/.test(c.p8Raw) && c.p8Machine ? ['C-000618'] : []), only: !silP8Dig(c)} : null;
+    {ids: ['C-000666', 'C-000113', 'C-000039'].concat(/\bcover/.test(c.p8Raw) ? ['C-000552', 'C-000553'] : [], /\bcover/.test(c.p8Raw) && c.p8Machine ? ['C-000618'] : []), only: !silP8Dig(c) && !(c.p8Other && !c.p8Locate && /\btrench\w*|\bexcavat(?!or)\w*/.test(c.p8Raw))} : null;
   if(is(SIL_P8_STRUCK) || is(SIL_P8_CAUGHT)) return (c.p8Load || c.p8Move || c.p8Setup || c.p8Bore || c.p8SoftD || c.p8Near) ?
     {ids: ['C-000469'], old: ['Use spotters when equipment is operating near workers', 'Keep workers out of equipment swing radius at all times', 'Wear high-visibility clothing in all equipment and traffic areas'], only: !c.p8Machine && !c.p8Spoils && !c.p8Other && !silP8Sure(c)[is(SIL_P8_CAUGHT) ? SIL_P8_CAUGHT : SIL_P8_STRUCK]} : null;
   if(is(SIL_P8_STRAIN)) return c.p8Sample || c.p8Shovel || c.p8Spoils ? {ids: ['C-000671']} : null;
@@ -6633,6 +6636,14 @@ function silP8Note(id, c){
   if(SIL_P8_RIGGING.indexOf(id) !== -1 && (c.p8Mats || c.p8Rods || c.p8Casing || c.p8Cage)) return c.p8Mats ? 'Confirm first: only if the mats are lifted' : c.p8Cage ? 'Confirm first: only if the cage is lifted' : 'Confirm first: only if a hoist line lifts them';
   return '';
 }
+/* hazards of the other work in a mixed step that the joined reading missed ("Grind steel then drill piers") */
+var SIL_P8_INNER = false; /* the other work is read once, never inside itself */
+function silP8OtherRead(fn){ if(SIL_P8_INNER) return null; SIL_P8_INNER = true; try { return fn(); } finally { SIL_P8_INNER = false; } }
+function silP8OtherHaz(c, shown){
+  if(!c.p8 || !c.p8OtherT || SIL_P8_INNER) return [];
+  var have = {}; shown.forEach(function(t){ have[silNorm(t)] = 1; });
+  return silP8OtherRead(function(){ return silHazards(c.p8OtherT); }).filter(function(t){ return !have[silNorm(t)] && !Object.keys(SIL_SUPERSEDE).some(function(k){ return k.slice(k.indexOf('|') + 1) === t && SIL_SUPERSEDE[k].some(function(id){ return SIL_HZ[id] && have[silNorm(SIL_HZ[id].t)]; }); }) && !(SIL_HZ_BY_TEXT[silNorm(t)] === undefined && SIL_VARIANT[silNorm(t)] && have[silNorm(SIL_HZ[SIL_VARIANT[silNorm(t)].id].t)]); });
+}
 function silP8ConfirmNotes(text){
   var out = {}, c = silConcepts(text);
   if(!c.p8) return out;
@@ -6647,6 +6658,8 @@ function silP8ConfirmNotes(text){
   /* a line that the rig work, or other work in the step, makes certain carries no note ("Drill piers beside operating forklift") */
   var sure = silP8Sure(c); lines.forEach(function(x){ if(!x.note) sure[x.text] = 1; });
   Object.keys(sure).forEach(function(t){ out[t] = ''; });
+  /* other work in the step shows a line the way it shows it by itself */
+  if(c.p8OtherT) silP8OtherRead(function(){ var on = silP8ConfirmNotes(c.p8OtherT); silHazards(c.p8OtherT).forEach(function(t){ if(!on[t]) out[t] = ''; }); });
   return out;
 }
 
@@ -6896,7 +6909,7 @@ function silHazards(text){
   });
   var seen = {}, out = [];
   rows.forEach(function(r){ var k = silNorm(r.text); if(!seen[k]){ seen[k] = true; out.push(r.text); } });
-  return out;
+  return out.concat(silP8OtherHaz(c, out));
 }
 
 /* ---------- control suggestions ---------- */
