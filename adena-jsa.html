@@ -7437,7 +7437,7 @@ var SIL_P10_NOTE = {
 /* the spaces, by how sure the name alone is (E-7) */
 var SIL_P10_SPACE = {
   cs: 'confined spaces?|permit(?:[- ]required)?(?: confined)? spaces?|confined areas?|limited entry|restricted access',
-  mh: 'manholes?|man holes?', vault: 'vaults?', liq: 'lift stations?|wet ?wells?|sumps?(?: pits?)?(?! pumps?\\b)', sewer: 'sewers?(?: (?:lines?|mains?|pipes?))?',
+  mh: 'manholes?|man holes?', vault: 'vaults?', liq: 'lift stations?|wet ?wells?|sumps?(?! (?:pits?|pumps?)\\b)', sewer: 'sewers?(?: (?:lines?|mains?|pipes?))?',
   tank: 'tanks?|vessels?|reactors?|digesters?|clarifiers?|thickeners?|evaporators?|crystallizers?|settlers?', manway: 'man ?ways?', boiler: 'boilers?(?!(?: [\\w-]+)? (?:rooms?|houses?|plants?|buildings?)\\b| feed\\b)',
   silo: 'silos?', hopper: 'hoppers?', bin: '(?<!\\b(?:trash|bolt|parts?|tool|storage|recycl\\w+|scrap) )bins?', chute: '(?<!\\b(?:trash|debris) )chutes?',
   duct: 'ducts?|duct ?work|plenums?', box: 'box (?:girders?|beams?|columns?)|tub girders?', crawl: 'crawl[- ]?spaces?', culvert: 'culverts?|storm ?drains?'
@@ -7485,7 +7485,7 @@ function silP10Read(text){
   var K = {}, any = false;
   Object.keys(SIL_P10_RX).forEach(function(k){ if(SIL_P10_RX[k].test(t)){ K[k] = true; any = true; } });
   var minePit = /\bpits?\b/.test(t) && !/\bpits?\b/.test(t.replace(SIL_P10_MINEPIT, ' '));
-  if(/\bpits?\b/.test(t) && !minePit && !(K.liq && !/\bpits?\b/.test(t.replace(/\bsumps? pits?\b/g, ' ')))){ any = true; K[(new RegExp('\\b' + SIL_P10_PITW + '(?: [\\w-]+)? pits?\\b').test(t) || /\b(?:elevators?|escalators?|rides?|coasters?)\b/.test(t)) ? 'pit' : 'barePit'] = true; }
+  if(/\bpits?\b/.test(t) && !minePit){ any = true; K[(new RegExp('\\b' + SIL_P10_PITW + '(?: [\\w-]+)? pits?\\b').test(t) || /\b(?:elevators?|escalators?|rides?|coasters?)\b/.test(t)) ? 'pit' : 'barePit'] = true; }
   if(K.tank && /\btank (?:tops?|trucks?|trailers?)\b/.test(t) && !/\btanks?\b/.test(t.replace(/\btank (?:tops?|trucks?|trailers?)\b/g, ' '))) delete K.tank;
   var solid = K.cs || K.mh || K.vault || K.liq || K.sewer || K.tank || K.manway || K.boiler || K.silo || K.hopper || K.bin || K.chute;
   var bare = t.replace(new RegExp(SIL_P10_ENTERBAD.source, 'g'), ' ');
@@ -7499,8 +7499,9 @@ function silP10Read(text){
   T.watch = /\b(?:hole ?watch\w*|(?:entry|hole) attendants?|attendants?|standby|stand by|rescue team)\b/.test(t) && (any || /\bhole ?watch|\b(?:entry|hole) attendants?\b/.test(t));
   T.close = /\b(?:clos\w*|cancel\w*|sign(?:ed|ing)? off|turn(?:ed|ing)? in|void\w*)\b/.test(t) && /\b(?:permits?|confined spaces?|permit spaces?)\b/.test(t) && any;
   T.coverOff = (K.mh || K.vault || K.liq || K.sewer || K.culvert || K.pit) && (/\b(?:open|remov|pull|lift|pop|uncover|replac)\w*(?: (?!(?:and|then|from|in|into|inside|on)\b)[\w-]+){0,4}? (?:covers?|lids?|hatch(?:es)?|grat(?:es?|ings?))\b/.test(t) || /\b(?:open(?:s|ing)?(?: up)?|uncover\w*) (?:(?:the|a|an|each|existing|old|new|storm|sewer|sanitary|utility|electrical|valve|meter) ){0,3}(?:manholes?|vaults?|lift stations?|wet ?wells?|sumps?)\b/.test(t));
+  T.manway = K.manway && (/\bcovers?\b/.test(t) || /\b(?:open|clos|remov|pull|lift|unbolt|bolt|uncover|replac|reinstall|install|break|swing)\w*(?: (?!(?:and|then|from|in|into|inside|on|through|to)\b)[\w-]+){0,4}? man ?ways?\b/.test(t)); /* opened or closed in this step, also when the crew then goes in */
   T.cover = T.coverOff || (K.mh || K.vault || K.liq || K.sewer) && /\b(?:covers?|lids?|hatch(?:es)?)\b/.test(t);
-  T.lock = parts.some(function(x){ return SPACE.test(x) && /\b(?:lock(?:ed|ing)?[- ]?(?:and tag(?:ged)? )?out|lock ?outs?|loto|tag(?:ged)?[- ]?out|isolat\w*|de-?energi[sz]\w*)\b/.test(x); }) && (K.tank || K.manway || K.boiler || K.silo || K.hopper || K.bin || K.chute || K.cs || K.mh || K.vault || K.liq);
+  T.lock = parts.some(function(x){ return SPACE.test(x) && /\b(?:lock(?:ed|ing|s)?[- ]?(?:and tag(?:ged)? )?out|lock ?outs?|loto|tag(?:ged|ging)?[- ]?out|isolat\w*|de-?energi[sz]\w*)\b/.test(x); }) && (K.tank || K.manway || K.boiler || K.silo || K.hopper || K.bin || K.chute || K.cs || K.mh || K.vault || K.liq);
   T.blind = (prep || K.tank || K.manway || K.boiler) && (/\b(?:blind|blank|spad|skillet|isolat|disconnect|cap|plug|drain|bleed)\w*\b(?: [\w-]+){0,4}? (?:lines?|pip(?:e|es|ing)|inlets?|outlets?|flanges?|valves?|feeds?)\b/.test(t) || /\b(?:blinds|blinding|blanking)\b/.test(t));
   T.blast = /blast/.test(t) && silP10BlastSpace(t);
   T.clean = /\b(?:shovel|clean|clear|unplug|unclog|unjam|muck|scrap|vacuum|remov|empt|dig|pump|dewater|drain|inspect|repair|jet|wash)\w*\b/.test(t);
@@ -7516,11 +7517,12 @@ function silP10Read(text){
     if(!SIL_P10_IN.test(b)) return false;
     return !(T.test && /\b(?:test|check|monitor|sampl|measur)\w*\b/.test(b) && air.test(b)) || /\b(?:while|during|when|as|work\w*|weld\w*|crews?)\b/.test(b);
   });
-  f.flow = /\b(?:incoming|in-?flow\w*|inrush\w*|flowing|surcharg\w*|live sewers?|rising (?:water|sewage)|(?:water|sewage|product|liquid|slurry) (?:is |keeps )?(?:coming|running|leaking|seeping|pouring) in)\b/.test(t);
+  f.flow = /\b(?:incoming|in-?flow\w*|inrush\w*|flowing|surcharg\w*|live sewers?|rising (?:water|sewage)|(?:water|sewage|product|liquid|slurry) (?:is |keeps )?(?:coming|running|leaking|seeping|pouring|flowing) in(?:to)?)\b/.test(t);
+  f.liquid = /\b(?:water|sewage|liquids?|slurry|effluent)\b/.test(t);
   f.slope = /\b(?:slop(?:e|es|ed|ing)|narrow\w*|taper\w*|converg\w*|cones?|conical|funnel\w*)\b/.test(t);
   f.solids = /\b(?:sand|sludge|grit|mud|muck|soils?|silt|sediment|gravel|loose (?:material|fill|rock|dirt)|dirt|solids)\b/.test(t) && (f.inside || /\b(?:shovel|remov|clean|clear|vacuum|muck|scoop|jet|dig)\w*\b/.test(t)) && (f.inside || !new RegExp('\\b(?:around|outside|over|beside|next to|near)(?: (?!(?:and|then|in|inside|into)\\b)[\\w-]+){0,3}? ' + SIL_P10_ALL + '\\b').test(t)); /* soil around a manhole is outside it; sand around a pipe in the manhole is not */
   f.covers = /\bcovers?\b/.test(t);
-  f.sewerish = !!(K.mh || K.liq || K.sewer || K.culvert);
+  f.sewerish = !!(K.mh || K.liq || K.sewer || K.culvert || K.pit && /\bsumps?\b(?! pumps?\b)/.test(t));
   if(!any && !T.test && !T.blind && !T.watch && !T.tripod) return null;
   return f;
 }
@@ -7529,10 +7531,13 @@ function silP10All(text){
   if(SIL_P10_LAST.k === text) return SIL_P10_LAST.v;
   var v = silP10Build(text); SIL_P10_LAST = {k: text, v: v}; return v;
 }
+/* "Lock out tank", "Lock and tag out tank" and "Lockout tank" are one job; the old library knows only the last */
+function silP10Lock(text){ return text.replace(/\block(?:ed|ing|s)?[- ]?(?:and tag(?:ged)?[- ]?)?out\b|\btag(?:ged|ging)?[- ]out\b/gi, 'lockout'); }
 function silP10Notes9(t){ return Object.assign({}, silMethodConfirmNotes(t), silP6ConfirmNotes(t), silP7ConfirmNotes(t), silP8ConfirmNotes(t), silP9ConfirmNotes(t)); }
 /* {f, rows: [{text, e, note}]} for a step this package reads, or null */
 function silP10Build(text){
   var f = silP10Read(text) && silP10Read(silConcepts(text).text); if(!f) return null; /* the second reading is without the work a step says it leaves out, as the earlier packages read it */
+  if(f.T.lock) text = silP10Lock(text);
   var L = SIL_P10, N = SIL_P10_NOTE, K = f.K, T = f.T, base = silHazards9(text), notes = silP10Notes9(text), old = {}, had = {};
   /* a crane elsewhere in the step hides the lines of "clean tank" today: each part is read by itself too, and nothing it shows is lost */
   var part = silP10Low(text).split(SIL_P10_PART).filter(function(x){ return x && SIL_P10_ANY.test(x); });
@@ -7567,7 +7572,7 @@ function silP10Build(text){
     if(old.hop || K.silo){ /* the hopper lines carry it */ }
     else if(f.solids && !(K.tank && !f.inside)) put(L.BULK, true);
     else if(!dry && (K.cs || K.tank || had[L.BULK]) && !old.vessel) put(L.BULK, false, N.loose);
-    if(f.flow && !(hop && !f.sewerish)) put(L.LIQ, true);
+    if(f.flow && (!hop || f.sewerish || f.liquid)) put(L.LIQ, true);
     else if(K.cs || K.mh || K.vault || K.liq || K.sewer || K.culvert || K.tank || K.manway || K.boiler || K.pit || K.barePit) put(L.LIQ, false, N.water);
     if(K.silo && (f.inside || T.clean)){ put(L.HFLOW, true); put(L.HABOVE, true); put(L.HACCESS, true); }
   } else if(f.outside && old.cs){ /* plainly outside: no entry lines */ }
@@ -7639,12 +7644,12 @@ function silP10Own(line, f, hot){
   if(is(L.OXY) || is(L.VOXY)) return {list: ['C-000685', 'C-000691', 'C-000270']};
   if(is(L.COMM)) return {list: ['C-000685', 'C-000692']};
   if(is(L.VRESCUE)) return {list: RES.concat(['C-000692'])};
-  if(is(L.VFALL) && f.K.manway && !f.inside) return {list: ['C-000113', 'C-000551', 'C-000554'].concat(f.covers ? ['C-000552', 'C-000553'] : [], ['C-000559'])};
+  if(is(L.VFALL) && f.K.manway && (!f.inside || f.T.manway)) return {list: ['C-000113', 'C-000551', 'C-000554'].concat(f.covers ? ['C-000552', 'C-000553'] : [], ['C-000559'])};
   if(is(L.ENERG) && f.T.lock) return {list: ['C-000242', 'C-000686']};
   return null;
 }
 function silControls(hazardText, taskText){
-  var r = silP10All(taskText || ''), f = r && r.f, lines = (hazardText || '').split('\n'), first = [], rest = [], mine = false, out = [], dup = {}, hot = null;
+  var r = silP10All(taskText || ''), f = r && r.f, task9 = f && f.T.lock ? silP10Lock(taskText) : taskText, lines = (hazardText || '').split('\n'), first = [], rest = [], mine = false, out = [], dup = {}, hot = null;
   lines.forEach(function(line){
     var h = SIL_HZ_BY_TEXT[silNorm(line)];
     if(h && h.id.indexOf('H-CS') === 0){ mine = true; h.c.forEach(function(rel){ if(silP10Cond(rel[1], f)) first.push(rel[0]); }); return; }
@@ -7653,10 +7658,10 @@ function silControls(hazardText, taskText){
     if(own){ mine = true; first = first.concat(own.list); if(own.only) return; if(own.as) line = own.as; }
     rest.push(line);
   });
-  if(!mine) return silControls9(hazardText, taskText);
+  if(!mine) return silControls9(hazardText, task9);
   function show(s){ var k = silNorm(s); if(!dup[k]){ dup[k] = true; out.push(s); } }
   first.forEach(function(x){ show(SIL_DATA.controls[x] || (SIL_CTRL_EQ[x] ? SIL_DATA.controls[SIL_CTRL_EQ[x]] : x)); });
-  if(rest.some(function(l){ return l.trim(); })) silControls9(rest.join('\n'), taskText).forEach(show);
+  if(rest.some(function(l){ return l.trim(); })) silControls9(rest.join('\n'), task9).forEach(show);
   return out;
 }
 

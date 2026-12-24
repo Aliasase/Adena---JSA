@@ -31,7 +31,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg010.js` (new) — the 36 approved steps with the note on each conditional line, the wordings under the table, every line of §4 picked alone on every step that shows it, the pairs of §7, other names for the same work, words that only look like a confined space, 10 of the steps joined with 11 other jobs, and the app's words and conditions compared with `SIL-PKG-010-RECONCILED.md`. It also checks that no line lost a control it brought before | 2,765 pass, 0 fail |
+| `tests/sil-pkg010.js` (new) — the 36 approved steps with the note on each conditional line, the wordings under the table, every line of §4 picked alone on every step that shows it, the pairs of §7, other names for the same work, words that only look like a confined space, 10 of the steps joined with 11 other jobs, and the app's words and conditions compared with `SIL-PKG-010-RECONCILED.md`. It also checks that no line lost a control it brought before | 2,993 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -63,7 +63,17 @@ No approved check changed except the library counts and the version number.
 | ED-P10-10 | Ordinary steps next to the 36 follow the closest one: "Replace pump in lift station" is step 20; "Remove grating over sump" is step 26; "Barricade open manhole" shows the opening as definite; "Isolate hopper before entry" shows the entry lines as Confirm first; "Remove manway cover" is step 27 with C-000552 and C-000553. | They showed nothing or the wrong work. No new words except the notes. |
 | ED-P10-11 | In a step with two jobs, the part that names the space is also read by itself, so "Clean tank and set steel column with crane" shows the entry lines the crane hides today. Nothing leaves the other job. | Mixed steps must not lose lines. |
 | ED-P10-12 | On a lockout, "Improper grounding" leaves only when the lockout is on the tank or vessel and no other electrical work is named. "Lockout tank and check grounding on panel" keeps it. | E-13. |
+| ED-P10-13 | The spellings of lockout ("Lock out", "Lock-out", "Lock and tag out", "Tag out") are read as "Lockout" on a step that locks out a space, so they bring the same electrical lines and controls. On other work they are read as before. | Architect review of `f1ea85f`, finding 4. The old library knows only the joined word. |
 
 ## 5. Still open
 
-`SIL-UNRESOLVED-REGISTER.md`: P10-U1 stays open. P10-U2 is updated, and P10-U3 is new.
+`SIL-UNRESOLVED-REGISTER.md`: P10-U1 stays open. P10-U2 is updated, and P10-U3 is new. The Architect accepted ED-P10-1 to ED-P10-12 in principle, and ED-P10-8 and ED-P10-9 as logged, unchanged behavior, not as approval of those weather and mining lines on other work.
+
+## 6. Changes since the review of `f1ea85f`
+
+| Finding | Done |
+|---|---|
+| 1. Opening a manway and entering it | The vessel fall line keeps C-000113, C-000551, C-000554 and C-000559, with C-000552 and C-000553 when a cover is named, also when the step goes on to entry. C-000039 stays |
+| 2. Sump pits | "Work in sump pit" and "Enter sump pit" read as a building pit: entry lines and the open edge Confirm first, no mining lines. H-CS-001 keeps its five controls there. "Enter sump" stays definite |
+| 3. Liquid named in a hopper | "Enter hopper with incoming water" shows H-CS-001 as definite with C-000686, C-000685, C-000683 and C-000684, beside the hopper lines. The same for a bin or silo. A dry hopper, or one with incoming material, shows no liquid line |
+| 4. "Lock out tank before entry" | Shows the same lines, notes and controls as "Lockout tank before entry", as do nine other spellings (ED-P10-13) |
