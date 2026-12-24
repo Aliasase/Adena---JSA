@@ -7970,8 +7970,9 @@ function silP11Build(text){
   });
   /* "hot", "cold" and "storm" name the line here, not the weather, and steel pipe is not steel erection */
   var low = silP10Low(text);
+  var weather = /\b(?:freez\w*|sub-?zero|below zero|frost\w*|ice|icy|snow\w*|winter|wind ?chill|(?:cold|hot|warm|humid|extreme|bad|severe|storm\w*) (?:weather|temperatures?|temps?|conditions?|days?|mornings?|nights?|sun)|heat (?:index|wave|stress|advisory)|summer|direct sun|\d+ ?(?:degrees|deg\b|°)|thunder\w*|high winds?|rain\w*)/.test(low); /* weather the step itself names keeps its lines */
   if(/\b(?:hot|cold|storm|steel)\b/.test(low) && f.jobs.length){
-    var calm = silHazards10(low.replace(/\b(?:hot|cold|storm)\b(?= (?:(?!(?:and|then|day|weather)\b)[\w-]+ ){0,3}?(?:pip\w+|lines?|ducts?|ductwork|water|risers?|mains?|drains?|sewers?)\b)/g, ' ').replace(placed10 ? /^$/ : /\b(?:(?:stainless|galvanized|carbon|black) )?steel(?= (?:[\w-]+ )?(?:pip(?:e|es|ing)|ducts?|ductwork|conduits?)\b(?! (?:piles?|columns?|supports?|racks?)\b))/g, ' ')); /* a lift keeps every line it brings */
+    var calm = silHazards10(low.replace(weather ? /$^/ : /\b(?:hot|cold|storm)\b(?= (?:(?!(?:and|then|day|weather)\b)[\w-]+ ){0,3}?(?:pip\w+|lines?|ducts?|ductwork|water|risers?|mains?|drains?|sewers?)\b)/g, ' ').replace(placed10 ? /^$/ : /\b(?:(?:stainless|galvanized|carbon|black) )?steel(?= (?:[\w-]+ )?(?:pip(?:e|es|ing)|ducts?|ductwork|conduits?)\b(?! (?:piles?|columns?|supports?|racks?)\b))/g, ' ')); /* a lift keeps every line it brings */
     off(base.filter(function(h){ var a = at[silNorm(h)]; return calm.indexOf(h) === -1 && !(a && a.e); }));
   }
   /* each job is also read by itself: sealing a duct takes nothing off a pump, and PVC in one job says nothing about steel in another */
