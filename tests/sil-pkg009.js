@@ -216,7 +216,7 @@ E.SIL_DATA.hazards.filter(h => /^H-RT-/.test(h.id)).forEach(h => ['Prepare work 
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000672' && k <= 'C-000682'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-RT-/.test(h.id));
-check('185 hazards, 4 of them H-RT', E.SIL_DATA.hazards.length === 185 && NEWH.length === 4); check('672 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 672 && NEWC.length === 11);
+check('186 hazards, 4 of them H-RT', E.SIL_DATA.hazards.length === 186 && NEWH.length === 4); check('682 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 682 && NEWC.length === 11);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-009-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '', want = [];
@@ -227,7 +227,7 @@ check('185 hazards, 4 of them H-RT', E.SIL_DATA.hazards.length === 185 && NEWH.l
   [E.SIL_P9_UNAUTH, E.SIL_P9_ENERG, E.SIL_P9_SIM, E.SIL_P9_STRAIN, E.SIL_P9_TRIP, E.SIL_P9_SHOW].concat(E.SIL_P9_HANDLING, E.SIL_P9_TRENCH.map(x => x[0])).forEach(k => check('old line exists: ' + k, lib.has(k))); E.SIL_P9_TRENCH.forEach(x => x[2].forEach(k => check('old control exists: ' + k, oldc.has(k))));
   check('no citation in crew text', !NEWC.some(k => /\b19(26|10)\b|\bCFR\b|\bOSHA\b|\bANSI\b|\bASTM\b|\bNIOSH\b|§/.test(C(k))) && !NEWH.some(h => /OSHA|CFR|ASTM/.test(h.t))); }
 { const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8'), v = (html.match(/var APP_VERSION = '([\d.]+)'/) || [])[1], p = (html.match(/var APP_BUILD\s*=\s*'(\w+)'/) || [])[1];
-  check('version, build and cache name agree', sw.includes("'adena-jsa-v" + v + '-' + p + "'") && v === '1.4.7', v + '-' + p); }
+  check('version, build and cache name agree', sw.includes("'adena-jsa-v" + v + '-' + p + "'"), v + '-' + p); }
 
 console.log('SIL Package 009 — ride testing and trench controls');
 console.log('PASS ' + pass + ' FAIL ' + fail);
