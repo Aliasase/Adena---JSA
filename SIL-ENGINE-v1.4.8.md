@@ -31,7 +31,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg010.js` (new) — the 36 approved steps with the note on each conditional line, the wordings under the table, every line of §4 picked alone on every step that shows it, the pairs of §7, other names for the same work, words that only look like a confined space, 10 of the steps joined with 11 other jobs, and the app's words and conditions compared with `SIL-PKG-010-RECONCILED.md`. It also checks that no line lost a control it brought before | 2,993 pass, 0 fail |
+| `tests/sil-pkg010.js` (new) — the 36 approved steps with the note on each conditional line, the wordings under the table, every line of §4 picked alone on every step that shows it, the pairs of §7, other names for the same work, words that only look like a confined space, 10 of the steps joined with 11 other jobs, and the app's words and conditions compared with `SIL-PKG-010-RECONCILED.md`. It also checks that no line lost a control it brought before | 3,013 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |

@@ -7520,7 +7520,7 @@ function silP10Read(text){
   f.flow = /\b(?:incoming|in-?flow\w*|inrush\w*|flowing|surcharg\w*|live sewers?|rising (?:water|sewage)|(?:water|sewage|product|liquid|slurry) (?:is |keeps )?(?:coming|running|leaking|seeping|pouring|flowing) in(?:to)?)\b/.test(t);
   f.liquid = /\b(?:water|sewage|liquids?|slurry|effluent)\b/.test(t);
   f.slope = /\b(?:slop(?:e|es|ed|ing)|narrow\w*|taper\w*|converg\w*|cones?|conical|funnel\w*)\b/.test(t);
-  f.solids = /\b(?:sand|sludge|grit|mud|muck|soils?|silt|sediment|gravel|loose (?:material|fill|rock|dirt)|dirt|solids)\b/.test(t) && (f.inside || /\b(?:shovel|remov|clean|clear|vacuum|muck|scoop|jet|dig)\w*\b/.test(t)) && (f.inside || !new RegExp('\\b(?:around|outside|over|beside|next to|near)(?: (?!(?:and|then|in|inside|into)\\b)[\\w-]+){0,3}? ' + SIL_P10_ALL + '\\b').test(t)); /* soil around a manhole is outside it; sand around a pipe in the manhole is not */
+  f.solids = /\b(?:sand|sludge|grit|mud|muck|soils?|silt|sediment|gravel|loose (?:material|fill|rock|dirt)|dirt|solids)\b/.test(t) && (f.inside || !T.set || /\b(?:shovel|remov|clean|clear|vacuum|muck|scoop|jet|dig|pump|haul|suck|dredg|bucket|flush|wash)\w*\b/.test(t)) /* setting a manhole on gravel is not a solids job */ && (f.inside || !new RegExp('\\b(?:around|outside|over|beside|next to|near)(?: (?!(?:and|then|in|inside|into)\\b)[\\w-]+){0,3}? ' + SIL_P10_ALL + '\\b').test(t)); /* soil around a manhole is outside it; sand around a pipe in the manhole is not */
   f.covers = /\bcovers?\b/.test(t);
   f.sewerish = !!(K.mh || K.liq || K.sewer || K.culvert || K.pit && /\bsumps?\b(?! pumps?\b)/.test(t));
   if(!any && !T.test && !T.blind && !T.watch && !T.tripod) return null;
@@ -7545,7 +7545,7 @@ function silP10Build(text){
   base.forEach(function(h){ var g = SIL_P10_GROUP[silNorm(h)]; if(g){ if(h !== L.BULK) old[g] = true; had[h] = true; } });
   var mining = base.indexOf('Blast flyrock exposure') !== -1; /* the mining lines bring their own bulk material line */
   var newSpace = K.liq || K.silo || K.boiler || K.sewer || K.culvert, prepOnly = !f.any;
-  var works = f.inside || T.blast || (T.setIt && !f.outside) || old.cs || ((K.hopper || K.bin) && (T.clean || T.lock || f.prep)) || (K.pit && f.any) || (newSpace && !f.outside && ((K.liq || K.silo || K.boiler) && (T.clean || T.lock || T.blind) )) || (f.any && (T.test || T.vent || T.tripod || T.watch || T.close || T.coverOff));
+  var works = f.inside || (K.liq && f.solids && !f.outside) || T.blast || (T.setIt && !f.outside) || old.cs || ((K.hopper || K.bin) && (T.clean || T.lock || f.prep)) || (K.pit && f.any) || (newSpace && !f.outside && ((K.liq || K.silo || K.boiler) && (T.clean || T.lock || T.blind) )) || (f.any && (T.test || T.vent || T.tripod || T.watch || T.close || T.coverOff));
   if(!works && !prepOnly && !old.vessel && !old.hop) return null;
   var add = [], drop = {}, at = {};
   function put(t, e, n){ var k = silNorm(t); if(at[k]){ if(e){ at[k].e = true; at[k].note = ''; } return; } add.push(at[k] = {text: t, e: !!e, note: e ? '' : 'Confirm first: only if ' + n}); }
