@@ -7458,9 +7458,15 @@ var SIL_P10_DIGOUT = new RegExp('\\b(?:(?:out|from|in|inside|of) (?:(?:of|the|a|
 function silP10Low(text){ return (text || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[^\S\n]+/g, ' '); }
 function silP10BlastSpace(t){ return /\b(?:tanks?|vessels?|manholes?|vaults?|silos?|hoppers?|digesters?|clarifiers?|reactors?|lift stations?|wet ?wells?|confined spaces?|ducts?|boilers?|box girders?)\b/.test(t) && !/\b(?:rocks?|quarr\w*|explosives?|shot ?holes?|overburden|mines?|mining|blast holes?|blasting caps?)\b/.test(t); }
 var SIL_P10_CONTENTS = '(?:covers?|lids?|hatch(?:es)?|grat(?:es?|ings?)|sludge|sediment|sand|grit|silt|mud|muck|debris|residues?|product|scale|water|liquids?|contents?|loose material|materials?|media|solids|trash|waste|build ?-?up|deposits?)';
-var SIL_P10_REMOVE = new RegExp('\\bremov\\w*(?= (?:(?!(?:and|then|from|with|to|for|on|in|of|asbestos|lead|refractory|insulation|lining|concrete|masonry|brick|structural)\\b)[\\w-]+ ){0,3}?' + SIL_P10_CONTENTS + '\\b)', 'g');
+/* the thing named is the whole object: "water" but not "water line", "tank" but not "tank insulation" */
+var SIL_P10_WHOLE = '(?=\\s*(?:$|[,;.&]|(?:and|then|with|before|after|in|inside|into|at|on|onto|off|out|over|under|below|near|around|from|to|for|by|using|while|so|until|first|again|\\w+ly)\\b))';
+var SIL_P10_REMOVE = new RegExp('\\bremov\\w*(?= (?:(?!(?:and|then|from|with|to|for|on|in|of|asbestos|lead|refractory|insulation|lining|concrete|masonry|brick|structural)\\b)[\\w-]+ ){0,3}?' + SIL_P10_CONTENTS + '\\b' + SIL_P10_WHOLE + ')', 'g');
 /* a second thing taken off with it keeps the removal lines: "Remove manhole cover and steel bracing" */
-var SIL_P10_ALSO = new RegExp('\\bremov\\w*\\b[^;.]*?(?:,|&|\\band\\b|\\bplus\\b) (?!(?:and |then |the |any |all |loose |other )*(?:' + SIL_P10_CONTENTS + '|' + SIL_P10_ALL + '|enter\\w*|go|get|climb|set|install|test|check|monitor|sample|open|close|ventilate|blow|pump|dewater|drain|clean|clear|wash|rinse|flush|purge|haul|dispose|load|unload|dump|place|put|bag|stage|store|barricade|guard|cordon|inspect|survey|repair|replace|reinstall|patch|lower|raise|lift|hoist|rig|pull|run|splice|start|begin|shovel|vacuum|dig|lock|tag|isolate|blind|weld|grind|cut|paint|coat|sandblast|blast|work|make|do|continue|keep|verify|measure|fill|pour|set up|tie|wait|stop|retrieve|exit|leave|sign|call|wear|use|stand|watch)\\b)');
+var SIL_P10_ALSO = new RegExp('\\bremov\\w*\\b[^;.]*?(?:,|&|\\band\\b|\\bplus\\b) (?!(?:and |then |the |any |all |loose |other )*(?:(?:[\\w-]+ ){0,2}?' + SIL_P10_CONTENTS + '\\b' + SIL_P10_WHOLE + '|(?:enter\\w*|go|get|climb|set|install|test|check|monitor|sample|open|close|ventilate|blow|pump|dewater|drain|clean|clear|wash|rinse|flush|purge|haul|dispose|load|unload|dump|place|put|bag|stage|store|barricade|guard|cordon|inspect|survey|repair|replace|reinstall|patch|lower|raise|lift|hoist|rig|pull|run|splice|start|begin|shovel|vacuum|dig|lock|tag|isolate|blind|weld|grind|cut|paint|coat|sandblast|blast|work|make|do|continue|keep|verify|measure|fill|pour|set up|tie|wait|stop|retrieve|exit|leave|sign|call|wear|use|stand|watch)\\b))');
+/* "from manholes and vaults" is one place, not two things removed */
+var SIL_P10_PLACES = new RegExp('(\\b(?:from|off|in|inside|on|at|of|over) (?:[\\w-]+ ){0,2}?' + SIL_P10_ALL + ')(?:(?:,| and|, and| &) (?:[\\w-]+ ){0,2}?' + SIL_P10_ALL + '\\b' + SIL_P10_WHOLE + ')+', 'g');
+var SIL_P10_COVERS = new RegExp('\\b' + SIL_P10_ALL + ' and (?=' + SIL_P10_ALL + ' (?:covers?|lids?|hatch(?:es)?)\\b)', 'g'); /* "manhole and vault covers" */
+function silP10Also(t){ return SIL_P10_ALSO.test(t.replace(SIL_P10_PLACES, '$1')); }
 var SIL_P10_ANY = new RegExp('\\b(?:' + SIL_P10_ALL + '|man ?ways?)\\b');
 function silP10Tripod(t){ return /\btripods?\b/.test(t) && (SIL_P10_ANY.test(t) || /\b(?:retrieval|rescue|entry|entrants?)\b/.test(t)); }
 /* words that made the old library read another trade: a building pit is not a mine, blasting a tank is not blasting rock, taking a
@@ -7473,7 +7479,7 @@ function silP10LegacyText(entry, t){
     if(/blast/.test(t) && silP10BlastSpace(t)) t = t.replace(/\b[\w-]*blast\w*\b/g, ' ');
     return t;
   }
-  if((entry === SIL_P10_G.demo || entry === SIL_P10_G.demo2) && SIL_P10_ANY.test(t) && !SIL_P10_ALSO.test(t)) return t.replace(SIL_P10_REMOVE, ' ');
+  if((entry === SIL_P10_G.demo || entry === SIL_P10_G.demo2) && SIL_P10_ANY.test(t) && !silP10Also(t)) return t.replace(SIL_P10_COVERS, '').replace(SIL_P10_REMOVE, ' ');
   if(entry === SIL_P10_G.house && silP10Tripod(t)) return t.replace(/\btripods?\b/g, ' ');
   return t;
 }
