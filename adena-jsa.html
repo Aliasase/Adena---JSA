@@ -7746,6 +7746,7 @@ function silP11Is(verb, obj, t){
 }
 /* "Bleed line", "Tie into line": after these verbs a line with no other name is a pipe */
 function silP11Line(verb, t){ return new RegExp('^(?:\\w+ly )?(?:' + SIL_P11_VERBS[verb] + ')(?: (?:off|down|out|the|a|an|all|old|existing))* lines?(?= |$)(?! (?:sets?|of|voltage|side|crews?|boring|stop\\w*|break\\w*))').test(t); }
+var SIL_P11_GLUEFIT = new RegExp('^(?:prime and |\\w+ly )?(?:' + SIL_P11_VERBS.glue + ') (?:the |all |new )*(?:(?:(?:pvc|cpvc|plastic|pipe|plumbing|conduit|sprinkler|drain) )*(?:fittings|couplings|elbows|tees)|(?:pvc|cpvc|pipe|plumbing|conduit) joints)\\b');
 /* "Tie new pipe into existing main" ties in, with the pipe named before "into" */
 var SIL_P11_TIETO = new RegExp('^(?:\\w+ly )?(?:tie|ties|tying|tap|tapping) (?:the |an? )?(?:[\\w-]+ ){0,3}?(?:' + SIL_P11_OBJ.pipe + '|(?:the |new )lines?)(?: [\\w-]+){0,2}? (?:in )?(?:in)?to (?:the |an? )?(?:[\\w-]+ ){0,3}?(?:' + SIL_P11_OBJ.pipe + '|lines?|mains?|headers?|systems?)(?= |$)');
 var SIL_P11_ANYOBJ = new RegExp('\\b(?:' + SIL_P11_ORDER.map(function(k){ return SIL_P11_OBJ[k]; }).join('|') + ')' + SIL_P11_END);
@@ -7771,7 +7772,9 @@ function silP11LegacyText(entry, t){
   return t;
 }
 /* pressure tests and leak checks. A leak check on a gas line in service never says to raise the pressure (§2) */
-function silP11What(t){ return t.replace(/(\S) (?:in(?! (?:service|place))|inside|under(?! pressure)|beneath|below|above|over|near|behind|beside|next to|along|across|through|alongside|underneath|adjacent to|close to|at|by(?! (?:(?:a|an|the) )?(?:cranes?|fork\w*|telehandlers?|hoists?|excavators?|side\w*|hand|machine)\b)|after|before)(?![\w-])[^,;&]*?(?= (?:with|using)\b|[,;&]|$)/g, '$1'); }
+/* plastic pipe or conduit, not plastic straps, bushings or a box beside it */
+function silP11Plastic(t){ return /\b(?:pvc|cpvc|plastic|poly\w*|hdpe|pex|abs)\b/.test(t.replace(/ (?:with|using|to|into|onto|for) (?:[\w-]+ ){0,3}?(?:pvc|cpvc|plastic|poly\w*|hdpe|pex|abs)\b(?! (?:(?:schedule|sch) ?\d+ )?(?:pip|conduit|duct|line|tub))/g, ' ')); }
+function silP11What(t){ return t.replace(/ with (?:[\w-]+ ){1,4}?(?:nearby|close by)\b/g, '').replace(/ (?:with|using) (?:an? |the )?(?:[\w-]+ )?(?:gas|air) (?:monitors?|meters?|detectors?|gauges?)\b/g, '').replace(/(\S) (?:in(?! (?:service|place))|inside|under(?! pressure)|beneath|below|above|over|near|behind|beside|next to|along|across|through|alongside|underneath|adjacent to|close to|at|by(?! (?:(?:a|an|the) )?(?:cranes?|fork\w*|telehandlers?|hoists?|excavators?|side\w*|hand|machine)\b)|after|before)(?![\w-])[^,;&]*?(?= (?:with|using)\b|[,;&]|$)/g, '$1'); }
 function silP11Test(t, all){
   var held = '(?:tanks?|vessels?|receivers?|hoses?|valves?|cylinders?|manifolds?|headers?|coils?|heat exchangers?|boilers?|fittings?|fire mains?|sprinklers?|(?:piping|sprinkler|plumbing|water|gas|air) systems?|lines?|mains?)\\b';
   var u = silP11What(t), kind = /\b(?:air|pneumatic(?:ally)?|nitrogen|n2)\b/.test(u) && !/\b(?:air (?:handlers?|compressors?|conditioners?))\b/.test(u) || /\b(?:duct\w*|ducting|gas|propane|butane|methane|hydrogen|acetylene|lng|lpg)\b/.test(u) ? 'air' : 'water';
@@ -7847,7 +7850,7 @@ function silP11Job(t, all){
   if(is('install', 'gear')) return 'gearI';
   if(is('install', 'duct') || is('replace', 'duct')) return 'duct';
   if(is('install', 'wire')) return 'term';
-  if(is('glue', 'pipe') || is('glue', 'cond')) return 'glue';
+  if(is('glue', 'pipe') || is('glue', 'cond') || SIL_P11_GLUEFIT.test(t)) return 'glue';
   if(is('thread', 'pipe') || is('thread', 'cond')) return 'thread';
   if(is('drain', 'pipe') || silP11Line('drain', t)) return 'drain';
   if(is('tie', 'pipe') || silP11Line('tie', t) || SIL_P11_TIETO.test(t) || is('replace', 'pipe') || is('install', 'pipe') && /\b(?:connect\w*|join\w*)\b.* to (?:the )?(?:existing|live|old)\b/.test(t)) return refrig ? '' : 'tie';
@@ -7928,8 +7931,8 @@ function silP11Build(text){
   var masks = {}, own = new RegExp('\\b(?:' + ['pipe', 'duct', 'supp', 'hanger', 'insul'].map(function(o){ return SIL_P11_OBJ[o]; }).join('|') + ')', 'g');
   function offProcess(list){ list = from(list, own); if(/\b(?:break\w*|open\w*|unbolt\w*|crack\w*|disconnect\w*|loosen\w*|separat\w*)\b.*\bflanges?\b|\bflanges?\b.*\b(?:breaks?|breaking|broken|open\w*|unbolt\w*|disconnect\w*)\b/.test(t)) return; /* a flange opened anywhere in the step keeps the process lines */ var press = SIL_P11_G23.keys.some(function(k){ return silKeyMatch(t, k); }); off(list.filter(function(h){ return !((press || charged) && h === L.PRESS || charged && h === L.LINE); })); } /* pressure stays where a pump, valve or hydraulics also bring it */
   function maybe(h, n){ if(!from([h], /^(?:valve|valveR|hcyl)$/.test(kind) ? VALVE : kind === 'pump' ? PUMP : kind === 'flange' ? FLANGE : /$^/g).length) return; if(base.indexOf(h) !== -1 && !inRest(h)) soft[silNorm(h)] = 'Confirm first: only if ' + n; }
-  var product = has(SIL_P11_PRODUCT), hot = has(/\b(?:hot|steam|condensate)\b(?! (?:work|tap))/), cold = what(/\b(?:cold|chilled)\b/), burnable = has(/\b(?:fuel|gas|gasoline|diesel|propane|butane|methane|hydrogen|acetylene|lng|lpg|flammable|combustible|natural gas|methanol|solvent)\b/), overhead = has(/\b(?:over ?head|ceilings?)\b/), level = has(/\b(?:floor|ground|grade|slab)[- ]level\b|\bat grade\b|\b(?:on|from) (?:the )?(?:floor|ground)(?=$|[,;.]| (?:and|then|with|before|after|while|as)\b)/), rack = has(/\bpipe ?racks?\b/),
-    above = has(/\b(?:ladders?|step ?ladders?|scaffold\w*|(?:scissor|boom|aerial|man) ?lifts?|manlifts?|mewps?|bucket trucks?|(?:from|in|on|with|using) (?:a |the )?lifts?|roofs?|roof ?top)\b/), fresh = !has(/ for (?:the |a |an )?new\b/) && what(/\bnew\b/), old = has(/\b(?:existing|old|in[- ]service)\b/), plastic = what(/\b(?:pvc|cpvc|plastic|poly\w*|hdpe|pex|abs)\b/), spool = has(/\bspool(?:s|ed|ing)?\b/), vessel = has(/\b(?:tanks?|vessels?|reactors?|digesters?)\b/), cutting = has(/\b(?:cut|cuts|cutting|cut-?off|saw\w*|grind\w*|torch\w*|weld\w*|sheet metal)\b/),
+  var product = has(SIL_P11_PRODUCT), hot = has(/\b(?:hot|steam|condensate)\b(?! (?:work|tap))/), cold = /\b(?:cold|chilled)\b/.test(silP11What(t).replace(/ (?:with|using) (?:an? |the )?(?:cold|chilled)\b/g, ' ')), burnable = has(/\b(?:fuel|gas|gasoline|diesel|propane|butane|methane|hydrogen|acetylene|lng|lpg|flammable|combustible|natural gas|methanol|solvent)\b/), overhead = has(/\b(?:over ?head|ceilings?)\b/), level = has(/\b(?:floor|ground|grade|slab)[- ]level\b|\bat grade\b|\b(?:on|from) (?:the )?(?:floor|ground)(?=$|[,;.]| (?:and|then|with|before|after|while|as)\b)/), rack = has(/\bpipe ?racks?\b/),
+    above = has(/\b(?:ladders?|step ?ladders?|scaffold\w*|(?:scissor|boom|aerial|man) ?lifts?|manlifts?|mewps?|bucket trucks?|(?:from|in|on|with|using) (?:a |the )?lifts?|roofs?|roof ?top)\b/), fresh = /\bnew\b/.test(silP11What(t).replace(/ (?:with|using|for|to|into|onto|on|from|off|of) (?:[\w-]+ ){0,2}?new\b/g, ' ')) /* "new" counts only for the thing worked on */, old = has(/\b(?:existing|old|in[- ]service)\b/), plastic = silP11Plastic(silP11What(t)), spool = has(/\bspool(?:s|ed|ing)?\b(?! of)/), vessel = has(/\b(?:tanks?|vessels?|reactors?|digesters?)\b/), cutting = has(/\b(?:cut|cuts|cutting|cut-?off|saw\w*|grind\w*|torch\w*|weld\w*|sheet metal)\b/),
     live = has(/\b(?<!de-?)(?<!un)(?<!non-?)(?<!not )(?<!before )(?<!until )energi[sz]ed\b|\blive\b(?! (?:loads?|events?|show|audio|stream\w*|conveyors?|tracks?|traffic|rides?|steam|gas|water|air|pip\w+|sewers?|mains?|process|roads?))/), platform = has(/\b(?:platforms?|baskets?)\b/), fallen = base.some(function(h){ return !notes[h] && (/^falls?\b/i.test(h) || h === L.FALL) && h !== L.RACK; });
   f.jobs.forEach(function(j){
     var k = kind = j.k.split(':')[0], sub = j.k.split(':')[1], s = SIL_P11_SHOW[k === 'test' && (sub === 'purge' || sub === 'check') ? sub : k];
@@ -7955,7 +7958,7 @@ function silP11Build(text){
       put(L[h], e, n);
     });
     if(k === 'test' && sub === 'water') put(L.SLIP, false, N.spill);
-    if(k === 'test' && /^(?:air|water)$/.test(sub) && has(/\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) (?:fuel |supply |vapou?r )?(?:lines?|pip\w+|mains?|systems?|headers?|risers?|manifolds?|laterals?)\b/) && !fresh) put(L.GAS, false, N.gas);
+    if(k === 'test' && /^(?:air|water)$/.test(sub) && has(/\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) (?:fuel |supply |vapou?r )?(?:lines?|pip\w+|mains?|systems?|headers?|risers?|manifolds?|laterals?)\b/) && !(fresh && !old)) put(L.GAS, false, N.gas);
     /* what §6 says a step must not show, and what it shows only sometimes */
     var names = product || has(/\bsteam\b/) || spool; /* spools keep their approved Package 003 reading */
     if(/^(?:pipe|hanger|supp|insulate|stripins|seal|thread|glue|drain|test|rmpipe|tie)$/.test(k) && !names) offProcess(SIL_P11_PROCESS.filter(function(h){ return h !== L.RACK || !rack || k !== 'supp'; }));
@@ -8054,7 +8057,7 @@ function silP11Gloves(t){
   var out = [];
   silP11Parts(t).forEach(function(p){
     var x = silP11What(p.t).replace(/\b(?:from|on|onto|off|to|using|with) (?:[\w-]+ )*?(?:ladders?|scaffold\w*|lifts?|platforms?|carts?|tools?|beams?|joists?|columns?|racks?|deck\w*|trusses|truss|structures?|frames?|framing|steel)\b(?! (?:pip|duct|conduit))/g, ' '), pipe = /\bpip(?:e|es|ing)\b/.test(x);
-    var steel = /\bsteel\b/.test(x), metal = /\b(?:duct(?!ile)\w*|sheet ?metal|diffusers?|grilles?|dampers?|alumin(?:um|ium)|copper|brass|bronze|titanium|tin|cast[- ]iron|ductile(?:[- ]iron)?|cable ?trays?|studs?|light fixtures?)\b/.test(x), plastic = /\b(?:pvc|cpvc|plastic|poly\w*|hdpe|pex|abs)\b/.test(x);
+    var steel = /\bsteel\b/.test(x), metal = /\b(?:duct(?!ile)\w*|sheet ?metal|diffusers?|grilles?|dampers?|alumin(?:um|ium)|copper|brass|bronze|titanium|tin|cast[- ]iron|ductile(?:[- ]iron)?|cable ?trays?|studs?|light fixtures?)\b/.test(x), plastic = silP11Plastic(x);
     if(metal && !(steel && !pipe)) out.push('C-000286');
     if(steel || !metal && !plastic || metal && pipe && /\bpip(?:e|es|ing)\b.*\b(?:duct\w*|trays?|fixtures?)\b|\b(?:duct\w*|trays?|fixtures?)\b.*\bpip(?:e|es|ing)\b/.test(x)) out.push('C-000004');
   });
