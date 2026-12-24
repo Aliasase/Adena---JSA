@@ -7453,6 +7453,8 @@ var SIL_P10_ENTER = new RegExp('\\b(?:enter(?:s|ing|ed)?|entry|entries|exit(?:s|
 var SIL_P10_ENTERBAD = new RegExp('\\b(?:enter(?:s|ing|ed)?|in) (?:the )?' + SIL_P10_ALL + ' (?:farms?|areas?|yards?|rooms?)\\b');
 /* getting ready for an entry is not going in (E-6) */
 var SIL_P10_PREP = /\b(?:before|prior to|ahead of|for|after|until|to allow|to prepare for)\b((?: (?!(?:and|then|before|after)\b)[\w-]+){0,4}?) (?:entry|entries|entering|enters?|(?:going|goes|go|climbing|working|work|sending (?:anyone|people|crews?)) (?:in|into|inside|down))\b/g;
+/* solids taken out of a space, not soil handled for one: "Shovel sand out of culvert", not "Backfill culvert with sand" */
+var SIL_P10_DIGOUT = new RegExp('\\b(?:(?:out|from|in|inside|of) (?:(?:of|the|a|an|existing|old|new|storm|sanitary|box|pipe|concrete) ){0,3}|(?:clean|clear|vac|vacuum|jet|flush|wash|muck)\\w* (?:(?:out|the|a|existing|old|storm|sanitary|box|pipe|concrete) ){0,3})' + SIL_P10_ALL + '\\b(?! (?:line )?(?:trench(?:es)?|excavations?|foundations?|pads?|walls?|backfill)\\b)');
 function silP10Low(text){ return (text || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[^\S\n]+/g, ' '); }
 function silP10BlastSpace(t){ return /\b(?:tanks?|vessels?|manholes?|vaults?|silos?|hoppers?|digesters?|clarifiers?|reactors?|lift stations?|wet ?wells?|confined spaces?|ducts?|boilers?|box girders?)\b/.test(t) && !/\b(?:rocks?|quarr\w*|explosives?|shot ?holes?|overburden|mines?|mining|blast holes?|blasting caps?)\b/.test(t); }
 var SIL_P10_CONTENTS = '(?:covers?|lids?|hatch(?:es)?|grat(?:es?|ings?)|sludge|sediment|sand|grit|silt|mud|muck|debris|residues?|product|scale|water|liquids?|contents?|loose material|materials?|media|solids|trash|waste|build ?-?up|deposits?)';
@@ -7545,7 +7547,7 @@ function silP10Build(text){
   base.forEach(function(h){ var g = SIL_P10_GROUP[silNorm(h)]; if(g){ if(h !== L.BULK) old[g] = true; had[h] = true; } });
   var mining = base.indexOf('Blast flyrock exposure') !== -1; /* the mining lines bring their own bulk material line */
   var newSpace = K.liq || K.silo || K.boiler || K.sewer || K.culvert, prepOnly = !f.any;
-  var works = f.inside || (K.liq && f.solids && !f.outside) || T.blast || (T.setIt && !f.outside) || old.cs || ((K.hopper || K.bin) && (T.clean || T.lock || f.prep)) || (K.pit && f.any) || (newSpace && !f.outside && ((K.liq || K.silo || K.boiler) && (T.clean || T.lock || T.blind) )) || (f.any && (T.test || T.vent || T.tripod || T.watch || T.close || T.coverOff));
+  var works = f.inside || (f.solids && !f.outside && (K.liq || SIL_P10_DIGOUT.test(f.t))) || T.blast || (T.setIt && !f.outside) || old.cs || ((K.hopper || K.bin) && (T.clean || T.lock || f.prep)) || (K.pit && f.any) || (newSpace && !f.outside && ((K.liq || K.silo || K.boiler) && (T.clean || T.lock || T.blind) )) || (f.any && (T.test || T.vent || T.tripod || T.watch || T.close || T.coverOff));
   if(!works && !prepOnly && !old.vessel && !old.hop) return null;
   var add = [], drop = {}, at = {};
   function put(t, e, n){ var k = silNorm(t); if(at[k]){ if(e){ at[k].e = true; at[k].note = ''; } return; } add.push(at[k] = {text: t, e: !!e, note: e ? '' : 'Confirm first: only if ' + n}); }
