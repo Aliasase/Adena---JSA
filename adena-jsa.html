@@ -7481,7 +7481,7 @@ var SIL_P10_GROUP = {}; ['cs', 'vessel', 'hop'].forEach(function(g){ TASK_TO_HAZ
 var SIL_P10_PART = /\s*(?:[;,&]|\band\b|\bthen\b)\s*/;
 function silP10Read(text){
   var raw = silP10Low(text); if(!raw.trim()) return null;
-  var prep = false, t = raw.replace(/\bentry permits?\b/g, 'permit').replace(SIL_P10_PREP, function(m, mid){ prep = true; return ' zzprep' + mid + ' '; });
+  var prep = false, t = raw.replace(/\bentry permits?\b/g, 'permit').replace(SIL_P10_PREP, function(m, mid){ if(/ (?:enter|go in|go into|go inside|go down)$/.test(m) && (/^after\b/.test(m) || /\w{2}ing\b/.test(mid))) return m; /* "After testing air enter tank" goes in */ prep = true; return ' zzprep' + mid + ' '; });
   var K = {}, any = false;
   Object.keys(SIL_P10_RX).forEach(function(k){ if(SIL_P10_RX[k].test(t)){ K[k] = true; any = true; } });
   var minePit = /\bpits?\b/.test(t) && !/\bpits?\b/.test(t.replace(SIL_P10_MINEPIT, ' '));
@@ -7509,10 +7509,16 @@ function silP10Read(text){
   /* "Paint outside tank and clean tank": only the first is outside */
   if(out) out = !parts.some(function(x){ return SPACE.test(x) && !/\b(?:outside|exterior|external)\b/.test(x); });
   f.outside = !inside && !T.watch && !T.vent && !T.tripod && !T.test && (out || /\bname ?plates?\b/.test(t));
-  f.inside = inside && !(T.test && !SIL_P10_ENTER.test(bare) && !/\binside\b/.test(bare) && /\b(?:test|check|monitor|sampl|measur)\w* (?:the |for )?(?:air|atmosphere|oxygen|gas)/.test(t)) && !(T.watch && !SIL_P10_ENTER.test(bare.replace(/\bentry (?:attendants?|watch\w*)\b/g, ' ')));
+  /* each part of the step by itself: testing the air in a tank, or standing watch at one, is not going in, but work named beside it is */
+  f.inside = any && parts.some(function(x){
+    var b = x.replace(new RegExp(SIL_P10_ENTERBAD.source, 'g'), ' ').replace(/\bentry (?:attendants?|watch\w*|supervisors?|rescue|team)\b/g, ' ');
+    if(SIL_P10_ENTER.test(b) || /\b(?:inside|interior)\b/.test(b.replace(/\binside (?:diameter|corner|radius)\b/g, ' '))) return true;
+    if(!SIL_P10_IN.test(b)) return false;
+    return !(T.test && /\b(?:test|check|monitor|sampl|measur)\w*\b/.test(b) && air.test(b)) || /\b(?:while|during|when|as|work\w*|weld\w*|crews?)\b/.test(b);
+  });
   f.flow = /\b(?:incoming|in-?flow\w*|inrush\w*|flowing|surcharg\w*|live sewers?|rising (?:water|sewage)|(?:water|sewage|product|liquid|slurry) (?:is |keeps )?(?:coming|running|leaking|seeping|pouring) in)\b/.test(t);
   f.slope = /\b(?:slop(?:e|es|ed|ing)|narrow\w*|taper\w*|converg\w*|cones?|conical|funnel\w*)\b/.test(t);
-  f.solids = /\b(?:sand|sludge|grit|mud|muck|soils?|silt|sediment|gravel|loose (?:material|fill|rock|dirt)|dirt|solids)\b/.test(t) && (f.inside || /\b(?:shovel|remov|clean|clear|vacuum|muck|scoop|jet|dig)\w*\b/.test(t)) && !/\b(?:around|outside|over|beside|next to)\b/.test(t);
+  f.solids = /\b(?:sand|sludge|grit|mud|muck|soils?|silt|sediment|gravel|loose (?:material|fill|rock|dirt)|dirt|solids)\b/.test(t) && (f.inside || /\b(?:shovel|remov|clean|clear|vacuum|muck|scoop|jet|dig)\w*\b/.test(t)) && (f.inside || !new RegExp('\\b(?:around|outside|over|beside|next to|near)(?: (?!(?:and|then|in|inside|into)\\b)[\\w-]+){0,3}? ' + SIL_P10_ALL + '\\b').test(t)); /* soil around a manhole is outside it; sand around a pipe in the manhole is not */
   f.covers = /\bcovers?\b/.test(t);
   f.sewerish = !!(K.mh || K.liq || K.sewer || K.culvert);
   if(!any && !T.test && !T.blind && !T.watch && !T.tripod) return null;
