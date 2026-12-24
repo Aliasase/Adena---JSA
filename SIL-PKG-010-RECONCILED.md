@@ -18,7 +18,7 @@ The Architect's hazard, ten controls, relationships and scope are kept. The Engi
 | E-6 | "Definite" follows the words. A step that says enter, entry, inside, or work or a repair in the space is definite. A step that names the space but not going in ("Clean tank", "Remove sludge from tank", "Sandblast tank", "Pump water out of manhole") is Confirm first | The candidate asks for this on cleaning and pumping. The Engineer applied it the same way to steps 8 and 9, which can also be done from outside. "Before entry" is not going in |
 | E-7 | Entering a silo, sump, lift station, wet well or boiler is definite, like a manhole. Duct, box girder, crawl space, culvert and pits stay Confirm first, as the candidate has them | The note to 1926.1201(a) lists silos, lift stations, boilers and pump pits beside manholes. "Enter manhole" is definite and "Enter lift station" only possible would read as if the lift station were safer |
 | E-8 | On hopper, bin and silo entry, the lines for flowing material, material above and converging walls are definite. The candidate has them Confirm first where the material isn't named | The two hopper lines are definite in the live app today, so Confirm first would weaken them. A hopper is built with sloping walls and holds loose material |
-| E-9 | "Engulfment from bulk material" leaves manholes, vaults, sewers, sumps, lift stations, wet wells, culverts, ducts, crawl spaces, box girders and building pits | H-CS-001 takes its place where water can come in, with the same controls and one more. The others hold no bulk material |
+| E-9 | "Engulfment from bulk material" leaves manholes, vaults, sewers, sumps, lift stations, wet wells, culverts, ducts, crawl spaces, box girders and building pits, **unless the step names solids** (sand, sludge, grit, mud, soil or loose material). Then it shows as definite, with C-000689 | H-CS-001 is the exposure those places have by default. A solids job in one of them, such as shoveling sand out of a sump, still needs the solids line |
 | E-10 | Duplicate lines leave as listed in §5 | The candidate allows it where the line that stays carries the controls. Each pair was checked against §4 |
 | E-11 | On "Open manway", the vessel's own fall line stays and H-FP-003 is not added | "Fall from vessel entry point or manway" already brings the fall and cover controls |
 | E-12 | On building pits, H-FP-003 is added as Confirm first | An open elevator or ride pit is a fall. It replaces the mining lines with the hazard a crew has there |
@@ -146,6 +146,8 @@ These pairings apply on the steps in this package. The same old lines on other w
 
 **The same reading covers:** "Hole watch" (as step 33, all CF, only if it is a confined space watch), "Work inside boiler" (as step 2, with H-CS-001 CF), "Work in wet well" (as step 20), "Enter culvert" and "Enter storm drain" (as step 21, with H-CS-001 CF), "Set precast vault" (as step 36), "Enter bin" (as step 16), and "Install vapor barrier in crawl space" (as step 21).
 
+**Bulk material, where the table says it must not show:** that holds for the step as written. The same space with solids named, such as "Shovel sand out of sump", shows it as definite (E-9).
+
 **No entry lines on work that is plainly outside:** "Paint outside tank", "Replace tank nameplate", "Install duct", "Work in boiler room", "Cut vapor barrier outside". These read as ordinary work.
 
 ## 7. Checks for the build
@@ -165,6 +167,7 @@ The 36 steps, the wordings under the §6 table, every line in §4 picked alone, 
 | Pull pipe with winch (pull lines) | Set up tripod and winch at manhole (pull lines) |
 | Enter wet well with incoming sewage (H-CS-001 definite, C-000687) | Enter dry hopper with loose material (H-CS-001, C-000687) |
 | Enter dry hopper with loose material (material flow) | Enter wet well with incoming sewage (bulk material) |
+| Shovel sand out of sump (bulk material, definite, C-000689) | Enter lift station (bulk material) |
 | Enter tank with agitator (agitator line, C-000686) | Paint outside tank (agitator line, entry lines) |
 | Attendant at confined space ("Rescue difficulty", definite) | Close out confined space permit ("Rescue difficulty", definite; it shows as CF) |
 | Work in crawl space (entry lines, CF) | Cut vapor barrier outside (entry lines) |
