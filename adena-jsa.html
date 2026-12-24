@@ -7769,8 +7769,9 @@ function silP11LegacyText(entry, t){
 /* pressure tests and leak checks. A leak check on a gas line in service never says to raise the pressure (§2) */
 function silP11What(t){ return t.replace(/(\S) (?:in(?! (?:service|place))|inside|under(?! pressure)|beneath|below|above|over|near|behind|beside|next to|along|across|through|alongside|underneath|adjacent to|close to|at|by(?! (?:(?:a|an|the) )?(?:cranes?|fork\w*|telehandlers?|hoists?|excavators?|side\w*|hand|machine)\b)|after|before)\b[^,;&]*?(?= (?:with|using)\b|[,;&]|$)/g, '$1'); }
 function silP11Test(t, all){
+  var held = '(?:tanks?|vessels?|receivers?|hoses?|valves?|cylinders?|manifolds?|headers?|coils?|heat exchangers?|boilers?|fittings?|fire mains?|sprinklers?|(?:piping|sprinkler|plumbing|water|gas|air) systems?|lines?|mains?)\\b';
   /* what is tested decides, not where it is: a pipe under a concrete slab is still a pipe */
-  var named = new RegExp('\\b(?:pressure|hydro\\w*|leak|air|pneumatic(?:ally)?|nitrogen)[- ]?test\\w*' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')|^test(?:s|ed|ing)?' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')' + SIL_P11_END).test(t);
+  var named = new RegExp('\\b(?:pressure|hydro\\w*|leak|air|pneumatic(?:ally)?|nitrogen)[- ]?test\\w*' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + '|' + held + ')|^(?:purg|pressuri[sz]|leak[- ]?check|check)\\w*' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + ')|^test(?:s|ed|ing)?' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')' + SIL_P11_END).test(t);
   if(!named && /\b(?:voltage|circuits?|gfcis?|megg\w*|continuity|insulation (?:resistance )?test\w*|electrical|panels?|cables?|wir(?:e|es|ing)|breakers?|motors?|soils?|concrete|welds?|back ?flow|alarms?|atmospher\w*|pull test\w*|load test\w*)\b/.test(silP11What(t))) return '';
   var line = new RegExp('\\b(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')').test(t), gas = /\b(?:gas|propane|methane|lng|lpg|fuel gas)\b/.test(t);
   var leak = /\bleak(?:s|age)?[- ]?(?:check\w*|survey\w*|inspect\w*)|\bcheck\w*\b.*\b(?:for )?leaks?\b|\b(?:look|sniff|soap)\w*\b.*\bleaks?\b/.test(t) || gas && (/\binspect\w*\b.*\bleaks?\b/.test(t) || /^soap(?:s|ing)?[- ]?(?:test\w*|check\w*)?\b/.test(t));
@@ -7780,10 +7781,9 @@ function silP11Test(t, all){
   if(/\b(?:hydro ?-?test\w*|hydro-?static(?:ally)?(?: test\w*)?)\b/.test(t) && !/\bhydro-?static pressure\b(?! test)/.test(t)) return 'water';
   var u = silP11What(t), kind = /\b(?:air|pneumatic(?:ally)?|nitrogen|n2)\b/.test(u) && !/\b(?:air (?:handlers?|compressors?|conditioners?))\b/.test(u) || /\b(?:duct\w*|ducting|gas|propane|methane|lng|lpg)\b/.test(u) ? 'air' : 'water';
   if(/\bpressur(?:e|i[sz]e)[- ]?(?:and leak )?test\w*|\bpressure[- ]?check\w*|\btest\w*\b.*\b(?:pressure|under pressure|with (?:air|water|nitrogen)(?=$|[,;.]| (?:and|then|at|to|before|for)\b))/.test(t) && (named || !/\b(?:blood|rides?|coasters?|cranes?|trains?|roofs?)\b/.test(u))) return kind;
-  var held = '(?:tanks?|vessels?|receivers?|hoses?|valves?|cylinders?|manifolds?|headers?|coils?|heat exchangers?|boilers?|fittings?|fire mains?|sprinklers?|(?:piping|sprinkler|plumbing|water|gas|air) systems?|lines?|mains?)\\b';
   if(/\bleak[- ]?test\w*/.test(t)) return line || new RegExp('test\\w*' + SIL_P11_GAP + held).test(t) || !/\b(?:roof\w*|windows?|curtain ?walls?|membranes?)\b/.test(u) ? kind : '';
   if(leak && line) return kind;
-  if(new RegExp('\\b(?:air|pneumatic(?:ally)?|nitrogen|n2)[- ]test(?:s|ed|ing)?' + SIL_P11_GAP + held).test(t) && !/\b(?:enter\w*|entry|confined|breath\w*|oxygen|quality)\b/.test(all || t)) return 'air'; /* a tank or hose filled with air to test it (§2) */
+  if(new RegExp('\\b(?:air|pneumatic(?:ally)?|nitrogen|n2)[- ]test(?:s|ed|ing)?' + SIL_P11_GAP + held).test(t) && !(/\bair[- ]test\w* (?:[\w-]+ ){0,3}?(?:tanks?|vessels?|boilers?)\b/.test(t) && /\b(?:enter\w*|entry|breath\w*|oxygen|quality)\b/.test(all || t))) return 'air'; /* a tank or hose filled with air to test it (§2). "Air test tank before entry" is air monitoring */
   if(new RegExp('^test(?:s|ed|ing)?' + SIL_P11_GAP + '(?:hoses?|manifolds?|boilers?|heat exchangers?)' + SIL_P11_END).test(t)) return kind;
   if(new RegExp('\\b(?:pressuri[sz](?:e|es|ing)|pressur(?:e|ing) up|bring(?:ing)?|hydro(?:ing)?|pump(?:s|ing)? up|charg(?:e|es|ing)|fill(?:s|ing)?)' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + held + ')').test(t) && /\b(?:pressuri[sz](?:e|es|ing)|pressur(?:e|ing) up|up to pressure|^hydro(?:ing)?|leaks?|hold (?:the )?pressure|hold(?:ing)? test|(?:pressure|leak|air|hydro\w*)[- ]?test\w*|to test)\b/.test(all || t) && !/\bfill\w*\b.*\b(?:tanks?|vessels?|receivers?|boilers?)\b/.test(u)) return kind; /* put under pressure to find leaks */
   if(line && new RegExp('\\b(?:air |pneumatic(?:ally)? )?test(?:s|ing)?' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')' + SIL_P11_END).test(t) && !/\bsamples?\b/.test(t)) return kind;
@@ -7798,7 +7798,8 @@ function silP11Job(t, all){
   if(/\bcharg(?:e|es|ing)\b/.test(t) && /\b(?:refrigerants?|freon|hvac|chillers?|air condition\w*|ac (?:units?|systems?)|heat pumps?|rtus?)\b/.test(t) && !/\bbatter/.test(t)) return 'charge';
   var first = SIL_P11_ANYOBJ.exec(t); /* conduit, duct, lights and motors for refrigeration equipment are still this package's work */
   if(refrig && !(first && !/\bpip|lines?\b|mains?\b|valves?\b|flanges?\b|fittings?\b|refrig|sets?\b|freon/.test(first[0])) && !is('install', 'pipe') && !is('insulate', 'pipe') && !is('install', 'insul') && !is('install', 'hanger') && !is('install', 'supp')) return '';
-  if(SIL_P11_STARTUP.test(t) && !/\b(?:rides?|coasters?|vehicles?|trains?|excavators?|cranes?|lifts?|generators?|trucks?)\b/.test(silP11What(t))) return 'startup';
+  var run = SIL_P11_STARTUP.exec(t); /* a ride, crane or lift started up is not this work, a fan started from a lift is */
+  if(run && !/\b(?:rides?|coasters?|vehicles?|trains?|excavators?|cranes?|lifts?|generators?|trucks?)\b/.test(run[0] + (/^(?:the )?(?:rides?|coasters?)\b/.test(t) ? ' ride' : ''))) return 'startup';
   if(is('insulate', 'pipe') || is('insulate', 'duct') || is('insulate', 'valve')) return 'insulate';
   if(/\b(?:install|put|appl|wrap|add)\w*\b(?: [\w-]+){0,2} insulation (?:on|to|around|over)\b.*\b(?:pip(?:e|es|ing)|ducts?|ductwork|lines?)\b/.test(t)) return 'insulate';
   if(is('install', 'insul') || is('replace', 'insul')) return is('replace', 'insul') ? 'stripins' : 'insulate';

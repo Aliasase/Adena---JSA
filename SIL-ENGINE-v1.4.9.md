@@ -32,7 +32,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg011.js` (new) — the 40 approved steps with every line, every note and nothing extra; the wordings under the tables; every line of §4 picked alone on 61 steps; the pairs of §7; other names for the same work; 49 steps that only look like this work; 15 of the steps joined with 15 other jobs in both orders, 17 of this package's own jobs joined with each other, and 30 jobs in 14 places; and the app's words, conditions and notes compared with `SIL-PKG-011-RECONCILED.md` | 7,403 pass, 0 fail |
+| `tests/sil-pkg011.js` (new) — the 40 approved steps with every line, every note and nothing extra; the wordings under the tables; every line of §4 picked alone on 61 steps; the pairs of §7; other names for the same work; 49 steps that only look like this work; 15 of the steps joined with 15 other jobs in both orders, 17 of this package's own jobs joined with each other, and 30 jobs in 14 places; and the app's words, conditions and notes compared with `SIL-PKG-011-RECONCILED.md` | 7,464 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
