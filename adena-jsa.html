@@ -7517,7 +7517,8 @@ function silP10Read(text){
   T.setIt = new RegExp('\\b(?:set|sets|setting|install\\w*|plac(?:e|es|ing)) (?:(?!(?:and|then|on|in|at|over|near|under|with|by|from|for|to|crane|outriggers?)\\b)[\\w-]+ ){0,3}?(?:tanks?|vessels?|manholes?|vaults?|lift stations?|wet ?wells?)\\b' + SIL_P10_NOTIN).test(t);
   /* "Paint outside tank and clean tank": only the first is outside */
   if(out) out = !parts.some(function(x){ return SPACE.test(x) && !/\b(?:outside|exterior|external)\b/.test(x); });
-  f.outside = !inside && !T.watch && !T.vent && !T.tripod && !T.test && (out || /\bname ?plates?\b/.test(t));
+  /* opening, isolating or closing a space is done from outside: "from outside" takes nothing off it */
+  f.outside = !T.cover && !T.manway && !T.lock && !T.blind && !T.close && !inside && !T.watch && !T.vent && !T.tripod && !T.test && (out || /\bname ?plates?\b/.test(t));
   /* each part of the step by itself: testing the air in a tank, or standing watch at one, is not going in, but work named beside it is */
   f.inside = any && parts.some(function(x){
     var b = x.replace(new RegExp(SIL_P10_ENTERBAD.source, 'g'), ' ').replace(/\bentry (?:attendants?|watch\w*|supervisors?|rescue|team)\b/g, ' ');
@@ -7588,6 +7589,7 @@ function silP10Build(text){
   /* an entry that shows both the entry lines and the vessel lines shows each hazard once (E-10) */
   f.merged = !!(entry && old.vessel);
   if(f.merged) [L.VOXY, L.VRESCUE, L.BULK].forEach(off);
+  if(f.merged && T.manway) [L.OXY, L.TOX].forEach(function(h){ put(h, true); }); /* the opening breathes on the crew outside too, as "Open manway" shows */
   if(f.merged && at[silNorm(L.BULK)]) add = add.filter(function(x){ return x.text !== L.BULK; });
   if(!entry && old.vessel && K.manway && !f.inside){ [L.VRESCUE, L.HEAT].forEach(function(h){ if(base.indexOf(h) !== -1){ off(h); put(h, false, N.inside); } }); }
   /* the open hole */
