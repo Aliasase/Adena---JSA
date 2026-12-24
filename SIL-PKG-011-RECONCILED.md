@@ -27,6 +27,7 @@ The Architect's three hazards, eleven controls, relationships and scope are kept
 | E-15 | "Hidden utilities…" and "Unstable structure during phased demo" get controls only where pipe, duct or conduit is demolished. Other demolition work stays in P9-U2 | They belong to the demolition trade |
 | E-16 | "Charge refrigerant" loses the battery line and shows nothing until refrigerant work is taken up (P11-U2) | As the candidate says. C-000695 must not be used there, because it tells the crew to bleed the line down, and the refrigerant rules have not been read |
 | E-17 | On a powered threader, H-BT-002 brings C-000276 in place of C-000004. "Thread pipe" alone keeps C-000004, and H-BT-010 is Confirm first | Package 003 decision P3-U1: no gloves at an exposed rotating spindle |
+| E-18 | "Start up equipment" shows "Unexpected energization during maintenance" as Confirm first, not definite | Its controls say to lock out and verify zero energy, which is wrong for a planned start-up. The candidate keeps isolation to adjustments (Codex review of `7441c5c`) |
 
 Checked with no change needed: every reused control number exists and keeps its registry label. 1926.404(f)(6) and (f)(7) say what the candidate says. The Chemical Safety Board bulletin supports C-000699 (Garner, North Carolina, June 9, 2009: gas purged indoors, three workers killed). NIOSH says fibrous glass can harm the eyes, skin and lungs. Megger's insulation testing guide supports discharging the cable after a test (C-000703).
 
@@ -152,7 +153,7 @@ H-BT-001, H-BT-002, H-BT-010, H-BT-017, H-BT-018, H-BT-023, H-BT-024, H-DF-021, 
 | 26 | Align coupling | Fit; Start; Moving parts; Strain; Shock (CF, only if electrical parts are exposed) |
 | 27 | Replace bearing | Fit; Start; Moving parts; Shifting; Strain; H-HW-008 (CF, only if the parts are hot) |
 | 28 | Replace gearbox | Same as step 27, with Crush; "Chemical exposure from lubricants and process fluids" (CF, only if oil can leak or spill) |
-| 29 | Start up equipment | Moving parts; Start; Shock (CF, only if electrical parts are exposed); Pressure (CF, only if it holds pressure) |
+| 29 | Start up equipment | Moving parts (guards, clear people, all-clear); Start (CF, only if someone has to reach in or adjust it); Shock (CF, only if electrical parts are exposed); Pressure (CF, only if it holds pressure) |
 
 **A word in the step makes its line definite.** "Overhead", "ceiling" or "pipe rack" does that for Height, "hot" or "steam" for burns, "fiberglass" for H-PE-003, "gas" with "leak check" or "purge" for H-PE-002, and "live" or "energized" for Arc. When a ladder, lift, scaffold or roof is named, the Package 005 lines show as today, H-BT-017 is not added beside them, and H-BT-018 is definite.
 
@@ -223,6 +224,7 @@ The 40 steps, the wordings under both tables, every line in §4 picked alone, pl
 | Install light fixtures (Shock, definite) | Install conduit (Shock, definite; it shows as CF) |
 | Megger test cable, shock alone (C-000703) | Install outlets, shock alone (C-000703) |
 | Replace motor (Start, definite) | Install motor (Start, definite; it shows as CF) |
+| Start up equipment, moving parts alone (C-000698) | Start up equipment (Start, definite; it shows as CF), and moving parts alone (the lockout controls) |
 | Thread pipe on powered threader (H-BT-010 definite; C-000276 on cuts) | Thread pipe by hand (H-BT-010) |
 | Glue PVC pipe (chemical line) | Install steel pipe (chemical line) |
 | Insulate hot pipe (burns, definite) | Insulate new cold pipe (burns) |
