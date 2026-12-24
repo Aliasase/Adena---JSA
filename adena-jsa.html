@@ -7771,7 +7771,7 @@ function silP11LegacyText(entry, t){
   if(entry === SIL_P11_G.drywall) return t.replace(SIL_P11_TRACK, ' ');
   return t;
 }
-var SIL_P11_GASPART = /\b(?:gas|propane|natural gas) (?:meters?|fittings?|connections?|connectors?|valves?|regulators?|(?:appliance|meter|heater|range|grill|unit) connections?|stubs?|stub[- ]?outs?)\b/;
+var SIL_P11_GASPART = /\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) (?:(?:water |unit |space )?heaters?|boilers?|furnaces?|burners?|appliances?|equipment|ranges?|grills?|systems?|manifolds?|headers?|hoses?|tanks?|cylinders?|bottles?|services?|unions?|joints?|meters?|fittings?|connections?|connectors?|valves?|regulators?|(?:appliance|meter|heater|range|grill|unit) connections?|stubs?|stub[- ]?outs?)\b/;
 /* pressure tests and leak checks. A leak check on a gas line in service never says to raise the pressure (§2) */
 /* plastic pipe or conduit, not plastic straps, bushings or a box beside it */
 function silP11Plastic(t){ return /\b(?:pvc|cpvc|plastic|poly\w*|hdpe|pex|abs)\b/.test(t.replace(/ (?:with|using|to|into|onto|for) (?:[\w-]+ ){0,3}?(?:pvc|cpvc|plastic|poly\w*|hdpe|pex|abs)\b(?! (?:(?:schedule|sch) ?\d+ )?(?:pip|conduit|duct|line|tub))/g, ' ')); }
@@ -7782,7 +7782,7 @@ function silP11Test(t, all){
   var line = new RegExp('\\b(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')').test(t) || SIL_P11_GASPART.test(t), gas = /\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg)\b/.test(t);
   var leak = /\bleak(?:s|age)?[- ]?(?:check\w*|survey\w*|inspect\w*)|\bcheck\w*\b.*\b(?:for )?leaks?\b|\b(?:look|sniff|soap)\w*\b.*\bleaks?\b/.test(t) || gas && (/\binspect\w*\b.*\bleaks?\b/.test(t) || /^soap(?:s|ing)?[- ]?(?:test\w*|check\w*)?\b/.test(t));
   /* a leak check on a gas line the step calls live or in service never raises the pressure, unless a pressure test is named (§2) */
-  var live = /\b(?:live|active|charged|pressuri[sz]ed|energi[sz]ed) (?:[\w-]+ ){0,2}?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg|fuel|lines?|pip\w+|mains?)\b|\bin[- ](?:service|operation|use)\b|\bunder pressure\b|\b(?:operating|working|normal|service|existing|current|line) pressure\b/.test(t) || /\b(?:gas|leak|combustible gas) (?:detectors?|monitors?|meters?)\b|\bsniff\w*\b/.test(t.replace(/\bgas meters?\b(?! *$)/g, ' '));
+  var live = /\b(?:live|active|charged|pressuri[sz]ed|energi[sz]ed) (?:[\w-]+ ){0,2}?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg|fuel|lines?|pip\w+|mains?)\b|\bin[- ](?:service|operation|use)\b|\bunder pressure\b|\b(?:operating|working|normal|service|existing|current|line) pressure\b/.test(t) || /\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg|leak) (?:detectors?|monitors?|meters?)\b|\bsniff\w*\b/.test(t.replace(/\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) meters?\b(?! *$)/g, ' '));
   var raised = /\b(?:pressure|air|pneumatic(?:ally)?|nitrogen|hydro)[- ]?test\w*|\bhydro-?static\w*|\bpressuri[sz](?:e|es|ing)\b|\bpressur(?:e|ing) up\b|\b(?:with|using) (?:\w+ )?(?:air|nitrogen)\b|\bpump\w* up\b|\braise\w*\b|\b(?:to|with|using) (?:a |an )?(?:test pressure|(?:about |around )?\d[\d,.]* ?(?:psig?|lbs?|pounds|bar|kpa|inches (?:of )?water))\b/.test(t)
     || /\b(?:[\d.]+|one and (?:a|one) half|twice|double) ?(?:x|times|%|percent)?(?: (?:of|the|normal|its))* (?:operating|working|normal|service|line) pressure\b|\babove (?:operating|working|normal|service|line) pressure\b/.test(t)
     || /\bhold(?:s|ing)?\b.*\b(?:pressure|psig?|bar|kpa)\b/.test(all || t);
@@ -7865,10 +7865,10 @@ function silP11Job(t, all){
 /* the parts of the step, each with the verb or the object it shares with its neighbor: "cut and thread pipe", "carry pipe and thread it" */
 /* "leak test gas line while in service" and "turn on gas and check for leaks" are one job on a live gas line, not two */
 function silP11Low(text){
-  var t = silP10Low(text); if(!/\b(?:gas|propane)\b/.test(t) || !/\bleaks?\b|\b(?:test|check)\w*\b/.test(t)) return t;
+  var t = silP10Low(text); if(!/\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg)\b/.test(t) || !/\bleaks?\b|\b(?:test|check)\w*\b/.test(t)) return t;
   return t.replace(/ (?:while|when|once|with|after) (?:(?:it|it'?s|its|still|is|the|line|system) )*(?:in[- ]service|in operation|in use|live|under pressure)\b/g, ' in service')
-    .replace(/ (?:while|when|once|with|after) (?:the )?gas (?:is |has been |was )?(?:turned )?(?:back )?on\b| after turning (?:the )?gas (?:back )?on\b| after turning (?:back )?on (?:the )?gas\b/g, ' in service')
-    .replace(/^turn(?:s|ing)? (?:(?:back )?on (?:the )?gas|(?:the )?gas (?:back )?on)(?: line)?(?:,| and| then| to)+ (?:leak[- ]?(?:test|check)|check|test)(?:ing)?(?: (?:the|all|lines?|pip\w+|systems?|fittings|connections|joints|it|for leaks|with soap))*$/, 'leak check live gas line');
+    .replace(/ (?:while|when|once|with|after) (?:the )?(?:natural )?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) (?:is |has been |was )?(?:turned )?(?:back )?on\b| after turning (?:the )?(?:natural )?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) (?:back )?on\b| after turning (?:back )?on (?:the )?(?:natural )?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg)\b/g, ' in service')
+    .replace(/^turn(?:s|ing)? (?:(?:back )?on (?:the )?(?:natural )?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg)|(?:the )?(?:natural )?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) (?:back )?on)(?: line)?(?:,| and| then| to)+ (?:leak[- ]?(?:test|check)|check|test)(?:ing)?(?: (?:the|all|lines?|pip\w+|systems?|fittings|connections|joints|it|for leaks|with soap))*$/, 'leak check live gas line');
 }
 function silP11Parts(t){
   var P = t.split(SIL_P11_PART).map(function(x){ return x.trim(); }).filter(Boolean), last = '', objs = P.map(function(x){ var m = SIL_P11_ANYOBJ.exec(x); return m ? m[0].trim() : ''; });
