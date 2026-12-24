@@ -7939,7 +7939,7 @@ function silP11Build(text){
     if(/^(?:insulate|test|drain|glue)$/.test(k) && !cutting && !spool) off([L.CUTS]); /* the process piping cuts line, by its newer name */
     if(k === 'seal') off(SIL_P11_PUMPL);
     if(k === 'charge') off([L.BATT]); /* charging refrigerant is not battery work (E-16) */
-    if(/^(?:stripins|rmpipe|rmduct|rmcond)$/.test(k) && !(k === 'rmpipe' && vessel) && !/\b(?:demo\w*|tear(?:ing)? out|strip(?:ping)? out|dismantl\w*)\b/.test(j.t)) off(SIL_P11_DEMO);
+    if(/^(?:stripins|rmpipe|rmduct|rmcond)$/.test(k) && !(k === 'rmpipe' && vessel) && !f.rest.some(function(x){ return /^(?:remov\w*|tak(?:e|ing) (?:down|out|off)|pull(?:ing)? out)\b/.test(x); }) /* something else is removed too (E-14) */ && !/\b(?:demo\w*|tear(?:ing)? out|strip(?:ping)? out|dismantl\w*)\b/.test(j.t)) off(SIL_P11_DEMO);
     if(/^hcylX?$/.test(k) && silHazards10(silP10Low(text).replace(/\bhydraulic (?:[\w-]+ )?cylinders?\b/g, ' ')).indexOf(L.GASCYL) === -1) off([L.GASCYL]);
     if(k === 'valve' && !old && !live){ maybe(L.PRESS, N.service); maybe(L.SUDDEN, N.service); }
     if(/^(?:valve|valveR|pump|hcyl)$/.test(k) && !has(/\bhoses?\b/)) maybe(L.HOSE, N.hose);

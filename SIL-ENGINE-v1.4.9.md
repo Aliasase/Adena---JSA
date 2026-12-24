@@ -32,7 +32,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg011.js` (new) — the 40 approved steps with every line, every note and nothing extra; the wordings under the tables; every line of §4 picked alone on 61 steps; the pairs of §7; other names for the same work; 49 steps that only look like this work; 15 of the steps joined with 15 other jobs in both orders, and 14 of this package's own jobs joined with each other; and the app's words, conditions and notes compared with `SIL-PKG-011-RECONCILED.md` | 6,126 pass, 0 fail |
+| `tests/sil-pkg011.js` (new) — the 40 approved steps with every line, every note and nothing extra; the wordings under the tables; every line of §4 picked alone on 61 steps; the pairs of §7; other names for the same work; 49 steps that only look like this work; 15 of the steps joined with 15 other jobs in both orders, and 14 of this package's own jobs joined with each other; and the app's words, conditions and notes compared with `SIL-PKG-011-RECONCILED.md` | 6,135 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -49,7 +49,7 @@
 
 **No approved check changed its expectation.** The Package 009 helper that collects "Confirm first" notes for its mixed steps did not know the new notes, so it read "Install conduit" as showing a definite fall. It now reads them, as the drawer does. The six checks that would have to change are in §5, untouched.
 
-A side-by-side run of 2,421 phrases quoted in the earlier suites against v1.4.8-p1 shows 93 that change. 84 gain lines and lose none, and 3 show the same lines in another order. The other 6 lose wrong lines: pump lines on sealing a roof or a duct, demolition lines on removing ductwork or a pipe spool, and process piping lines on pipe supports and on piping taken off a tank.
+A side-by-side run of 2,421 phrases quoted in the earlier suites against v1.4.8-p1 shows 93 that change. 85 gain lines and lose none, and 3 show the same lines in another order. The other 5 lose wrong lines: pump lines on sealing a roof or a duct, demolition lines on removing a pipe spool, and process piping lines on pipe supports and on piping taken off a tank.
 
 ## 4. Engineer decisions made during implementation (for Architect validation)
 
