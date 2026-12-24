@@ -59,7 +59,7 @@ const S32 = [
   ['Set mats for drill rig', {def: 'DR-002', cond: RIG, off: 'DR-003', on: {'DR-002': '664 448 449 450'}, c: '376', sure: [/^pinch points from material handling$/i]}],
   ['Raise mast', MAST],
   ['Lower mast', MAST],
-  ['Call in utility locates', {sure: [UTIL], c: '669', ctxt: [CALL811], not: [CAVE, FALLIN]}],
+  ['Call in utility locates', {sure: [UTIL], notC: '669', ctxt: [CALL811, DIG24], not: [CAVE, FALLIN]}], /* no drilling named: the two general utility controls (SIL-PKG-009-RECONCILED.md §6) */
   ['Operate drill rig', DRILL],
   ['Drill holes with drill rig', DRILL],
   ['Drill piers', DRILL],
@@ -224,8 +224,8 @@ E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id)).forEach(h => { const got = E
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000658' && k <= 'C-000671'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id));
-check('181 hazards, 5 of them H-DR', E.SIL_DATA.hazards.length === 181 && NEWH.length === 5);
-check('661 controls, 14 of them new', Object.keys(E.SIL_DATA.controls).length === 661 && NEWC.length === 14);
+check('185 hazards, 5 of them H-DR', E.SIL_DATA.hazards.length === 185 && NEWH.length === 5);
+check('672 controls, 14 of them new', Object.keys(E.SIL_DATA.controls).length === 672 && NEWC.length === 14);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-008-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '';
