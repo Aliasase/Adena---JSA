@@ -3,7 +3,7 @@
 # SIL Package 011 — Pipe, Duct, Electrical and Mechanical: Engineer Baseline
 
 **Prepared:** December 24, 2026 (UTC) · **App checked:** v1.4.8-p1 (`c8573e3`)
-**Scope:** On December 24, 2026 (12:24 UTC), after Package 010, the Product Owner picked "Pipe and electrical" from four groups of everyday steps that show nothing. The question described the group as "Pipe, duct, electrical and mechanical (9 steps)", with "Pressure test pipe" and "Install conduit" as the examples. That is **Part A**. The mapping also found wrong lines, and lines that bring no controls, on steps of the same trades. That is **Part B**. **Part B is not in scope until the Product Owner adds it.** Without his yes, leave it out. His pick does not authorize a merge, a build or a release.
+**Scope:** On December 24, 2026 (12:24 UTC), after Package 010, the Product Owner picked "Pipe and electrical" from four groups of everyday steps that show nothing. The question described the group as "Pipe, duct, electrical and mechanical (9 steps)", with "Pressure test pipe" and "Install conduit" as the examples. That is **Part A**. The mapping also found wrong lines, and lines that bring no controls, on steps of the same trades. That is **Part B**. **Update, December 24, 2026 (12:36 UTC):** asked whether to add both, he said "Yes, add both". Part B is in scope; see `SIL-PKG-011-RECONCILED.md`. His pick does not authorize a merge, a build or a release.
 
 ## 1. Direction for this package
 
@@ -88,7 +88,9 @@ The old library matches words. It knows "process pipe", "flange", "valve", "pump
 10. **Strain** from long wire pulls and from overhead or awkward lifting. The approved strain lines are worded for bolting tools, rebar and forms.
 11. **Glue and primer vapor** (PVC) and **insulation fibers and dust.**
 
-# Part B — Wrong lines, and lines that bring no controls (waiting on the Product Owner)
+# Part B — Wrong lines, and lines that bring no controls (added by the Product Owner)
+
+When this was sent to the Architect, Part B was still waiting on the Product Owner. He added it on December 24, 2026 (12:36 UTC).
 
 ## 5. Wrong lines
 
