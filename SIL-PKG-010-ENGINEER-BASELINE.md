@@ -3,7 +3,7 @@
 # SIL Package 010 — Confined Space: Engineer Baseline
 
 **Prepared:** December 24, 2026 (UTC) · **App checked:** v1.4.7-p1 (`73df756`)
-**Scope:** On December 24, 2026 (01:28 UTC), after Package 009, the Product Owner picked "Confined space" from four gaps. The question described it this way: "the right hazards show, but rescue, access and entrapment bring up no controls when picked alone." That is **Part A**. The mapping also found wrong and missing lines on confined space steps. That is **Part B**, and the Product Owner is being asked whether to include it. The baseline roles hold: the Architect drafts, the Engineer reviews and builds. His pick does not authorize a merge or a release.
+**Scope:** On December 24, 2026 (01:28 UTC), after Package 009, the Product Owner picked "Confined space" from four gaps. The question described it this way: "the right hazards show, but rescue, access and entrapment bring up no controls when picked alone." That is **Part A**. The mapping also found wrong and missing lines on confined space steps. That is **Part B**. **Update, December 24, 2026 (01:35 UTC):** asked whether to add both, he said "Yes, add both". Part B is in scope; see `SIL-PKG-010-RECONCILED.md`. The baseline roles hold: the Architect drafts, the Engineer reviews and builds. His pick does not authorize a merge or a release.
 
 ## 1. Direction for this package
 
@@ -88,9 +88,9 @@ The first four are on 25 of the 36 steps. The two atmosphere lines do bring cont
 
 **Not in this package.** On some of these steps, lines from other trades also bring no control alone: "Strains and sprains from improper lifting", "Hand injury", "Poor body mechanics", the pump lines, "Skin irritation and sensitization", "Ventilation deficiency", "Unexpected energization" and "Improper grounding". They belong to those trades and stay in the register (P8-U2, P9-U2).
 
-# Part B — Wrong and missing lines (waiting on the Product Owner)
+# Part B — Wrong and missing lines (added by the Product Owner)
 
-Draft this part as its own section, so it can be left out if he says no.
+When this was sent to the Architect, Part B was still waiting on the Product Owner. He added it on December 24, 2026 (01:35 UTC).
 
 ## 4. The gaps
 
