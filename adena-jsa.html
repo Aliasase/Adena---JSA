@@ -7953,11 +7953,12 @@ function silP11Build(text){
     off(base.filter(function(h){ var a = at[silNorm(h)]; return calm.indexOf(h) === -1 && !(a && a.e); }));
   }
   /* each job is also read by itself: sealing a duct takes nothing off a pump, and PVC in one job says nothing about steel in another */
-  if(f.jobs.length > 1 && !spool) f.jobs.forEach(function(j){
+  if(f.jobs.length > 1) f.jobs.forEach(function(j){
     var r = j.t === t ? null : silP11All(j.t); if(!r) return;
     r.rows.forEach(function(x){
       var k = silNorm(x.text);
       if(x.text === L.FALL && !x.e && (level || above || placed10 || platform && fallen) || x.text === L.OVER && !x.e && level) return; /* where the crew works is said once for the whole step */
+      if(/\bspool/.test(j.t) && SIL_P11_PROCESS.indexOf(x.text) !== -1 && base.indexOf(x.text) === -1 && !at[k]) return; /* a spool made and tested in one step keeps its approved Package 003 reading */
       if(x.e){ drop[k] = false; soft[k] = ''; if(base.indexOf(x.text) !== -1 && !at[k]) notes[x.text] = ''; else put(x.text, true); }
       else if(!at[k] && (base.indexOf(x.text) === -1 || drop[k])) put(x.text, false, x.note.replace('Confirm first: only if ', ''));
     });
