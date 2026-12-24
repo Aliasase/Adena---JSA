@@ -26,7 +26,7 @@ The Architect's three hazards, eleven controls, relationships and scope are kept
 | E-14 | "Remove pipe", "Remove duct" and "Remove conduit" are treated like "Remove pipe insulation": the demolition lines leave. If something else is removed too ("Remove ductwork and floor grating"), they stay. "Demo pipe" and "Demo duct" keep them | Same word, same fault. An approved Package 005 check (EX-271) keeps the demolition lines on the grating step |
 | E-15 | "Hidden utilities…" and "Unstable structure during phased demo" get controls only where pipe, duct or conduit is demolished. Other demolition work stays in P9-U2 | They belong to the demolition trade |
 | E-16 | "Charge refrigerant" loses the battery line and shows nothing until refrigerant work is taken up (P11-U2) | As the candidate says. C-000695 must not be used there, because it tells the crew to bleed the line down, and the refrigerant rules have not been read |
-| E-17 | On a powered threader, H-BT-002 brings C-000276 in place of C-000004. "Thread pipe" alone keeps C-000004, and H-BT-010 is Confirm first | Package 003 decision P3-U1: no gloves at an exposed rotating spindle |
+| E-17 | On a powered threader, H-BT-002 brings C-000276, and both glove instructions leave: C-000004 and the old "Wear proper cut-resistant gloves appropriate for the task". The app already does this at a drill press. "Thread pipe" alone keeps C-000004, and H-BT-010 is Confirm first | Package 003 decision P3-U1: no gloves at an exposed rotating spindle |
 | E-18 | "Start up equipment" shows "Unexpected energization during maintenance" as Confirm first, not definite | Its controls say to lock out and verify zero energy, which is wrong for a planned start-up. The candidate keeps isolation to adjustments (Codex review of `7441c5c`) |
 
 Checked with no change needed: every reused control number exists and keeps its registry label. 1926.404(f)(6) and (f)(7) say what the candidate says. The Chemical Safety Board bulletin supports C-000699 (Garner, North Carolina, June 9, 2009: gas purged indoors, three workers killed). NIOSH says fibrous glass can harm the eyes, skin and lungs. Megger's insulation testing guide supports discharging the cable after a test (C-000703).
@@ -225,7 +225,8 @@ The 40 steps, the wordings under both tables, every line in §4 picked alone, pl
 | Megger test cable, shock alone (C-000703) | Install outlets, shock alone (C-000703) |
 | Replace motor (Start, definite) | Install motor (Start, definite; it shows as CF) |
 | Start up equipment, moving parts alone (C-000698) | Start up equipment (Start, definite; it shows as CF), and moving parts alone (the lockout controls) |
-| Thread pipe on powered threader (H-BT-010 definite; C-000276 on cuts) | Thread pipe by hand (H-BT-010) |
+| Thread pipe on powered threader (H-BT-010 definite; cuts alone brings C-000276) | Thread pipe by hand (H-BT-010) |
+| Thread pipe by hand, cuts alone (C-000004) | Thread pipe on powered threader, cuts alone (C-000004, the old cut-resistant glove line) |
 | Glue PVC pipe (chemical line) | Install steel pipe (chemical line) |
 | Insulate hot pipe (burns, definite) | Insulate new cold pipe (burns) |
 | Insulate pipe with fiberglass (H-PE-003, definite) | Install pipe (H-PE-003) |
