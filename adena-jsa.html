@@ -7770,10 +7770,10 @@ function silP11LegacyText(entry, t){
 function silP11Test(t, all){
   if(/\b(?:voltage|circuits?|gfcis?|megg\w*|continuity|insulation (?:resistance )?test\w*|electrical|panels?|cables?|wir(?:e|es|ing)|breakers?|motors?|soils?|concrete|welds?|back ?flow|alarms?|atmospher\w*|pull test\w*|load test\w*)\b/.test(t)) return '';
   var line = new RegExp('\\b(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')').test(t), gas = /\b(?:gas|propane|methane|lng|lpg|fuel gas)\b/.test(t);
-  var leak = /\bleak(?:s|age)?[- ]?(?:check\w*|survey\w*|inspect\w*)|\bcheck\w*\b.*\b(?:for )?leaks?\b|\b(?:look|sniff|soap)\w*\b.*\bleaks?\b/.test(t);
+  var leak = /\bleak(?:s|age)?[- ]?(?:check\w*|survey\w*|inspect\w*)|\bcheck\w*\b.*\b(?:for )?leaks?\b|\b(?:look|sniff|soap)\w*\b.*\bleaks?\b/.test(t) || gas && (/\binspect\w*\b.*\bleaks?\b/.test(t) || /^soap(?:s|ing)?[- ]?(?:test\w*|check\w*)?\b/.test(t));
   if(/^(?:barricad\w*|cordon\w*|flag\w*|rope|sign)\b.*\bfor\b/.test(t)) return ''; /* keeping people out of a test area is its own step */
   if(/\bpurg\w*/.test(t) && gas && !/\bpurge (?:weld|dam)/.test(t)) return 'purge';
-  if(leak && gas && line) return 'check';
+  if(leak && gas && line && !(/\bpressur(?:e[- ]?test\w*|e up|i[sz]\w*)|\b(?:air|pneumatic(?:ally)?|nitrogen|leak|hydro)[- ]?test\w*|\bpump\w* up\b|\b(?:charg|fill)\w*\b.*\bwith (?:air|nitrogen)\b/.test(t) && !/\bpressuri[sz]ed (?:[\w-]+ )?(?:lines?|pip\w+|mains?)\b/.test(t))) return 'check'; /* a line put under pressure to find the leak is a pressure test (§2) */
   if(/\b(?:hydro ?-?test\w*|hydro-?static(?:ally)?(?: test\w*)?)\b/.test(t) && !/\bhydro-?static pressure\b(?! test)/.test(t)) return 'water';
   var kind = /\b(?:air|pneumatic(?:ally)?|nitrogen|n2)\b/.test(t) && !/\b(?:air (?:handlers?|compressors?|conditioners?))\b/.test(t) ? 'air' : /\b(?:duct\w*|ducting)\b/.test(t) || gas ? 'air' : 'water';
   if(/\bpressur(?:e|i[sz]e)[- ]?(?:and leak )?test\w*|\bpressure[- ]?check\w*|\btest\w*\b.*\b(?:pressure|under pressure|with (?:air|water|nitrogen)(?=$|[,;.]| (?:and|then|at|to|before|for)\b))/.test(t) && !/\b(?:blood|rides?|coasters?|cranes?|trains?|roofs?)\b/.test(t)) return kind;
@@ -7782,7 +7782,7 @@ function silP11Test(t, all){
   var held = '(?:tanks?|vessels?|receivers?|hoses?|valves?|cylinders?|manifolds?|headers?|coils?|heat exchangers?|boilers?|fittings?|fire mains?|sprinklers?|(?:piping|sprinkler|plumbing|water|gas|air) systems?|lines?|mains?)\\b';
   if(new RegExp('\\b(?:air|pneumatic(?:ally)?|nitrogen|n2)[- ]test(?:s|ed|ing)?' + SIL_P11_GAP + held).test(t) && !/\b(?:enter\w*|entry|confined|breath\w*|oxygen|quality)\b/.test(all || t)) return 'air'; /* a tank or hose filled with air to test it (§2) */
   if(new RegExp('^test(?:s|ed|ing)?' + SIL_P11_GAP + '(?:hoses?|manifolds?|boilers?|heat exchangers?)' + SIL_P11_END).test(t)) return kind;
-  if(new RegExp('\\b(?:pressuri[sz]\\w*|pressur(?:e|ing) up|pump(?:s|ing)? up|charg(?:e|es|ing)|fill(?:s|ing)?)' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + held + ')').test(t) && /\b(?:leaks?|hold (?:the )?pressure|hold(?:ing)? test|(?:pressure|leak|air|hydro\w*)[- ]?test\w*|to test)\b/.test(all || t) && !/\bfill\w*\b.*\b(?:tanks?|vessels?|receivers?|boilers?)\b/.test(t)) return kind; /* put under pressure to find leaks */
+  if(new RegExp('\\b(?:pressuri[sz](?:e|es|ing)|pressur(?:e|ing) up|bring(?:ing)?|hydro(?:ing)?|pump(?:s|ing)? up|charg(?:e|es|ing)|fill(?:s|ing)?)' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + held + ')').test(t) && /\b(?:pressuri[sz](?:e|es|ing)|pressur(?:e|ing) up|up to pressure|^hydro(?:ing)?|leaks?|hold (?:the )?pressure|hold(?:ing)? test|(?:pressure|leak|air|hydro\w*)[- ]?test\w*|to test)\b/.test(all || t) && !/\bfill\w*\b.*\b(?:tanks?|vessels?|receivers?|boilers?)\b/.test(t)) return kind; /* put under pressure to find leaks */
   if(line && new RegExp('\\b(?:air |pneumatic(?:ally)? )?test(?:s|ing)?' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')' + SIL_P11_END).test(t) && !/\bsamples?\b/.test(t)) return kind;
   return '';
 }
