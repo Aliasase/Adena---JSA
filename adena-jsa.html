@@ -7734,7 +7734,7 @@ var SIL_P11_VERBS = {
   install: 'install\\w*|hang|hangs|hanging|hung|run|runs|running|(?:set|sets|setting)(?! up)|plac(?:e|es|ing)|(?:lay|lays|laying)(?! out)|rout(?:e|es|ing)|erect\\w*|mount\\w*|fit|fits|fitting|fabricat\\w*|assembl\\w*|connect\\w*|join|joins|joining|build|building|extend\\w*|position\\w*|rough(?:ing)?[- ]?in|put(?:ting)? (?:up|in)|make up|making up|pre-?fab\\w*|spool up|solder\\w*|press|crimp\\w*|groov\\w*|secur\\w*|strap|strapping|bolt up',
   replace: 'replac\\w*|chang(?:e|es|ing)(?:[- ]?outs?)?|swap\\w*(?: out)?|renew\\w*|remove and replace', remove: 'remov\\w*|tak(?:e|ing) (?:down|out|off)|pull(?:ing)? out|uninstall\\w*',
   demo: 'demo|demos|demo\'?ing|demolish\\w*|demolition|tear(?:ing)? out|strip(?:ping)? out|dismantl\\w*', thread: 'thread|threads|threading|ream|reams|reaming', glue: 'glu(?:e|es|ing)|cement(?:s|ing)?|solvent[- ]weld\\w*|prim(?:e|es|ing)',
-  tie: 'ti(?:e|es)[- ]?in(?:to| to)?|tying in(?:to| to)?|tap(?:ping)? into|cut(?:ting)? into', drain: 'drain|drains|draining|bleed|bleeding|blow(?:ing)? down|depressuriz\\w*', insulate: 'insulat(?:e|es|ing)|wrap|wrapping', seal: 'seal|seals|sealing|caulk\\w*',
+  tie: 'ti(?:e|es)[- ]?in(?:to| to)?|tying in(?:to| to)?|tap(?:ping)? into|(?:cut|break)(?:ting|ing)? into', drain: 'drain|drains|draining|bleed|bleeding|blow(?:ing)? down|depressuriz\\w*', insulate: 'insulat(?:e|es|ing)|wrap|wrapping', seal: 'seal|seals|sealing|caulk\\w*',
   open: 'break|breaks|breaking|open|opens|opening|unbolt\\w*|crack|cracking|disconnect\\w*', bend: 'bend|bends|bending', pull: 'pull|pulls|pulling|fish|fishing', term: 'terminat\\w*|splic\\w*', land: 'land|lands|landing|strip|strips|stripping', wire: 'wire|wires|wiring', align: '(?:laser )?align\\w*',
   handle: 'carry|carries|carrying|mov(?:e|es|ing)|unload\\w*|load|loads|loading|stag(?:e|es|ing)|haul\\w*|deliver\\w*|lift by hand'
 };
@@ -7744,6 +7744,8 @@ function silP11Is(verb, obj, t){
   var k = verb + '|' + obj; if(!SIL_P11_RX[k]) SIL_P11_RX[k] = new RegExp((SIL_P11_LEAD[verb] ? '(?:^|\\b(?:to|and|\\w+ly|crews?|we) )' : '\\b') + '(?:' + SIL_P11_VERBS[verb] + ')' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ[obj] + ')' + SIL_P11_END + (verb === 'install' || verb === 'remove' || verb === 'replace' ? '|^(?:[\\w-]+ ){0,2}?(?:' + SIL_P11_OBJ[obj] + ') (?:' + {install: 'install(?:ation|s|ing)?|rough[- ]?in|fit[- ]?up|hanging', remove: 'removal', replace: 'replacements?|change[- ]?outs?'}[verb] + ')\\b' : ''));
   return SIL_P11_RX[k].test(t);
 }
+/* "Bleed line", "Tie into line": after these verbs a line with no other name is a pipe */
+function silP11Line(verb, t){ return new RegExp('^(?:\\w+ly )?(?:' + SIL_P11_VERBS[verb] + ')(?: (?:off|down|out|the|a|an|all|old|existing))* lines?(?= |$)(?! (?:sets?|of|voltage|side|crews?|boring|stop\\w*|break\\w*))').test(t); }
 var SIL_P11_ANYOBJ = new RegExp('\\b(?:' + SIL_P11_ORDER.map(function(k){ return SIL_P11_OBJ[k]; }).join('|') + ')' + SIL_P11_END);
 var SIL_P11_PART = /\s*(?:[;,&]|\band then\b|\band\b|\bthen\b|\bbefore\b|\bafter\b|\bprior to\b)\s*/;
 var SIL_P11_MOBILE = /\b(?:fork ?lifts?|fork ?trucks?|telehandlers?|lulls?|cranes?|(?:boom|scissor|aerial|man) ?lifts?|manlifts?|mewps?|cherry pickers?|bucket trucks?|trucks?|trailers?|excavators?|back ?hoes?|loaders?|skid ?steers?|dozers?|bulldozers?|rollers?|graders?|vehicles?|traffic|heavy equipment|mobile equipment|equipment (?:operators?|traffic|nearby)|haul roads?|road ?ways?|carts?|tuggers?|side ?booms?|pipe ?layers?)\b/;
@@ -7765,7 +7767,7 @@ function silP11LegacyText(entry, t){
   return t;
 }
 /* pressure tests and leak checks. A leak check on a gas line in service never says to raise the pressure (§2) */
-function silP11Test(t){
+function silP11Test(t, all){
   if(/\b(?:voltage|circuits?|gfcis?|megg\w*|continuity|insulation (?:resistance )?test\w*|electrical|panels?|cables?|wir(?:e|es|ing)|breakers?|motors?|soils?|concrete|welds?|back ?flow|alarms?|atmospher\w*|pull test\w*|load test\w*)\b/.test(t)) return '';
   var line = new RegExp('\\b(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')').test(t), gas = /\b(?:gas|propane|methane|lng|lpg|fuel gas)\b/.test(t);
   var leak = /\bleak(?:s|age)?[- ]?(?:check\w*|survey\w*|inspect\w*)|\bcheck\w*\b.*\b(?:for )?leaks?\b|\b(?:look|sniff|soap)\w*\b.*\bleaks?\b/.test(t);
@@ -7777,6 +7779,10 @@ function silP11Test(t){
   if(/\bpressur(?:e|i[sz]e)[- ]?(?:and leak )?test\w*|\bpressure[- ]?check\w*|\btest\w*\b.*\b(?:pressure|under pressure|with (?:air|water|nitrogen)(?=$|[,;.]| (?:and|then|at|to|before|for)\b))/.test(t) && !/\b(?:blood|rides?|coasters?|cranes?|trains?|roofs?)\b/.test(t)) return kind;
   if(/\bleak[- ]?test\w*/.test(t)) return line || !/\b(?:roof\w*|windows?|curtain ?walls?|membranes?)\b/.test(t) ? kind : '';
   if(leak && line) return kind;
+  var held = '(?:tanks?|vessels?|receivers?|hoses?|valves?|cylinders?|manifolds?|headers?|coils?|heat exchangers?|boilers?|fittings?|fire mains?|sprinklers?|(?:piping|sprinkler|plumbing|water|gas|air) systems?|lines?|mains?)\\b';
+  if(new RegExp('\\b(?:air|pneumatic(?:ally)?|nitrogen|n2)[- ]test(?:s|ed|ing)?' + SIL_P11_GAP + held).test(t) && !/\b(?:enter\w*|entry|confined|breath\w*|oxygen|quality)\b/.test(all || t)) return 'air'; /* a tank or hose filled with air to test it (§2) */
+  if(new RegExp('^test(?:s|ed|ing)?' + SIL_P11_GAP + '(?:hoses?|manifolds?|boilers?|heat exchangers?)' + SIL_P11_END).test(t)) return kind;
+  if(new RegExp('\\b(?:pressuri[sz]\\w*|pressur(?:e|ing) up|pump(?:s|ing)? up|charg(?:e|es|ing)|fill(?:s|ing)?)' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + held + ')').test(t) && /\b(?:leaks?|hold (?:the )?pressure|hold(?:ing)? test|(?:pressure|leak|air|hydro\w*)[- ]?test\w*|to test)\b/.test(all || t) && !/\bfill\w*\b.*\b(?:tanks?|vessels?|receivers?|boilers?)\b/.test(t)) return kind; /* put under pressure to find leaks */
   if(line && new RegExp('\\b(?:air |pneumatic(?:ally)? )?test(?:s|ing)?' + SIL_P11_GAP + '(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')' + SIL_P11_END).test(t) && !/\bsamples?\b/.test(t)) return kind;
   return '';
 }
@@ -7785,7 +7791,7 @@ var SIL_P11_STARTUP = /\b(?:start(?:s|ing)?(?:[- ]?up)?|commission\w*|bump(?:ing
 function silP11Job(t, all){
   var is = function(v, ob){ return silP11Is(v, ob, t); };
   if(/\bmegg(?:er\w*|ing)\b|\binsulation (?:resistance )?test\w*|\bhi-?pot\w*/.test(t)) return 'megger';
-  var refrig = SIL_P11_REFRIG.test(t), test = refrig ? '' : silP11Test(t); if(test) return 'test:' + test; /* a refrigerant line is never bled down or tested from here (E-16) */
+  var refrig = SIL_P11_REFRIG.test(t), test = refrig ? '' : silP11Test(t, all); if(test) return 'test:' + test; /* a refrigerant line is never bled down or tested from here (E-16) */
   if(/\bcharg(?:e|es|ing)\b/.test(t) && /\b(?:refrigerants?|freon|hvac|chillers?|air condition\w*|ac (?:units?|systems?)|heat pumps?|rtus?)\b/.test(t) && !/\bbatter/.test(t)) return 'charge';
   if(refrig && !is('install', 'pipe') && !is('insulate', 'pipe') && !is('install', 'insul') && !is('install', 'hanger') && !is('install', 'supp')) return '';
   if(SIL_P11_STARTUP.test(t) && !/\b(?:rides?|coasters?|vehicles?|trains?|excavators?|cranes?|lifts?|generators?|trucks?)\b/.test(t)) return 'startup';
@@ -7828,8 +7834,8 @@ function silP11Job(t, all){
   if(is('install', 'wire')) return 'term';
   if(is('glue', 'pipe') || is('glue', 'cond')) return 'glue';
   if(is('thread', 'pipe') || is('thread', 'cond')) return 'thread';
-  if(is('drain', 'pipe')) return 'drain';
-  if(is('tie', 'pipe') || is('replace', 'pipe') || is('install', 'pipe') && /\b(?:connect\w*|join\w*)\b.* to (?:the )?(?:existing|live|old)\b/.test(t)) return SIL_P11_REFRIG.test(t) ? '' : 'tie';
+  if(is('drain', 'pipe') || silP11Line('drain', t)) return 'drain';
+  if(is('tie', 'pipe') || silP11Line('tie', t) || is('replace', 'pipe') || is('install', 'pipe') && /\b(?:connect\w*|join\w*)\b.* to (?:the )?(?:existing|live|old)\b/.test(t)) return SIL_P11_REFRIG.test(t) ? '' : 'tie';
   if(is('install', 'pipe') && !/\b(?:run|set|place)\w* (?:[\w-]+ ){0,2}(?:lasers?|levels?)\b/.test(t)) return 'pipe';
   return '';
 }
