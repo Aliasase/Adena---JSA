@@ -19,7 +19,7 @@ The Architect's hazard, ten controls, relationships and scope are kept. The Engi
 | E-7 | Entering a silo, sump, lift station, wet well or boiler is definite, like a manhole. Duct, box girder, crawl space, culvert and pits stay Confirm first, as the candidate has them | The note to 1926.1201(a) lists silos, lift stations, boilers and pump pits beside manholes. "Enter manhole" is definite and "Enter lift station" only possible would read as if the lift station were safer |
 | E-8 | On hopper, bin and silo entry, the lines for flowing material, material above and converging walls are definite. The candidate has them Confirm first where the material isn't named | The two hopper lines are definite in the live app today, so Confirm first would weaken them. A hopper is built with sloping walls and holds loose material |
 | E-9 | "Engulfment from bulk material" leaves manholes, vaults, sewers, sumps, lift stations, wet wells, culverts, ducts, crawl spaces, box girders and building pits, **unless the step names solids** (sand, sludge, grit, mud, soil or loose material). Then it shows as definite, with C-000689 | H-CS-001 is the exposure those places have by default. A solids job in one of them, such as shoveling sand out of a sump, still needs the solids line |
-| E-10 | Duplicate lines leave as listed in §5 | The candidate allows it where the line that stays carries the controls. Each pair was checked against §4 |
+| E-10 | Duplicate lines leave as listed in §5 | The candidate allows it where the line that stays carries the controls. Each pair was checked against §4: the line that stays, or the two lines together, bring every control the one that leaves brings today |
 | E-11 | On "Open manway", the vessel's own fall line stays and H-FP-003 is not added | "Fall from vessel entry point or manway" already brings the fall and cover controls |
 | E-12 | On building pits, H-FP-003 is added as Confirm first | An open elevator or ride pit is a fall. It replaces the mining lines with the hazard a crew has there |
 | E-13 | On "Lockout tank before entry", "Unexpected energization" brings C-000242 and C-000686, and "Improper grounding" leaves | Same treatment as "Lockout ride before track access" in Package 009. The lockout line brings nothing by itself today |
@@ -60,7 +60,7 @@ References stay out of crew wording. "Permit entry" means the duty is for permit
 
 | Line | Controls when picked alone |
 |---|---|
-| Rescue difficulty | C-000683; C-000684; C-000692; C-000688; old "Establish and document rescue plan before anyone enters"; old "Have rescue equipment immediately available at entry point" |
+| Rescue difficulty | C-000683; C-000684; C-000692; C-000688; old "Establish and document rescue plan before anyone enters"; old "Have rescue equipment immediately available at entry point". On tank and vessel entry (steps 4, 5, 13), where it replaces the permit rescue line, all nine old entry controls plus C-000683, C-000684, C-000692 and C-000688 |
 | Limited access and egress | C-000688; C-000684; C-000683 |
 | Engulfment from bulk material | C-000686; C-000689; C-000683; C-000684 |
 | Entrapment from converging walls | C-000689; C-000686; C-000688; C-000683; C-000684 |
@@ -88,7 +88,7 @@ These pairings apply on the steps in this package. The same old lines on other w
 | Where | Leaves | Stays |
 |---|---|---|
 | Tank or vessel entry (steps 4, 5, 13) | "Oxygen deficiency or toxic atmosphere inside vessel" | "Oxygen deficiency or enrichment" and "Toxic / hazardous atmosphere" |
-| Same | "Rescue difficulty in permit-required confined space" | "Rescue difficulty" |
+| Same | "Rescue difficulty in permit-required confined space" | "Rescue difficulty", with the nine old entry controls the other line brings today |
 | Same | "Engulfment from bulk material" | "Engulfment from residual process material" |
 | Hopper, bin and silo entry | "Limited access and egress"; "Engulfment from bulk material" | "Poor access and egress in confined chute areas"; "Engulfment from material flow…" |
 | Removing sludge or other contents from a tank, and removing a manhole cover | The nine demolition lines | Entry and opening lines. "Demolish tank" keeps the demolition lines |
@@ -172,6 +172,7 @@ The 36 steps, the wordings under the §6 table, every line in §4 picked alone, 
 | Attendant at confined space ("Rescue difficulty", definite) | Close out confined space permit ("Rescue difficulty", definite; it shows as CF) |
 | Work in crawl space (entry lines, CF) | Cut vapor barrier outside (entry lines) |
 | Enter manhole, rescue alone (C-000683, C-000684) | Enter manhole, access alone (the two old rescue lines) |
+| Enter tank, rescue alone (the nine old entry controls and C-000683) | Enter manhole, rescue alone (old "Force ventilate continuously during manned entry") |
 | Weld inside tank, flammable atmosphere alone (C-000135) | Enter manhole, flammable atmosphere alone (C-000135) |
 | Dig trench (excavation lines) | Dig trench (entry lines) |
 
