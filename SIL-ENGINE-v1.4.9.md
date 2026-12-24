@@ -14,7 +14,7 @@
 | SIL data (`SIL_DATA`) | 3 hazards, H-PE-001 to H-PE-003, and 11 controls, C-000693 to C-000703, with the condition of `SIL-PKG-011-RECONCILED.md` §2. No existing control text changed |
 | SIL engine | A new layer in front of the earlier packages. It reads each part of a step for one of the jobs of §5 and §6 (`silP11Read`), adds that job's lines, takes off the lines §6 says do not belong (`silP11Build`), and sets what each line brings when picked alone (`silP11Own`, §4). Everything else the earlier packages show stays. A step with none of these jobs goes to the earlier code unchanged. `silHazards` and `silControls` are now that layer; the Package 010 layer is unchanged under `silHazards10` and `silControls10` |
 | Wherever the line shows (E-13) | "Unexpected energization", "Improper grounding" and "Electrical shock" bring the §4 controls on any electrical step, and a plain lockout gets the mechanical set |
-| Old library word matching | "Seal" on something other than a pump no longer reads as pump work (`silP11LegacyText`, §6) |
+| Old library word matching | "Seal" on something other than a pump no longer reads as pump work, and "track" in track lighting no longer reads as drywall track (`silP11LegacyText`, §6) |
 | Suggestion drawer | A conditional line carries a "Confirm first" note that states its own condition (`silP11ConfirmNotes`). Every condition is worded as in §5 and §6 |
 | Version identifiers | Header comment, `<meta application-version>`, `APP_VERSION 1.4.9`, `APP_BUILD p1`; `sw.js` `CACHE_NAME adena-jsa-v1.4.9-p1` |
 
@@ -32,7 +32,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg011.js` (new) — the 40 approved steps with every line, every note and nothing extra; the wordings under the tables; every line of §4 picked alone on 61 steps; the pairs of §7; other names for the same work; 49 steps that only look like this work; 15 of the steps joined with 15 other jobs in both orders, 17 of this package's own jobs joined with each other, and 30 jobs in 14 places; and the app's words, conditions and notes compared with `SIL-PKG-011-RECONCILED.md` | 7,501 pass, 0 fail |
+| `tests/sil-pkg011.js` (new) — the 40 approved steps with every line, every note and nothing extra; the wordings under the tables; every line of §4 picked alone on 61 steps; the pairs of §7; other names for the same work; 49 steps that only look like this work; 15 of the steps joined with 15 other jobs in both orders, 17 of this package's own jobs joined with each other, and 30 jobs in 14 places; and the app's words, conditions and notes compared with `SIL-PKG-011-RECONCILED.md` | 7,658 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -41,15 +41,15 @@
 | `tests/sil-pkg006.js` | 513 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg007.js` | 1,606 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg008.js` | 3,896 pass, 0 fail — changed only in the two library counts |
-| `tests/sil-pkg009.js` | 7,240 pass, 0 fail — changed in the two library counts, and one helper now also reads the new notes (see below) |
-| `tests/sil-pkg010.js` | 3,181 pass, 0 fail — changed in the two library counts, and its version check no longer names 1.4.8. One more line to check than before ("Pull cable in manhole" also shows shock) |
+| `tests/sil-pkg009.js` | 7,240 pass, 0 fail — changed in the two library counts, one phrase of §5, and one helper that now also reads the new notes (see below) |
+| `tests/sil-pkg010.js` | 3,181 pass, 0 fail — changed in the two library counts and five phrases of §5, and its version check no longer names 1.4.8. One more line to check than before ("Pull cable in manhole" also shows shock) |
 | `tests/cf-deploy-pinned.test.sh` | 19 pass, 0 fail |
 | Script syntax (every inline script and `sw.js`) | pass |
 | `tests/browser-functional.js`, `tests/browser-update-path.js` | **not run** — no browser in the Engineer's environment. The PO's check on the live app covers loading, the update from v1.4.8-p1, the "Confirm first" notes, saved JSAs and offline use |
 
-**No approved check changed its expectation.** The Package 009 helper that collects "Confirm first" notes for its mixed steps did not know the new notes, so it read "Install conduit" as showing a definite fall. It now reads them, as the drawer does. The six checks that would have to change are in §5, untouched.
+**The only approved expectations that changed are the six in §5, as the Architect authorized.** The Package 009 helper that collects "Confirm first" notes for its mixed steps did not know the new notes, so it read "Install conduit" as showing a definite fall. It now reads them, as the drawer does.
 
-A side-by-side run of 2,421 phrases quoted in the earlier suites against v1.4.8-p1 shows 96 that change. 88 gain lines and lose none, and 3 show the same lines in another order. The other 5 lose wrong lines: pump lines on sealing a roof or a duct, demolition lines on removing a pipe spool, and process piping lines on pipe supports and on piping taken off a tank.
+A side-by-side run of 2,421 phrases quoted in the earlier suites against v1.4.8-p1 shows 102 that change. 93 gain lines and lose none, and 3 show the same lines in another order. The other 6 lose wrong lines: pump lines on sealing a roof or a duct, drywall lines on track lighting, demolition lines on removing a pipe spool, and process piping lines on pipe supports and on piping taken off a tank.
 
 ## 4. Engineer decisions made during implementation (for Architect validation)
 
@@ -63,26 +63,26 @@ A side-by-side run of 2,421 phrases quoted in the earlier suites against v1.4.8-
 | ED-P11-6 | Pipe spools keep the process piping lines and the pressure reading approved in Package 003, and gain the §5 lines. | 26 approved checks. |
 | ED-P11-7 | "Hot", "cold" and "storm" in front of a pipe, line or duct no longer bring the weather lines on these steps, and "steel" in front of a pipe, duct or conduit no longer brings the steel erection lines. Weather the step names itself, such as freezing temperatures, keeps its lines (Codex review of `7f3744a`). "Insulate cold water pipe" showed hypothermia, and "Install steel pipe" showed a leading edge fall. | Wrong hazards on an ordinary step. |
 | ED-P11-8 | "Install refrigerant piping" shows step 1 without the pressure line. Other refrigerant work, leak checks and pressure tests included, is read as before. A refrigerant line beside the work does not count (Codex review of `a619bb3`). | E-16: C-000695 must not be used on refrigerant (Codex review of `7e3a9b5`). |
-| ED-P11-9 | Ordinary steps next to the 40 follow the closest one: replacing a light, outlet, transformer or switchgear follows installing it; "Replace air handler" is step 15 with shock and energization definite; "Install gearbox" is step 24 without the electrical lines; "Remove cable tray" is "Remove conduit"; "Remove pipe supports" is "Remove duct"; "Leak check pipe" with no gas named is a pressure test; an air or nitrogen test on a tank, hose or valve, and a pipe or line put under pressure, gas lines too, are pressure tests (Codex reviews of `bdf7e7b` and `04112b5`). The thing tested decides, not the place, as in "Pressure test pipe under concrete slab", and a line the step calls live or pressurized keeps its pressure lines as definite (Codex review of `165ae24`). A stated test pressure or test gas always makes it a pressure test (Codex review of `eb60291`). "Air test tank before entry" is air monitoring as before; "Bleed line" and "Tie into line" name no line and are steps 8 and 7, and "Break into pipe" is step 7; "Hook up motor", "Connect motor leads" and "Connect power" are "Terminate wire"; "Weld pipe supports" loses the process piping lines; "Thread conduit" and "Glue conduit" are steps 4 and 5; "Install hydraulic cylinder" loses the gas cylinder line. | They showed nothing or the wrong work. No new words. |
+| ED-P11-9 | Ordinary steps next to the 40 follow the closest one: replacing a light, outlet, transformer or switchgear follows installing it; "Replace air handler" is step 15 with shock and energization definite; "Install gearbox" is step 24 without the electrical lines; "Remove cable tray" is "Remove conduit"; "Remove pipe supports" is "Remove duct"; "Leak check pipe" with no gas named is a pressure test; an air or nitrogen test on a tank, hose or valve, and a pipe or line put under pressure, gas lines too, are pressure tests (Codex reviews of `bdf7e7b` and `04112b5`). The thing tested decides, not the place, as in "Pressure test pipe under concrete slab", and a line the step calls live or pressurized keeps its pressure lines as definite (Codex review of `165ae24`). A stated test pressure or test gas always makes it a pressure test (Codex review of `eb60291`). A leak check on a gas line the step calls live or in service, such as "Test live gas line for leaks", shows step 12's gas line as definite with C-000699 and never says to raise the pressure, unless a pressure test is named (Architect review of `470973e`, finding 2). "Air test tank before entry" is air monitoring as before; "Bleed line" and "Tie into line" name no line and are steps 8 and 7, and "Break into pipe" is step 7; "Hook up motor", "Connect motor leads" and "Connect power" are "Terminate wire"; "Weld pipe supports" loses the process piping lines; "Thread conduit" and "Glue conduit" are steps 4 and 5; "Install hydraulic cylinder" loses the gas cylinder line. | They showed nothing or the wrong work. No new words. |
 | ED-P11-10 | In a step with two jobs, each part is also read by itself, for its lines and its controls, also when both jobs are in this package, as in "Replace pump and seal duct" (Codex review of `7e3a9b5`). Jobs joined by "while", "or", "followed by", a slash, "during", a plus sign or a full stop count as two (Codex reviews of `fba5dfe` and `19e69cb`). An exclusion takes a line away only when the job's own word brought it, so "Seal duct next to pump" keeps the pump lines. "Install pipe and weld steel beam" shows the steel lines the pipe hid before. | Mixed steps must not lose lines. |
 | ED-P11-11 | On a ride step with two jobs, C-000613 and the tool tether control could be missing if the control list was opened before the hazard list. The layer now reads the hazards first, so the list is the same either way. The fault is in v1.4.8-p1 too. | Found while testing. No wording change. |
-| ED-P11-12 | "Electrical" for E-13 means wiring, panels, breakers, motors, generators, lights, outlets, conduit, transformers and similar. Wall and concrete panels, hydraulic motors, wire rope, and proximity, limit, float and pressure switches do not count. | Architect finding 4: actual electrical exposure. |
-| ED-P11-13 | At a powered threader with no other work named, the two glove controls and the old glove line leave the whole control list, not only the cuts and hand lines. Handling or any other job named in the step brings them back. | E-17. Another line could bring them back beside C-000276. |
+| ED-P11-12 | "Electrical" for E-13 means wiring, panels, breakers, motors, generators, lights, outlets, conduit, transformers and similar. Wall and concrete panels, hydraulic motors, wire rope, and proximity, limit, float and pressure switches do not count. A step that names electrical work and also hydraulic work, or a lockout of something not electrical, brings both isolation sets, with C-000060 when hydraulics are named (Architect review of `470973e`, finding 3). Ride and tank lockouts keep their own. | Architect finding 4: actual electrical exposure. |
+| ED-P11-13 | At a powered threader with no other work named, the two glove controls and the old glove line leave the whole control list, not only the cuts and hand lines. Handling or any other job named in the step brings them back. "Hand injury" alone goes by the material of each part of the step: copper, aluminum, brass, cast iron and sheet metal bring C-000286, steel or pipe with no material named brings C-000004, and a step with both brings both (Architect review of `470973e`, finding 4). PVC and other plastic pipe brings neither, because §4 names no glove for it. | E-17. Another line could bring them back beside C-000276. |
 
-## 5. Architect decision needed: six approved checks
+## 5. Six approved checks, changed as the Architect authorized
 
-`SIL-PKG-011-RECONCILED.md` §7 says that if an approved check would have to change, the Engineer stops and brings it to the Architect first. Six steps are named "is read as before" in earlier suites, and the approved §5 now gives them lines. **The checks are untouched, and the app holds those six exact steps as they were in v1.4.8-p1** (`SIL_P11_HOLD`). Every other wording of the same work shows the new lines.
+Six steps were named "is read as before" in the Package 009 and 010 suites, and the approved §5 gives them lines. The Engineer held them and brought them to the Architect, who accepted a narrow change for each (Architect review of `470973e`, finding 1). The hold (`SIL_P11_HOLD`) is gone.
 
-| Step | Check | What §5 says it should show |
+| Step | Check | What the app shows now |
 |---|---|---|
-| Insulate duct | `tests/sil-pkg010.js`, "words that only look like a confined space" | Step 13. §5 names this wording |
-| Install air handler and duct | same | Steps 14 and 15 |
-| Install sewer pipe in trench | same | Step 1, with today's trench lines |
-| Test gas line for leaks | same | Step 12 |
-| Install lights inside show building | same | Step 18 |
-| Install track lighting and test | `tests/sil-pkg009.js`, "words that only look like ride testing" | Step 18 |
+| Insulate duct | `tests/sil-pkg010.js`, "words that only look like a confined space" | Step 13 |
+| Install air handler and duct | same | Steps 14 and 15, both jobs' lines |
+| Install sewer pipe in trench | same | Step 1, with every trench line and its controls |
+| Test gas line for leaks | same | Step 12, gas as Confirm first |
+| Install lights inside show building | same | Step 18, no confined space line |
+| Install track lighting and test | `tests/sil-pkg009.js`, "words that only look like ride testing" | Step 18, no ride testing or drywall line |
 
-**Proposed exact change:** the five Package 010 checks keep "not read as a confined space" (`silP10All` returns nothing) and compare the Package 010 layer (`silHazards10`) with the layer under it, in place of the whole app. The Package 009 check keeps "shows no ride testing line" and "not read as ride testing" (`silP9Read` returns nothing) and drops the comparison of the whole app. `SIL_P11_HOLD` is removed. Nothing else changes in those suites.
+**The exact change:** for those five Package 010 phrases the check still says "not read as a confined space", and compares the Package 010 layer with the layer under it. For the one Package 009 phrase the check still says "not read as ride testing" and "shows no ride testing line". Every other phrase in both checks is still compared in the whole app. `tests/sil-pkg011.js` now checks the six outcomes from end to end: the approved lines and notes, nothing else, and each line's controls picked alone.
 
 ## 6. Still open
 
