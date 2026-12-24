@@ -7771,6 +7771,7 @@ function silP11LegacyText(entry, t){
   if(entry === SIL_P11_G.drywall) return t.replace(SIL_P11_TRACK, ' ');
   return t;
 }
+var SIL_P11_GASPART = /\b(?:gas|propane|natural gas) (?:meters?|fittings?|connections?|connectors?|valves?|regulators?|(?:appliance|meter|heater|range|grill|unit) connections?|stubs?|stub[- ]?outs?)\b/;
 /* pressure tests and leak checks. A leak check on a gas line in service never says to raise the pressure (§2) */
 /* plastic pipe or conduit, not plastic straps, bushings or a box beside it */
 function silP11Plastic(t){ return /\b(?:pvc|cpvc|plastic|poly\w*|hdpe|pex|abs)\b/.test(t.replace(/ (?:with|using|to|into|onto|for) (?:[\w-]+ ){0,3}?(?:pvc|cpvc|plastic|poly\w*|hdpe|pex|abs)\b(?! (?:(?:schedule|sch) ?\d+ )?(?:pip|conduit|duct|line|tub))/g, ' ')); }
@@ -7778,10 +7779,14 @@ function silP11What(t){ return t.replace(/ with (?:[\w-]+ ){1,4}?(?:nearby|close
 function silP11Test(t, all){
   var held = '(?:tanks?|vessels?|receivers?|hoses?|valves?|cylinders?|manifolds?|headers?|coils?|heat exchangers?|boilers?|fittings?|fire mains?|sprinklers?|(?:piping|sprinkler|plumbing|water|gas|air) systems?|lines?|mains?)\\b';
   var u = silP11What(t), kind = /\b(?:air|pneumatic(?:ally)?|nitrogen|n2)\b/.test(u) && !/\b(?:air (?:handlers?|compressors?|conditioners?))\b/.test(u) || /\b(?:duct\w*|ducting|gas|propane|butane|methane|hydrogen|acetylene|lng|lpg)\b/.test(u) ? 'air' : 'water';
-  var line = new RegExp('\\b(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')').test(t), gas = /\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg)\b/.test(t);
+  var line = new RegExp('\\b(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + ')').test(t) || SIL_P11_GASPART.test(t), gas = /\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg)\b/.test(t);
   var leak = /\bleak(?:s|age)?[- ]?(?:check\w*|survey\w*|inspect\w*)|\bcheck\w*\b.*\b(?:for )?leaks?\b|\b(?:look|sniff|soap)\w*\b.*\bleaks?\b/.test(t) || gas && (/\binspect\w*\b.*\bleaks?\b/.test(t) || /^soap(?:s|ing)?[- ]?(?:test\w*|check\w*)?\b/.test(t));
   /* a leak check on a gas line the step calls live or in service never raises the pressure, unless a pressure test is named (§2) */
-  if(gas && line && /\b(?:live|active|charged|pressuri[sz]ed|energi[sz]ed) (?:[\w-]+ ){0,2}?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg|fuel|lines?|pip\w+|mains?)\b|\bin[- ]service\b|\bunder pressure\b/.test(t) && (leak || /\btest\w*\b.*\bleaks?\b|\bleak[- ]?test\w*/.test(t)) && !/\b(?:pressure|air|pneumatic(?:ally)?|nitrogen|hydro)[- ]?test\w*|\bhydro-?static\w*|\bpressuri[sz](?:e|es|ing)\b|\bpressur(?:e|ing) up\b|\b(?:with|using) (?:\w+ )?(?:air|nitrogen)\b|\bpump\w* up\b|\braise\w*\b|\b(?:to|with|using) (?:a |an )?(?:test pressure|(?:about |around )?\d[\d,.]* ?(?:psig?|lbs?|pounds|bar|kpa|inches (?:of )?water))\b/.test(t) && !/\bhold(?:s|ing)?\b.*\b(?:pressure|psig?|bar|kpa)\b/.test(all || t)) return 'check';
+  var live = /\b(?:live|active|charged|pressuri[sz]ed|energi[sz]ed) (?:[\w-]+ ){0,2}?(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg|fuel|lines?|pip\w+|mains?)\b|\bin[- ](?:service|operation|use)\b|\bunder pressure\b|\b(?:operating|working|normal|service|existing|current|line) pressure\b/.test(t) || /\b(?:gas|leak|combustible gas) (?:detectors?|monitors?|meters?)\b|\bsniff\w*\b/.test(t.replace(/\bgas meters?\b(?! *$)/g, ' '));
+  var raised = /\b(?:pressure|air|pneumatic(?:ally)?|nitrogen|hydro)[- ]?test\w*|\bhydro-?static\w*|\bpressuri[sz](?:e|es|ing)\b|\bpressur(?:e|ing) up\b|\b(?:with|using) (?:\w+ )?(?:air|nitrogen)\b|\bpump\w* up\b|\braise\w*\b|\b(?:to|with|using) (?:a |an )?(?:test pressure|(?:about |around )?\d[\d,.]* ?(?:psig?|lbs?|pounds|bar|kpa|inches (?:of )?water))\b/.test(t)
+    || /\b(?:[\d.]+|one and (?:a|one) half|twice|double) ?(?:x|times|%|percent)?(?: (?:of|the|normal|its))* (?:operating|working|normal|service|line) pressure\b|\babove (?:operating|working|normal|service|line) pressure\b/.test(t)
+    || /\bhold(?:s|ing)?\b.*\b(?:pressure|psig?|bar|kpa)\b/.test(all || t);
+  if(gas && line && live && (leak || /\btest\w*\b.*\bleaks?\b|\bleak[- ]?test\w*/.test(t)) && !raised) return 'check';
   /* a test pressure, nitrogen or compressed air named with a test, a leak or a hold is a pressure test, whatever else the step says */
   var forced = /\b\d[\d,.]* ?(?:psig?|lbs?|pounds|bar|kpa|inches (?:of )?water)\b|\bnitrogen\b|\bcompressed air\b|\bwith air\b/.test(t) && /\b(?:\w*test\w*|leaks?|leak\w*|hold|holds|holding|pressuri[sz](?:e|es|ing)|pressur(?:e|ing) up)\b/.test(all || t);
   if(forced && !/\bpurg\w*/.test(t) && !/\b(?:concrete|grout|mortar|soils?|welds?|pull test\w*|load test\w*)\b/.test(u) && new RegExp('\\b(?:' + SIL_P11_OBJ.pipe + '|' + SIL_P11_OBJ.duct + '|' + held + ')').test(u)) return kind;
@@ -7858,6 +7863,13 @@ function silP11Job(t, all){
   return '';
 }
 /* the parts of the step, each with the verb or the object it shares with its neighbor: "cut and thread pipe", "carry pipe and thread it" */
+/* "leak test gas line while in service" and "turn on gas and check for leaks" are one job on a live gas line, not two */
+function silP11Low(text){
+  var t = silP10Low(text); if(!/\b(?:gas|propane)\b/.test(t) || !/\bleaks?\b|\b(?:test|check)\w*\b/.test(t)) return t;
+  return t.replace(/ (?:while|when|once|with|after) (?:(?:it|it'?s|its|still|is|the|line|system) )*(?:in[- ]service|in operation|in use|live|under pressure)\b/g, ' in service')
+    .replace(/ (?:while|when|once|with|after) (?:the )?gas (?:is |has been |was )?(?:turned )?(?:back )?on\b| after turning (?:the )?gas (?:back )?on\b| after turning (?:back )?on (?:the )?gas\b/g, ' in service')
+    .replace(/^turn(?:s|ing)? (?:(?:back )?on (?:the )?gas|(?:the )?gas (?:back )?on)(?: line)?(?:,| and| then| to)+ (?:leak[- ]?(?:test|check)|check|test)(?:ing)?(?: (?:the|all|lines?|pip\w+|systems?|fittings|connections|joints|it|for leaks|with soap))*$/, 'leak check live gas line');
+}
 function silP11Parts(t){
   var P = t.split(SIL_P11_PART).map(function(x){ return x.trim(); }).filter(Boolean), last = '', objs = P.map(function(x){ var m = SIL_P11_ANYOBJ.exec(x); return m ? m[0].trim() : ''; });
   return P.map(function(x, i){
@@ -7875,7 +7887,7 @@ function silP11Parts(t){
 /* a wall panel or a hydraulic motor is not electrical work */
 function silP11Elec(t){ return SIL_P11_ELEC.test(t.replace(/\b(?:hydraulic|air|pneumatic|wall|precast|concrete|metal|roof|deck|glass|insulated|form|plywood|drywall|sandwich|access|ceiling|tilt-?up|steel) (?:motors?|panels?)\b/g, ' ').replace(/\bwire (?:rope|mesh)\b|\b(?:prox\w*|limit|float|flow|pressure|safety|position) (?:switch(?:es)?|sensors?)\b/g, ' ')); }
 function silP11Read(text){
-  var t = silP10Low(text); if(!t.trim()) return null;
+  var t = silP11Low(text); if(!t.trim()) return null;
   var f = {t: t, jobs: [], rest: [], kinds: {}};
   silP11Parts(t).forEach(function(p){ var j = silP11Job(p.t, t); if(j){ f.jobs.push({k: j, t: p.t}); f.kinds[j.split(':')[0]] = true; } else f.rest.push(p.t); });
   f.handle = SIL_P11_ORDER.some(function(o){ return /^(?:pipe|duct|cond|tray|motor|gear|xfmr|swgr|valve|pump|light|wire|ahu|fan|hcyl)$/.test(o) && silP11Is('handle', o, t); });
@@ -7958,7 +7970,7 @@ function silP11Build(text){
       put(L[h], e, n);
     });
     if(k === 'test' && sub === 'water') put(L.SLIP, false, N.spill);
-    if(k === 'test' && /^(?:air|water)$/.test(sub) && has(/\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) (?:fuel |supply |vapou?r )?(?:lines?|pip\w+|mains?|systems?|headers?|risers?|manifolds?|laterals?)\b/) && !(fresh && !old)) put(L.GAS, false, N.gas);
+    if(k === 'test' && /^(?:air|water)$/.test(sub) && (has(/\b(?:gas|propane|butane|methane|hydrogen|acetylene|lng|lpg) (?:fuel |supply |vapou?r )?(?:lines?|pip\w+|mains?|systems?|headers?|risers?|manifolds?|laterals?)\b/) || SIL_P11_GASPART.test(t)) && !(fresh && !old)) put(L.GAS, false, N.gas);
     /* what §6 says a step must not show, and what it shows only sometimes */
     var names = product || has(/\bsteam\b/) || spool; /* spools keep their approved Package 003 reading */
     if(/^(?:pipe|hanger|supp|insulate|stripins|seal|thread|glue|drain|test|rmpipe|tie)$/.test(k) && !names) offProcess(SIL_P11_PROCESS.filter(function(h){ return h !== L.RACK || !rack || k !== 'supp'; }));
@@ -7976,7 +7988,7 @@ function silP11Build(text){
     if(k === 'pump' && !product){ maybe(L.PRESID, N.pumped); maybe(L.PACID, N.pumped); }
   });
   /* "hot", "cold" and "storm" name the line here, not the weather, and steel pipe is not steel erection */
-  var low = silP10Low(text);
+  var low = silP11Low(text);
   var weather = /\b(?:freez\w*|sub-?zero|below zero|frost\w*|ice|icy|snow\w*|winter|wind ?chill|(?:cold|hot|warm|humid|extreme|bad|severe|storm\w*) (?:weather|temperatures?|temps?|conditions?|days?|mornings?|nights?|sun)|heat (?:index|wave|stress|advisory)|summer|direct sun|\d+ ?(?:degrees|deg\b|°)|thunder\w*|high winds?|rain\w*)/.test(low); /* weather the step itself names keeps its lines */
   if(/\b(?:hot|cold|storm|steel)\b/.test(low) && f.jobs.length){
     var calm = silHazards10(low.replace(weather ? /$^/ : /\b(?:hot|cold|storm)\b(?= (?:(?!(?:and|then|day|weather)\b)[\w-]+ ){0,3}?(?:pip\w+|lines?|ducts?|ductwork|water|risers?|mains?|drains?|sewers?)\b)/g, ' ').replace(placed10 ? /^$/ : /\b(?:(?:stainless|galvanized|carbon|black) )?steel(?= (?:[\w-]+ )?(?:pip(?:e|es|ing)|ducts?|ductwork|conduits?)\b(?! (?:piles?|columns?|supports?|racks?)\b))/g, ' ')); /* a lift keeps every line it brings */
@@ -8064,7 +8076,7 @@ function silP11Gloves(t){
   return ['C-000004', 'C-000286'].filter(function(c){ return out.indexOf(c) !== -1; });
 }
 function silControls(hazardText, taskText){
-  var r = silP11All(taskText || ''), f = r && r.f, t = silP10Low(taskText || ''), g = f || silP11Ground(t), lines = (hazardText || '').split('\n'), first = [], last = [], extra = [], rest = [], mine = false, out = [], dup = {};
+  var r = silP11All(taskText || ''), f = r && r.f, t = silP11Low(taskText || ''), g = f || silP11Ground(t), lines = (hazardText || '').split('\n'), first = [], last = [], extra = [], rest = [], mine = false, out = [], dup = {};
   if(f){
     f.gloves = silP11Gloves(t);
     f.noGloves = f.powered && !f.handle && !f.rest.length && f.jobs.every(function(j){ return j.k === 'thread'; });
