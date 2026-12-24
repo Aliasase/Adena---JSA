@@ -7814,7 +7814,7 @@ function silP11Job(t, all){
   if(is('replace', 'gear')) return 'gear';
   if(is('replace', 'bearing') || is('replace', 'coupling') || is('replace', 'fan')) return 'bearing';
   if(is('pull', 'wire')) return 'pull';
-  if(is('term', 'wire') || is('land', 'wire') || is('term', 'motor') || is('term', 'xfmr') || is('term', 'swgr') || is('wire', 'motor') || is('wire', 'ahu') || is('wire', 'fan')) return 'term';
+  if(/^(?:hook(?:s|ing)? up|connect(?:s|ing)?)(?: (?:the|a|an|new|all|main|temporary|temp|permanent))* (?:power|electrical|(?:(?:electric|pump|fan|conveyor) )?motors?|transformers?)(?: (?:power|leads?|wires?|wiring|feeds?|feeders?|conductors?|connections?))?(?= (?:on|for|at|in)\b|$)/.test(t) || is('term', 'wire') || is('land', 'wire') || is('term', 'motor') || is('term', 'xfmr') || is('term', 'swgr') || is('wire', 'motor') || is('wire', 'ahu') || is('wire', 'fan')) return 'term';
   if(is('install', 'tray') || is('replace', 'tray')) return 'cond';
   if(is('bend', 'cond')) return 'bend';
   if(is('install', 'cond') || is('replace', 'cond')) return 'cond';
