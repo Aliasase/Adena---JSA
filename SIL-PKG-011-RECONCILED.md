@@ -4,7 +4,7 @@
 
 The Architect's three hazards, eleven controls, relationships and scope are kept. The Engineer's changes are in §1 for the Architect to accept or correct. Totals: **3 new hazards, 11 new controls, no new policy, no change to the text of any existing control.**
 
-**Scope.** The Product Owner picked "Pipe and electrical" on December 24, 2026 (12:24 UTC). Asked whether to add the wrong hazards and the missing controls too, he said "Yes, add both" (12:36 UTC; PR #44, comment 8033121143). **Both parts are in.** The candidate still calls Part B "awaiting PO scope decision"; his answer was posted before the candidate. Neither answer authorizes a merge, a build or a release.
+**Scope.** The Product Owner picked "Pipe and electrical" on December 24, 2026 (12:24 UTC). Asked whether to add the wrong hazards and the missing controls too, he said "Yes, add both" (12:36 UTC; PR #44, comment 8033121143). **Both parts are in**, as the candidate records. Neither answer authorizes a merge, a build or a release.
 
 ## 1. Engineer changes for the Architect to accept or correct
 
@@ -22,7 +22,7 @@ The Architect's three hazards, eleven controls, relationships and scope are kept
 | E-10 | Glue and sealant steps show one chemical line, "Chemical exposure through skin or inhalation", and the flammable line as Confirm first | The separate respiratory line says the same thing and brings the same controls |
 | E-11 | Hot bearings and gearboxes use H-HW-008 (burns from recently heated material), with C-000147 and C-000148 | Approved line that fits. "Thermal burns from hot process piping or steam" is for pipe |
 | E-12 | Steps 30 and 31, which the candidate's tables skip: "Pull wire" keeps its lines and gains "Electrical shock" as Confirm first. "Terminate panel" keeps its eight lines | An electrician was killed by a live conductor while holding a fish tape (NIOSH FACE 87-63) |
-| E-13 | The pairings for "Unexpected energization" and "Improper grounding" apply wherever those old lines show from a panel, breaker, disconnect, generator, lockout or other electrical word, except ride steps (Package 009) and tank lockouts (Package 010), which keep theirs | The baseline listed them that way in §6, and the Product Owner's question named panel work. The strain, hand and body mechanics pairings apply only on this package's steps. Other handling work ("Unload steel") stays in P8-U2 |
+| E-13 | The candidate keeps these pairings to the electrical and handling work in the baseline's §6. The pairings for "Unexpected energization" and "Improper grounding" apply wherever those old lines show from a panel, breaker, disconnect, generator, lockout or other electrical word, except ride steps (Package 009) and tank lockouts (Package 010), which keep theirs | The baseline listed them that way in §6, and the Product Owner's question named panel work. The strain, hand and body mechanics pairings apply only on this package's steps. Other handling work ("Unload steel") stays in P8-U2 |
 | E-14 | "Remove pipe", "Remove duct" and "Remove conduit" are treated like "Remove pipe insulation": the demolition lines leave. If something else is removed too ("Remove ductwork and floor grating"), they stay. "Demo pipe" and "Demo duct" keep them | Same word, same fault. An approved Package 005 check (EX-271) keeps the demolition lines on the grating step |
 | E-15 | "Hidden utilities…" and "Unstable structure during phased demo" get controls only where pipe, duct or conduit is demolished. Other demolition work stays in P9-U2 | They belong to the demolition trade |
 | E-16 | "Charge refrigerant" loses the battery line and shows nothing until refrigerant work is taken up (P11-U2) | As the candidate says. C-000695 must not be used there, because it tells the crew to bleed the line down, and the refrigerant rules have not been read |
@@ -202,7 +202,7 @@ Hazards for work that is named beside these stay: drilling and anchors, hot work
 
 **The same reading covers:**
 
-- "Seal pipe" and "Seal windows" as step 39, without Cuts on windows. "Seal concrete" loses the pump lines, keeps its concrete lines and gains the two chemical lines. "Replace pump seal" and "Replace mechanical seal" keep the pump lines.
+- "Seal pipe" as step 39. "Seal windows" and "Seal concrete" lose the pump lines and gain nothing, because they belong to other trades. "Seal concrete" keeps its concrete lines. "Seal windows" shows nothing until its trade is taken up (P11-U2). "Replace pump seal" and "Replace mechanical seal" keep the pump lines.
 - "Install pipe fittings" as step 1. "Install pipe rack" as step 36, keeping "Fall from elevated pipe racks" as definite. "Install process piping", and pipe that names acid, steam, a chemical or a process line, keep the process lines.
 - "Remove conduit" and "Remove duct": Shifting; Strain; Cuts; Height; asbestos line (CF, only if old insulation or coating is on it); and on conduit, Shock (CF, as step 30). "Remove pipe" is the same with Pressure and Contents. No demolition lines (E-14).
 - "Charge refrigerant": no battery line (E-16). "Charge tool battery" keeps it.
@@ -245,6 +245,6 @@ On the 40 steps, every line in §4 must bring its controls when picked alone. Al
 ## 8. Still open
 
 - **P11-U1:** ANSI/ASSP A10.35, NFPA 70, 70E, 13 and 54, ASME B31, the plumbing and mechanical codes, SMACNA, the EPA refrigerant rules and most manufacturer manuals have not been read. No control cites them. Part 1926 has not been read in full for a pressure test rule.
-- **P11-U2:** gaps left out: refrigerant work, new flanges and gaskets ("Install gasket" and "Bolt up flange" still show the process lines), changing oil and filters, and strain, hand and body mechanics lines on handling work outside these trades.
+- **P11-U2:** gaps left out: refrigerant work, sealing windows and concrete, new flanges and gaskets ("Install gasket" and "Bolt up flange" still show the process lines), changing oil and filters, and strain, hand and body mechanics lines on handling work outside these trades.
 
 **Wording rounds.** The Engineer is working to one round of wording fixes, then logging odd phrasings. That is a working approach here, not a Product Owner decision for Package 011.
