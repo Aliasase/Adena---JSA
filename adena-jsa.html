@@ -7715,12 +7715,12 @@ var SIL_P11_OBJ = {
   tray: 'cable ?trays?|ladder trays?|wire ?ways?|bus ?ways?|bus ?ducts?',
   cond: '(?:(?:rigid|emt|pvc|metal|flex(?:ible)?|electrical|underground|power|steel) )*conduits?(?: (?:runs?|bod(?:y|ies)|fittings?|risers?|elbows?|bends?|banks?))?|\\bemt\\b|raceways?',
   duct: '(?:hvac |exhaust |supply |return |flex(?:ible)? |spiral |sheet ?metal |air )*(?:duct ?works?|ducts?|ducting|duct (?:runs?|sections?|fittings?|joints?|seams?))|diffusers?|(?:air |supply |return )(?:grilles?|registers?)|(?:fire |smoke |volume |duct )?dampers?|vav box(?:es)?',
-  light: '(?:light(?:ing)? (?:fixtures?|bulbs?|tubes?)|luminaires?|(?<!welding )lamps?)|(?:(?:led|exit|emergency|temporary|overhead|high ?bay|show|recessed|pendant|ceiling|site|stage|house|street|flood|string|work|new|exterior|interior|can|strip|canopy|parking lot) )*(?:lights|lighting)',
+  light: '(?:led fixtures?|light(?:ing)? (?:fixtures?|bulbs?|tubes?)|luminaires?|(?<!welding )lamps?)|(?:(?:led|exit|emergency|temporary|overhead|high ?bay|show|recessed|pendant|ceiling|site|stage|house|street|flood|string|work|new|exterior|interior|can|strip|canopy|parking lot) )*(?:lights|lighting)',
   outlet: '(?:outlets?|receptacles?|(?<!\\b(?:prox\\w*|limit|float|flow|pressure|safety|position|level) )(?:switches|switch)|(?:junction|device|pull|outlet|j-?)[- ]?box(?:es)?)',
   xfmr: 'transformers?', swgr: 'switch ?gear|switch ?boards?|motor control centers?|mccs?',
   gear: '(?:gear ?box(?:es)?|(?:speed |gear )reducers?)', bearing: '(?<!elastomeric )(?<!bridge )(?<!neoprene )bearings?',
   coupling: '(?<!pipe )(?<!hose )(?<!victaulic )(?<!grooved )(?:(?:motor|pump|shaft|drive|flex(?:ible)?|gear) )?couplings?', shaft: '(?<!elevator )(?:motor |pump |drive )?shafts?',
-  ahu: '(?:air ?handlers?|air handling units?|ahus?|rtus?|roof ?top units?|hvac (?:units?|equipment)|(?:fan|unit) (?:coils?|heaters?)(?: units?)?|condens(?:er|ing) units?|heat pumps?|chillers?|make-?up air units?)', fan: '(?:exhaust |supply |return |ventilation |ceiling )?fans?',
+  ahu: '(?:air ?handlers?|air handling units?|ahus?|rtus?|roof ?top units?|hvac(?: (?:units?|equipment|systems?))?|(?:fan|unit) (?:coils?|heaters?)(?: units?)?|condens(?:er|ing) units?|heat pumps?|chillers?|make-?up air units?)', fan: '(?:exhaust |supply |return |ventilation |ceiling )?fans?',
   hcyl: 'hydraulic (?:[\\w-]+ )?cylinders?', motor: '(?:electric |drive |pump |fan |conveyor |gear ?)?motors?',
   pump: 'pumps?', flange: 'flanges?', valve: 'valves?',
   wire: '(?<!\\b(?:barbed|welded|mig|guy|chicken|tie|weld|safety|lock|baling) )(?:electrical |control |branch |power |feeder |instrument |data |low voltage |communication |fiber )*(?:wires?|wiring)(?! (?:ropes?|mesh|fenc\\w+|ties?|slings?|brush\\w*|wheels?|lath|feed\\w*|cloth))|(?<!\\b(?:hoist|winch|crane|guy|elevator|brac(?:e|ing)|tension|suspension|steel|stay|safety|life|perimeter|guardrail|catch|net|haul|track|brake|post-?tension\\w*|pt) )(?:electrical |control |power |feeder |instrument |data |low voltage |communication |fiber(?: optic)? )*cables?(?! (?:rails?|railings?|guard\\w*|nets?|trays?|barriers?|clamps?|clips?|slings?|brac\\w+|crossings?|spools?|reels?|ramps?|protectors?))|conductors?|feeders?|terminations?',
@@ -7785,9 +7785,9 @@ var SIL_P11_STARTUP = /\b(?:start(?:s|ing)?(?:[- ]?up)?|commission\w*|bump(?:ing
 function silP11Job(t, all){
   var is = function(v, ob){ return silP11Is(v, ob, t); };
   if(/\bmegg(?:er\w*|ing)\b|\binsulation (?:resistance )?test\w*|\bhi-?pot\w*/.test(t)) return 'megger';
-  var test = silP11Test(t); if(test) return 'test:' + test;
+  var refrig = SIL_P11_REFRIG.test(t), test = refrig ? '' : silP11Test(t); if(test) return 'test:' + test; /* a refrigerant line is never bled down or tested from here (E-16) */
   if(/\bcharg(?:e|es|ing)\b/.test(t) && /\b(?:refrigerants?|freon|hvac|chillers?|air condition\w*|ac (?:units?|systems?)|heat pumps?|rtus?)\b/.test(t) && !/\bbatter/.test(t)) return 'charge';
-  if(SIL_P11_REFRIG.test(t) && !is('install', 'pipe')) return '';
+  if(refrig && !is('install', 'pipe') && !is('insulate', 'pipe') && !is('install', 'insul') && !is('install', 'hanger') && !is('install', 'supp')) return '';
   if(SIL_P11_STARTUP.test(t) && !/\b(?:rides?|coasters?|vehicles?|trains?|excavators?|cranes?|lifts?|generators?|trucks?)\b/.test(t)) return 'startup';
   if(is('insulate', 'pipe') || is('insulate', 'duct') || is('insulate', 'valve')) return 'insulate';
   if(/\b(?:install|put|appl|wrap|add)\w*\b(?: [\w-]+){0,2} insulation (?:on|to|around|over)\b.*\b(?:pip(?:e|es|ing)|ducts?|ductwork|lines?)\b/.test(t)) return 'insulate';
@@ -7803,6 +7803,7 @@ function silP11Job(t, all){
   if(is('demo', 'pipe') || is('demo', 'duct') || is('demo', 'cond') || is('demo', 'tray')) return 'demo';
   if(/\bseal|\bcaulk/.test(t) && (is('seal', 'duct') || is('seal', 'pipe'))) return 'seal';
   if(is('replace', 'hcyl')) return 'hcyl';
+  if(/\bhydraulic (?:[\w-]+ )?cylinders?\b/.test(t)) return 'hcylX';
   if(is('align', 'coupling') || is('align', 'shaft') || is('align', 'motor') || is('align', 'pump') || is('align', 'gear') || /\bshaft alignment\b/.test(t)) return 'align';
   if(is('replace', 'gear')) return 'gear';
   if(is('replace', 'bearing') || is('replace', 'coupling') || is('replace', 'fan')) return 'bearing';
@@ -7825,8 +7826,8 @@ function silP11Job(t, all){
   if(is('install', 'gear')) return 'gearI';
   if(is('install', 'duct') || is('replace', 'duct')) return 'duct';
   if(is('install', 'wire')) return 'term';
-  if(is('glue', 'pipe')) return 'glue';
-  if(is('thread', 'pipe')) return 'thread';
+  if(is('glue', 'pipe') || is('glue', 'cond')) return 'glue';
+  if(is('thread', 'pipe') || is('thread', 'cond')) return 'thread';
   if(is('drain', 'pipe')) return 'drain';
   if(is('tie', 'pipe') || is('replace', 'pipe') || is('install', 'pipe') && /\b(?:connect\w*|join\w*)\b.* to (?:the )?(?:existing|live|old)\b/.test(t)) return SIL_P11_REFRIG.test(t) ? '' : 'tie';
   if(is('install', 'pipe') && !/\b(?:run|set|place)\w* (?:[\w-]+ ){0,2}(?:lasers?|levels?)\b/.test(t)) return 'pipe';
@@ -7874,7 +7875,7 @@ var SIL_P11_SHOW = {
   motorR: 'SHOCK START MOVE SHIFT CRUSH FIT STRAIN GROUND ARC?live', align: 'START MOVE FIT STRAIN SHOCK?exposed', bearing: 'START MOVE FIT SHIFT STRAIN HOTPART?hotParts', gear: 'START MOVE SHIFT CRUSH FIT STRAIN HOTPART?hotParts LUBE?oil',
   startup: 'MOVE START?reach SHOCK?exposed PRESS?holds', pull: 'SHOCK?deadPull', valve: 'FIT', valveR: 'CONTENTS FIT', flange: 'CONTENTS', pump: 'START CRUSH',
   supp: 'FIT SHIFT STRAIN CUTS FALL OVER', rack: 'FIT SHIFT STRAIN CUTS RACK FALL OVER', stripins: 'FIBER ASB CUTS FALL OVER BURN?hot', seal: 'CHEM CUTS FALL OVER FLAM?sealFire', hcyl: 'FLUID START CRUSH',
-  rmpipe: 'PRESS CONTENTS SHIFT STRAIN CUTS FALL OVER ASB?oldCoat', rmduct: 'SHIFT STRAIN CUTS FALL OVER ASB?oldCoat', rmcond: 'SHIFT STRAIN CUTS FALL OVER SHOCK?deadPull ASB?oldCoat', demo: '', charge: '', suppX: ''
+  rmpipe: 'PRESS CONTENTS SHIFT STRAIN CUTS FALL OVER ASB?oldCoat', rmduct: 'SHIFT STRAIN CUTS FALL OVER ASB?oldCoat', rmcond: 'SHIFT STRAIN CUTS FALL OVER SHOCK?deadPull ASB?oldCoat', demo: '', charge: '', suppX: '', hcylX: ''
 };
 function silP11Notes10(t){ return Object.assign(silP10Notes9(t), silP10ConfirmNotes(t)); }
 var SIL_P11_MEMO = {all: {}, haz: {}, ctl: {}, n: 0}; /* the last few readings, because a mixed step reads its parts more than once */
@@ -7939,17 +7940,28 @@ function silP11Build(text){
     if(k === 'seal') off(SIL_P11_PUMPL);
     if(k === 'charge') off([L.BATT]); /* charging refrigerant is not battery work (E-16) */
     if(/^(?:stripins|rmpipe|rmduct|rmcond)$/.test(k) && !(k === 'rmpipe' && vessel) && !/\b(?:demo\w*|tear(?:ing)? out|strip(?:ping)? out|dismantl\w*)\b/.test(j.t)) off(SIL_P11_DEMO);
-    if(k === 'hcyl' && silHazards10(t.replace(/\bhydraulic (?:[\w-]+ )?cylinders?\b/g, ' ')).indexOf(L.GASCYL) === -1) off([L.GASCYL]);
+    if(/^hcylX?$/.test(k) && silHazards10(silP10Low(text).replace(/\bhydraulic (?:[\w-]+ )?cylinders?\b/g, ' ')).indexOf(L.GASCYL) === -1) off([L.GASCYL]);
     if(k === 'valve' && !old && !live){ maybe(L.PRESS, N.service); maybe(L.SUDDEN, N.service); }
     if(/^(?:valve|valveR|pump|hcyl)$/.test(k) && !has(/\bhoses?\b/)) maybe(L.HOSE, N.hose);
     if(k === 'flange'){ if(!product){ maybe(L.CHEMREL, N.product); maybe(L.VAPOR, N.product); } if(!hot) maybe(L.BURN, N.hot); if(!burnable) maybe(L.PFIRE, N.burnable); }
     if(k === 'pump' && !product){ maybe(L.PRESID, N.pumped); maybe(L.PACID, N.pumped); }
   });
-  /* "hot", "cold" and "storm" name the line here, not the weather */
-  if((hot || cold || has(/\bstorm\b/)) && f.jobs.length){
-    var calm = silHazards10(t.replace(/\b(?:hot|cold|storm)\b(?= (?:(?!(?:and|then|day|weather)\b)[\w-]+ ){0,3}?(?:pip\w+|lines?|ducts?|ductwork|water|risers?|mains?|drains?|sewers?)\b)/g, ' '));
-    base.forEach(function(h){ if(calm.indexOf(h) === -1 && !at[silNorm(h)]) drop[silNorm(h)] = true; });
+  /* "hot", "cold" and "storm" name the line here, not the weather, and steel pipe is not steel erection */
+  var low = silP10Low(text);
+  if(/\b(?:hot|cold|storm|steel)\b/.test(low) && f.jobs.length){
+    var calm = silHazards10(low.replace(/\b(?:hot|cold|storm)\b(?= (?:(?!(?:and|then|day|weather)\b)[\w-]+ ){0,3}?(?:pip\w+|lines?|ducts?|ductwork|water|risers?|mains?|drains?|sewers?)\b)/g, ' ').replace(placed10 ? /^$/ : /\b(?:(?:stainless|galvanized|carbon|black) )?steel(?= (?:[\w-]+ )?(?:pip(?:e|es|ing)|ducts?|ductwork|conduits?)\b(?! (?:piles?|columns?|supports?|racks?)\b))/g, ' ')); /* a lift keeps every line it brings */
+    off(base.filter(function(h){ var a = at[silNorm(h)]; return calm.indexOf(h) === -1 && !(a && a.e); }));
   }
+  /* each job is also read by itself: sealing a duct takes nothing off a pump, and PVC in one job says nothing about steel in another */
+  if(f.jobs.length > 1 && !spool) f.jobs.forEach(function(j){
+    var r = j.t === t ? null : silP11All(j.t); if(!r) return;
+    r.rows.forEach(function(x){
+      var k = silNorm(x.text);
+      if(x.text === L.FALL && !x.e && (level || above || placed10 || platform && fallen) || x.text === L.OVER && !x.e && level) return; /* where the crew works is said once for the whole step */
+      if(x.e){ drop[k] = false; soft[k] = ''; if(base.indexOf(x.text) !== -1 && !at[k]) notes[x.text] = ''; else put(x.text, true); }
+      else if(!at[k] && (base.indexOf(x.text) === -1 || drop[k])) put(x.text, false, x.note.replace('Confirm first: only if ', ''));
+    });
+  });
   /* assemble: the new definite lines take the place of the first line that leaves, possible lines go last */
   var E = [], C = [], mine = add.filter(function(x){ return x.e; }), placed = false;
   base.forEach(function(h){
@@ -7986,7 +7998,7 @@ function silP11Own(line, f, g){
   if(is(L.GROUND) && g.elec) return {list: ['C-000700']};
   if(is(L.SHOCK) && (g.elec || g.lock || f)) return {list: ['C-000628'].concat(f && f.kinds.megger ? ['C-000703'] : [])};
   if(!f) return null;
-  var bleed = ['C-000695', 'C-000242', 'C-000243'].concat(f.hydraulic ? ['C-000060'] : [], f.testing ? ['C-000693', 'C-000694'] : []), less = f.mobile || f.space ? [] : SIL_P11_VEHICLE, demo = !!f.kinds.demo;
+  var bleed = ['C-000695', 'C-000242', 'C-000243'].concat(f.hydraulic ? ['C-000060'] : [], f.testing ? ['C-000693', 'C-000694'] : []).filter(function(x){ return !(x === 'C-000695' && SIL_P11_REFRIG.test(f.t)); }), less = f.mobile || f.space ? [] : SIL_P11_VEHICLE, demo = !!f.kinds.demo;
   if(is(L.PRESS) || is(L.PDIS)) return {list: bleed};
   if(is(L.SUDDEN) || is(L.LINE)) return {list: bleed, less: less};
   if(is(L.HOSE)) return {list: ['C-000109', 'C-000110']};
@@ -8023,10 +8035,10 @@ function silControls(hazardText, taskText){
     if(own && own.less && own.less.length) last = last.concat(silP11Ctl10(line, taskText).filter(function(x){ return own.less.indexOf(x) === -1; })); else rest.push(line);
   });
   /* beside other work, each part of the step keeps what its lines bring by themselves */
-  if(f && f.jobs.length && f.rest.length){
+  if(f && f.jobs.length && f.jobs.length + f.rest.length > 1){
     var those = function(list){ var k = {}; list.forEach(function(x){ k[silNorm(x)] = true; }); return lines.filter(function(l){ return k[silNorm(l)]; }); };
     f.rest.forEach(function(x){ var l = those(silHazards(x)); if(l.length){ mine = true; extra = extra.concat(silControls(l.join('\n'), x)); } });
-    if(f.rest.some(function(x){ return silHazards(x).length; })) f.jobs.forEach(function(j){ var l = those(silHazards(j.t)).filter(function(x){ return !/^H-PE/.test((SIL_HZ_BY_TEXT[silNorm(x)] || {}).id || ''); }), own = SIL_P11_SPLIT.map(silNorm); l = l.filter(function(x){ return own.indexOf(silNorm(x)) === -1; }); if(l.length){ mine = true; extra = extra.concat(silP11Ctl10(l.join('\n'), j.t)); } });
+    if(f.jobs.length > 1 || f.rest.some(function(x){ return silHazards(x).length; })) f.jobs.forEach(function(j){ var l = j.t === t ? [] : those(silHazards(j.t)); if(l.length){ mine = true; extra = extra.concat(silControls(l.join('\n'), j.t)); } });
   }
   function bare(x){ return f && f.noGloves && (x === SIL_P11_GLOVE || x === SIL_DATA.controls['C-000004'] || x === SIL_DATA.controls['C-000286']); } /* no gloves at an exposed spindle (E-17) */
   if(!mine) return silP11Whole10(hazardText, taskText).filter(function(x){ return !bare(x); });
