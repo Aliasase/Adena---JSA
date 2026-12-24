@@ -2636,8 +2636,8 @@ check('C-000395 states 99% and separates HEPA hole cleaning', /99% or greater/.t
   check('no regulatory citation in user-facing text', bad.length === 0, bad.slice(0, 2).join(' | ')); }
 // §5 withheld RCSC controls remain withheld; registry counts implemented
 ['C-000081','C-000082','C-000083','C-000085','C-000086','C-000087'].forEach(x => check('withheld ' + x, !E.SIL_DATA.controls[x]));
-check('185 active hazards implemented (101 through Package 003 + 40 Package 004 H-RH records + 24 Package 005 H-FP records + 6 Package 006 H-RB records + 5 Package 007 H-FW records + 5 Package 008 H-DR records + 4 Package 009 H-RT records)', E.SIL_DATA.hazards.length === 185, String(E.SIL_DATA.hazards.length));
-check('672 controls implemented (418 − 6 withheld RCSC, + 126 selectable Package 004 controls, + C-000549 and C-000550, + 80 Package 005 controls, + 14 Package 006 controls, + 13 Package 007 controls, + 14 Package 008 controls, + 11 Package 009 controls)', Object.keys(E.SIL_DATA.controls).length === 672, String(Object.keys(E.SIL_DATA.controls).length));
+check('186 active hazards implemented (101 through Package 003 + 40 Package 004 H-RH records + 24 Package 005 H-FP records + 6 Package 006 H-RB records + 5 Package 007 H-FW records + 5 Package 008 H-DR records + 4 Package 009 H-RT records + 1 Package 010 H-CS record)', E.SIL_DATA.hazards.length === 186, String(E.SIL_DATA.hazards.length));
+check('682 controls implemented (418 − 6 withheld RCSC, + 126 selectable Package 004 controls, + C-000549 and C-000550, + 80 Package 005 controls, + 14 Package 006 controls, + 13 Package 007 controls, + 14 Package 008 controls, + 11 Package 009 controls, + 10 Package 010 controls)', Object.keys(E.SIL_DATA.controls).length === 682, String(Object.keys(E.SIL_DATA.controls).length));
 // semantic deduplication: the AD-009 near-duplicate flying-debris line is gone where H-HW-029 applies; jackhammer coverage kept
 { const r = run('Break out slab with jackhammer');
   check('jackhammer keeps flying-particle coverage', r.ids.includes('H-HW-029'));

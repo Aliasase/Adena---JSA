@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 010, Confined Space, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-010.md`) with the app (v1.4.7-p1) and the registries. **Not approved.** Nothing in the app is changed by this document.
+> **Repository Record (AD-008 §6):** Package 010, Confined Space, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-010.md`) with the app (v1.4.7-p1) and the registries. **Approved:** Architect review of `0a421cf`: APPROVE; merged by the PO as `dcb3f67`, December 24, 2026 ("Merge PR 40 and build"). Implemented in build v1.4.8-p1 (`SIL-ENGINE-v1.4.8.md`). The text below is the approved r2, unchanged.
 
 # SIL Package 010 — Confined Space: Reconciled, r2
 
