@@ -7439,7 +7439,7 @@ var SIL_P10_SPACE = {
   cs: 'confined spaces?|permit(?:[- ]required)?(?: confined)? spaces?|confined areas?|limited entry|restricted access',
   mh: 'manholes?|man holes?', vault: 'vaults?', liq: 'lift stations?|wet ?wells?|sumps?(?! (?:pits?|pumps?)\\b)', sewer: 'sewers?(?: (?:lines?|mains?|pipes?))?',
   tank: 'tanks?|vessels?|reactors?|digesters?|clarifiers?|thickeners?|evaporators?|crystallizers?|settlers?', manway: 'man ?ways?', boiler: 'boilers?(?!(?: [\\w-]+)? (?:rooms?|houses?|plants?|buildings?)\\b| feed\\b)',
-  silo: 'silos?', hopper: 'hoppers?', bin: '(?<!\\b(?:trash|bolt|parts?|tool|storage|recycl\\w+|scrap) )bins?', chute: '(?<!\\b(?:trash|debris) )chutes?',
+  silo: 'silos?', hopper: 'hoppers?', bin: '(?<!\\b(?:trash|bolt|parts?|tool|hardware|recycl\\w+|scrap|(?:bolt|parts?|tool|hardware) storage) )bins?', chute: '(?<!\\b(?:trash|debris) )chutes?',
   duct: 'ducts?|duct ?work|plenums?', box: 'box (?:girders?|beams?|columns?)|tub girders?', crawl: 'crawl[- ]?spaces?', culvert: 'culverts?|storm ?drains?'
 };
 var SIL_P10_PITW = '(?:elevators?|escalators?|rides?|coasters?|sump|pump|valve|equipment|mechanical|utility|meter|scale|dock(?: leveler)?|lift|service|show|orchestra)';
@@ -7492,6 +7492,9 @@ function silP10Read(text){
   var prep = false, t = raw.replace(/\bentry permits?\b/g, 'permit').replace(SIL_P10_PREP, function(m, mid){ if(/ (?:enter|go in|go into|go inside|go down)$/.test(m) && (/^after\b/.test(m) || /\w{2}ing\b/.test(mid))) return m; /* "After testing air enter tank" goes in */ prep = true; return ' zzprep' + mid + ' '; });
   var K = {}, any = false;
   Object.keys(SIL_P10_RX).forEach(function(k){ if(SIL_P10_RX[k].test(t)){ K[k] = true; any = true; } });
+  /* a trash chute or scrap bin is no space until someone goes in it */
+  var into = /\b(?:enter(?:s|ing|ed)?|entry (?:in|into|to)|inside(?: of)?|(?:go|climb\w*|crawl\w*|get) (?:in|into|inside)) (?:(?!(?:and|then|to|for|with|on|at|near)\b)[\w-]+ ){0,3}?(bin|chute)s?\b/.exec(t);
+  if(into){ any = true; K[into[1]] = true; }
   var minePit = /\bpits?\b/.test(t) && !/\bpits?\b/.test(t.replace(SIL_P10_MINEPIT, ' '));
   if(/\bpits?\b/.test(t) && !minePit){ any = true; K[(new RegExp('\\b' + SIL_P10_PITW + '(?: [\\w-]+)? pits?\\b').test(t) || /\b(?:elevators?|escalators?|rides?|coasters?)\b/.test(t)) ? 'pit' : 'barePit'] = true; }
   if(K.tank && /\btank (?:tops?|trucks?|trailers?)\b/.test(t) && !/\btanks?\b/.test(t.replace(/\btank (?:tops?|trucks?|trailers?)\b/g, ' '))) delete K.tank;
@@ -7550,7 +7553,11 @@ function silP10Build(text){
   var L = SIL_P10, N = SIL_P10_NOTE, K = f.K, T = f.T, base = silHazards9(text), notes = silP10Notes9(text), old = {}, had = {};
   /* a crane elsewhere in the step hides the lines of "clean tank" today: each part is read by itself too, and nothing it shows is lost */
   var part = silP10Low(text).split(SIL_P10_PART).filter(function(x){ return x && SIL_P10_ANY.test(x); });
-  if(silP10Low(text).split(SIL_P10_PART).length > 1) part.forEach(function(x){ silHazards9(x).forEach(function(h){ if(SIL_P10_GROUP[silNorm(h)] && base.indexOf(h) === -1) base = base.concat([h]); }); });
+  if(silP10Low(text).split(SIL_P10_PART).length === 1) part = [];
+  /* the old library knows "enter tank" but not "enter water tank" */
+  var named = /\b(?:enter(?:s|ing|ed)?|entry (?:in|into|to)) (?:(?!(?:and|then|to|for|with|on|at|near|from|in|into)\b)[\w-]+ ){0,3}?(tank|vessel)s?\b/.exec(f.t);
+  if(named && f.inside) part.push('enter ' + named[1]);
+  part.forEach(function(x){ silHazards9(x).forEach(function(h){ if(SIL_P10_GROUP[silNorm(h)] && base.indexOf(h) === -1) base = base.concat([h]); }); });
   base.forEach(function(h){ var g = SIL_P10_GROUP[silNorm(h)]; if(g){ if(h !== L.BULK) old[g] = true; had[h] = true; } });
   var mining = base.indexOf('Blast flyrock exposure') !== -1; /* the mining lines bring their own bulk material line */
   var newSpace = K.liq || K.silo || K.boiler || K.sewer || K.culvert, prepOnly = !f.any;
