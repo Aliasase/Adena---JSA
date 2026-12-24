@@ -130,7 +130,7 @@ step('P11', 'Install electrical wiring on ride', {txt: [SHOCK, GROUND]});
   .forEach(t => { const h = E.getSuggestions('hazard', t, {}), b = E.silHazardsLib(t); check('"' + t + '" shows no ride testing line', !run(t).ids.some(x => /^H-RT/.test(x)), run(t).ids.join(' ')); check('"' + t + '" is read as before', E.silP9Read(t) === null && h.join() === b.join()); });
 
 /* ---------- each part of a mixed step keeps its own lines, certainty and controls ---------- */
-{ const memo = {}, notes = t => Object.assign({}, E.silMethodConfirmNotes(t), E.silP6ConfirmNotes(t), E.silP7ConfirmNotes(t), E.silP8ConfirmNotes(t), E.silP9ConfirmNotes(t)), get = t => memo[t] || (memo[t] = (() => { const h = E.getSuggestions('hazard', t, {}); return {h, n: notes(t), c: E.getSuggestions('control', h.join('\n'), {task: t})}; })()), lc = s => s[0].toLowerCase() + s.slice(1);
+{ const memo = {}, notes = t => Object.assign({}, E.silMethodConfirmNotes(t), E.silP6ConfirmNotes(t), E.silP7ConfirmNotes(t), E.silP8ConfirmNotes(t), E.silP9ConfirmNotes(t), E.silP11ConfirmNotes(t)), get = t => memo[t] || (memo[t] = (() => { const h = E.getSuggestions('hazard', t, {}); return {h, n: notes(t), c: E.getSuggestions('control', h.join('\n'), {task: t})}; })()), lc = s => s[0].toLowerCase() + s.slice(1);
   const keeps = (t, b) => { const m = get(t), x = get(b), lost = x.h.filter(z => !m.h.includes(z)).concat(x.c.filter(z => !m.c.includes(z)), x.h.filter(z => !x.n[z] && m.n[z]).map(z => 'less certain: ' + z)); check('"' + t + '" keeps all of "' + b + '"', !lost.length, lost.join(' | ')); };
   const RIDE = S32.map(x => x[0]), OTHER = ['Weld embeds', 'Demo old wall', 'Dig trench', 'Set wall forms', 'Tie rebar', 'Set steel column with crane', 'Install conduit', 'Grind steel', 'Set up scaffold', 'Work from boom lift', 'Install metal decking', 'Drill piers', 'Drive form stakes', 'Install drywall track', 'Install ride track', 'Apply lockout', 'Roof with torch', 'Unload steel'];
   RIDE.forEach(a => OTHER.forEach(o => [a + ' and ' + lc(o), o + ', ' + lc(a)].forEach(t => { keeps(t, a); keeps(t, o); })));
@@ -216,7 +216,7 @@ E.SIL_DATA.hazards.filter(h => /^H-RT-/.test(h.id)).forEach(h => ['Prepare work 
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000672' && k <= 'C-000682'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-RT-/.test(h.id));
-check('186 hazards, 4 of them H-RT', E.SIL_DATA.hazards.length === 186 && NEWH.length === 4); check('682 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 682 && NEWC.length === 11);
+check('189 hazards, 4 of them H-RT', E.SIL_DATA.hazards.length === 189 && NEWH.length === 4); check('693 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 693 && NEWC.length === 11);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-009-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '', want = [];

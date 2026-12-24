@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 011, Pipe, Duct, Electrical and Mechanical, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-011.md`) with the app (v1.4.8-p1) and the registries. **Proposed, not approved. Nothing here is in the app.**
+> **Repository Record (AD-008 §6):** Package 011, Pipe, Duct, Electrical and Mechanical, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-011.md`) with the app (v1.4.8-p1) and the registries. **Approved:** Architect review of `a5835e4`: APPROVE; merged by the PO as `4ec66db`, December 24, 2026. Implemented in build v1.4.9-p1 (`SIL-ENGINE-v1.4.9.md`). The text below is the approved r2, unchanged.
 
 # SIL Package 011 — Pipe, Duct, Electrical and Mechanical: Reconciled, r2
 
