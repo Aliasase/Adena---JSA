@@ -158,7 +158,25 @@ H-BT-001, H-BT-002, H-BT-010, H-BT-017, H-BT-018, H-BT-023, H-BT-024, H-DF-021, 
 
 **PVC and other plastic pipe** shows no Cuts line unless the step names cutting.
 
-**The same reading covers:** "Hang pipe", "Install piping", "Replace pipe" (as step 7), "Install copper pipe", "Install gas pipe", "Install fire sprinkler system", "Leak test pipe" and "Pressure test duct" (as step 11), "Purge gas line" (H-PE-002 definite, and Pressure), "Insulate duct", "Hang duct", "Install diffusers", "Install exhaust fan" (as step 15), "Run EMT", "Bend conduit" (without Height, Shock and Ground), "Install junction box", "Install switches", "Install wiring", "Splice cable", "Change light bulbs" (as step 18), "Set motor" (as step 24), "Replace coupling" and "Replace fan" (as step 27).
+**The same reading covers:**
+
+| Reads as step | Other ways a crew writes it |
+|---|---|
+| 1 | "Hang pipe", "Install piping", "Install copper pipe", "Install gas pipe" |
+| 6 | "Install fire sprinkler system" |
+| 7 | "Replace pipe" |
+| 11 | "Leak test pipe", "Pressure test duct" |
+| 13 | "Insulate duct" |
+| 14 | "Hang duct", "Install diffusers" |
+| 15 | "Install exhaust fan" |
+| 16 | "Run EMT", "Bend conduit" (without Height, Shock and Ground) |
+| 18 | "Change light bulbs" |
+| 19 | "Install switches", "Install junction box" |
+| 20 | "Install wiring", "Splice cable" |
+| 24 | "Set motor" |
+| 27 | "Replace coupling", "Replace fan" |
+
+"Purge gas line" shows H-PE-002 as definite, and Pressure.
 
 Hazards for work that is named beside these stay: drilling and anchors, hot work, rigging, trenches, confined spaces, conveyors.
 
