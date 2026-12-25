@@ -1,21 +1,21 @@
-> **Repository Record (AD-008 §6):** Package 012, Site Work and General Steps, r3. Engineer reconciliation of the Architect candidate (`SIL-PKG-012.md`) with the app (v1.4.9-p1) and the registries. **Proposed, not approved.** Not in the app.
+> **Repository Record (AD-008 §6):** Package 012, Site Work and General Steps, r4. Engineer reconciliation of the Architect candidate (`SIL-PKG-012.md`) with the app (v1.4.9-p1) and the registries. **Proposed, not approved.** Not in the app.
 
-# SIL Package 012 — Site Work and General Steps: Reconciled, r3
+# SIL Package 012 — Site Work and General Steps: Reconciled, r4
 
 The Architect's hazards, controls and step mapping are kept, apart from the Engineer's changes in §1. Totals: **6 new hazards, 17 new controls, no new policy, no change to the text of any existing control.**
 
-**Scope.** The Product Owner picked "Site work" on December 25, 2026 (00:28 UTC). Asked whether to add the wrong hazards and the missing controls too, he answered "Only the empty steps" (00:58 UTC; PR #48, comment 8051520560). **This package is Part A only.** Part B is logged for later (P12-U2) and is not part of this review. Neither answer authorizes a merge, a build or a release.
+**Scope.** The Product Owner picked "Site work" on December 25, 2026 (00:28 UTC). Asked whether to add the wrong hazards and the missing controls too, he answered "Only the empty steps" (00:58 UTC; PR #48, comment 8051520560). Told that tree steps like "Cut trees" and "Trim trees with chainsaw" would still miss the falling tree hazard, he answered **"Add the tree steps now"** (December 25, 2026, 04:03 UTC). **This package is Part A and the tree steps.** The rest of Part B is logged for later (P12-U2) and is not part of this review. None of these answers authorizes a merge, a build or a release.
 
-**The one rule.** A step gets the new lines only if v1.4.9-p1 shows nothing for it as written. **If the app shows any line today, it shows the same lines and controls after this package.** The Architect set this in the edited candidate and in finding 1 of the review of r1 (`2f71c78`, VERDICT: CHANGES, comment 8051880893).
+**The one rule.** A step gets the new lines only if v1.4.9-p1 shows nothing for it as written. **If the app shows any line today, it shows the same lines and controls after this package. The tree steps are the one exception:** they keep every line and control they show today, and gain up to three tree lines (E-20, §5). The Architect set this in the edited candidate and in finding 1 of the review of r1 (`2f71c78`, VERDICT: CHANGES, comment 8051880893).
 
-**r3 answers that review.** Finding 1: this rule, §6 and §7. Finding 2: E-3, E-14, E-17 and §5. Finding 3: E-4 and C-000719. Finding 4: C-000704, C-000706, C-000715 and C-000717. Finding 5: E-10, E-18 and §4.
+**r3 (`f36a714`) answered that review, and r4 adds only the tree steps.** r3 was not reviewed by the Architect, so findings 1 to 5 are still to be confirmed. Finding 1: this rule, §6 and §7. Finding 2: E-3, E-14, E-17 and §5. Finding 3: E-4 and C-000719. Finding 4: C-000704, C-000706, C-000715 and C-000717. Finding 5: E-10, E-18 and §4.
 
 ## 1. Engineer changes for the Architect to accept or correct
 
 | # | Change | Why |
 |---|---|---|
 | E-1 | The new controls are reworded for the crew (§3). Each keeps the Architect's instruction unless a row below says otherwise | Shorter sentences and field words |
-| E-2 | The candidate's rule is applied to the wording, not only to the step: "Trim trees" shows nothing today and gets lines, "Trim trees with chainsaw" shows some and does not change (§6). A line reused here brings the controls in §4 on this package's steps only. It keeps today's controls everywhere else, "Tip-over" on a forklift step included | The Product Owner's scope answer, and the edited candidate |
+| E-2 | The candidate's rule is applied to the wording, not only to the step: "Haul dirt" shows nothing today and gets lines, "Haul dirt with dump truck" shows some and does not change (§6). The tree steps are the exception (E-20). A line reused here brings the controls in §4 on this package's steps only. It keeps today's controls everywhere else, "Tip-over" on a forklift step included | The Product Owner's scope answer, and the edited candidate |
 | E-3 | The group codes (EQ, HAND, WALK and so on) become single lines, and lines that say the same thing are dropped. "Blind spots around equipment", "Pedestrian interaction in equipment zones", "Crushing from equipment movement", "Uneven ground instability", "Poor body mechanics" and "Traffic control failure" are not shown. The caught-between line stays, as its own line, on the steps where equipment moves. "Struck-by from equipment" picked alone also brings the control for staying out of the gap. "Sun and UV exposure" is not added: a step that names the sun shows a heat line today and does not change | Keeps each step to the lines a crew would pick. The full groups would put more than 15 lines on "Pave road" |
 | E-4 | The propane control moves to C-000719. On "Refuel equipment" and "Refuel lift", where the fuel isn't named, Propane is Confirm first beside the liquid fuel lines. A step that names propane or LP shows Propane in place of the liquid fuel lines. A step that names gas, gasoline, diesel or cans shows no Propane line. The cold burn is covered inside the control, and "Skin and chemical burns" is not added | The Architect's finding 3. "Change propane tank on forklift" is step 42, in Part B, and does not change. The burn line brings chemical plant controls |
 | E-5 | C-000717 is now the control for feet, blades and the moving plate, on compactors, mowers and trimmers | The candidate asks for this under ROT but gives it no number. C-000698 is about shafts, belts and couplings |
@@ -33,6 +33,7 @@ The Architect's hazards, controls and step mapping are kept, apart from the Engi
 | E-17 | A few lines are left off single steps: strain on "Compact with roller"; fuel on "Set up light tower"; water and edges on "Mow grass" | "Refuel equipment" is a step of its own. C-000704 covers edges and water for a riding mower, and a step that names the pond shows its own line today. The other lines r1 left off are back, as Confirm first where the method decides (finding 2) |
 | E-18 | Metal cuts (H-BT-002, with the steel glove control) is Confirm first on "Install fence", "Drive fence posts", "Install signs" and "Load dumpster", and definite when the step names metal, steel, chain link or T-posts. "Cuts and lacerations" covers everything else, with C-000654 (gloves and footwear) | The Architect's finding 5: don't assume steel. C-000654 is an approved control that fits trash and wood as well |
 | E-19 | C-000720 is new, for the light tower | The Architect's finding 2: stable support before the mast goes up. C-000704 is about driving and dumping, and the approved rig control (C-000664) says "rig" |
+| E-20 | Tree steps that already show some lines gain H-SW-001, H-SW-002 and H-SW-004, and nothing else (§5). Nothing they show today is removed or changed, the demolition lines on "Remove trees" included | The Product Owner's answer "Add the tree steps now". The saw and power line lines go with the falling tree line, because they are the other two ways this work kills people and the steps name the saw, the lift or the machine |
 
 **Checked with no change needed:** every reused control number exists and says what the candidate says it does. The OSHA chain saw, chipper and riding mower pages support C-000708, C-000709 and C-000704. An OSHA forklift page says only trained and authorized people should change propane cylinders, warns of frostbite and of gas collecting in low, closed-in places. The other forklift page (pre-operation), cited again in the review, would not open for the Engineer, so the protective equipment in C-000719 rests on the Architect's reading. 1926.600(a)(6) gives 10 feet for lines up to 50 kV and more above that, and a person to watch the clearance when the operator can't judge it.
 
@@ -158,7 +159,7 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 - "Propane" or "LP" for Propane, in place of Fuel, Spill and Fuel contact. "Gas", "gasoline", "diesel" or "can" shows no Propane line.
 - "At ground level" shows no Fall line.
 
-**A tool, machine or place in the step often brings lines today. Those steps do not change** (§6).
+**A tool, machine or place in the step often brings lines today. Those steps do not change** (§6), apart from the tree steps below.
 
 **The same reading covers:**
 
@@ -173,7 +174,8 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 | 8 | "Tie down load", "Haul equipment on trailer" (with steps 4 and 21) |
 | 9 | "Refuel lift", "Refuel mower" (no Propane line) |
 | 12 | "String trim weeds" |
-| 14 | "Prune trees" |
+| 13 | "Fell trees", "Take down trees", "Tree removal", "Clear fallen trees" |
+| 14 | "Prune trees", "Tree trimming", "Trim limbs", "Trim branches" |
 | 15 | "Clear and grub", "Grub site", "Clear lot" (Equipment definite) |
 | 18 | "Patch asphalt" (Asphalt burn and Asphalt fumes as CF, only if you use hot mix; no H-SW-004) |
 | 19 | "Job walk", "Safety walk", "Site visit" |
@@ -186,12 +188,26 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 | 28 | "Hang sign", "Install road signs" (Traffic definite) |
 | 29 | "Pick up trash", "Take out trash" (no Equipment, Load or Truck fall) |
 
+### Tree steps that already show some lines
+
+They keep today's lines and controls, and gain:
+
+| Line | On | Shows as |
+|---|---|---|
+| H-SW-001 | Every tree step | Definite |
+| H-SW-002 | Every tree step | Definite when the step names a chainsaw or pole saw. Otherwise CF, only if you use a chainsaw |
+| H-SW-004 | Every tree step except the ones that show today's lift, ladder and scaffold power line hazard, such as "Trim trees from bucket truck" | Definite when the step names a power line. Otherwise CF, only if a power line is close |
+
+**A tree step** is cutting, cutting down, cutting up, trimming, pruning, clearing, removing or pushing over trees, tree limbs or branches. Checked in v1.4.9-p1, these show some lines today and no falling tree line: "Cut trees", "Cut down trees", "Cut trees with chainsaw", "Cut tree limbs", "Cut trees near power lines", "Cut up fallen tree", "Trim trees with chainsaw", "Trim trees with pole saw", "Prune trees with chainsaw", "Trim trees from bucket truck", "Trim trees from ladder", "Trim trees from lift", "Clear trees with chainsaw", "Clear trees with excavator", "Clear trees with skid steer", "Clear trees with dozer", "Clear trees near power lines with excavator", "Push over trees with dozer", "Remove trees", "Remove trees with chainsaw", "Remove trees with excavator", "Remove tree limbs", "Remove fallen tree".
+
+**Not tree steps:** steel column trees ("Erect column trees", "Weld column trees", "Cut column tree splice"), pipe and circuit branches ("Cut branch pipe", "Cut branch line"), stumps, brush, and "Plant trees". They do not change.
+
 ## 6. What does not change
 
-**Every step that shows any line in v1.4.9-p1 shows exactly the same lines, notes and controls after this package.** That covers:
+**Apart from the tree steps in §5, every step that shows any line in v1.4.9-p1 shows exactly the same lines, notes and controls after this package.** That covers:
 
-- **Steps 30 to 47 of the baseline:** plate compactors, dump truck hauling, loading and unloading equipment, traffic control setup, site cleanup, "Cut trees" and "Cut trees with chainsaw", post holes, stump grinding, "Fuel equipment", refueling a generator or a forklift, propane tanks, "Demobilize", caution tape, "Remove" trees, stumps, brush, fence or barricades, temporary fence panels, and "Final inspection" or "Safety inspection".
-- **The 29 steps with a tool, machine or place that the app already knows.** Checked in v1.4.9-p1: "Compact soil with plate compactor", "Haul dirt with dump truck", "Refuel excavator", "Refuel chainsaw", "Mow grass near pond", "Trim trees with chainsaw", "Trim trees from bucket truck", "Clear trees with chainsaw", "Clear trees with excavator", "Clear brush with chainsaw", "Clear brush with skid steer", "Pave road with hot mix", "Lay hot asphalt", "Cold patch asphalt", "Site walk near open edge", "Move equipment with forklift", "Set up barricades in traffic", "Install fence near trench", "Install silt fence with trencher", "Install signs from ladder", "Load dumpster with loader".
+- **Steps 30 to 47 of the baseline:** plate compactors, dump truck hauling, loading and unloading equipment, traffic control setup, site cleanup, post holes, stump grinding, "Fuel equipment", refueling a generator or a forklift, propane tanks, "Demobilize", caution tape, "Remove" stumps, brush, fence or barricades, temporary fence panels, and "Final inspection" or "Safety inspection".
+- **The 29 steps with a tool, machine or place that the app already knows.** Checked in v1.4.9-p1: "Compact soil with plate compactor", "Haul dirt with dump truck", "Refuel excavator", "Refuel chainsaw", "Mow grass near pond", "Clear brush with chainsaw", "Clear brush with skid steer", "Pave road with hot mix", "Lay hot asphalt", "Cold patch asphalt", "Site walk near open edge", "Move equipment with forklift", "Set up barricades in traffic", "Install fence near trench", "Install silt fence with trencher", "Install signs from ladder", "Load dumpster with loader".
 - "Grade site", "Survey site", "Operate loader", "Auger post holes", "Hand dig", "Compact backfill", "Saw cut asphalt" and every other trade.
 
 The wrong lines and missing lines on these steps are logged as P12-U2.
@@ -217,7 +233,10 @@ The 29 steps, the wordings under them, every line in §4 picked alone, every ste
 | Mow grass with riding mower (Tip, definite) | Weed eat (Tip) |
 | Mow grass (the mowing lines) | Mow grass near pond (the mowing lines; H-FP-021 only, unchanged) |
 | Mow grass, flying alone (C-000717) | Mow grass, flying alone (the sparks and fire extinguisher controls) |
-| Trim trees (H-SW-001; H-SW-002 as CF) | Trim trees with chainsaw, and from bucket truck (H-SW-001; unchanged) |
+| Trim trees with chainsaw (H-SW-001 and H-SW-002, definite, with today's five lines) | Trim trees (H-SW-002, definite; it shows as CF) |
+| Clear trees with excavator (H-SW-001, definite, with today's nine lines) | Clear brush with skid steer (H-SW-001; unchanged) |
+| Trim trees from bucket truck (H-SW-001, with today's five lines) | Trim trees from bucket truck (H-SW-004; today's power line hazard is there) |
+| Remove trees (H-SW-001, with today's lines) | Remove fence (H-SW-001; unchanged) |
 | Clear trees near power lines (H-SW-004, definite) | Clear trees (H-SW-004, definite; it shows as CF) |
 | Chip brush (H-SW-003) | Clear brush by hand (H-SW-003) |
 | Clear brush (H-SW-005, definite) | Pave road (H-SW-005) |
@@ -241,11 +260,12 @@ The 29 steps, the wordings under them, every line in §4 picked alone, every ste
 | Install road signs (Traffic, definite) | Hang safety signs in shop (Traffic, definite) |
 | Install chain link fence (Metal cuts, definite) | Install fence (Metal cuts, definite; it shows as CF, and no electrical lines) |
 | Compact with roller, tip alone (C-000704) | Operate loader, tip alone (any control; none, as today) |
-| Clear trees (H-SW-001) | Cut trees, and Cut trees with chainsaw (H-SW-001; unchanged) |
+| Cut trees (H-SW-001, definite; H-SW-002, CF) | Cut branch pipe, and Erect column trees (H-SW-001; unchanged) |
+| Cut trees with chainsaw, tree line alone (C-000707) | Cut trees with chainsaw, today's lines alone (any change from today) |
 
 ## 8. Still open
 
 - **P12-U1:** the Manual on Uniform Traffic Control Devices, ANSI Z133, ANSI/ISEA 107, ANSI B71, Florida Department of Transportation standard plans, load securement and commercial vehicle rules, 1910.178 on propane cylinders, asphalt industry guides and equipment manuals have not been read. No control cites them. Part 1926 has not been read in full.
-- **P12-U2:** left out by the Product Owner on December 25, 2026. It holds Part B (wrong lines on nine steps, and eleven lines that bring no controls) and the steps in §6 that name a tool, machine or place. The baseline (§2, §5, §6) has the detail.
-- **What a crew will see.** "Clear trees" and "Trim trees" show the falling tree line. "Cut trees", "Trim trees with chainsaw", "Clear trees with excavator" and "Trim trees from bucket truck" do not, because they show other lines today. In the same way "Mow grass near pond" shows only the water line, and "Lay hot asphalt" shows hot work and roofing lines instead of the paving lines.
+- **P12-U2:** left out by the Product Owner on December 25, 2026. It holds the rest of Part B (wrong lines on nine steps, "Remove trees" included, and eleven lines that bring no controls) and the steps in §6 that name a tool, machine or place. The baseline (§2, §5, §6) has the detail.
+- **What a crew will see.** "Remove trees" shows the falling tree line beside today's demolition lines. "Mow grass near pond" shows only the water line, "Clear brush with chainsaw" shows no kickback line, and "Lay hot asphalt" shows hot work and roofing lines instead of the paving lines.
 - Landscaping (sod, seed, planting, irrigation), herbicides, burning brush, and asphalt milling and striping are left for later.

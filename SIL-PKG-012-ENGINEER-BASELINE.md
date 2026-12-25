@@ -3,7 +3,7 @@
 # SIL Package 012 — Site Work and General Steps: Engineer Baseline
 
 **Prepared:** December 25, 2026 (UTC) · **App checked:** v1.4.9-p1 (`ccbc20b`)
-**Scope:** On December 25, 2026 (00:28 UTC), after Package 011, the Product Owner picked "Site work" from the groups of everyday steps that show nothing. The group is "Site work and general (14 steps)". That is **Part A**. The mapping also found wrong lines, and lines that bring no controls, on the same everyday steps. That is **Part B**. **Update, December 25, 2026 (00:58 UTC):** asked whether to add both, he said "Only the empty steps". Part B is out of this package and is logged as P12-U2; see `SIL-PKG-012-RECONCILED.md`. His pick does not authorize a merge, a build or a release.
+**Scope:** On December 25, 2026 (00:28 UTC), after Package 011, the Product Owner picked "Site work" from the groups of everyday steps that show nothing. The group is "Site work and general (14 steps)". That is **Part A**. The mapping also found wrong lines, and lines that bring no controls, on the same everyday steps. That is **Part B**. **Update, December 25, 2026 (00:58 UTC):** asked whether to add both, he said "Only the empty steps". Part B is out of this package and is logged as P12-U2. **Update, 04:03 UTC:** he said "Add the tree steps now", so the tree steps (36 and the tree part of 45) are in, for the missing tree lines only; see `SIL-PKG-012-RECONCILED.md`. His pick does not authorize a merge, a build or a release.
 
 ## 1. Direction for this package
 
