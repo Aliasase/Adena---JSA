@@ -45,7 +45,7 @@ const CASES = [
 ['A-37','Move materials using forklift forks',{nonEmpty:true,exc:['H-BT-014','H-RH-002','H-RH-066'],incT:[/struck-by from equipment/i]}],
 ['A-38','Lift suspended load using approved forklift attachment',{first:'H-RH-066',inc:['H-BT-014'],incC:['C-000499','C-000500','C-000547']}],
 ['A-39','Remove pump after isolating process lines',{inc:['H-RH-071'],incC:['C-000242','C-000243','C-000501','C-000502'],excLeg:[18,39]}],
-['A-40','Install structural steel while using sliding fall protection anchors',{inc:['H-DF-042','H-DF-043','H-DF-044','H-BT-014','H-BT-017'],incC:['C-000034']}],
+['A-40','Install structural steel while using sliding fall protection anchors',{inc:['H-DF-042','H-DF-043','H-DF-044','H-BT-014','H-BT-017'],incC:['C-000545']}],
 ['A-41','Land machinery on cribbing',{first:'H-RH-069',inc:['H-RH-018'],incC:['C-000470','C-000472']}],
 ['A-42','Remove rigging from unstable load',{first:'H-BT-015',inc:['H-RH-069'],incC:['C-000472'],excLeg:[18,39]}],
 ['A-43','Inspect crane without operating it',{exc:['H-BT-014','H-RH-020','H-RH-029','H-RH-044'],notE:['H-RH-002']}],

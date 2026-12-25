@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 013, Steel Erection, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-013.md`) with the app (v1.5.0-p1) and the registries. **Proposed, not approved.** Nothing here is in the app.
+> **Repository Record (AD-008 §6):** Package 013, Steel Erection, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-013.md`) with the app (v1.5.0-p1) and the registries. **Approved:** Architect review of `8b7b7f8`: APPROVE; merged by the PO as `43e62b1`, December 25, 2026. Implemented in build v1.5.1-p1 (`SIL-ENGINE-v1.5.1.md`). The text below is the approved r2, unchanged.
 
 # SIL Package 013 — Steel Erection: Reconciled, r2
 

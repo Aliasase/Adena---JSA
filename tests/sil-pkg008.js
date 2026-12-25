@@ -194,7 +194,7 @@ step('o', 'Pour auger cast piles', {def: 'DR-001 DF-022', not: [/jackhammer/i]})
   const f = get('Fuel drill rig'); check('"Fuel drill rig" alone shows no chemical mixing lines', !f.h.includes('Incompatible chemical reaction'), f.h.join(' | ')); }
 
 /* ---------- mixed steps: each clause keeps its own reading, hazards, controls and certainty (Codex review of 79c22d5) ---------- */
-{ const get = t => { const h = E.getSuggestions('hazard', t, {}), n = E.silP8ConfirmNotes(t); return {h, c: E.getSuggestions('control', h.join('\n'), {task: t}), n}; };
+{ const get = t => { const h = E.getSuggestions('hazard', t, {}), n = Object.assign({}, E.silP8ConfirmNotes(t), E.silP13ConfirmNotes(t)); return {h, c: E.getSuggestions('control', h.join('\n'), {task: t}), n}; };
   const same = x => /24 inches/.test(x), weak = /^(?:Use wet cutting|Use HEPA vacuum attachment|Review SDS for silica)/; /* shown once; the drilling silica controls take their place */
   ['Drill concrete wall', 'Drill steel plate', 'Drill concrete slab', 'Drill curb', 'Drill masonry wall', 'Grind steel', 'Tie rebar', 'Inspect slings', 'Mix grout', 'Pour footing', 'Install metal decking', 'Clean up debris near trench', 'Drill holes in steel beam'].forEach(o => { const x = get(o);
     ['Set up rig over hole', 'Set up drill rig near trench', 'Drill piers', 'Drill caissons near auger', 'Call in utility locates', 'Change auger', 'Set mats for drill rig'].forEach(a => [a + ' and ' + o[0].toLowerCase() + o.slice(1), o + ', ' + a[0].toLowerCase() + a.slice(1)].forEach(t => { const m = get(t);
@@ -224,8 +224,8 @@ E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id)).forEach(h => { const got = E
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000658' && k <= 'C-000671'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id));
-check('195 hazards, 5 of them H-DR', E.SIL_DATA.hazards.length === 195 && NEWH.length === 5);
-check('711 controls, 14 of them new', Object.keys(E.SIL_DATA.controls).length === 711 && NEWC.length === 14);
+check('197 hazards, 5 of them H-DR', E.SIL_DATA.hazards.length === 197 && NEWH.length === 5);
+check('721 controls, 14 of them new', Object.keys(E.SIL_DATA.controls).length === 721 && NEWC.length === 14);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-008-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '';
