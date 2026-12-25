@@ -1,12 +1,14 @@
-> **Repository Record (AD-008 §6):** Package 012, Site Work and General Steps, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-012.md`) with the app (v1.4.9-p1) and the registries. **Proposed, not approved.** Not in the app.
+> **Repository Record (AD-008 §6):** Package 012, Site Work and General Steps, r3. Engineer reconciliation of the Architect candidate (`SIL-PKG-012.md`) with the app (v1.4.9-p1) and the registries. **Proposed, not approved.** Not in the app.
 
-# SIL Package 012 — Site Work and General Steps: Reconciled, r2
+# SIL Package 012 — Site Work and General Steps: Reconciled, r3
 
-The Architect's hazards, controls and step mapping are kept, apart from the Engineer's changes in §1. Totals: **6 new hazards, 16 new controls, no new policy, no change to the text of any existing control.**
+The Architect's hazards, controls and step mapping are kept, apart from the Engineer's changes in §1. Totals: **6 new hazards, 17 new controls, no new policy, no change to the text of any existing control.**
 
 **Scope.** The Product Owner picked "Site work" on December 25, 2026 (00:28 UTC). Asked whether to add the wrong hazards and the missing controls too, he answered "Only the empty steps" (00:58 UTC; PR #48, comment 8051520560). **This package is Part A only.** Part B is logged for later (P12-U2) and is not part of this review. Neither answer authorizes a merge, a build or a release.
 
-**The one rule.** A step gets the new lines only if v1.4.9-p1 shows nothing for it as written. **If the app shows any line today, it shows the same lines and controls after this package.** The Architect set this in the edited candidate. r2 follows it; r1 (commit `2f71c78`) added lines to a few steps that already show some.
+**The one rule.** A step gets the new lines only if v1.4.9-p1 shows nothing for it as written. **If the app shows any line today, it shows the same lines and controls after this package.** The Architect set this in the edited candidate and in finding 1 of the review of r1 (`2f71c78`, VERDICT: CHANGES, comment 8051880893).
+
+**r3 answers that review.** Finding 1: this rule, §6 and §7. Finding 2: E-3, E-14, E-17 and §5. Finding 3: E-4 and C-000719. Finding 4: C-000704, C-000706, C-000715 and C-000717. Finding 5: E-10, E-18 and §4.
 
 ## 1. Engineer changes for the Architect to accept or correct
 
@@ -14,23 +16,25 @@ The Architect's hazards, controls and step mapping are kept, apart from the Engi
 |---|---|---|
 | E-1 | The new controls are reworded for the crew (§3). Each keeps the Architect's instruction unless a row below says otherwise | Shorter sentences and field words |
 | E-2 | The candidate's rule is applied to the wording, not only to the step: "Trim trees" shows nothing today and gets lines, "Trim trees with chainsaw" shows some and does not change (§6). A line reused here brings the controls in §4 on this package's steps only. It keeps today's controls everywhere else, "Tip-over" on a forklift step included | The Product Owner's scope answer, and the edited candidate |
-| E-3 | The group codes (EQ, HAND, WALK and so on) become single lines, and lines that say the same thing are dropped. "Blind spots around equipment", "Pedestrian interaction in equipment zones", "Crushing from equipment movement", "Uneven ground instability", "Poor body mechanics", "Traffic control failure" and "Sun and UV exposure" are not shown. They bring the same controls as the line that stays | Keeps each step to the lines a crew would pick. The full groups would put more than 15 lines on "Pave road" |
-| E-4 | The propane control moves to C-000719 and shows only when the step names propane or LP. Then H-HW-024 takes the place of the liquid fuel lines, and the cold burn is covered inside the control. "Skin and chemical burns" is not added | "Refuel lift with propane" shows nothing today, so it is one of the empty steps. "Change propane tank on forklift" is step 42, in Part B, and does not change. The burn line brings chemical plant controls |
+| E-3 | The group codes (EQ, HAND, WALK and so on) become single lines, and lines that say the same thing are dropped. "Blind spots around equipment", "Pedestrian interaction in equipment zones", "Crushing from equipment movement", "Uneven ground instability", "Poor body mechanics" and "Traffic control failure" are not shown. The caught-between line stays, as its own line, on the steps where equipment moves. "Struck-by from equipment" picked alone also brings the control for staying out of the gap. "Sun and UV exposure" is not added: a step that names the sun shows a heat line today and does not change | Keeps each step to the lines a crew would pick. The full groups would put more than 15 lines on "Pave road" |
+| E-4 | The propane control moves to C-000719. On "Refuel equipment" and "Refuel lift", where the fuel isn't named, Propane is Confirm first beside the liquid fuel lines. A step that names propane or LP shows Propane in place of the liquid fuel lines. A step that names gas, gasoline, diesel or cans shows no Propane line. The cold burn is covered inside the control, and "Skin and chemical burns" is not added | The Architect's finding 3. "Change propane tank on forklift" is step 42, in Part B, and does not change. The burn line brings chemical plant controls |
 | E-5 | C-000717 is now the control for feet, blades and the moving plate, on compactors, mowers and trimmers | The candidate asks for this under ROT but gives it no number. C-000698 is about shafts, belts and couplings |
 | E-6 | The driving part of candidate C-000711 becomes its own control, C-000718, under a new hazard, **H-SW-006** (vehicle crash) | "Drive truck to site" is one of the 14 steps. Every vehicle line in the app is about being hit on foot. The candidate also says a driver must not get the pedestrian controls |
 | E-7 | The dumping part of candidate C-000714 moves. Dumping on firm, level ground with everyone clear is in C-000704, and lowering the bed is in C-000706. "Never get under a raised bed without approved support" is left out | On "Strap load" the dumping words would not fit. Working under a raised bed is repair work, not one of these steps |
-| E-8 | C-000704 says to wear the seat belt when the rollover bar or cab is in place | The OSHA mower page says no belt with the bar folded down. 1926.602(a)(2) exempts stand-up machines and machines without rollover protection |
+| E-8 | C-000704 leaves the rollover bar and the belt to the manufacturer's instructions | The Architect's finding 4. The OSHA mower page says no belt with the bar folded down, and 1926.602(a)(2) exempts stand-up machines and machines without rollover protection |
 | E-9 | "Strains and sprains from improper lifting" brings C-000655 here, and C-000671 on shoveling, instead of C-000697 | C-000697 talks about wire pulls and overhead loads. C-000655 covers awkward pieces and wind, which fits signs, panels and barricades |
-| E-10 | Dust shows as one line, H-DF-017, as Confirm first, with C-000319, C-000396 and C-000164 | "Dust inhalation" brings grinder and saw controls. C-000396 carries the water, and C-000319 the site's silica plan |
+| E-10 | Dust and silica are two lines, both Confirm first. "Dust inhalation" brings C-000320, C-000396 and C-000164. H-DF-017 brings C-000319, C-000396 and C-000164, and is definite when the step names silica | The Architect's finding 5. Today "Dust inhalation" also brings grinder and saw controls, which don't fit these steps |
 | E-11 | Carbon monoxide is left off "Refuel equipment" and "Set up light tower" | The engine is off for fueling. The tower runs outdoors. |
 | E-12 | H-SW-004 is **definite** on "Set up light tower". The candidate has Confirm first | The mast goes up every time, and the New York death was on that job. When a step is unclear the Product Owner keeps the line |
 | E-13 | Hot asphalt is definite on "Lay asphalt" and "Roll asphalt". It stays Confirm first on "Pave road" and "Patch asphalt" | Same rule. Asphalt is laid and rolled hot. A patch is often cold mix |
-| E-14 | Struck-by equipment is definite on "Site walk", "Inspect work", "Set up barricades" and "Work at night". Tip-over is definite on moving equipment | Same rule. The candidate has them as Confirm first, apart from the walking and night lines |
+| E-14 | Struck-by equipment is Confirm first on "Site walk", "Inspect work", "Set up barricades" and "Work at night", and definite when the step names equipment. On "Mobilize equipment" and "Move equipment", Tip-over, backing, caught-between, trips, strain, load and climbing are Confirm first, each with its own condition | The Architect's correction. The step may mean driving it, hauling it or moving it by hand |
 | E-15 | H-SW-004 is left off "Compact with roller" and "Install signs" with no post named | A roller has no mast, and a sign on a wall has no long post |
 | E-16 | C-000530 is added on moving equipment, beside C-000706 | It covers the route. The candidate asks to keep it on travel |
-| E-17 | A few lines are left off single steps: trips on "Compact with roller", "Mobilize equipment" and "Move equipment"; shifting load on "Haul dirt" and "Load dumpster"; strain on "Strap load", "Trim trees" and "Mobilize equipment"; fall on "Clear trees"; machine on "Trim trees"; traffic on "Site walk"; night and fuel on "Set up light tower"; water and edges on "Mow grass" | The strap control does not fit loose dirt. The rest are minor on that step, or belong to a step of their own ("Refuel equipment", "Work at night"). C-000704 covers edges and water for a riding mower. A step that names the water, a machine or an edge mostly shows a line of its own today |
+| E-17 | A few lines are left off single steps: strain on "Compact with roller"; fuel on "Set up light tower"; water and edges on "Mow grass" | "Refuel equipment" is a step of its own. C-000704 covers edges and water for a riding mower, and a step that names the pond shows its own line today. The other lines r1 left off are back, as Confirm first where the method decides (finding 2) |
+| E-18 | Metal cuts (H-BT-002, with the steel glove control) is Confirm first on "Install fence", "Drive fence posts", "Install signs" and "Load dumpster", and definite when the step names metal, steel, chain link or T-posts. "Cuts and lacerations" covers everything else, with C-000654 (gloves and footwear) | The Architect's finding 5: don't assume steel. C-000654 is an approved control that fits trash and wood as well |
+| E-19 | C-000720 is new, for the light tower | The Architect's finding 2: stable support before the mast goes up. C-000704 is about driving and dumping, and the approved rig control (C-000664) says "rig" |
 
-**Checked with no change needed:** every reused control number exists and says what the candidate says it does. The OSHA chain saw, chipper and riding mower pages support C-000708, C-000709 and C-000704. An OSHA forklift page says only trained and authorized people should change propane cylinders, warns of frostbite and of gas collecting in low, closed-in places. The other forklift page the candidate cites would not open, so the rest of C-000719 rests on the Architect's reading. 1926.600(a)(6) gives 10 feet for lines up to 50 kV and more above that, and a person to watch the clearance when the operator can't judge it.
+**Checked with no change needed:** every reused control number exists and says what the candidate says it does. The OSHA chain saw, chipper and riding mower pages support C-000708, C-000709 and C-000704. An OSHA forklift page says only trained and authorized people should change propane cylinders, warns of frostbite and of gas collecting in low, closed-in places. The other forklift page (pre-operation), cited again in the review, would not open for the Engineer, so the protective equipment in C-000719 rests on the Architect's reading. 1926.600(a)(6) gives 10 feet for lines up to 50 kV and more above that, and a person to watch the clearance when the operator can't judge it.
 
 ## 2. New hazards
 
@@ -49,9 +53,9 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 
 | ID | Control (what the crew sees) | Basis |
 |---|---|---|
-| C-000704 | Check the ground, slopes and edges before you drive, park or dump. Stay on firm ground, back from drop-offs, soft edges and water, and within the machine's slope limit. Dump only on firm, level ground with everyone clear. Wear the seat belt when the rollover bar or cab is in place. Go slow, and stop if the ground gives. | OSHA requirement for seat belts on earthmoving equipment: 1926.602(a)(2). Manufacturer; best practice for the rest |
+| C-000704 | Check the ground, slopes and edges before you drive, park or dump. Stay on firm ground, back from drop-offs, soft edges and water, and within the machine's slope limit. Dump only on firm, level ground with everyone clear. Use the rollover bar and seat belt as the manufacturer requires. Go slow, and stop if the ground gives. | OSHA requirement for seat belts on earthmoving equipment: 1926.602(a)(2). Manufacturer; best practice for the rest |
 | C-000705 | Follow the machine's loading instructions. Park on firm, level ground, secure the truck and trailer, and use ramps rated for the machine. Clean mud off the ramps, tires and tracks. Drive straight on and off, slowly, with a spotter and everyone else clear. Stop if a ramp moves or a tire slips. | Manufacturer; best practice |
-| C-000706 | Look up before you raise a bed, mast, post driver or limb, and before you drive under a line. Treat every line as live. Stay at least 10 feet away, farther where required, and use a spotter if you can't judge it. Lower the bed or mast before you move. Leave trees near lines to a line-clearance tree crew. If a machine touches a line, stay in it unless it catches fire, keep everyone back and call 911. | OSHA requirement for equipment near lines: 1926.600(a)(6). Best practice for trees and for what to do after contact |
+| C-000706 | Look up before you raise a bed, mast, post driver or limb, and before you drive under a line. Treat every line as live. Stay at least 10 feet away, farther where required, and use a spotter if you can't judge it. Stop if you can't confirm the distance or keep it. Lower the bed or mast before you move. Leave trees near lines to a line-clearance tree crew. If a machine touches a line, stay in it unless you are in immediate danger, such as a fire. If you must get out, jump clear so you never touch the machine and the ground at the same time. Keep everyone back and call 911. | OSHA requirement for equipment near lines: 1926.600(a)(6). Best practice for trees and for what to do after contact |
 | C-000707 | Before you cut, look for lean, dead limbs and hung-up trees, plan where it will fall, and clear a path to back away at an angle. Keep everyone else at least two tree lengths away when felling, and out of the drop zone when trimming. Never work under a hung-up tree or limb. | Best practice (OSHA tree and logging guidance) |
 | C-000708 | Keep both hands on the saw and solid footing. Don't cut with the tip of the bar or above shoulder height. Set the chain brake or shut it off before you walk. Wear chaps, a hard hat, gloves, boots, and eye, face and hearing protection. | Manufacturer; best practice |
 | C-000709 | Never reach or kick into the feed. Feed from the side, let go and step back. No loose clothing. Keep the guards and feed controls working, and chock the chipper. Stay clear of the discharge. Shut it down, isolate it and wait until everything stops before you clear a jam. | Manufacturer; best practice (OSHA chipper guidance) |
@@ -60,11 +64,12 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 | C-000712 | Light the work, the walkways and the equipment paths, and aim the lights away from drivers and operators. Wear reflective clothing around traffic or equipment. Stop if you can't see or can't be seen. | OSHA requirement for lighting: 1926.26, 1926.56 (OSHA proposed on July 1, 2025 to remove both; no final rule found). Best practice for the rest |
 | C-000713 | Set the brake, chock the trailer and support the tongue before you hook up or unhook. Stay out from between the truck and trailer while the truck backs, and keep hands and feet out from under the tongue. Latch and pin the coupler and connect the safety chains before you pull. | Manufacturer; best practice |
 | C-000714 | Tie the load down with straps, chains and binders rated for it, and check them before you travel. Stay out of line with a strap or binder when you tighten or release it, and watch for a load that will move when it comes loose. | Best practice; manufacturer |
-| C-000715 | Look before you reach or step into brush, tall grass and piles. Wear boots, long pants, long sleeves and gloves. Leave snakes and nests alone. Know what to do for a bite, a sting or a rash, and keep any sting medicine close. | OSHA requirement to protect and instruct: 1926.604(a)(1), 1926.21(b)(4). Best practice for the rest |
+| C-000715 | Look before you reach or step into brush, tall grass and piles. Wear boots, long pants, long sleeves and gloves. Leave snakes and nests alone. Know the site's first aid and emergency steps for a bite, a sting or a rash. | OSHA requirement to protect and instruct: 1926.604(a)(1), 1926.21(b)(4). Best practice for the rest |
 | C-000716 | Use an approved fuel can. Set it on the ground to fill it, never in the truck bed, and keep the nozzle touching the can. Fuel outdoors or where there is good air, close the can, and wipe up spills before you start the engine. | OSHA requirement for approved containers: 1926.152(a)(1). Best practice for the rest |
-| C-000717 | Keep hands and feet away from the blade, string or moving plate. Pick up rocks and debris first, and keep people back from where it throws. Shut it off and wait until it stops before you clear it, adjust it or walk away. | Manufacturer; best practice |
+| C-000717 | Keep the guards in place, and keep hands and feet away from the blade, string or moving plate. Wear protective footwear. Pick up rocks and debris first, and keep people back from where it throws. Shut it off and wait until everything stops before you walk away. Isolate it before you reach in to clear or adjust it. | Manufacturer; best practice |
 | C-000718 | Buckle up, put the phone away and drive the posted speed. Secure the load and tools before you go. On site, follow the traffic route and get a spotter to back up where you can't see. | OSHA requirement for a reverse alarm or an observer when the rear view is blocked, on site: 1926.601(b)(4). Best practice for the rest |
-| C-000719 | Only trained, authorized people change a propane cylinder. Do it outdoors or where there is good air, away from ignition sources. Shut the machine off and close the cylinder valve first. Wear cold-resistant gloves, long sleeves and eye protection. Check that the new cylinder is the right one, latched and not leaking before you start up. If it leaks, close the valve if you safely can, clear the area and report it. | Manufacturer; best practice (OSHA forklift guidance) |
+| C-000719 | Only trained, authorized people change a propane cylinder. Park, lower the forks if it has them, set the brake and shut it off. Use the designated area with good air, away from ignition sources and low or closed-in spots. Follow the cylinder change instructions, and close the valve first. Wear cold-resistant gloves, long sleeves, safety glasses and a face shield. Check that the new cylinder is the right one, latched and not leaking. Don't restart with a leak: clear the area and report it. | Manufacturer; best practice (OSHA forklift guidance) |
+| C-000720 | Set the tower on firm, level ground and put the outriggers down before you raise the mast. Keep everyone clear while it goes up or down. Lower it when the wind goes past what the manufacturer allows. | Manufacturer; best practice |
 
 ## 4. What each line brings on these steps when picked alone
 
@@ -72,29 +77,30 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 
 | Short name | Line | Controls |
 |---|---|---|
-| Equipment | "Struck-by from equipment" | Seven vehicle controls |
+| Equipment | "Struck-by from equipment" | Seven vehicle controls; old "Do not place any body part between a moving load and a fixed object" |
 | Backing | "Backing hazard" | Seven vehicle controls |
 | Between | "Caught-between equipment and fixed object" | C-000713 *(if a trailer is hitched)*; old "Do not place any body part between a moving load and a fixed object"; seven vehicle controls |
 | Traffic | "Struck-by from vehicle" | C-000711; seven vehicle controls |
-| Tip | "Tip-over" | C-000704; C-000705 *(if a trailer or loading is named, or equipment is mobilized)* |
-| Load | "Struck-by from shifting material" | C-000714 *(if a load is hauled or strapped)*; old "Secure tools, materials, and loads to prevent falling or shifting"; old "Establish barricades and exclusion zones around equipment and work areas" |
+| Tip | "Tip-over" | C-000720 *(on a light tower)*; C-000704 *(otherwise)*; C-000705 *(if a trailer or loading is named, or equipment is mobilized)* |
+| Load | "Struck-by from shifting material" | C-000714 *(if a load is strapped, or goes on a trailer; not for loose dirt or a dumpster)*; C-000047 *(on a dumpster)*; old "Secure tools, materials, and loads to prevent falling or shifting"; old "Establish barricades and exclusion zones around equipment and work areas" |
 | Release | "Struck-by from sudden release" | C-000714; old "Position body out of the direct line of fire" |
 | Pinch | "Pinch points from material handling" | C-000713 *(if a trailer is hitched)*; old "Keep hands and body clear of all pinch points and nip points"; old "Use tag lines, push sticks, or tools instead of hands where practical"; old "Maintain clear communication during load or equipment movement" |
 | Strain | "Strains and sprains from improper lifting" | C-000671 *(if shoveling)*; C-000655 *(otherwise)* |
 | Feet | "Hand and foot injury" | C-000717 |
 | Flying | H-HW-029 | C-000054; C-000055; C-000717 *(if mowing or trimming)*; old "Position body out of the direct line of fire" |
 | Metal cuts | H-BT-002 | C-000004; C-000006; old "Wear proper cut-resistant gloves appropriate for the task" |
-| Brush cuts | "Cuts and lacerations" | Old "Wear proper cut-resistant gloves appropriate for the task"; old "Keep hands out of line of cut at all times"; C-000054 |
+| Cuts | "Cuts and lacerations" | C-000654; old "Wear proper cut-resistant gloves appropriate for the task"; old "Keep hands out of line of cut at all times"; C-000054 *(if clearing brush)* |
 | Noise | H-BT-019 | Today's |
 | Vibration | H-BT-020 | C-000050; C-000051; C-000381; C-000382 |
 | Trips | "Trip from grade stakes and uneven terrain" | Old "Keep all walkways and access routes clear of debris, cords, and materials"; old "Wear proper slip-resistant footwear for conditions"; old "Maintain adequate lighting in all work areas" |
-| Dust | H-DF-017 | C-000319; C-000396; C-000164 |
+| Dust | "Dust inhalation" | C-000320; C-000396; C-000164 |
+| Silica | H-DF-017 | C-000319; C-000396; C-000164 |
 | Heat | H-HW-021 | Today's |
 | Night | "Poor visibility conditions" | C-000712 |
 | Fuel | "Flammable liquid and vapor hazard" | C-000670; C-000716 |
 | Propane | H-HW-024 | C-000719; C-000198; old "Maintain charged fire extinguisher in the work area at all times" |
 | Spill | "Spill and slip hazard" | C-000716; old "Clean spills promptly and mark wet areas"; old "Have spill containment and cleanup materials immediately available" |
-| Fuel contact | "Chemical exposure through skin or inhalation" | Old "Wear chemical-resistant gloves appropriate for the chemical"; old "Wear eye and face protection for splash or mist exposure"; C-000334 |
+| Fuel contact | "Chemical exposure through skin or inhalation" | Old "Wear chemical-resistant gloves appropriate for the chemical"; old "Wear eye and face protection for splash or mist exposure"; C-000670; C-000716; C-000334 |
 | Asphalt burn | H-HW-008 | C-000710; C-000147 |
 | Asphalt fumes | "Respiratory exposure from fumes and vapors" | C-000710; C-000334; C-000164 |
 | Buried lines | "Underground utility strike (gas, electric, water, communications)" | Today's two (811, and hand dig within 24 inches) |
@@ -112,42 +118,44 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 
 | # | Step | Shows |
 |---|---|---|
-| 1 | Compact soil | Equipment; Feet; Noise; Trips; Tip (CF, only if you use a ride-on roller); Vibration (CF, only if you use a plate or jumping jack); Dust (CF, only if it is dry and dusty) |
-| 2 | Compact with roller | Equipment; Backing; Tip; Noise; Dust (CF, as step 1) |
-| 3 | Shovel material | Strain; Trips; Dust (CF, as step 1); Heat (CF, only if it is hot out) |
-| 4 | Haul dirt | Equipment; Backing; Tip; H-SW-004 (CF, only if you raise the bed); Traffic (CF, only if you work near public traffic); Dust (CF, as step 1) |
+| 1 | Compact soil | Equipment; Feet; Noise; Trips; Tip (CF, only if you use a ride-on roller); Vibration (CF, only if you use a plate or jumping jack); Dust (CF, only if it is dry and dusty); Silica (CF, only if the material could contain silica) |
+| 2 | Compact with roller | Equipment; Between; Backing; Tip; Noise; Trips (CF, only if you work on foot); Dust and Silica (CF, as step 1) |
+| 3 | Shovel material | Strain; Trips; Dust and Silica (CF, as step 1); Heat (CF, only if it is hot out) |
+| 4 | Haul dirt | Equipment; Backing; Tip; Load; H-SW-004 (CF, only if you raise the bed); Traffic (CF, only if you work near public traffic); Dust and Silica (CF, as step 1) |
 | 5 | Drive truck to site | H-SW-006; Backing (CF, only if you back up on site) |
 | 6 | Back up truck | Backing; Between |
 | 7 | Hook up trailer | Backing; Between; Pinch; Strain |
-| 8 | Strap load | Load; Release; Pinch; Truck fall (CF, only if you climb on the load or trailer) |
-| 9 | Refuel equipment | Fuel; Spill; Fuel contact |
+| 8 | Strap load | Load; Release; Pinch; Strain (CF, only if you lift chains or straps by hand); Truck fall (CF, only if you climb on the load or trailer) |
+| 9 | Refuel equipment | Fuel; Spill; Fuel contact; Propane (CF, only if it runs on propane) |
 | 10 | Fill gas cans | Fuel; Spill; Fuel contact |
 | 11 | Mow grass | Feet; Flying; Noise; Trips; Tip (CF, only if you use a riding mower); H-SW-005 (CF, only if there is tall grass or brush); Heat (CF, as step 3) |
 | 12 | Weed eat | Feet; Flying; Noise; Vibration; Trips; H-SW-005 (CF, as step 11); Heat (CF, as step 3) |
-| 13 | Clear trees | H-SW-001; H-SW-005; Flying; Noise; Strain; Trips; H-SW-002 (CF, only if you use a chainsaw); H-SW-004 (CF, only if a power line is close); Equipment (CF, only if you use a machine); Heat (CF, as step 3) |
-| 14 | Trim trees | H-SW-001; Flying; Trips; Noise (CF, only if you use power tools); H-SW-002 and H-SW-004 (CF, as step 13); Fall (CF, only if you leave the ground); H-SW-005 (CF, as step 11); Heat (CF, as step 3) |
-| 15 | Clear brush | H-SW-005; Brush cuts; Strain; Trips; H-SW-001 (CF, only if limbs are bent or hung up); H-SW-002 (CF, as step 13); Flying (CF, only if you use a power cutter); Equipment (CF, as step 13); Heat (CF, as step 3) |
+| 13 | Clear trees | H-SW-001; H-SW-005; Flying; Noise; Strain; Trips; H-SW-002 (CF, only if you use a chainsaw); H-SW-004 (CF, only if a power line is close); Equipment (CF, only if you use a machine); Fall (CF, only if you leave the ground); Heat (CF, as step 3) |
+| 14 | Trim trees | H-SW-001; Flying; Trips; Noise (CF, only if you use power tools); H-SW-002, H-SW-004, Equipment and Fall (CF, as step 13); Strain (CF, only if you drag limbs by hand); H-SW-005 (CF, as step 11); Heat (CF, as step 3) |
+| 15 | Clear brush | H-SW-005; Cuts; Strain; Trips; H-SW-001 (CF, only if limbs are bent or hung up); H-SW-002 (CF, as step 13); Flying (CF, only if you use a power cutter); Equipment (CF, as step 13); Heat (CF, as step 3) |
 | 16 | Chip brush | H-SW-003; Flying; Noise; Strain; Trips; H-SW-005 (CF, as step 11); Heat (CF, as step 3) |
-| 17 | Pave road | Traffic; Equipment; Backing; Noise; Strain; Trips; Asphalt burn and Asphalt fumes (CF, only if you use hot asphalt); H-SW-004 (CF, as step 4); Heat (CF, as step 3) |
-| 18 | Lay asphalt | Asphalt burn; Asphalt fumes; Equipment; Backing; Noise; Strain; Trips; Traffic (CF, as step 4); H-SW-004 (CF, as step 4); Heat (CF, as step 3) |
-| 19 | Site walk | Trips; Equipment; Overhead (CF, only if people are working above you); Edge (CF, only if you go near an open edge or hole); H-SW-005 (CF, as step 11); Heat (CF, as step 3) |
+| 17 | Pave road | Traffic; Equipment; Between; Backing; Noise; Strain; Trips; Asphalt burn and Asphalt fumes (CF, only if you use hot asphalt); H-SW-004 (CF, as step 4); Heat (CF, as step 3) |
+| 18 | Lay asphalt | Asphalt burn; Asphalt fumes; Equipment; Between; Backing; Noise; Strain; Trips; Traffic (CF, as step 4); H-SW-004 (CF, as step 4); Heat (CF, as step 3) |
+| 19 | Site walk | Trips; Equipment (CF, only if equipment is working nearby); Traffic (CF, only if you walk near moving vehicles); Overhead (CF, only if people are working above you); Edge (CF, only if you go near an open edge or hole); H-SW-005 (CF, as step 11); Heat (CF, as step 3) |
 | 20 | Inspect work | Same as step 19 |
-| 21 | Mobilize equipment | Equipment; Backing; Tip; Load; Truck fall; H-SW-004 (CF, only if it passes under a power line); H-SW-006 (CF, only if you drive on public roads) |
-| 22 | Move equipment | Equipment; Backing; Tip; H-SW-004 (CF, as step 21); Load (CF, only if you haul it on a trailer); Strain (CF, only if you move it by hand) |
-| 23 | Set up barricades | Strain; Pinch; Trips; Equipment; Traffic (CF, as step 4) |
-| 24 | Work at night | Night; Equipment; Trips; Traffic (CF, as step 4) |
-| 25 | Set up light tower | H-SW-004; Tip; Strain; Pinch; Trips; Shock (CF, only if you plug in or wire it) |
-| 26 | Install fence | Metal cuts; Strain; Pinch; Trips; Buried lines (CF, only if posts or stakes go in the ground); Open hole (CF, only if you leave post holes open); H-SW-004 (CF, only if you use a post driver or long posts near a line); Equipment (CF, as step 13); Traffic (CF, as step 4); Heat (CF, as step 3) |
-| 27 | Drive fence posts | Buried lines; Metal cuts; Noise; Strain; Pinch; Trips; Hammer (CF, only if you drive them by hand); H-SW-004 (CF, only if a power line is close); Equipment (CF, as step 13); Heat (CF, as step 3) |
-| 28 | Install signs | Metal cuts; Strain; Trips; Buried lines (CF, only if posts go in the ground); Fall (CF, only if you work off the floor); Traffic (CF, as step 4) |
-| 29 | Load dumpster | Metal cuts; Strain; Pinch; Trips; Equipment (CF, as step 13); Truck fall (CF, only if you climb on it) |
+| 21 | Mobilize equipment | Equipment; Between and Backing (CF, only if you drive it or haul it); Tip (CF, as Backing); H-SW-004 (CF, only if it passes under a power line); Load (CF, only if you haul it on a trailer); Strain (CF, only if you move it by hand); Trips (CF, only if you work on foot); Truck fall (CF, only if you climb on the truck or trailer); H-SW-006 (CF, only if you drive on public roads) |
+| 22 | Move equipment | Equipment; Between and Backing (CF, only if you drive it or haul it); Tip (CF, as Backing); H-SW-004 (CF, only if it passes under a power line); Load (CF, only if you haul it on a trailer); Strain (CF, only if you move it by hand); Trips (CF, only if you work on foot) |
+| 23 | Set up barricades | Strain; Pinch; Trips; Equipment (CF, as step 19); Traffic (CF, as step 4) |
+| 24 | Work at night | Night; Trips; Equipment (CF, as step 19); Traffic (CF, as step 4) |
+| 25 | Set up light tower | H-SW-004; Tip; Strain; Pinch; Trips; Night (CF, only if it is dark while you set up); Shock (CF, only if you plug in or wire it) |
+| 26 | Install fence | Cuts; Metal cuts (CF, only if you handle steel or sharp metal); Strain; Pinch; Trips; Buried lines (CF, only if posts or stakes go in the ground); Open hole (CF, only if you leave post holes open); H-SW-004 (CF, only if you use a post driver or long posts near a line); Equipment (CF, as step 13); Traffic (CF, as step 4); Heat (CF, as step 3) |
+| 27 | Drive fence posts | Buried lines; Cuts; Metal cuts (CF, as step 26); Noise; Strain; Pinch; Trips; Hammer (CF, only if you drive them by hand); H-SW-004 (CF, only if a power line is close); Equipment (CF, as step 13); Heat (CF, as step 3) |
+| 28 | Install signs | Cuts; Metal cuts (CF, as step 26); Strain; Trips; Buried lines (CF, only if posts go in the ground); Fall (CF, only if you work off the floor); Traffic (CF, as step 4) |
+| 29 | Load dumpster | Cuts; Load; Strain; Pinch; Trips; Metal cuts (CF, as step 26); Equipment (CF, as step 13); Truck fall (CF, only if you climb on it) |
 
 **A word in the step makes its line definite:**
 
-- "Roller" or "riding mower" for Tip, and "plate" or "jumping jack" for Vibration.
+- "Roller" or "riding mower" for Tip. "Trailer", "haul" or "drive" makes Tip, Between and Backing definite on steps 21 and 22, and "trailer" or "haul" makes Load definite there.
+- "Plate" or "jumping jack" for Vibration.
 - "Power line" for H-SW-004, "night" for Night, and "road" or "highway" for Traffic.
-- "Post" or "stake" for Buried lines.
-- "Propane" or "LP" for Propane, in place of Fuel, Spill and Fuel contact.
+- "Post" or "stake" for Buried lines, "equipment" for Equipment on steps 19, 23 and 24, and "silica" for Silica.
+- "Metal", "steel", "chain link" or "T-post" for Metal cuts, in place of Cuts.
+- "Propane" or "LP" for Propane, in place of Fuel, Spill and Fuel contact. "Gas", "gasoline", "diesel" or "can" shows no Propane line.
 - "At ground level" shows no Fall line.
 
 **A tool, machine or place in the step often brings lines today. Those steps do not change** (§6).
@@ -163,7 +171,7 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 | 5 | "Drive to site", "Travel to site" |
 | 7 | "Unhook trailer" |
 | 8 | "Tie down load", "Haul equipment on trailer" (with steps 4 and 21) |
-| 9 | "Refuel lift", "Refuel mower" |
+| 9 | "Refuel lift", "Refuel mower" (no Propane line) |
 | 12 | "String trim weeds" |
 | 14 | "Prune trees" |
 | 15 | "Clear and grub", "Grub site", "Clear lot" (Equipment definite) |
@@ -173,10 +181,10 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 | 21 | "Mobilize to site" |
 | 23 | "Install barricades", "Set up cones", "Set jersey barriers" (Load definite) |
 | 25 | "Set up light plant", "Move light tower" |
-| 26 | "Install chain link fence", "Install silt fence" (Buried lines definite, no Metal cuts) |
+| 26 | "Install chain link fence", "Install silt fence" (Buried lines definite, no Metal cuts line) |
 | 27 | "Install sign posts", "Drive T-posts", "Set fence posts" (Open hole CF) |
 | 28 | "Hang sign", "Install road signs" (Traffic definite) |
-| 29 | "Pick up trash", "Take out trash" (no Equipment, no Truck fall) |
+| 29 | "Pick up trash", "Take out trash" (no Equipment, Load or Truck fall) |
 
 ## 6. What does not change
 
@@ -203,7 +211,8 @@ The 29 steps, the wordings under them, every line in §4 picked alone, every ste
 | Hook up trailer, pinch alone (C-000713) | Strap load, pinch alone (C-000713) |
 | Strap load, sudden release alone (C-000714) | Hook up trailer (Release) |
 | Fill gas cans (Fuel; alone brings C-000716) | Move empty gas cans (Fuel) |
-| Refuel equipment (Fuel) | Refuel equipment (Propane, arc flash, Equipment) |
+| Refuel equipment (Fuel; Propane as CF) | Refuel equipment with diesel (Propane); Refuel equipment (arc flash, Equipment) |
+| Refuel equipment, fuel contact alone (C-000670, C-000716) | Refuel equipment, fuel contact alone (the H2S and air monitoring controls) |
 | Refuel lift with propane (Propane; alone brings C-000719) | Refuel lift with propane (Fuel, Spill) |
 | Mow grass with riding mower (Tip, definite) | Weed eat (Tip) |
 | Mow grass (the mowing lines) | Mow grass near pond (the mowing lines; H-FP-021 only, unchanged) |
@@ -214,15 +223,23 @@ The 29 steps, the wordings under them, every line in §4 picked alone, every ste
 | Clear brush (H-SW-005, definite) | Pave road (H-SW-005) |
 | Lay asphalt (Asphalt burn, definite) | Patch asphalt (Asphalt burn, definite; it shows as CF) |
 | Pave road (Traffic, definite) | Install fence (Traffic, definite; it shows as CF) |
-| Site walk (Trips, Equipment) | Site walk (the machine maintenance lines) |
+| Site walk near equipment (Equipment, definite) | Site walk (Equipment, definite; it shows as CF, and no machine maintenance lines) |
 | Work at night (Night; alone brings C-000712) | Set up barricades (Night) |
 | Set up light tower (H-SW-004, definite) | Set up light tower (arc flash) |
 | Mobilize equipment, tip alone (C-000704, C-000705) | Compact with roller, tip alone (C-000705) |
+| Move equipment on trailer (Tip and Load, definite) | Move equipment (Tip and Load, definite; they show as CF) |
+| Move equipment, equipment alone (stay out of the gap) | Operate loader, equipment alone (any change from today) |
+| Haul dirt, load alone (secure the load) | Haul dirt, load alone (C-000714) |
+| Load dumpster, load alone (C-000047) | Pick up trash (Load) |
+| Set up light tower, tip alone (C-000720) | Set up light tower, tip alone (C-000704) |
+| Compact soil, dust alone (C-000320, C-000396) | Compact soil, dust alone (the grinder and saw controls) |
+| Shovel silica sand (Silica, definite) | Shovel material (Silica, definite; it shows as CF) |
+| Load dumpster, cuts alone (C-000654) | Load dumpster, cuts alone (C-000004) |
 | Drive fence posts (Buried lines, definite) | Hang sign on wall (Buried lines, definite) |
 | Drive T-posts by hand (Hammer, definite) | Drive fence posts (Hammer, definite; it shows as CF) |
 | Install signs (Fall, CF) | Install signs at ground level (Fall); from ladder (Fall; unchanged) |
 | Install road signs (Traffic, definite) | Hang safety signs in shop (Traffic, definite) |
-| Install fence (Metal cuts) | Install fence (the electrical lines) |
+| Install chain link fence (Metal cuts, definite) | Install fence (Metal cuts, definite; it shows as CF, and no electrical lines) |
 | Compact with roller, tip alone (C-000704) | Operate loader, tip alone (any control; none, as today) |
 | Clear trees (H-SW-001) | Cut trees, and Cut trees with chainsaw (H-SW-001; unchanged) |
 
