@@ -3,7 +3,7 @@
 # SIL Package 012 — Site Work and General Steps: Engineer Baseline
 
 **Prepared:** December 25, 2026 (UTC) · **App checked:** v1.4.9-p1 (`ccbc20b`)
-**Scope:** On December 25, 2026 (00:28 UTC), after Package 011, the Product Owner picked "Site work" from the groups of everyday steps that show nothing. The group is "Site work and general (14 steps)". That is **Part A**. The mapping also found wrong lines, and lines that bring no controls, on the same everyday steps. That is **Part B, and it is waiting on the Product Owner.** Draft it as its own section so it can be left out whole. His pick does not authorize a merge, a build or a release.
+**Scope:** On December 25, 2026 (00:28 UTC), after Package 011, the Product Owner picked "Site work" from the groups of everyday steps that show nothing. The group is "Site work and general (14 steps)". That is **Part A**. The mapping also found wrong lines, and lines that bring no controls, on the same everyday steps. That is **Part B**. **Update, December 25, 2026 (00:58 UTC):** asked whether to add both, he said "Only the empty steps". Part B is out of this package and is logged as P12-U2; see `SIL-PKG-012-RECONCILED.md`. His pick does not authorize a merge, a build or a release.
 
 ## 1. Direction for this package
 
@@ -88,7 +88,9 @@ The old library matches words. It knows "dump truck", "excavator", "traffic", "r
 13. **Poisonous plants, snakes and stinging insects** when clearing, mowing and walking a site. No approved line. This one has an OSHA rule (§8).
 14. **Slips, trips and uneven ground, heat, and strain** from shoveling, post setting and lifting. Records exist (§7).
 
-# Part B — Wrong lines, and lines that bring no controls (waiting on the Product Owner)
+# Part B — Wrong lines, and lines that bring no controls (left out by the Product Owner)
+
+When this was sent to the Architect, Part B was still waiting on the Product Owner. He left it out on December 25, 2026 (00:58 UTC). It stays here for a later package.
 
 ## 5. Wrong lines
 
