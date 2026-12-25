@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg012.js` (new) — the 29 approved steps with every line, every note and nothing extra; every wording under "The same reading covers"; words that make a line definite; steps with two jobs; every line of §4 picked alone on all of those steps; the pairs of §7; the 24 tree steps, with the lines, notes and controls of today compared with the layer under it; the 19 named steps of §6 and 40 others that must not change; 22 steps that show nothing before and after; 600 odd word orders; and the app's words, conditions and notes compared with `SIL-PKG-012-RECONCILED.md` | 4,078 pass, 0 fail |
+| `tests/sil-pkg012.js` (new) — the 29 approved steps with every line, every note and nothing extra; every wording under "The same reading covers"; words that make a line definite; steps with two jobs; every line of §4 picked alone on all of those steps; the pairs of §7; the 24 tree steps, with the lines, notes and controls of today compared with the layer under it; the 19 named steps of §6 and 40 others that must not change; 22 steps that show nothing before and after; 600 odd word orders; and the app's words, conditions and notes compared with `SIL-PKG-012-RECONCILED.md` | 4,160 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js` | 1,174 pass, 0 fail — changed only in the two library counts |
 | `tests/sil-pkg004.js` | 1,410 pass, 0 fail (unchanged) |
@@ -55,7 +55,7 @@
 | # | Decision | Why |
 |---|---|---|
 | ED-P12-1 | The version is 1.5.0, not 1.4.10 | "v1.4.10-p1" reads like "v1.4.1-p10", which is a real rollback branch |
-| ED-P12-2 | Ordinary names next to the approved wordings follow the same step: "Chain down equipment" is step 8, "Gas up truck" is step 10's lines, "Set out cones" is step 23, "Tour jobsite" is step 19, "Place asphalt" is step 18, "Move dirt" is "Spread gravel", and "Night shift" is step 24 | They showed nothing. No new words |
+| ED-P12-2 | Ordinary names next to the approved wordings follow the same step: "Chain down equipment" is step 8, "Gas up truck" is step 10's lines, "Set out cones" is step 23, "Tour jobsite" is step 19, "Place asphalt" is step 18, "Move dirt" is "Spread gravel", and "Night shift" is step 24. "Crew will" or "Employees will" in front changes nothing | They showed nothing. No new words |
 | ED-P12-3 | A step with two jobs shows the lines of both. Definite wins over Confirm first, and two different conditions for one line are joined with "or" | "Clear trees and brush" must not lose lines |
 | ED-P12-4 | "Compact soil with ride-on roller" reads as steps 1 and 2 together, without the vibration line | §7: no vibration line with a roller |
 | ED-P12-5 | "Road", "highway" or "street" makes Traffic definite, and "at night" makes Night definite, on any of these steps except driving and fueling. "Road base" and "road rock" are materials and don't count. "Pave parking area" shows Traffic as Confirm first | §5 gives the words without limiting the step |

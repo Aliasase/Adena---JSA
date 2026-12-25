@@ -8160,7 +8160,7 @@ var SIL_P12_SHOW = {
   dump: 'CUTS LOAD STRAIN PINCH TRIPS METAL?metal EQ?machine TFALL?climb', trash: 'CUTS STRAIN PINCH TRIPS METAL?metal'
 };
 /* the verb stands at the start of its part of the step, and the thing named is what the verb acts on */
-var SIL_P12_LEAD = '(?:^|\\b(?:to|and|help|start|begin|finish|continue|crews?|we|\\w+ly) )';
+var SIL_P12_LEAD = '(?:^|\\b(?:to|and|will|shall|help|start|begin|finish|continue|crews?|workers|employees|we|\\w+ly) )';
 function silP12Rx(verbs, objs, noun){ return new RegExp(SIL_P12_LEAD + '(?:' + verbs + ')' + SIL_P11_GAP + '(?:' + objs + ')' + SIL_P11_END + (noun ? '|\\b(?:' + objs + ') (?:' + noun + ')' + SIL_P11_END : '')); }
 var SIL_P12_MAT = '(?:(?:top|sub) ?)?(?:soils?|dirt|earth|mud|fill|back ?fill|gravel|stone|rocks?|sand|clay|lime ?rock|aggregate|road (?:base|rock)|base(?: (?:course|rock|material))?|sub ?(?:grade|base)|crusher run|crushed concrete|spoils?|millings|materials?)';
 var SIL_P12_FLEET = '(?:trucks?|pick ?ups?|vans?|cars?|vehicles?|trailers?|tractors?|rigs?|buses|bus)';
@@ -8222,7 +8222,7 @@ var SIL_P12_MACHINE = /\b(?:machines?|machinery|tractors?|bob ?cats?|mulchers?|t
 var SIL_P12_POLESAW = /\bpole[- ]?(?:saws?|pruners?)\b|\bpower pruners?\b/;
 var SIL_P12_CHAINSAW = /\bchain[- ]?saw(?:s|ing)?\b/;
 function silP12Parts(t){
-  t = t.replace(/\b(?:after|in the) dark\b/g, 'at night');
+  t = t.replace(/[!?]/g, '.').replace(/\b(?:after|in the) dark\b/g, 'at night');
   t = t.replace(/\bclear(ing|s)?,? (?:and|&) grub\w*/g, 'grub');
   var P = t.split(SIL_P11_PART).map(function(x){ return x.trim(); }).filter(Boolean), last = '';
   return P.map(function(x, i){
