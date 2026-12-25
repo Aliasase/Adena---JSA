@@ -1,8 +1,8 @@
-> **Repository Record (AD-008 §6):** Package 012, Site Work and General Steps, r5. Engineer reconciliation of the Architect candidate (`SIL-PKG-012.md`) with the app (v1.4.9-p1) and the registries. **Proposed, not approved.** Not in the app.
+> **Repository Record (AD-008 §6):** Package 012, Site Work and General Steps, r6. Engineer reconciliation of the Architect candidate (`SIL-PKG-012.md`) with the app (v1.4.9-p1) and the registries. **Proposed, not approved.** Not in the app.
 
-# SIL Package 012 — Site Work and General Steps: Reconciled, r5
+# SIL Package 012 — Site Work and General Steps: Reconciled, r6
 
-The Architect's hazards, controls and step mapping are kept, apart from the Engineer's changes in §1. Totals: **6 new hazards, 17 new controls, no new policy, no change to the text of any existing control.**
+The Architect's hazards, controls and step mapping are kept, apart from the Engineer's changes in §1. Totals: **6 new hazards, 18 new controls, no new policy, no change to the text of any existing control.**
 
 **Scope.** The Product Owner picked "Site work" on December 25, 2026 (00:28 UTC). Asked whether to add the wrong hazards and the missing controls too, he answered "Only the empty steps" (00:58 UTC; PR #48, comment 8051520560). Told that tree steps like "Cut trees" and "Trim trees with chainsaw" would still miss the falling tree hazard, he answered **"Add the tree steps now"** (December 25, 2026, 04:03 UTC). **This package is Part A and the tree steps.** The rest of Part B is logged for later (P12-U2) and is not part of this review. None of these answers authorizes a merge, a build or a release.
 
@@ -10,7 +10,9 @@ The Architect's hazards, controls and step mapping are kept, apart from the Engi
 
 **r3 (`f36a714`) answered that review.** The Architect reviewed r3 on December 25, 2026 (04:03 UTC, VERDICT: CHANGES, comment 8055393933): findings 1 and 4 closed, E-3, E-4, E-8, E-10, E-14, E-17 and E-19 accepted, and three small corrections. **r4 (`46f26a0`)** added the tree steps (E-20), before that review was read.
 
-**r5 makes the three corrections:** equipment and ramps on "Mobilize equipment" and "Move equipment" (E-14, §4, §5, C-000718), "Refuel lift" (§5), and gloves by material (E-18, §4, §5). **E-20 has not been reviewed yet.**
+**r5 (`79efdbe`) made the three corrections:** equipment and ramps on "Mobilize equipment" and "Move equipment" (E-14, §4, §5, C-000718), "Refuel lift" (§5), and gloves by material (E-18, §4, §5). The Architect closed all three on December 25, 2026 (04:45 UTC, VERDICT: CHANGES, comment 8056245161), accepted E-14, E-18 and the scope of E-20, and asked for two tree corrections.
+
+**r6 makes the two tree corrections:** the tree power line hazard shows on lift and ladder steps too (E-20, §5), and a pole saw gets its own control, C-000721 (E-21, §3, §4, §5).
 
 ## 1. Engineer changes for the Architect to accept or correct
 
@@ -36,15 +38,16 @@ The Architect's hazards, controls and step mapping are kept, apart from the Engi
 | E-18 | Metal cuts (H-BT-002) is Confirm first on "Install fence", "Drive fence posts", "Install signs" and "Load dumpster", and definite when the step names a metal. **The gloves follow the material:** C-000004 on steel, chain link and T-posts, C-000286 on aluminum and sheet metal, and task-suited gloves when the metal isn't named. Wood, plastic, vinyl and silt fence show "Cuts and lacerations" and no metal line. Both lines bring C-000654 (gloves and footwear) | The Architect's correction. C-000004 says "when working with steel". C-000286 is the control Package 011 uses for sharp sheet metal |
 | E-19 | C-000720 is new, for the light tower | The Architect's finding 2: stable support before the mast goes up. C-000704 is about driving and dumping, and the approved rig control (C-000664) says "rig" |
 | E-20 | Tree steps that already show some lines gain H-SW-001, H-SW-002 and H-SW-004, and nothing else (§5). Nothing they show today is removed or changed, the demolition lines on "Remove trees" included | The Product Owner's answer "Add the tree steps now". The saw and power line lines go with the falling tree line, because they are the other two ways this work kills people and the steps name the saw, the lift or the machine |
+| E-21 | C-000721 is new, for a pole saw. It takes the place of C-000708 when the step names a pole saw or pole pruner | The Architect's review of r5, finding 2. C-000708 says not to cut above shoulder height, which is what a pole saw is for. The STIHL pole pruner manual says both hands, never stand under the limb, and keep the machine itself below shoulder height |
 
-**Checked with no change needed:** every reused control number exists and says what the candidate says it does. The OSHA chain saw, chipper and riding mower pages support C-000708, C-000709 and C-000704. An OSHA forklift page says only trained and authorized people should change propane cylinders, warns of frostbite and of gas collecting in low, closed-in places. The other forklift page (pre-operation), cited again in the review, would not open for the Engineer, so the protective equipment in C-000719 rests on the Architect's reading. 1926.600(a)(6) gives 10 feet for lines up to 50 kV and more above that, and a person to watch the clearance when the operator can't judge it.
+**Checked:** every reused control number exists and says what the candidate says it does. The OSHA chain saw, chipper and riding mower pages support C-000708, C-000709 and C-000704. An OSHA forklift page says only trained and authorized people should change propane cylinders, warns of frostbite and of gas collecting in low, closed-in places. The other forklift page (pre-operation), cited again in the review, would not open for the Engineer, so the protective equipment in C-000719 rests on the Architect's reading. The STIHL pole pruner manual asks for 50 feet from live lines and any branch touching them, so C-000721 points to the manufacturer's distance. 1926.600(a)(6) gives 10 feet for lines up to 50 kV and more above that, and a person to watch the clearance when the operator can't judge it.
 
 ## 2. New hazards
 
 | ID | Hazard (what the crew sees) | Controls, in order |
 |---|---|---|
 | H-SW-001 | Tree, limb or hung-up trunk falling or springing into the work area | C-000707; C-000047 |
-| H-SW-002 | Chainsaw kickback or contact with moving chain | C-000708; C-000054; C-000055; C-000049 |
+| H-SW-002 | Chainsaw kickback or contact with moving chain | C-000721 *(on a pole saw)*; C-000708 *(otherwise)*; C-000054; C-000055; C-000049 |
 | H-SW-003 | Pulled into brush chipper or struck by moving feed material | C-000709; C-000054; C-000055; C-000049 |
 | H-SW-004 | Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | C-000706; C-000530 *(if equipment is moved)* |
 | H-SW-005 | Contact with harmful plants, snakes or stinging insects | C-000715 |
@@ -73,6 +76,7 @@ References stay out of crew wording. **No OSHA construction rule written for fel
 | C-000718 | Buckle up, put the phone away and drive the posted speed. Secure the load and tools before you go. On site, follow the traffic route and get a spotter to back up near people or where you can't see. | OSHA requirement for a reverse alarm or an observer when the rear view is blocked, on site: 1926.601(b)(4). Best practice for the rest |
 | C-000719 | Only trained, authorized people change a propane cylinder. Park, lower the forks if it has them, set the brake and shut it off. Use the designated area with good air, away from ignition sources and low or closed-in spots. Follow the cylinder change instructions, and close the valve first. Wear cold-resistant gloves, long sleeves, safety glasses and a face shield. Check that the new cylinder is the right one, latched and not leaking. Don't restart with a leak: clear the area and report it. | Manufacturer; best practice (OSHA forklift guidance) |
 | C-000720 | Set the tower on firm, level ground and put the outriggers down before you raise the mast. Keep everyone clear while it goes up or down. Lower it when the wind goes past what the manufacturer allows. | Manufacturer; best practice |
+| C-000721 | Use the pole saw the way the manufacturer says. Keep both hands on the handles, solid footing, and the motor end below your shoulders. Never stand under the limb, and keep everyone out of the drop path. Keep the distance from power lines that the manufacturer requires. Stop the chain before you walk. Wear a hard hat, gloves, boots, and eye, face and hearing protection. | Manufacturer; best practice |
 
 ## 4. What each line brings on these steps when picked alone
 
@@ -201,9 +205,9 @@ They keep today's lines and controls, and gain:
 |---|---|---|
 | H-SW-001 | Every tree step | Definite |
 | H-SW-002 | Every tree step | Definite when the step names a chainsaw or pole saw. Otherwise CF, only if you use a chainsaw |
-| H-SW-004 | Every tree step except the ones that show today's lift, ladder and scaffold power line hazard, such as "Trim trees from bucket truck" | Definite when the step names a power line. Otherwise CF, only if a power line is close |
+| H-SW-004 | Every tree step. On "Trim trees from bucket truck" it shows beside today's lift power line hazard, which does not change: that one is about the lift, and this one is about the limb | Definite when the step names a power line. Otherwise CF, only if a power line is close |
 
-**A tree step** is cutting, cutting down, cutting up, trimming, pruning, clearing, removing or pushing over trees, tree limbs or branches. Checked in v1.4.9-p1, these show some lines today and no falling tree line: "Cut trees", "Cut down trees", "Cut trees with chainsaw", "Cut tree limbs", "Cut trees near power lines", "Cut up fallen tree", "Trim trees with chainsaw", "Trim trees with pole saw", "Prune trees with chainsaw", "Trim trees from bucket truck", "Trim trees from ladder", "Trim trees from lift", "Clear trees with chainsaw", "Clear trees with excavator", "Clear trees with skid steer", "Clear trees with dozer", "Clear trees near power lines with excavator", "Push over trees with dozer", "Remove trees", "Remove trees with chainsaw", "Remove trees with excavator", "Remove tree limbs", "Remove fallen tree".
+**A tree step** is cutting, cutting down, cutting up, trimming, pruning, clearing, removing or pushing over trees, tree limbs or branches. Checked in v1.4.9-p1, these show some lines today and no falling tree line: "Cut trees", "Cut down trees", "Cut trees with chainsaw", "Cut tree limbs", "Cut trees near power lines", "Cut up fallen tree", "Trim trees with chainsaw", "Trim trees with pole saw", "Prune trees with chainsaw", "Trim trees from bucket truck", "Trim trees from ladder", "Trim trees from lift", "Clear trees with chainsaw", "Clear trees with excavator", "Clear trees with skid steer", "Clear trees with dozer", "Clear trees near power lines with excavator", "Trim trees from bucket truck near power lines", "Push over trees with dozer", "Remove trees", "Remove trees with chainsaw", "Remove trees with excavator", "Remove tree limbs", "Remove fallen tree".
 
 **Not tree steps:** steel column trees ("Erect column trees", "Weld column trees", "Cut column tree splice"), pipe and circuit branches ("Cut branch pipe", "Cut branch line"), stumps, brush, and "Plant trees". They do not change.
 
@@ -241,7 +245,10 @@ The 29 steps, the wordings under them, every line in §4 picked alone, every ste
 | Mow grass, flying alone (C-000717) | Mow grass, flying alone (the sparks and fire extinguisher controls) |
 | Trim trees with chainsaw (H-SW-001 and H-SW-002, definite, with today's five lines) | Trim trees (H-SW-002, definite; it shows as CF) |
 | Clear trees with excavator (H-SW-001, definite, with today's nine lines) | Clear brush with skid steer (H-SW-001; unchanged) |
-| Trim trees from bucket truck (H-SW-001, with today's five lines) | Trim trees from bucket truck (H-SW-004; today's power line hazard is there) |
+| Trim trees from bucket truck near power lines (H-SW-001 and H-SW-004, definite, with today's five lift lines and their controls) | Trim trees from bucket truck (H-SW-004, definite; it shows as CF) |
+| Trim trees from bucket truck, tree power line alone (C-000706) | Trim trees from bucket truck, today's lift power line alone (any change from today) |
+| Trim trees with pole saw, saw line alone (C-000721) | Trim trees with pole saw, saw line alone (C-000708) |
+| Trim trees with chainsaw, saw line alone (C-000708) | Trim trees with chainsaw, saw line alone (C-000721) |
 | Remove trees (H-SW-001, with today's lines) | Remove fence (H-SW-001; unchanged) |
 | Clear trees near power lines (H-SW-004, definite) | Clear trees (H-SW-004, definite; it shows as CF) |
 | Chip brush (H-SW-003) | Clear brush by hand (H-SW-003) |
