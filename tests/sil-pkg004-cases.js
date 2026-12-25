@@ -83,7 +83,7 @@ const CASES = [
 ['M-10','Lift beam with wire rope slings, then drill and bolt the connection',{inc:['H-BT-007','H-BT-002','H-BT-014','H-RH-002'],incC:['C-000542','C-000378','C-000543','C-000004']}],
 ['M-11','Lift acid pump with chain slings in the acid area',{inc:['H-HW-037','H-BT-014','H-RH-002'],incC:['C-000541'],excC:['C-000158','C-000247','C-000248']}],
 ['M-12','Lift skid with loose parts inside',{inc:['H-RH-006','H-BT-018'],incC:['C-000420','C-000445']}],
-['M-13','Set steel beams with crane and connect to columns',{inc:['H-BT-014','H-BT-015'],incC:['C-000034','C-000035','C-000036','C-000545','C-000037','C-000032'],excC:['C-000472','C-000457']}],
+['M-13','Set steel beams with crane and connect to columns',{inc:['H-BT-014','H-BT-015'],incC:['C-000035','C-000036','C-000545','C-000037','C-000032'],excC:['C-000033','C-000034','C-000472','C-000457']}],
 ['M-14','Torch cut rigged beam',{inc:['H-BT-014','H-HW-001','H-HW-043'],incC:['C-000036']}],
 ['M-15','Move steel beams in fab shop with overhead crane',{inc:['H-BT-014','H-BT-015'],incC:['C-000472'],excC:['C-000034','C-000035','C-000037'],exc:['H-RH-044','H-RH-029']}],
 ['M-16','Demolish roof slab and remove debris with crane',{inc:['H-BT-014','H-RH-002'],incT:[/falling debris from demolition/i,/unstable structure/i,/silica/i]}],

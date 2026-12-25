@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 013, Steel Erection, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-013.md`) with the app (v1.5.0-p1) and the registries. **Approved:** Architect review of `8b7b7f8`: APPROVE; merged by the PO as `43e62b1`, December 25, 2026. Implemented in build v1.5.1-p1 (`SIL-ENGINE-v1.5.1.md`). The text below is the approved r2, unchanged.
+> **Repository Record (AD-008 §6):** Package 013, Steel Erection, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-013.md`) with the app (v1.5.0-p1) and the registries. **Approved:** Architect review of `8b7b7f8`: APPROVE; merged by the PO as `43e62b1`, December 25, 2026. Implemented in build v1.5.1-p1 (`SIL-ENGINE-v1.5.1.md`). The text below is the approved r2 with the corrections B-1 to B-5, which the Architect asked for in the build review.
 
 # SIL Package 013 — Steel Erection: Reconciled, r2
 
@@ -7,6 +7,14 @@ The Architect's hazards, controls and step mapping are kept, apart from the Engi
 **Scope.** On December 25, 2026 (13:49 UTC) the Product Owner answered "Start steel erection". That covers steel erection steps that show nothing, show wrong hazards, or bring up hazards with no controls. It does not authorize a merge, a build or a release.
 
 **r2 answers the Architect's review of r1** (`f6447b1`, December 25, 2026, 15:39 UTC, VERDICT: CHANGES, comment 8070120972). E-4 to E-7, E-9, E-10, E-13, E-15, E-18 and E-19 were accepted. The four findings are answered in E-20 to E-23, and the rows they touch in §1 to §7 are corrected.
+
+**Corrections from the build review** (Architect review of `f67e5d1`, December 25, 2026, VERDICT: CHANGES, comment 8073712422). They are marked where they apply.
+
+- **B-1, "Cut steel" (§6).** Its trench controls come off the collapse line. Its lines, notes and other controls stay. This is the Architect's ruling.
+- **B-2, steel beside other work (§4).** Collapse and Joint also bring the controls of the part that isn't steel, such as C-000645 for wall forms. Trench controls still show only when the step digs, and the fire extinguisher only when it names hot work.
+- **B-3, one stay-clear rule (§4).** On a step that sets steel, C-000545 takes the place of C-000033, C-000034 and the older "Never work under" and "Never stand or work under a suspended load" on every line. It also takes the place of C-000457. A step with another load keeps C-000457 and what that part brings by itself. Yard steps keep C-000033.
+- **B-4, steel riding on the forks (§5).** "On forks" takes Load and Release off the yard and unloading steps, unless the step names slings, rigging, a hoist or a crane.
+- **B-5, steel moved by hand near a crane (§5).** A step done by hand, with a crane named only as nearby, doesn't show the piece as hoisted.
 
 **The rule.** Only the steel steps in §5 change. On those steps:
 
@@ -82,9 +90,9 @@ References stay out of crew wording.
 | Roll | H-SE-001 | §2 |
 | Loose deck | H-SE-002 | §2 |
 | Collapse | H-BT-013 | C-000722 *(columns, base plates and metal buildings)*; C-000729 *(rigid frames and metal buildings)*; C-000724 *(joists and bridging)*; C-000725 *(bundles, deck and joists)*; C-000517 *(trusses)*; C-000037 *(lintels and platforms)*; C-000723 *(not on base plates, deck, lintels or platforms)*; C-000031 *(everywhere but base plates, deck, lintels and platforms)*; C-000032. No trench controls |
-| Load | H-BT-014 | Erection steps: C-000545; C-000035; C-000036; C-000464. Yard steps: C-000033; C-000458; C-000464. With a forklift or telehandler named, also C-000499 and C-000547, first. Named crane or lifting gear: today's. C-000519 and C-000533 stay under their approved mine site conditions |
+| Load | H-BT-014 | Erection steps: C-000545; C-000035; C-000036; C-000464. Yard steps: C-000033; C-000458; C-000464. With a forklift or telehandler named, also C-000499 and C-000547, first. Named crane or lifting gear: today's, apart from the wordings C-000545 replaces *(B-3)*. C-000519 and C-000533 stay under their approved mine site conditions |
 | Release | H-BT-015 | C-000722, C-000729 or C-000724 *(as Collapse)*; C-000725 *(landing deck, joist or bridging bundles)*; C-000037 *(erection steps)*; C-000472 *(yard steps and bundles)*; C-000473; C-000474 |
-| Landing | H-RH-018 | C-000471; C-000470; C-000545 *(erection steps)*; C-000033 *(yard steps)*; C-000473. Named crane: today's |
+| Landing | H-RH-018 | C-000471; C-000470; C-000545 *(erection steps)*; C-000033 *(yard steps)*; C-000473. Named crane: today's *(B-3)* |
 | Between | H-BT-012 | Erection steps: C-000029; C-000030. Yard steps: C-000726; old "Keep body parts out of all crush zones" |
 | Fitting | H-BT-001 | C-000002; C-000003; C-000376 |
 | Joint | H-BT-031 | Bolted: C-000080; C-000028; C-000027; C-000255. Welded: today's. No fire extinguisher unless the step names hot work |
@@ -180,6 +188,8 @@ References stay out of crew wording.
 
 - "At ground level", "on ground" or "on the ground" takes off Fall and Edge, the lines about the worker's own height. It takes off Drop and Opening only when they would be Confirm first. **Drop stays on the setting and connecting steps** (15 to 17, 35, 40 to 43, 46), because the steel and the connectors can be above the ground crew. An edge, hole, opening or overhead work named in the step always shows its line.
 - "By hand" takes off Load, Release and Equipment only where they would be Confirm first. "Hand-guide beam with crane", "Move steel by hand near forklift" and a step that names a load being hoisted keep them, definite.
+- "By hand" with a crane named only as nearby ("near", "beside", "under"): Equipment and what that crane can do to people around it are definite (H-RH-002, H-RH-020, H-RH-029, H-RH-038, H-RH-042 and H-RH-044). Load is CF, only if the crane has a load in the air near you. Release, Landing and the lines about rigging your own lift come off. "Move steel with crane" and "Move steel near crane" keep the full set *(B-5)*.
+- "On forks" ("Unload steel on forks", "Move steel on forks") takes off Load and Release on the yard and unloading steps. "With forklift" keeps them as CF, and a named sling, hoist or crane keeps them definite *(B-4)*.
 - "Truck bed", "on truck", "on trailer", "wind" or "windy" makes Truck or Wind definite on any step in §5.
 - "With crane" on any step in §5 makes Load, Release and Landing definite and brings the approved crane lines. "With forklift" or "with telehandler" brings today's nine equipment lines.
 - "Metal building" or "rigid frame" brings C-000729. "Ride columns", "ride steel" and "ride beams" read like columns, steel and beams.
@@ -221,14 +231,14 @@ References stay out of crew wording.
 
 **Controls that come off:**
 
-- **Trench controls on the collapse line (H-BT-013).** The eight old excavation controls come off this line only where the step is about structural steel: the steps in §5, and steps that cut, demolish or remove steel, beams, columns, joists, girders, deck, bracing or steel stairs, such as "Demo steel beams", "Torch cut beam" and "Cut joist". Every other step that shows the line keeps what it brings today. A step that also names digging, a trench, an excavation or a footing keeps them.
+- **Trench controls on the collapse line (H-BT-013).** The eight old excavation controls come off this line only where the step is about structural steel: the steps in §5, and steps that cut, demolish or remove steel, beams, columns, joists, girders, deck, bracing or steel stairs, such as "Demo steel beams", "Torch cut beam", "Cut joist" and "Cut steel" *(B-1)*. Every other step that shows the line keeps what it brings today. A step that also names digging, a trench, an excavation or a footing keeps them.
 - **The fire extinguisher on Joint (H-BT-031)** when the step only bolts.
 - **The cutting tool controls on Cuts (H-BT-002)** when the only cutting word is "shear" in "shear stud" or "shear connector".
 
 **These do not change:**
 
 - Every "Demo", "Dismantle" and "Remove" step except step 39, apart from the trench controls.
-- "Torque bolts", "Tighten anchor bolts", "Set anchor bolts", "Cut steel", "Cut deck openings", "Cover floor openings", "Install stairs", "Install handrail", "Install grating", "Install ladders" and "Paint steel".
+- "Torque bolts", "Tighten anchor bolts", "Set anchor bolts", "Cut steel" (apart from its trench controls, B-1), "Cut deck openings", "Cover floor openings", "Install stairs", "Install handrail", "Install grating", "Install ladders" and "Paint steel".
 - Rebar, rebar columns and cages, column and deck forms, concrete columns and beams, precast, wood and glulam beams, joists and trusses with "wood" named, joist hangers, composite and pool decks, metal studs, metal roofing, steel pipe, steel doors, tanks, and steel plate over a trench.
 - "Set steel on dunnage", "Climb column", "Walk steel", "Work from beams", "Install ride track", "Hang lighting truss", "Rig stage truss" and "Bolt up flange".
 

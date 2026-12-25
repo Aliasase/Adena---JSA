@@ -8406,6 +8406,7 @@ var SIL_P13_SET = {
   WELD: ['H-HW-001', 'H-HW-009', 'H-HW-011', 'H-HW-006'].map(function(i){ return SIL_HZ[i].t; }),
   PINS: ['H-DF-027', 'H-DF-028', 'H-DF-029', 'H-DF-030', 'H-DF-031'].map(function(i){ return SIL_HZ[i].t; }),
   CRANE: ['029', '030', '002', '018', '020', '042', '041', '044', '003', '006', '007', '011', '016', '032', '035', '038', '046', '050'].map(function(i){ return SIL_HZ['H-RH-' + i].t; }),
+  BESIDE: ['029', '002', '020', '042', '044', '038'].map(function(i){ return SIL_HZ['H-RH-' + i].t; }), /* what a crane working nearby can do to a crew that isn't using it */
   FORK: ['Struck-by from equipment', 'Caught-between equipment and fixed object', 'Crushing from equipment movement', 'Tip-over', 'Dropped load from equipment', 'Blind spots around equipment', 'Pedestrian interaction in equipment zones', 'Backing hazard', 'Uneven ground instability']
 };
 /* the lines §6 takes off */
@@ -8421,7 +8422,7 @@ var SIL_P13_OFF = {
 /* the conditions of §5, word for word */
 var SIL_P13_NOTE = {
   hoist: 'you hoist it', hook: 'the piece is still on the hook', height: 'you work off the ground', machine: 'equipment is working nearby', windy: 'it is windy', shared: 'two members share the same bolts', tension: 'you pull a cable or come-along tight',
-  pull: 'you are pulling the frame plumb', racks: 'you are putting steel on racks', openings: 'there are openings in the deck or floor', weld: 'you weld the studs', pat: 'you use a powder-actuated tool', fix: 'you fix or replace a connection', burn: 'the paint or solvent can burn', climb: 'you climb on the truck', hangs: 'the load hangs from the machine', rail: "the rail isn't secured yet"
+  pull: 'you are pulling the frame plumb', racks: 'you are putting steel on racks', openings: 'there are openings in the deck or floor', weld: 'you weld the studs', pat: 'you use a powder-actuated tool', fix: 'you fix or replace a connection', burn: 'the paint or solvent can burn', climb: 'you climb on the truck', hangs: 'the load hangs from the machine', rail: "the rail isn't secured yet", beside: 'the crane has a load in the air near you'
 };
 /* what each step of §5 shows. "X?note" is Confirm first with that condition */
 var SIL_P13_SHOW = {
@@ -8546,6 +8547,7 @@ function silP13Read(t){
 var SIL_P13_RX = {
   shop: /\b(?:over ?head|bridge|gantry|jib|shop) cranes?\b/g, yard: /\b(?:in|at) (?:the )?(?:[\w-]+ )?(?:yard|lay ?down(?: area)?)\b/, sling: /\b(?:slings?|chokers?|straps?|rigg(?:ed|ing)|hoist\w*)\b/,
   crane: /\b(?:cranes?|boom trucks?|derricks?)\b(?! (?:runway )?(?:rails?|runways?|beams?|girders?|columns?)\b)/, fork: /\b(?:fork ?lifts?|fork ?trucks?|tele-?handlers?|lulls?|sky ?traks?|reach ?(?:lifts?|forks?)|forks)\b/, hoist: /\b(?:hoist\w*|rigg(?:ed|ing)|slings?|chokers?|chain ?falls?|un-?hook\w*)\b/,
+  beside: /\b(?:near|beside|around|next to|close to|adjacent to|behind|under|below|beneath)(?: (?:the|an?|other|working|operating|mobile|crawler|tower|over ?head|bridge|gantry|jib|shop))* (?:cranes?|boom trucks?|derricks?)\b/g, onforks: /\bon (?:the |a )?(?:(?:fork ?lift|fork ?truck|tele-?handler|lull)(?:'?s)? )?forks\b/,
   ground: /\b(?:at|on|from) (?:the )?(?:ground|grade)(?: level)?\b|\b(?:ground|grade)[- ]level\b/, hand: /\bby hand\b/, access: /\b(?:from|on|in|with|using) (?:an? |the )?(?:(?:boom|scissor|aerial|man|jlg|articulating) ?)*(?:lifts?|jlg|ladders?|scaffold\w*|baskets?|buckets?)\b|\bat height\b|\bclimb\w*\b/,
   edge: /\bedges?\b(?! (?:angles?|forms?|plates?|protect\w*))/, open: /\bopenings?\b|\b(?:floor|deck|roof|open) holes?\b|\bnear (?:an? |the )?holes?\b|\bskylights?\b/, over: /\boverhead\b(?! (?:cranes?|power|doors?|electric\w*|lines?|wires?))|\b(?:over|above) (?:other )?(?:workers|people|crews?|trades?)\b|\b(?:workers|people|crews?|trades?) (?:working )?(?:below|underneath)\b|\bwork(?:ing)? above\b/,
   truck: /\b(?:trucks?|trailers?|flat ?beds?|lowboys?)\b/, bed: /\bon (?:the |a )?(?:(?:flat ?bed|delivery|semi) )?(?:trucks?|trailers?|flat ?beds?|lowboys?)\b|\b(?:truck|trailer) ?beds?\b/, wind: /\bwindy?\b(?! (?:brac\w*|columns?|girts?|girders?|clips?|screens?|turbines?|blocks?|beams?|frames?))/,
@@ -8557,34 +8559,38 @@ function silP13OldNotes(x){ return Object.assign({}, silMethodConfirmNotes(x), s
 /* {f, rows} for a step this package reads, or null */
 function silP13Build(text){
   var t = silP13Low(text), raw = silP13Read(silP10Low(text).trim()); if(!t || !raw.jobs.length) return null;
-  var f = silP13Read(t), L = SIL_P13, N = SIL_P13_NOTE, X = SIL_P13_RX, has = function(k){ return X[k].test(t); }, rows = [], at = {}, off = {}, keep = {}, by = {}, whole = f.jobs.length === 1 && !f.rest.length; if(!f.jobs.length) return null;
+  var f = silP13Read(t), L = SIL_P13, N = SIL_P13_NOTE, X = SIL_P13_RX, has = function(k){ return X[k].test(t); }, rows = [], at = {}, off = {}, keep = {}, from = {}, whole = f.jobs.length === 1 && !f.rest.length; if(!f.jobs.length) return null;
   var old = silHazards12(text), notes = silP13OldNotes(text), was = function(h){ return old.indexOf(h) !== -1 && !notes[h]; };
   var truck = X.truck.test(t.replace(/\b(?:boom|bucket|fork|crane) ?trucks?\b/g, ' ')), hoisted = has('hoist') || has('crane');
+  var beside = has('crane') && !has('hoist') && !X.crane.test(t.replace(X.beside, ' ')), onForks = has('onforks') && !hoisted; /* the only crane named is one nearby; the steel rides on the forks */
   var low0 = t.replace(/\b(?:crews?|workers?|people|personnel|others|spotters?|riggers?|public|slabs?|concrete) (?:(?:who|that|is|are|working|standing|below) )*(?:on|at) (?:the )?(?:ground|grade)\b/g, ' '), mobile = X.crane.test(t.replace(X.shop, ' ')); /* a crew on the ground below, or a slab on grade, doesn't put this work on the ground */
-  function put(j, h, sure, why){ silP12Put(rows, at, h, sure, why); (by[h] = by[h] || []).push(j); }
+  function put(j, h, sure, why){ silP12Put(rows, at, h, sure, why); (from[h] = from[h] || []).push(j); }
   function drop(list){ list.forEach(function(h){ off[h] = true; }); }
   f.other = raw.other; /* in the crew's own words: the earlier layers read "track" there */
   /* what the other parts of the step show by themselves is never taken off */
   if(f.other) silHazards12(f.other).forEach(function(h){ keep[h] = true; });
   f.jobs.forEach(function(j){
-    var k = j.k, p = whole ? t : j.t, low = X.ground.test(p) && X.ground.test(low0) && !X.access.test(t), hand = X.hand.test(p) && !hoisted, S = SIL_P13_SHOW[k];
+    var k = j.k, p = whole ? t : j.t, low = X.ground.test(p) && X.ground.test(low0) && !X.access.test(t), by = beside && X.hand.test(p), lifted = hoisted && !by, hand = X.hand.test(p) && !lifted, S = SIL_P13_SHOW[k];
     if(/\bconnect(?:s|ing)?\b/.test(j.v) && S.indexOf('JOINT') === -1) S = S.replace('CUTS', 'CUTS JOINT');
     if(k === 'beam' && silHazards12(j.t).concat(whole ? old : []).indexOf(L.EDGE) !== -1) S = S.replace('FALL', 'FALL EDGE');
     drop(SIL_P13_OFF.all); if(SIL_P13_OFF[k]) drop(SIL_P13_OFF[k]); if(k === 'truss' || k === 'asm') drop(SIL_P13_OFF.truss); if(/\bflange\b/.test(j.v)) drop(SIL_P13_OFF.flange); if(k === 'rail' || has('crane') || /\bcrane\b/.test(j.v)) drop(SIL_P13_OFF.crane);
     if(k === 'unload' && !/\b(?:roofs?|floors?|edges?|overhead|openings?|levels?)\b/.test(p) && !X.access.test(t)) drop([L.EDGE, L.DROP]);
     if(low) drop([L.FALL, L.EDGE]);
+    if(by){ j.beside = true; drop([L.LOAD, L.REL, L.LAND].concat(SIL_P13_SET.CRANE.filter(function(h){ return SIL_P13_SET.BESIDE.indexOf(h) === -1; }))); } /* the piece is in their hands, not on the hook */
+    if(onForks && SIL_P13_YARD[k]) drop([L.LOAD, L.REL]);
     S.split(' ').filter(Boolean).forEach(function(x){
       var q = x.split('?'), n = q[0], why = q[1], sure = !why;
       (SIL_P13_SET[n] || [L[n]]).forEach(function(h){
         if(n === 'FALL' && X.yard.test(p) && !was(h)) return; /* Package 005 reads steel set in the yard as work on the ground */
         if(low && /^(?:FALL|EDGE)$/.test(n) || low && !sure && /^(?:DROP|OPEN)$/.test(n)) return;
         if(n === 'TRUCK') return put(j, h, has('bed'), N.climb);
+        if((by || onForks && SIL_P13_YARD[k]) && !sure && /^(?:LOAD|REL)$/.test(n)) return;
         var s = sure || was(h);
-        if(/^(?:LOAD|REL|LAND)$/.test(n) && hoisted) s = true;
+        if(/^(?:LOAD|REL|LAND)$/.test(n) && lifted) s = true;
         if(n === 'WIND') s = s || has('wind');
         if(n === 'TENS') s = s || has('pull') || k === 'brace' && /\b(?:cable|rod)\b/.test(j.v);
         if(/^(?:FALL|DROP)$/.test(n) && why === 'height') s = s || X.access.test(p);
-        if(n === 'EQ') s = s || has('fork');
+        if(n === 'EQ') s = s || has('fork') || by;
         if(n === 'WELD'){ if(has('pat')) return; s = s || has('gun'); }
         if(n === 'PINS'){ if(has('gun')) return; s = s || has('pat'); }
         if(hand && !s && /^(?:LOAD|REL|EQ)$/.test(n)) return;
@@ -8593,7 +8599,8 @@ function silP13Build(text){
     });
     if(k === 'bolt') return;
     /* what the step names always shows */
-    if(has('crane')){ [L.LOAD, L.REL, L.LAND].forEach(function(h){ put(j, h, true); }); if(mobile) SIL_P13_SET.CRANE.forEach(function(h){ put(j, h, true); }); }
+    if(by){ SIL_P13_SET.BESIDE.forEach(function(h){ if(mobile || was(h)) put(j, h, true); }); put(j, L.EQ, true); put(j, L.LOAD, false, N.beside); }
+    else if(has('crane')){ [L.LOAD, L.REL, L.LAND].forEach(function(h){ put(j, h, true); }); if(mobile) SIL_P13_SET.CRANE.forEach(function(h){ put(j, h, true); }); }
     if(has('fork')){ SIL_P13_SET.FORK.forEach(function(h){ put(j, h, true); }); if(has('sling')) put(j, L.HUNG, true); }
     if(truck && k !== 'unload') put(j, L.TRUCK, has('bed'), N.climb);
     if(has('wind')) put(j, L.WIND, true);
@@ -8603,7 +8610,7 @@ function silP13Build(text){
   old.forEach(function(h){ if(at[h] || off[h] && !keep[h]) return; rows.push(at[h] = {text: h, e: !notes[h], why: [], old: true, note: notes[h] || ''}); });
   var S = rows.filter(function(r){ return r.e; }), C = rows.filter(function(r){ return !r.e; });
   S.forEach(function(r){ r.note = ''; }); C.forEach(function(r){ if(!r.old) r.note = 'Confirm first: only if ' + r.why.join(', or '); });
-  return {f: {t: t, jobs: f.jobs, rest: f.rest, other: f.other, by: by, kept: rows.filter(function(r){ return r.old; }).map(function(r){ return r.text; })}, rows: S.concat(C)};
+  return {f: {t: t, jobs: f.jobs, rest: f.rest, other: f.other, by: from, kept: rows.filter(function(r){ return r.old; }).map(function(r){ return r.text; })}, rows: S.concat(C)};
 }
 var SIL_P13_MEMO = {all: {}, n: 0};
 function silP13All(text){ var k = '$' + text, m = SIL_P13_MEMO; if(m.all[k] !== undefined) return m.all[k]; if(++m.n > 200){ m.all = {}; m.n = 0; } return m.all[k] = silP13Build(text || ''); }
@@ -8628,8 +8635,9 @@ function silP13Own(line, j, f, task, rest){
   var piece = /\b(?:joists?|girts?|purlins?)\b/.test(j.v), bundles = /\bbundles?\b/.test(j.t) || on('bundle landjoist');
   var base = (on('col plates plumbcol guycol') || /\bbuildings?\b|\bpemb\b/.test(j.v) && k === 'frame' ? ['C-000722'] : []).concat(k === 'frame' && !/\bmoment\b/.test(j.v) ? ['C-000729'] : [], on('joist landjoist spreadjoist bridging') ? ['C-000724'] : []);
   if(is(L.COLL)) return base.concat(on('bundle spread deck shootdeck joist landjoist spreadjoist') || k === 'bridging' && bundles ? ['C-000725'] : [], on('truss asm') ? ['C-000517'] : [], on('lintel platform') ? ['C-000037'] : [], on('plates bundle spread deck shootdeck stop lintel platform') ? [] : ['C-000723', 'C-000031'], ['C-000032'], X.dig.test(t) ? SIL_P13_OFF.trench : []);
-  if(is(L.JOINT)) return X.hot.test(t) ? (/\bbolt\w*\b/.test(t) ? ['C-000080', 'C-000028', 'C-000027'] : []).concat(today()) : ['C-000080', 'C-000028', 'C-000027', 'C-000255'];
+  if(is(L.JOINT)) return X.hot.test(t) ? (/\bbolt\w*\b/.test(t) || f.other && !X.hot.test(j.t) ? ['C-000080', 'C-000028', 'C-000027'] : []).concat(today()) : ['C-000080', 'C-000028', 'C-000027', 'C-000255'];
   if(k === 'bolt') return null;
+  if(is(L.LOAD) && j.beside) return [yard ? 'C-000033' : 'C-000545'];
   if(is(L.LOAD)) return (yard && X.fork.test(t) ? ['C-000499', 'C-000547'] : []).concat(yard ? ['C-000033', 'C-000458', 'C-000464'] : ['C-000545', 'C-000035', 'C-000036', 'C-000464'], X.crane.test(t) || X.hoist.test(t) ? today() : today().filter(function(x){ return x === SIL_DATA.controls['C-000519'] || x === SIL_DATA.controls['C-000533']; })); /* the mine site tag line controls keep their own conditions */
   if(is(L.REL)) return base.concat(bundles && /\bland\w*\b|\bset\w*\b/.test(j.v) ? ['C-000725'] : [], yard ? [] : ['C-000037'], yard || bundles ? ['C-000472'] : [], ['C-000473', 'C-000474'], X.crane.test(t) ? today() : []);
   if(is(L.LAND)) return ['C-000471', 'C-000470', yard ? 'C-000033' : 'C-000545', 'C-000473'].concat(X.crane.test(t) ? today() : []);
@@ -8655,6 +8663,9 @@ function silP13Own(line, j, f, task, rest){
   if(is(L.PFIRE)) return ['Control all ignition sources if working with flammable chemicals', 'Provide adequate ventilation — forced air if in enclosed space', 'Maintain charged fire extinguisher in the work area at all times', 'Review SDS before handling any chemical or process material'];
   return null;
 }
+var SIL_P13_APPROVED = {}; Object.keys(SIL_DATA.controls).forEach(function(k){ SIL_P13_APPROVED[SIL_DATA.controls[k]] = k; });
+var SIL_P13_UNDER = [SIL_DATA.controls['C-000033'], SIL_DATA.controls['C-000034'], 'Never work under a suspended load', 'Never stand or work under a suspended load'], SIL_P13_ONSTEEL = /^(?:workers )?(?:weld|torch|cut|burn|grind|drill|torqu|tighten|bolt|inspect|paint|touch)/, /* work on the piece itself, not another load */
+  SIL_P13_FIREEXT = 'Maintain charged fire extinguisher in the work area at all times';
 function silControls(hazardText, taskText){
   var r = silP13All(taskText || ''), f = r && r.f, t = f ? f.t : silP13Low(taskText || ''), lines = (hazardText || '').split('\n'), first = [], rest = [], mine = false, out = [], dup = {}, L = SIL_P13, clean = f ? !SIL_P13_RX.dig.test(t) : silP13Takes(t) && silP13Takes(silP10Low(taskText || '').trim());
   lines.forEach(function(line){
@@ -8667,7 +8678,11 @@ function silControls(hazardText, taskText){
       f.jobs.forEach(function(j){ if(j.k === 'bolt' && (n === silNorm(L.COLL) || n === silNorm(L.JOINT))){ got = true; first = first.concat(silP13Own(line, j, f, taskText)); } });
       if(!got && (n === silNorm(L.OVER) || n === silNorm(L.OVER2))){ got = true; first.push('C-000047', 'C-000108', 'C-000046'); if(f.jobs.some(function(j){ return !SIL_P13_YARD[j.k]; })) first.push('C-000545'); }
       /* a part of the step that is not steel keeps what the line brings there */
-      if(got && n !== silNorm(L.CUTS)) (f.other ? [f.other] : []).concat(f.jobs.filter(function(j){ return j.k === 'bolt'; }).map(function(j){ return j.t; })).forEach(function(x){ if(n !== silNorm(L.COLL) && n !== silNorm(L.JOINT) && silHazards12(x).some(function(y){ return silNorm(y) === n; })) first = first.concat(silControls12(line, x)); });
+      var same = n === silNorm(L.COLL) || n === silNorm(L.JOINT);
+      if(got && n !== silNorm(L.CUTS)) (f.other ? [f.other] : []).concat(same ? [] : f.jobs.filter(function(j){ return j.k === 'bolt'; }).map(function(j){ return j.t; })).forEach(function(x){
+        var shown = silHazards12(x).some(function(y){ return silNorm(y) === n; }); if(!shown && n !== silNorm(L.COLL) && n !== silNorm(L.EDGE)) return; /* the collapse and edge lines also take the approved controls of a part that doesn't show them by itself, such as demolition */
+        first = first.concat(silControls12(line, x).filter(function(z){ return (shown || SIL_P13_APPROVED[z]) && (!same || !(clean && SIL_P13_OFF.trench.indexOf(z) !== -1) && !(z === SIL_P13_FIREEXT && !SIL_P13_RX.hot.test(t))); })); /* no trench controls where nothing is dug, and no fire extinguisher where nothing is hot */
+      });
     }
     if(got) mine = true; else rest.push(line);
   });
@@ -8680,8 +8695,16 @@ function silControls(hazardText, taskText){
   }
   if(clean) without(L.COLL, function(x){ return SIL_P13_OFF.trench.indexOf(x) !== -1; });
   if(f && !/\b(?:cut|saw|trim)\w*\b|\bshears\b/.test(t)) without(L.CUTS, function(x){ return SIL_CUT_TOOL_CTL[x]; });
-  if(!mine) return more;
-  function show(s){ var k = silNorm(s), e = SIL_CTRL_EQ[s]; if(!dup[k] && !(e && dup[silNorm(SIL_DATA.controls[e])])){ dup[k] = true; out.push(s); } } /* an old control leaves when its newer wording already shows */
+  /* on a step that sets steel, C-000545 is the one stay-clear rule. Another load in the step keeps the fall zone rule, and what its own lines say about standing under it */
+  var swap = [], both = [];
+  if(f && (f.by[L.LOAD] || []).some(function(j){ return !SIL_P13_YARD[j.k]; })){
+    var load = f.rest.some(function(p){ return !SIL_P13_ONSTEEL.test(p); }), theirs = {};
+    if(load) lines.forEach(function(l){ if(silHazards12(f.other).some(function(y){ return silNorm(y) === silNorm(l); })) silControls12(l, f.other).forEach(function(z){ theirs[z] = true; }); });
+    both = SIL_P13_UNDER.filter(function(z){ return theirs[z]; }); /* the other load's wording stays, beside the one for the steel */
+    swap = SIL_P13_UNDER.filter(function(z){ return !theirs[z]; }).concat(load || f.jobs.some(function(j){ return SIL_P13_YARD[j.k]; }) ? [] : [SIL_DATA.controls['C-000457']]);
+  }
+  if(!mine && !more.some(function(x){ return swap.indexOf(x) !== -1 || both.indexOf(x) !== -1; })) return more;
+  function show(s){ if(both.indexOf(s) !== -1) show(SIL_DATA.controls['C-000545']); if(swap.indexOf(s) !== -1) s = SIL_DATA.controls['C-000545']; var k = silNorm(s), e = SIL_CTRL_EQ[s]; if(!dup[k] && !(e && dup[silNorm(SIL_DATA.controls[e])])){ dup[k] = true; out.push(s); } } /* an old control leaves when its newer wording already shows */
   first.forEach(function(x){ show(SIL_DATA.controls[x] || x); }); more.forEach(show);
   return out;
 }
