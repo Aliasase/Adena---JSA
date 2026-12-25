@@ -8165,8 +8165,12 @@ function silP12Rx(verbs, objs, noun){ return new RegExp(SIL_P12_LEAD + '(?:' + v
 var SIL_P12_MAT = '(?:(?:top|sub) ?)?(?:soils?|dirt|earth|mud|fill|back ?fill|gravel|stone|rocks?|sand|clay|lime ?rock|aggregate|road (?:base|rock)|base(?: (?:course|rock|material))?|sub ?(?:grade|base)|crusher run|crushed concrete|spoils?|millings|materials?)';
 var SIL_P12_FLEET = '(?:trucks?|pick ?ups?|vans?|cars?|vehicles?|trailers?|tractors?|rigs?|buses|bus)';
 var SIL_P12_TREES = '(?:trees?|(?:tree )?(?:limbs?|branches)|tree branch)', SIL_P12_BRUSH = '(?:(?:under ?)?brush|weeds|vegetation|undergrowth|overgrowth|vines|bushes|shrubs)';
-/* trees that are steel, plastic or scenery, and the branches of pipe and wiring */
-var SIL_P12_NOTREE = /\b(?:column|steel|welded|artificial|fake|plastic|christmas|holiday|show|scenic|themed|prop|valve|manifold) (?:[\w-]+ )?trees?\b|\btree columns?\b|\b(?:pipe|piping|duct|conduit|circuit|sprinkler|plumbing|electrical|wiring|water|gas|drain|main|header|vent) (?:[\w-]+ )?branches\b|\bbranches\b(?=.* (?:of|on|off|from|to) (?:[\w-]+ ){0,3}?(?:pipe|piping|duct\w*|conduit|sprinklers?|mains?|headers?|risers?|drains?|gutters?|scuppers?)\b)/;
+/* trees, limbs and branches that are steel, plastic or scenery, limbs that are cut off one, and the branches of pipe and wiring. They come out of the text before a step is read, so real trees named beside them still count */
+var SIL_P12_FAKE = '(?:artificial|fake|faux|imitation|plastic|silk|foam|scenic|themed|prop)', SIL_P12_ONEWORD = '(?:(?!(?:off|on|in|from|and|or|near|around|under|over|by|to|at|of|with|the|a|an|all)\\b)[\\w-]+ )?';
+var SIL_P12_NOTREE = [new RegExp('(?:\\b(?:limbs?|branch(?:es)?) (?:of|off|on|from|for) (?:(?:the|a|an|all) )?)?\\b(?:' + SIL_P12_FAKE + '|column|steel|metal|welded|fiber ?glass|christmas|holiday|show|valve|manifold) ' + SIL_P12_ONEWORD + '(?:trees?|limbs?|branch(?:es)?)(?: (?:limbs?|branch(?:es)?|trunks?))?\\b', 'g'), /\btree columns?\b/g,
+  /\b(?:pipe|piping|duct|conduit|circuit|sprinkler|plumbing|electrical|wiring|water|gas|drain|main|header|vent) (?:[\w-]+ )?branches\b/g, /\bbranches\b(?=.* (?:of|on|off|from|to) (?:[\w-]+ ){0,3}?(?:pipe|piping|duct\w*|conduit|sprinklers?|mains?|headers?|risers?|drains?|gutters?|scuppers?)\b)/g,
+  new RegExp('\\b' + SIL_P12_FAKE + ' ' + SIL_P12_ONEWORD + '(?:grass|turf|brush|weeds|vegetation|vines|bushes|shrubs|logs?|rocks?|stone|dirt)\\b', 'g')];
+function silP12Real(t){ return SIL_P12_NOTREE.reduce(function(x, rx){ return x.replace(rx, ' '); }, t).replace(/ +/g, ' ').trim(); }
 var SIL_P12_TREEV = 'cut|cuts|cutting|trim\\w*|prun(?:e|es|ing)|limb(?:s|ing)?|top|topping|lop|lopping|clear|clears|clearing|remov(?:e|es|ing)|fell|fells|felling|tak(?:e|es|ing) (?:down|out)|drop|drops|dropping|(?:knock|pull)(?:s|ing)? (?:over|down|out)|push(?:es|ing)?(?: (?:over|down|out))?|(?:chain ?)?saw(?:s|ing)?';
 var SIL_P12_TREERX = silP12Rx(SIL_P12_TREEV, SIL_P12_TREES), SIL_P12_TREENOUN = /\btree (?:trimming|removal|cutting|clearing|felling|pruning|work|service)\b/;
 var SIL_P12_GEAR = /\b(?:office|computer|audio|sound|av|video|camera|show|ride|fitness|gym|kitchen|medical|fall protection|safety|rigging|welding|test(?:ing)?|survey\w*|cleaning|hand|lighting|stage) (?:equipment|machines?|machinery)\b/;
@@ -8232,12 +8236,12 @@ function silP12Parts(t){
     return x;
   });
 }
-function silP12IsTree(t){ return !SIL_P12_NOTREE.test(t) && (SIL_P12_TREERX.test(t) || SIL_P12_TREENOUN.test(t)); }
+function silP12IsTree(t){ return SIL_P12_TREERX.test(t) || SIL_P12_TREENOUN.test(t); }
 /* the jobs in a step: [{k, t}] */
 function silP12Read(t){
   var J = [];
-  silP12Parts(t).forEach(function(p){
-    var hit = {}, add = function(k){ if(!hit[k]){ hit[k] = true; J.push({k: k, t: p}); } };
+  silP12Parts(t).forEach(function(full){
+    var p = silP12Real(full), hit = {}, add = function(k){ if(!hit[k]){ hit[k] = true; J.push({k: k, t: full}); } };
     if(silP12IsTree(p) && !/^(?:.*\bchipper\b|chip)/.test(p)) add(/^(?:.* )?(?:trim\w*|prun\w*|limb(?:s|ing)?(?= )|top|topping|lop|lopping)\b/.test(p) ? 'trim' : 'clear');
     SIL_P12_JOBS.forEach(function(j){
       if(!j[1].test(p)) return; var k = j[0];
@@ -8249,6 +8253,12 @@ function silP12Read(t){
     if((hit.move || hit.haul && /\b(?:equipment|machines?|machinery)\b/.test(p)) && /\btrailers?\b/.test(p) && /^(?:haul|transport)/.test(p)){ add('strap'); add('haul'); add('mob'); } /* "Haul equipment on trailer" reads as steps 8, 4 and 21 */
   });
   return J;
+}
+/* the metals a step names. Chain link, T-posts and barbed wire are steel unless the step says what else they are made of. Other metals follow the Package 011 list */
+function silP12Metals(t){
+  var other = '(?:alumin(?:um|ium)|copper|brass|bronze|titanium|tin|(?:cast|ductile|wrought|scrap)[- ]iron|(?<!angle |channel )iron|sheet ?metal|duct(?:s|work)?(?! tape))', own = '(?:chain[- ]?link|t-?posts?|barbed)';
+  var x = t.replace(new RegExp('\\b(?:' + other + '|plastic|wood(?:en)?|fiber ?glass|composite) (?:[\\w-]+ )?' + own + '\\b|\\bchain[- ]?link ' + other + '\\b', 'g'), ' ');
+  return {steel: /\b(?:steel|stainless|galvanized|rebar|angle iron|channel iron)\b/.test(t) || new RegExp('\\b' + own + '\\b').test(x), other: new RegExp('\\b' + other + '\\b').test(t), any: /\bmetals?\b/.test(t)};
 }
 function silP12Put(rows, at, h, sure, why){
   var r = at[h]; if(!r){ rows.push(at[h] = {text: h, e: sure, why: sure ? [] : [why]}); return; }
@@ -8267,8 +8277,8 @@ function silP12Build(text){
     var road = has(SIL_P12_ROAD), dark = has(/\b(?:at|by|after|in the) (?:night|dark)\b|\bnights?\b|\bnight ?time\b/), level = has(/\b(?:at|on|from) (?:the )?(?:ground|grade)(?: level)?\b|\b(?:ground|grade)[- ]level\b/);
     J.forEach(function(j){
       var k = j.k, p = j.t, by = {}, is = function(rx){ return rx.test(p); }, tow = is(/\btrailers?\b|\bhaul\w*|\btransport\w*|\bdriv(?:e|es|ing)\b|\blowboys?\b/);
-      var steel = is(/\bsteel\b|\bchain[- ]?link\b|\bt-?posts?\b|\bbarbed\b/), metal = steel || is(/\bmetals?\b|\balumin(?:um|ium)\b/), plain = is(/\b(?:wood|wooden|plywood|plastic|vinyl|pvc|silt|cardboard|paper)\b/);
-      if(k === 'signs') metal = steel && !is(/\bon (?:[\w-]+ )*?(?:steel|chain[- ]?link|metal)\b/) || is(/\b(?:metal|alumin(?:um|ium)) (?:[\w-]+ )?sign/);
+      /* what a sign hangs on doesn't say what the sign is made of */
+      var made = silP12Metals(k === 'signs' ? p.replace(/\b(?:on|onto|to) (?:(?!(?:and|with)\b)[\w-]+ )*?(?:steel|chain[- ]?link|metal|alumin(?:um|ium)|iron|t-?posts?)\b.*/, ' ') : p), metal = made.steel || made.other || made.any, plain = is(/\b(?:wood|wooden|plywood|plastic|vinyl|pvc|silt|cardboard|paper|fiber ?glass|composite)\b/);
       SIL_P12_SHOW[k].split(' ').forEach(function(x){
         var q = x.split('?'), n = q[0], sure = !q[1], h = L[n];
         if(n === 'TIP') sure = sure || k === 'compact' && is(/\brollers?\b|\bride-?on\b/) || k === 'mow' && is(/\brid(?:e|ing)\b|\bride-?on\b|\bzero[- ]?turns?\b|\btractors?\b|\bbush[- ]?hog/) || tow;
@@ -8277,12 +8287,12 @@ function silP12Build(text){
         if(n === 'VIB' && k === 'compact' && is(/\brollers?\b/) && !is(/\bplates?\b|\btampers?\b/)) return;
         if(n === 'VIB' && is(/\bplates?\b|\bjumping jacks?\b|\btampers?\b|\brammers?\b/)) sure = true;
         if(n === 'DUST' && has(/\bdust\w*\b/) || n === 'SILICA' && has(/\bsilica\b/)) sure = true;
-        if(n === 'EQ' && (/^(?:mob|move)$/.test(k) ? /\btractors?\b|\b(?:with|using) (?:a )?machines?\b/.test(t2) : has(SIL_P12_MACHINE) || /^(?:walk|barr|jersey|night)$/.test(k) && has(/\bequipment\b/))) sure = true;
+        if(n === 'EQ' && (/^(?:mob|move)$/.test(k) ? /\b(?:tractors?|bob ?cats?|mulchers?|track ?hoes?|mini ?ex|grapples?)\b|\b(?:with|using) (?:a )?machines?\b/.test(t2) : has(SIL_P12_MACHINE) || /^(?:walk|barr|jersey|night)$/.test(k) && has(/\bequipment\b/))) sure = true;
         if(n === 'TRAF'){ if(k === 'pave' && !road){ sure = false; q[1] = 'traffic'; } else sure = road; }
         if(n === 'LINE') sure = sure || near;
         if(n === 'SAW') sure = has(SIL_P12_CHAINSAW) || has(SIL_P12_POLESAW);
         if(n === 'NIGHT') sure = sure || dark;
-        if(n === 'PLANT') sure = sure || has(/\bpoison (?:ivy|oak|sumac)\b|\bsnakes?\b|\bwasps?\b|\bhornets?\b|\bbees?\b|\bfire ants?\b|\bnests?\b|\btall grass\b|\bbrush\b/) && k !== 'chip';
+        if(n === 'PLANT') sure = sure || has(/\bpoison (?:ivy|oak|sumac)\b|\bsnakes?\b|\bwasps?\b|\bhornets?\b|\bbees?\b|\bfire ants?\b|\bnests?\b|\btall grass\b/) || k !== 'chip' && has(/\bbrush\b/);
         if(n === 'FLY') sure = sure || is(/\b(?:power|brush) cutters?\b/);
         if(n === 'SHOCK') sure = is(/\bplug\w*\b|\bwir(?:e|es|ing)\b/);
         if(n === 'HAMMER') sure = is(/\bby hand\b|\bsledge\w*\b|\bpost pounder\b/);
@@ -8295,7 +8305,8 @@ function silP12Build(text){
       if(k === 'refuel' && is(/\b(?:equipment|lifts?|machines?)\b/) && !is(/\b(?:gas|gasoline|diesel|cans?)\b/)) put(L.PROP, false, N.propane);
       if(k === 'posts' && is(/^(?:set|plant)/) && !is(/\bt-?posts?\b/)) put(L.HOLE, false, N.holes);
       /* a road, a power line or the dark named in the step shows its line on every job it can hurt */
-      if(!/^(?:drive|refuel|cans|lpg)$/.test(k)){ if(road) put(L.TRAF, true); if(dark) put(L.NIGHT, true); if(near && /^(?:compact|jack|roller|signs|barr|jersey|chip|brush|grub|strap|back)$/.test(k)) put(L.LINE, true); }
+      if(k === 'drive'){ if(near) put(L.LINE, true); } /* the driver is not on foot in the road or the dark */
+      else { if(road) put(L.TRAF, true); if(dark) put(L.NIGHT, true); if(near && /^(?:compact|jack|roller|signs|barr|jersey|chip|brush|grub|strap|back|dump|night)$/.test(k)) put(L.LINE, true); }
     });
   }
   var S = rows.filter(function(r){ return r.e; }), C = rows.filter(function(r){ return !r.e; });
@@ -8308,13 +8319,20 @@ function silP12All(text){ var k = '$' + text, m = SIL_P12_MEMO; if(m.all[k] !== 
 function silP12Haz11(text){ return silHazards11(text); }
 function silHazards(text){ var r = silP12All(text); return r ? r.rows.map(function(x){ return x.text; }) : silHazards11(text); }
 function silP12ConfirmNotes(text){ var out = {}, r = silP12All(text); if(r) r.rows.forEach(function(x){ if(!x.old) out[x.text] = x.note; }); return out; }
+/* equipment travels: it is moved or mobilized, or a truck, roller, paver or other machine is named going somewhere near a line. Setting up a tower or cutting a tree from a machine that stays put is not travel */
+var SIL_P12_TRAVEL = /\b(?:mov(?:e|es|ing)|driv(?:e|es|ing)|haul(?:s|ing)?|transport\w*|relocat\w*|re-?position\w*|mobiliz\w*|travel(?:s|ing)?|back(?:s|ing)?(?: up)?|track(?:s|ing)?) (?:(?!(?:and|then)\b)[\w-]+ ){0,4}?(?:equipment|machin(?:es?|ery)|light(?:ing)? (?:towers?|plants?)|trucks?|trailers?|lifts?|cranes?|excavators?|(?:bull)?dozers?|loaders?|skid ?steers?|tractors?|chippers?|rollers?|fork ?lifts?|telehandlers?|bob ?cats?)\b/;
+function silP12Travels(t, f){
+  if(!f) return false; var K = f.kinds, going = silP12Parts(t).some(function(p){ return SIL_P12_TRAVEL.test(p); });
+  if(!f.gain && (K.move || K.mob) || going) return true;
+  return !f.gain && SIL_P12_POWERLINE.test(t) && !!(K.haul && !/^(?:.* )?(?:dump|tailgat)/.test(t) || K.drive || K.back || K.roller || K.pave || K.asphalt);
+}
 /* relationship conditions ('p12:'), worded as SIL-PKG-012-RECONCILED.md §2 */
 function silP12Cond(label, t, f){
   var l = label.slice(4);
   if(!l) return true;
   if(l === 'on a pole saw') return SIL_P12_POLESAW.test(t);
   if(l === 'otherwise') return !SIL_P12_POLESAW.test(t) || SIL_P12_CHAINSAW.test(t);
-  if(l === 'if equipment is moved') return !!(f && !f.gain && (f.kinds.move || f.kinds.mob));
+  if(l === 'if equipment is moved') return silP12Travels(t, f);
   return false; /* unknown label: never assert a conditional control */
 }
 var SIL_P12_VEHICLE = ['Establish barricades and exclusion zones around equipment and work areas', 'Use spotters when equipment is operating near workers', 'Maintain clear and constant communication between operators and ground crew', 'Keep workers out of equipment swing radius at all times', 'Wear high-visibility clothing in all equipment and traffic areas', 'Never assume equipment operator can see you — make eye contact before approaching', 'Secure tools, materials, and loads to prevent falling or shifting'];
@@ -8334,7 +8352,7 @@ function silP12Own(line, f){
   if(is(L.STRAIN)){ var s = shows('STRAIN'), dig = s.shovel || s.spread; return (dig ? ['C-000671'] : []).concat(!dig || Object.keys(s).some(function(k){ return k !== 'shovel' && k !== 'spread'; }) ? ['C-000655'] : []); }
   if(is(L.FEET)) return ['C-000717'];
   if(is(L.FLY)) return ['C-000054', 'C-000055'].concat(K.mow || K.weed ? ['C-000717'] : [], ['Position body out of the direct line of fire']);
-  if(is(L.METAL)) return (/\bsteel\b|\bchain[- ]?link\b|\bt-?posts?\b/.test(t) ? ['C-000004'] : []).concat(/\balumin(?:um|ium)\b|\bsheet ?metal\b/.test(t) ? ['C-000286'] : [], ['C-000654', 'C-000006', SIL_P12_CUTGLOVE]);
+  if(is(L.METAL)) return (silP12Metals(t).steel ? ['C-000004'] : []).concat(silP12Metals(t).other ? ['C-000286'] : [], ['C-000654', 'C-000006', SIL_P12_CUTGLOVE]);
   if(is(L.CUTS)) return ['C-000654', SIL_P12_CUTGLOVE, 'Keep hands out of line of cut at all times'].concat(K.brush || K.grub ? ['C-000054'] : []);
   if(is(L.VIB)) return ['C-000050', 'C-000051', 'C-000381', 'C-000382'];
   if(is(L.TRIPS)) return ['Keep all walkways and access routes clear of debris, cords, and materials', 'Wear proper slip-resistant footwear for conditions', 'Maintain adequate lighting in all work areas'];
