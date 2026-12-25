@@ -222,7 +222,7 @@ References stay out of crew wording.
 - Every "Demo", "Dismantle" and "Remove" step except step 39, apart from the trench controls.
 - "Torque bolts", "Tighten anchor bolts", "Set anchor bolts", "Cut steel", "Cut deck openings", "Cover floor openings", "Install stairs", "Install handrail", "Install grating", "Install ladders" and "Paint steel".
 - Rebar, rebar columns and cages, column and deck forms, concrete columns and beams, precast, wood and glulam beams, joists and trusses with "wood" named, joist hangers, composite and pool decks, metal studs, metal roofing, steel pipe, steel doors, tanks, and steel plate over a trench.
-- "Set steel on dunnage", "Climb column", "Walk steel", "Work from beams", "Install ride track", "Hang lighting truss", "Rig stage truss", "Bolt up flange" and "Set crane rail with crane" apart from its crane lines.
+- "Set steel on dunnage", "Climb column", "Walk steel", "Work from beams", "Install ride track", "Hang lighting truss", "Rig stage truss" and "Bolt up flange".
 
 ## 7. Checks for the build
 
@@ -257,7 +257,7 @@ The 54 steps, the wordings under them, every line in §4 picked alone, every ste
 | Set trusses (no "Pyrotechnic and fire hazard") | Set wood trusses (any change from today) |
 | Install flange braces (Collapse, Joint) | Bolt up flange (any change from today) |
 | Install crane rail (Fitting, Between) | Install crane rail (H-RH-020, or any old crane line) |
-| Set crane rail with crane (the approved crane lines) | Set crane rail with crane ("Communication failure between operator and rigger") |
+| Set crane rail with crane (today's approved crane lines, with Between and Fitting) | Set crane rail with crane ("Dropped load") |
 | Install shear studs, cuts alone (C-000004) | Install shear studs, cuts alone (the cutting tool controls) |
 | Cut steel with shears, cuts alone (today's) | Install shear studs (Stud weld, definite; it shows as CF) |
 | Shoot studs with stud gun (Stud weld, definite) | Shoot studs with stud gun (Pins) |
