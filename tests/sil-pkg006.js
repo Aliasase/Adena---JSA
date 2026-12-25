@@ -78,7 +78,7 @@ step('P3', 'Unload rebar bundles with crane', {txt: [/crane/i]}); step('P3', 'Ca
 step('P4', 'Weld rebar', {txt: [/welding/i]}); step('P4', 'Install welded wire mesh', {not: [WELD]});
 step('P5', 'Pour concrete over rebar mat', {def: 'RB-001 DF-022', on: {'RB-001': '631 632'}}); step('P5', 'Tie rebar on slab', {off: 'DF-022'});
 step('P6', 'Demo reinforced concrete', {txt: [/demolition/i]}); step('P6', 'Remove rebar caps', {not: [DEMO]});
-step('P7', 'Set steel column with crane', {def: 'FP-001', txt: [/overhead steel/i]}); step('P7', 'Tie column rebar', {off: 'FP-001', not: [/overhead steel/i]});
+step('P7', 'Set steel column with crane', {def: 'FP-001 BT-014', not: [/overhead steel/i]}); step('P7', 'Tie column rebar', {off: 'FP-001', not: [/overhead steel/i]});
 
 /* ---------- ordinary names count as the same work; "Cut rebar" is unchanged ---------- */
 { const base = run('Install rebar').ids.join();
@@ -119,8 +119,8 @@ E.SIL_DATA.hazards.filter(h => /^H-RB-/.test(h.id)).forEach(h => { const got = E
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000631' && k <= 'C-000644'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-RB-/.test(h.id));
-check('195 hazards with Package 012, 6 of them H-RB', E.SIL_DATA.hazards.length === 195 && NEWH.length === 6);
-check('711 controls with Package 012, 14 of them Package 006', Object.keys(E.SIL_DATA.controls).length === 711 && NEWC.length === 14);
+check('197 hazards with Package 013, 6 of them H-RB', E.SIL_DATA.hazards.length === 197 && NEWH.length === 6);
+check('721 controls with Package 013, 14 of them Package 006', Object.keys(E.SIL_DATA.controls).length === 721 && NEWC.length === 14);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-006-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = (spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '').replace('only if slings', 'if slings').replace(', its approved scope', '');

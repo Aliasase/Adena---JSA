@@ -84,7 +84,7 @@ S32.forEach(([t, s], i) => step(i + 1, t, s));
 /* ---------- the 11 pairs (§5) ---------- */
 step('P1', 'Install trench shoring', {off: 'BT-013 FW-002', sure: [TRENCH]}); step('P1', 'Install shoring under deck', {not: [TRENCH]});
 step('P2', 'Demo old wall', {txt: [/demolition/i]}); step('P2', 'Remove wall forms', {def: 'BT-013', not: [DEMO]});
-step('P3', 'Set steel column with crane', {def: 'FP-001', off: 'FW-002', txt: [/overhead steel/i]}); step('P3', 'Set column forms', {not: [STEEL]});
+step('P3', 'Set steel column with crane', {def: 'FP-001 BT-014', off: 'FW-002', not: [/overhead steel/i]}); step('P3', 'Set column forms', {not: [STEEL]});
 step('P4', 'Pour footing', {def: 'DF-022'}); step('P4', 'Set footing forms', {off: 'DF-022'});
 step('P5', 'Install electrical panel', {txt: [/electrical shock/i]}); step('P5', 'Carry form panels', {not: [ELEC]});
 step('P6', 'Apply lockout', {txt: [/electrical shock/i]}); step('P6', 'Install blockouts', {not: [ELEC]});
@@ -116,7 +116,7 @@ step('m', 'Set wall forms and place rebar', {def: 'BT-013 FW-002 RB-006', cond: 
 step('m', 'Tie rebar in wall forms', {def: 'BT-013 RB-006', off: 'FW-002', notC: '645'});
 step('m', 'Set forms and pour footing', {def: 'BT-013 FW-001 DF-022', c: '647 645'});
 step('m', 'Remove forms and demo old slab', {def: 'BT-013 FW-002', txt: [DEMO]});
-step('m', 'Set wall forms and structural steel columns', {def: 'BT-013 FP-001', txt: [/overhead steel/i]});
+step('m', 'Set wall forms and structural steel columns', {def: 'BT-013 FP-001 BT-014', not: [/overhead steel/i]});
 step('m', 'Place concrete in wall forms and jackhammer old curb', {def: 'FW-001', txt: [JACK]});
 step('m', 'Remove braces from wall forms', {def: 'BT-013 FW-002', c: '649 031 651', notC: '645'});
 step('m', 'Stack plywood on deck forms', {def: 'FW-001 FW-002 FP-001', c: '648 657'});
@@ -211,8 +211,8 @@ E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id)).forEach(h => { const got = E
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000645' && k <= 'C-000657'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-FW-/.test(h.id));
-check('195 hazards with Package 012, 5 of them H-FW', E.SIL_DATA.hazards.length === 195 && NEWH.length === 5);
-check('711 controls with Package 012, 13 of them Package 007', Object.keys(E.SIL_DATA.controls).length === 711 && NEWC.length === 13);
+check('197 hazards with Package 013, 5 of them H-FW', E.SIL_DATA.hazards.length === 197 && NEWH.length === 5);
+check('721 controls with Package 013, 13 of them Package 007', Object.keys(E.SIL_DATA.controls).length === 721 && NEWC.length === 13);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-007-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '';
