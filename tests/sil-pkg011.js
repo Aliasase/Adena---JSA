@@ -247,7 +247,7 @@ check('the notes reach the drawer', html.includes('silP11ConfirmNotes(sourceText
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const CT = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000693' && k <= 'C-000703'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-PE-/.test(h.id));
-check('189 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 189 && NEWH.length === 3); check('693 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 693 && NEWC.length === 11);
+check('195 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 195 && NEWH.length === 3); check('711 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 711 && NEWC.length === 11);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-011-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + CT(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || ''; check('approved record ' + h.id, row.length > 0); check('approved controls ' + h.id, (row.match(/C-\d{6}/g) || []).join() === h.c.map(r => r[0]).join(), h.c.map(r => r.join('|')).join(';')); h.c.forEach(r => check('condition ' + h.id + ' ' + r[0], /^C-0001(09|10)$/.test(r[0]) ? r[1] === 'p11:if a test hose is named' : r[1] === 'p11:', r[1])); });
@@ -256,7 +256,7 @@ check('189 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 189 && NEWH.l
   const old = new Set([].concat(...E.HAZ_TO_CONTROL.map(e => e.controls))); E.SIL_P11_VEHICLE.concat([E.SIL_P11_GLOVE], Object.values(TXT)).forEach(x => check('old control exists: ' + x, old.has(x)));
   check('no citation in crew text', !NEWC.some(k => /\b19(26|10)\b|\bCFR\b|\bOSHA\b|\bANSI\b|\bNFPA\b|§/.test(CT(k))) && !NEWH.some(h => /OSHA|CFR/.test(h.t)) && !Object.values(E.SIL_P11_NOTE).some(x => /OSHA|CFR|1926/.test(x))); }
 { const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8'), v = (html.match(/var APP_VERSION = '([\d.]+)'/) || [])[1], p = (html.match(/var APP_BUILD\s*=\s*'(\w+)'/) || [])[1];
-  check('version, build and cache name agree', sw.includes("'adena-jsa-v" + v + '-' + p + "'") && v === '1.4.9', v + '-' + p); }
+  check('version, build and cache name agree', sw.includes("'adena-jsa-v" + v + '-' + p + "'"), v + '-' + p); }
 
 console.log('SIL Package 011 — pipe, duct, electrical and mechanical');
 console.log('PASS ' + pass + ' FAIL ' + fail + (RUN_PARTS > 1 ? ' (part ' + RUN_PART + ', ' + loops + ' of them in the long loops)' : ''));

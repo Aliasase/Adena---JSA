@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 012, Site Work and General Steps, r6. Engineer reconciliation of the Architect candidate (`SIL-PKG-012.md`) with the app (v1.4.9-p1) and the registries. **Proposed, not approved.** Not in the app.
+> **Repository Record (AD-008 §6):** Package 012, Site Work and General Steps, r6. Engineer reconciliation of the Architect candidate (`SIL-PKG-012.md`) with the app (v1.4.9-p1) and the registries. **Approved:** Architect review of `2b2f1e2`: APPROVE; merged by the PO as `e39614d`, December 25, 2026. Implemented in build v1.5.0-p1 (`SIL-ENGINE-v1.5.0.md`). The text below is the approved r6, unchanged.
 
 # SIL Package 012 — Site Work and General Steps: Reconciled, r6
 

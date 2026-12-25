@@ -44,8 +44,8 @@ CASES.forEach(scenario);
 const C = id => E.SIL_DATA.controls[id] || '', H = id => E.SIL_HZ[id];
 const NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000551' && k <= 'C-000630');
 const NEWH = E.SIL_DATA.hazards.filter(h => /^H-FP-/.test(h.id));
-check('189 hazards with Package 011, 24 of them H-FP', E.SIL_DATA.hazards.length === 189 && NEWH.length === 24);
-check('693 controls with Package 011, 80 of them Package 005', Object.keys(E.SIL_DATA.controls).length === 693 && NEWC.length === 80);
+check('195 hazards with Package 012, 24 of them H-FP', E.SIL_DATA.hazards.length === 195 && NEWH.length === 24);
+check('711 controls with Package 012, 80 of them Package 005', Object.keys(E.SIL_DATA.controls).length === 711 && NEWC.length === 80);
 /* the app's words, records and conditions are the approved ones (SIL-PKG-005.md §3, §4) */
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-005.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
