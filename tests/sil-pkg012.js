@@ -167,7 +167,7 @@ check('the notes reach the drawer', html.includes('silP11ConfirmNotes(sourceText
   check('600 odd word orders all return suggestions once, without an error, and never change a line of today', !bad, bad); }
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3, §5) ---------- */
 const CT = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000704' && k <= 'C-000721'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-SW-/.test(h.id));
-check('197 hazards, 6 of them H-SW', E.SIL_DATA.hazards.length === 197 && NEWH.length === 6); check('721 controls, 18 of them new', Object.keys(E.SIL_DATA.controls).length === 721 && NEWC.length === 18);
+check('201 hazards, 6 of them H-SW', E.SIL_DATA.hazards.length === 201 && NEWH.length === 6); check('731 controls, 18 of them new', Object.keys(E.SIL_DATA.controls).length === 731 && NEWC.length === 18);
 NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + CT(k) + ' |')));
 NEWH.forEach(h => { const row = h.c.map(r => r[0] + (r[1] === 'p12:' ? '' : ' *(' + r[1].slice(4) + ')*')).join('; '); check('approved record ' + h.id, spec.includes('| ' + h.id + ' | ' + h.t + ' | ' + row + ' |'), row); });
 Object.values(E.SIL_P12_NOTE).forEach(n => check('approved note condition: ' + n, spec.includes('only if ' + n), n)); check('the suite and the app hold the same conditions', Object.keys(W).every(k => W[k] === E.SIL_P12_NOTE[k]) && Object.keys(W).length === Object.keys(E.SIL_P12_NOTE).length);
