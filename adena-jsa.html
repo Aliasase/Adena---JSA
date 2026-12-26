@@ -8858,7 +8858,7 @@ function silP14Read(t, text){
     var here = silP14Here(p), pump = /\bpumps?\b/.test(here), swap = J.length && J[J.length - 1].i === i - 1 && /^(?:chang|replac|swap)\w*/.exec(J[J.length - 1].t), k = ''; if(p === 'lockout' && P[i + 1] && /\b(?:(?:switch|control |electrical )?panels?|panelboards?|breakers?|circuits?|wir(?:e|es|ing)|conductors?|cables?|switchgear|transformers?|disconnects?|outlets?|light(?:s|ing)?|fixtures?)\b/.test(P[i + 1]) && !/^(?:repair|fix|servic|troubleshoot|replac|chang)/.test(P[i + 1])){ R.push(p); return; } /* "Lock out and terminate panel" locks out the panel, which keeps its own lines */
     if(!SIL_P14_NO.test(here)) [p.replace(/ (?:indoors?|outdoors?|outside|on ?site|daily|weekly|monthly|today|again|safely|as (?:needed|required)|if (?:needed|required))$/, ''), swap ? swap[0] + ' ' + p : ''].some(function(q){ return q && SIL_P14_JOBS.some(function(j){ if(!j[1].test(q) || (SIL_P14_NOTHERE[j[0]] || /^$/).test(silP14By(q) ? q.replace(SIL_P14_BY, '') : q)) return false; k = j[0]; if(p.indexOf(q) !== 0) p = q; return true; }); }); /* "Change oil, oil filter, and fuel filter": the verb covers the whole list */
     if(!k && /^(?:block|crib)(?:s|bing|ing)?(?: (?:it|them))?(?: up)?$/.test(p) && J.length) k = 'crib'; /* "Jack up trailer and block up" */
-    if(/^(?:batt|charge)$/.test(k) && /\bbatter(?:y|ies) (?:on|in|for|of) (?:the |a |an )?(?:(?:cordless|power|hand) )*(?:tools?|drills?|drivers?|impacts?|saws?|grinders?)\b/.test(p)) k = k === 'batt' ? 'toolbatt' : 'toolcharge'; else if(k === 'charge' && SIL_P14_RX.bigb.test(p)) k = 'bigcharge'; /* "Charge battery on forklift" is a forklift battery */
+    if(/^(?:batt|charge)$/.test(k) && /\bbatter(?:y|ies) (?:on|in|for|of) (?:the |a |an )?(?:(?:cordless|power|hand) )*(?:tools?|drills?|drivers?|impacts?|saws?|grinders?)\b/.test(here)) k = k === 'batt' ? 'toolbatt' : 'toolcharge'; else if(k === 'charge' && SIL_P14_RX.bigb.test(here)) k = 'bigcharge'; /* "Charge battery on forklift" is a forklift battery */
     if(k && P.length > 1 && /^(?:the )?(?:maintenance|repairs?)$/.test(p)) k = ''; /* "during maintenance" is when, not what */
     if(k && !(pump && !SIL_P14_KIND.lock[k])) { J.push({k: k, t: [p].concat(held).join(' '), i: i}); held = []; if(silP14By(p)) R.push(silP14By(p)); } else if(silP14State(p)){ if(J.length) J[J.length - 1].t += ' ' + p; else held.push(p); } else R.push(p);
   });
@@ -8877,7 +8877,7 @@ function silP14Build(text){
   function drop(list){ list.forEach(function(h){ off[h] = true; }); }
   oh.forEach(function(h){ keep[h] = true; });
   f.jobs.forEach(function(j){
-    var k = j.k, p = whole ? t : j.t, has = function(q){ return X[q].test(p); }, S = SIL_P14_SHOW[k].split(' ').filter(Boolean), named = function(q){ return X[q].test(t); }, gen = has('gen'), sure = {}, off2 = {}, add = function(x){ if(!S.some(function(y){ return y.split('?')[0] === x.split('?')[0]; })) S.push(x); };
+    var k = j.k, p = silP14Here(whole ? t : j.t) /* only the job itself: a machine beside it is another part of the step */, has = function(q){ return X[q].test(p); }, S = SIL_P14_SHOW[k].split(' ').filter(Boolean), named = function(q){ return X[q].test(t); }, gen = has('gen'), sure = {}, off2 = {}, add = function(x){ if(!S.some(function(y){ return y.split('?')[0] === x.split('?')[0]; })) S.push(x); };
     j.p = p; j.lock = !!K.lock[k]; j.restart = !!K.restart[k]; j.elec = !!K.elec[k]; j.volt = !/^(?:conv|chock|air|charge|bigcharge|toolcharge)$/.test(k) && ((k === 'zero' || !j.lock) && X.volts.test(silP14Here(p)) || X.bare.test(silP14Here(t))); /* a circuit being proven dead, or wiring named in the job, is electrical work (E-22, §4) */ if(j.volt){ add('SHOCK'); sure.SHOCK = true; } j.hyd = has('hyd'); j.air = has('pneu') && k !== 'work'; j.cool = has('cool') || k === 'coolant';
     /* words that change a step (§5) */
     if(k !== 'conv' && !/batt|charge|^(?:air|chock|elec|ballast|fuse)$/.test(k)){
@@ -8891,7 +8891,7 @@ function silP14Build(text){
     if(k === 'zero' && has('volts')) sure.SHOCK = sure.ARC = true;
     if((k === 'tire' || k === 'air') && has('truing')) sure.TIRE = true;
     if(has('fuel') && S.some(function(x){ return /^(?:FLAM|CHEM)/.test(x); }) && !j.lock){ add('FLAM'); sure.FLAM = true; }
-    if(/^(?:batt|charge|bigcharge)$/.test(k)){ if(has('lith')){ sure.HEAT = true; if(!named('lead') && X.lith.test(silP14Here(p))) off2.ACID = true; } /* acid comes off only when the battery being worked on is lithium */ if(named('hurt')) sure.HEAT = true; if(has('lead')) sure.ACID = true; if(k === 'charge') sure.HEAT = true; j.big = k === 'bigcharge' || has('bigb'); }
+    if(/^(?:batt|charge|bigcharge)$/.test(k)){ if(named('lith')){ sure.HEAT = true; if(!named('lead') && has('lith')) off2.ACID = true; } /* acid comes off only when the battery being worked on is lithium */ if(named('hurt')) sure.HEAT = true; if(has('lead')) sure.ACID = true; if(k === 'charge') sure.HEAT = true; j.big = k === 'bigcharge' || has('bigb'); }
     if(gen && K.mech[k]){ add('SHOCK?live'); if(!named('wired')) drop(O.gen); if(old.indexOf(L.EXHAUST) !== -1) keep[L.EXHAUST] = true; }
     else if(gen && !j.restart && k !== 'elec'){ add('ARC?live'); add('BURNS?live'); add('EFIRE?live'); add('GROUND?power'); j.gen = true; }
     if(has('access')) off2.FALL = off[L.FALL] = true;
