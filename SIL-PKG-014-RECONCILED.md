@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 014, Lockout and Maintenance, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-014.md`) with the app (v1.5.1-p1) and the registries. **Approved:** Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026. Implemented in build v1.5.2-p1 (`SIL-ENGINE-v1.5.2.md`). The text below is the approved r2 with the corrections B-1 to B-4, which the Architect asked for in the build review.
+> **Repository Record (AD-008 §6):** Package 014, Lockout and Maintenance, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-014.md`) with the app (v1.5.1-p1) and the registries. **Approved:** Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026. Implemented in build v1.5.2-p1 (`SIL-ENGINE-v1.5.2.md`). The text below is the approved r2 with the corrections B-1 to B-5, which the Architect asked for in the build review.
 
 # SIL Package 014 — Lockout and Maintenance: Reconciled, r2
 
@@ -14,6 +14,7 @@ The Architect's hazards, controls and step mapping are kept, apart from the Engi
 - **B-2, proving a circuit dead (§4).** On a zero energy check that names a circuit, wiring or a panel, Start and Stored also bring C-000628 and C-000741. A plain zero energy check and a mechanical try-out do not.
 - **B-3, a parked machine (§6).** The operating lines come off every service step in §5 on a forklift or a crane, not only 40, 45 and 61. They stay when operation, traffic or a machine nearby is named, when the forklift does the lifting, and on a test run. "Tip-over" on a kept line brings C-000736.
 - **B-4, the general spray line (§4, E-12), from the second build review** (of `c741feb`, December 26, 2026, comment 8096715077). Where a hydraulic step in §5 still shows "Eye injury from pressure spray", that line brings the controls §4 lists for Spray. A pressure test, a leak test, a pump and a ride stay as they are.
+- **B-5, work beside the job (§6), from the third build review** (of `89e7f5d`, December 26, 2026, comment 8099442591). What is beside the job never adds a line that brings no control. An older crane or overhead line is not added when its Package 004 line already shows, and otherwise brings Package 004 controls. "Overhead load exposure" brings C-000033, C-000457 and C-000469.
 
 **The rule.** Only the steps in §5 change. On those steps:
 

@@ -8851,6 +8851,12 @@ var SIL_P14_STATE = /^(?:the )?power (?:is |still )*on$|^(?:working |crawling )?
 function silP14State(p){ return SIL_P14_STATE.test(p) && !/\b(?:others?|crews?|nearby|adjacent|loads?|cranes?|panels?|lines?|wir\w+|circuits?|concrete|walls?|steel|beams?|traffic)\b/.test(p) && !/\b(?!(?:being|reaching|working inside|crawling|climbing|spring|sitting|resting|leaking|smoking|bulging|overheating|heating|charging|running|blocking|cribbing|standing|during)\b)[a-z]+ing\b/.test(p) && !/^(?:block|crib|jack|raise|lift|support|set|put|place|remove|lower)\b/.test(p); }
 /* a condition the step already states makes its line definite */
 var SIL_P14_SAID = {hot: /\bhot(?! (?:work|weather|days?|taps?|tapping|water))\b|\bover ?heat(?:ed|ing)\b|\b(?:while|still|is|engine|machine|motor|equipment|it) running\b(?! (?:saws?|cable|wire|conduit|pipe))|\brunning$/, heavy: /\bheavy (?!equipment|machin|duty|trucks?)|\bis heavy\b/, closed: /\b(?:enclosed|closed[- ]in|closed (?:containers?|rooms?|spaces?|trailers?|buildings?)|unventilated|poorly ventilated)\b/, dusty: /\b(?:dust(?:y)?|dirty)\b/, wet: /\b(?:water|wet|pressure ?wash\w*|hos(?:e|ing) (?:off|down))\b/, engine: /\b(?:indoors?|inside (?:the |a )?(?:building|shop|warehouse|plant|garage))\b/, rim: /\bdamaged\b/, reach: /\breach(?:es|ing)? (?:in|into|inside|under|through|behind)\b|\bhands? (?:in|inside|into)\b/, energy: /\b(?:spring[- ]loaded|springs?|under tension|stored energy)\b/, climb: /\bclimb(?:s|ing)? (?:on|onto|up)\b|\b(?:on|from) (?:the )?top of\b|\bup high\b|\bat heights?\b/, burn: /\bflammable\b/, fixed: /\b(?:stationary|table|panel|radial arm|floor|bench) saws?\b/, inside: /\bfrom (?:the )?inside\b|\b(?:while|when) inside\b|\b(?:getting|crawling|climbing|working) inside\b|(?<!hands? )\binside (?:the |a )?(?:machine|equipment|unit|housing)\b/, fluid: /\b(?:coolants?|antifreeze|solvents?|degreasers?|cleaners?)\b|\bwith (?:\w+ )?(?:oil|fuel)\b/, press: SIL_P14_RX.press, hydraulic: /\bhydraulic (?:lines?|hoses?|fluid|oil)\b/, switch: /\b(?:at|from|with|using) (?:the |a |main |electrical )*(?:breakers?|disconnects?)\b/, live: /\benergi[sz]ed\b|\bpower (?:is |still )*on\b|\blive (?:parts?|components?|wir\w+)\b|\b(?:exposed|bare|damaged|frayed) wir\w+/, exposed: /\b(?:covers?|panels?|doors?) (?:is |are )?(?:off|open|removed)\b|\bexposed (?:wir\w+|conductors?|parts?|terminals?)\b/};
+/* older crane and overhead lines from work beside the job: the Package 004 lines that cover the same exposure (its §9), and the controls they bring when the older engine has none for them */
+var SIL_P14_CLEAR = ['C-000033', 'C-000457', 'C-000469'], SIL_P14_NEAR = {
+  'Overhead load exposure': {by: ['H-BT-014'], c: SIL_P14_CLEAR}, 'Overhead work hazard': {by: ['H-BT-014', 'H-BT-018'], c: SIL_P14_CLEAR}, 'Suspended load / struck-by': {by: ['H-BT-014'], c: SIL_P14_CLEAR},
+  'Crane swing radius exposure': {by: ['H-RH-020'], c: ['C-000454', 'C-000469']}, 'Crushed-by from crane movement': {by: ['H-RH-020'], c: ['C-000454', 'C-000469']}, 'Equipment tip-over from overload or soft ground': {by: ['H-RH-029'], c: ['C-000448']}, 'Rigging failure': {by: ['H-RH-002'], c: SIL_P14_CLEAR},
+  'Power line contact': {by: ['H-RH-044'], c: ['C-000476']}, 'Communication failure between operator and rigger': {by: ['H-RH-050'], c: ['C-000465', 'C-000466']}, 'Ground bearing failure under outriggers': {by: ['H-RH-030'], c: ['C-000448', 'C-000449', 'C-000450']}
+};
 /* a condition goes to the job, ahead of what is beside it */
 function silP14With(p, s){ var c = silP14Cut(p); return c.length < p.length ? c.trim() + ' ' + s + ' ' + p.slice(c.length).trim() : p + ' ' + s; }
 /* the steps of this package in a text: {jobs: [{k, t}], rest: [other parts], other: their text} */
@@ -8923,7 +8929,7 @@ function silP14Build(text){
   if(at[START]) drop([L.START_L, L.START_S]); if(at[STORED]) drop([L.STORED_L, L.STORED_S]); /* no step shows both names (E-2) */
   oh.forEach(function(h){ var r = at[h]; if(r && !on[h]) r.e = true; }); /* what another part of the step shows as definite stays definite */
   old.forEach(function(h){ if(at[h] || off[h] && !keep[h]) return; rows.push(at[h] = {text: h, e: !notes[h], why: [], old: true, note: notes[h] || ''}); });
-  oh.forEach(function(h){ if(!at[h]) rows.push(at[h] = {text: h, e: !on[h], why: [], old: true, note: on[h] || ''}); }); /* what another part of the step shows by itself is never lost, however the whole step was worded */
+  oh.forEach(function(h){ var same = SIL_P14_NEAR[h]; if(!at[h] && !(same && same.by.some(function(i){ return at[SIL_HZ[i].t]; }))) rows.push(at[h] = {text: h, e: !on[h], why: [], old: true, note: on[h] || ''}); }); /* what another part of the step shows by itself is never lost, however the whole step was worded. An older crane line stays off when its Package 004 line is there */
   var S = rows.filter(function(r){ return r.e; }), C = rows.filter(function(r){ return !r.e; });
   S.forEach(function(r){ r.note = ''; }); C.forEach(function(r){ if(!r.old) r.note = 'Confirm first: only if ' + r.why.join(', or '); });
   return {f: {t: t, jobs: f.jobs, rest: f.rest, other: f.other, by: from, kept: rows.filter(function(r){ return r.old; }).map(function(r){ return r.text; })}, rows: S.concat(C)};
@@ -8940,7 +8946,7 @@ var SIL_P14_OLD = {ident: 'Identify ALL energy sources before starting work — 
 function silP14Own(line, j, f, task){
   var L = SIL_P14, X = SIL_P14_RX, O = SIL_P14_OLD, n = silNorm(line), is = function(h){ return n === silNorm(h); }, k = j.k, p = j.p, today = function(x){ return silControls13(line, x || task); }, up = j.raised ? ['C-000736'] : [], hyd = j.hyd ? ['C-000060'] : [], air = j.air ? ['C-000070'] : [], cool = j.cool ? ['C-000740'] : [], why = j.why || {}, spray = j.hyd && is(SIL_P14_OFF.spray[0]); /* the spray line these steps show today is the same exposure on a hydraulic machine, so it brings the Spray controls too (E-12) */
   if(k === 'conv'){ if(is(L.CSTART)) return ['C-000732', 'C-000733', 'C-000734', 'C-000242'].concat(today()); if(is(L.CTENS)) return ['C-000732', 'C-000734', 'C-000733', 'C-000242'].concat(today().filter(function(x){ return SIL_P11_VEHICLE.indexOf(x) === -1; })); return null; }
-  if(k === 'ballast' && !is(L.STORED_L) && !is(L.STORED_S)) return silHazards13('Replace light fixture').some(is) ? today('Replace light fixture') : null;
+  if(k === 'ballast' && !is(L.STORED_L) && !is(L.STORED_S) && !is(L.TIP)) return silHazards13('Replace light fixture').some(is) ? today('Replace light fixture') : null;
   if(is(L.CSTART)) return ['C-000732', 'C-000733', 'C-000734', 'C-000242'].concat(today()); if(is(L.CTENS)) return ['C-000732', 'C-000734', 'C-000733', 'C-000242'].concat(today().filter(function(x){ return SIL_P11_VEHICLE.indexOf(x) === -1; }));
   if(j.restart){
     if(is(L.START_L) || is(L.START_S) || is(L.STORED_L) || is(L.STORED_S)) return ['C-000735', 'C-000698'].concat(j.volt ? ['C-000628', 'C-000741'] : []); if(is(L.MOVING)) return ['C-000735', 'C-000698', O.never];
@@ -8976,7 +8982,14 @@ function silControls(hazardText, taskText){
     Object.keys(f.by).forEach(function(x){ if(silNorm(x) === n) who = f.by[x]; });
     if(!who.length) who = f.jobs; /* a line kept from before, or from an older JSA */
     who.forEach(function(j){ var own = silP14Own(line, j, f, taskText); if(own){ got = true; first = first.concat(own); } });
-    if(!got){ if(mine(line)) SIL_HZ_BY_TEXT[n].c.forEach(function(c){ first.push(c[0]); }); else rest.push(line); return; }
+    if(!got){
+      if(mine(line)) SIL_HZ_BY_TEXT[n].c.forEach(function(c){ first.push(c[0]); });
+      else if(f.other && !silControls13(line, taskText).length){ /* from work beside the job, with nothing in the older engine for the whole step */
+        var near = silHazards13(f.other).some(function(y){ return silNorm(y) === n; }) ? silControls13(line, f.other) : [], same = Object.keys(SIL_P14_NEAR).filter(function(y){ return silNorm(y) === n; })[0];
+        first = first.concat(near.length ? near : same ? SIL_P14_NEAR[same].c : []);
+      } else rest.push(line);
+      return;
+    }
     /* another part of the step keeps what the line brings there */
     if(f.other && silHazards13(f.other).some(function(y){ return silNorm(y) === n; })) first = first.concat(silControls13(line, f.other));
   });
