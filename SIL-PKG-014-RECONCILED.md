@@ -99,7 +99,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | Sudden | "Struck-by from sudden release" | As Pressure. No vehicle controls |
 | Whip | H-BT-025 | C-000736 *(if Raised shows)*; C-000695; C-000060 *(if hydraulic)*; C-000070 and C-000068 *(if air)*; C-000074 |
 | Inject | H-BT-023 | C-000736 *(if Raised shows)*; C-000058; C-000059; C-000060; C-000061; C-000062; C-000695 |
-| Spray | H-BT-024; "Eye injury from pressure spray" where a hydraulic step still shows it *(B-4)* | C-000736 *(if Raised shows)*; C-000060; C-000695; C-000063; C-000065; C-000066; C-000331 |
+| Spray | H-BT-024 | C-000736 *(if Raised shows)*; C-000060; C-000695; C-000063; C-000065; C-000066; C-000331 |
 | Raised | H-LO-001 | §2. On step 11: C-000736; C-000735 and nothing else |
 | Cribbing | H-RH-069 | C-000736; C-000470; C-000471 |
 | Heavy part | H-RH-071 | C-000501; C-000503; C-000502; C-000242 |
