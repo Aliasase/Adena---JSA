@@ -8834,6 +8834,9 @@ function silP14Norm(t){
     .replace(/^((?:perform|do|complete)(?:ing)? )?(?:the )?pm'?s?(?= (?:on|for|equipment|machin|fork|truck|vehicle)| ?$)/, '$1preventive maintenance').replace(/^preventive maintenance (?=(?:equipment|machin|fork|truck|vehicle))/, 'preventive maintenance on ')
     .replace(/\b(?:oil(?: ?,? ?(?:and|&) | ?, ?)(?:the )?(?:filters?(?: ?,? ?(?:and|&) | ?, ?)(?:the )?)?fuel|fuel(?: ?,? ?(?:and|&) | ?, ?)(?:the )?oil) filters?\b/g, 'fuel filter').replace(/\boil (?:and|&) (?:the )?(?:oil )?filters?\b/g, 'oil filter').replace(/\bblock(?:ing)? (?:and|&) crib(?:bing)?\b|\bcrib(?:bing)? (?:and|&) block(?:ing)?\b/g, 'crib');
 }
+/* other work or a hazard the step says is around it: "beside active electrical work", "while others are welding". It reads as another part of the step, so its lines stay */
+var SIL_P14_BY = /\b(?:beside|near(?:by)?|next to|alongside|around|close to|adjacent to|during|while|amid|among|where|in the (?:area|vicinity) of|(?:under|below|beneath|over|above) (?=(?:the |an? )?(?:active|live|ongoing|energized|overhead|suspended|other)\b)|by (?=(?:the |an? )?(?:active|live|ongoing|energized|open|moving)\b)) (.+)$/;
+function silP14By(p){ var m = SIL_P14_BY.exec(p); return m && !/^(?:the |a |routine |scheduled |planned )*(?:maintenance|repairs?|service|shut ?down|outage|shift|day|night|lunch|break)$/.test(m[1]) ? m[1] : ''; }
 /* the steps of this package in a text: {jobs: [{k, t}], rest: [other parts], other: their text} */
 function silP14Read(t, text){
   var J = [], R = [];
@@ -8841,10 +8844,10 @@ function silP14Read(t, text){
   var P = t.split(SIL_P11_PART).map(function(x){ return x.trim().replace(/[.:;,"')]+$/, '').replace(/^["'(]+/, ''); }).filter(Boolean), pump = /\bpumps?\b/.test(t);
   P.forEach(function(p, i){
     var swap = J.length && J[J.length - 1].i === i - 1 && /^(?:chang|replac|swap)\w*/.exec(J[J.length - 1].t), k = ''; if(p === 'lockout' && P[i + 1] && /\b(?:(?:switch|control |electrical )?panels?|panelboards?|breakers?|circuits?|wir(?:e|es|ing)|conductors?|cables?|switchgear|transformers?|disconnects?|outlets?|light(?:s|ing)?|fixtures?)\b/.test(P[i + 1]) && !/^(?:repair|fix|servic|troubleshoot|replac|chang)/.test(P[i + 1])){ R.push(p); return; } /* "Lock out and terminate panel" locks out the panel, which keeps its own lines */
-    if(!SIL_P14_NO.test(p)) [p, swap ? swap[0] + ' ' + p : ''].some(function(q){ return q && SIL_P14_JOBS.some(function(j){ if(!j[1].test(q) || (SIL_P14_NOTHERE[j[0]] || /^$/).test(q)) return false; k = j[0]; p = q; return true; }); }); /* "Change oil, oil filter, and fuel filter": the verb covers the whole list */
+    if(!SIL_P14_NO.test(p)) [p, swap ? swap[0] + ' ' + p : ''].some(function(q){ return q && SIL_P14_JOBS.some(function(j){ if(!j[1].test(q) || (SIL_P14_NOTHERE[j[0]] || /^$/).test(silP14By(q) ? q.replace(SIL_P14_BY, '') : q)) return false; k = j[0]; p = q; return true; }); }); /* "Change oil, oil filter, and fuel filter": the verb covers the whole list */
     if(!k && /^(?:block|crib)(?:s|bing|ing)?(?: (?:it|them))?(?: up)?$/.test(p) && J.some(function(j){ return /^(?:jack|raise)$/.test(j.k); })) k = 'crib'; /* "Jack up trailer and block up" */
     if(k && P.length > 1 && /^(?:the )?(?:maintenance|repairs?)$/.test(p)) k = ''; /* "during maintenance" is when, not what */
-    if(k && !(pump && !SIL_P14_KIND.lock[k])) J.push({k: k, t: p, i: i}); else R.push(p);
+    if(k && !(pump && !SIL_P14_KIND.lock[k])) { J.push({k: k, t: p, i: i}); if(silP14By(p)) R.push(silP14By(p)); } else R.push(p);
   });
   return {jobs: J, rest: R, other: R.join(', ')};
 }
