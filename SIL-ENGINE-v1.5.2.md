@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 8,371 pass, 0 fail |
+| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 8,398 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg004.js` | 1,411 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
@@ -74,6 +74,8 @@
 | ED-P14-12 | "Block up", "block" and "crib" standing alone after a jack or a raised machine are about that machine. "Block walls" and "Lay CMU and block up" are masonry | §6, "The word is block, not masonry" |
 | ED-P14-13 | Not read, so today's lines stay: "Repair loader", "Repair telehandler", "Repair backhoe" and other machines §5 doesn't list; "Repair mixer"; "Clean filters"; lockout on a gas, sprinkler or process valve; torch, gas, fire and concrete hoses; seat and safety belts; chainsaws, chain falls and load binders; batteries of smoke detectors, radios, phones and emergency lights; transformer oil; coolant in a saw; a jammed nailer, pipe, drain or pump | §6 and E-20 limit the package to the listed steps. **Question for the Architect:** repair of a loader, telehandler or backhoe still shows a start-up line with no control, as in P14-U2. Should they join step 45 in this build, or wait? |
 | ED-P14-14 | The vehicle lines come off a forklift lockout, repair or battery step. On other maintenance steps that name one ("Repair hydraulic hose on forklift", "Change oil in forklift") they stay | §6 names 40, 45 and 61. Ambiguous wording keeps its hazards |
+| ED-P14-15 | A line §6 takes off stays when the step names the work it comes from: "Repair welder beside active welding" keeps the welding lines, "Remove guards during demolition" the demolition lines, "Clean concrete mixer with jackhammer" its two jackhammer lines, "Repair saw while others are cutting" the running saw lines, and "Replace drive belt near conveyor" the conveyor lines. "Drive belt" with no conveyor named never shows them | §6, "They stay when welding is named", applied to every group. Raised by the Codex review of `10cc1e6` |
+| ED-P14-16 | One verb covers a list: "Change oil, oil filter, and fuel filter" and "Change oil and tires" read each item. Fuel named beside the oil makes Flammable definite | §5, the "Fuel" rule. Raised by the Codex review of `10cc1e6` |
 
 ## 5. Still open
 

@@ -8821,6 +8821,7 @@ var SIL_P14_RX = {
   raised: /\b(?:raised|elevated)\b|\b(?:under|underneath|beneath|below) (?:the |a |an )?(?:raised )?(?:equipment|machin\w*|trucks?|vehicles?|trailers?|fork ?lifts?|cranes?|buckets?|beds?|booms?|loaders?|excavators?|skid ?steers?|dump)\b|\bon (?:the )?(?:jacks?|(?:jack )?stands?)\b|\b(?:bucket|boom|bed|forks?) up\b/, blocks: /\bon (?:the )?(?:(?:wood|solid) )?(?:blocks?|cribbing|cribs?|(?:jack )?stands?)\b/,
   gen: /\b(?:generators?|gensets?)\b/, access: /\b(?:from|on|in|with|using) (?:an? |the )?(?:(?:[\w-]+) )?(?:ladders?|scaffold\w*|(?:scissor|boom|aerial|man) ?lifts?|lifts?|step ?ladders?|baskets?|bucket trucks?)\b/, lifting: /\b(?:with|using|by) (?:an? |the )?(?:[\w-]+ )?(?:cranes?|hoists?|chain ?falls?|come-?alongs?|boom trucks?|fork ?lifts?|tele-?handlers?)\b|\brigg(?:ing|ed)\b|\bslings?\b/,
   busy: /\b(?:traffic|haul roads?|operating|while (?:operating|running|moving)|moving (?:trucks?|equipment|vehicles?))\b|\b(?:near|beside|next to|around|close to|by|behind) (?:the |a |an |other |moving |working |operating |passing )*(?:equipment|machin\w*|trucks?|vehicles?|fork ?lifts?|cranes?|excavators?|loaders?|skid ?steers?|dozers?)\b/,
+  wash: /\bpressure[- ]?wash\w*|\bblast(?:ing)?\b/, welding: /\bweld(?:s|ed|ing)?\b(?! (?:machines?|leads?|generators?|power|equipment|sources?|units?)\b)|\b(?:near|beside|next to|around|behind|close to) (?:the |a |an |other |active |working )*welders?\b/, demo: /\b(?:demo\w*|wreck\w*|tear(?:ing)? (?:down|out))\b/, breaker: /\b(?:jack ?hammer\w*|chip(?:ping)?|breakers?)\b/, cutting: /\b(?:cutting|sawing|ripping|running)\b/, drilling: /\bdrilling\b/, tidy: /\b(?:clean ?up|clean(?:ing)? up|house ?keeping)\b/,
   fuel: /\b(?:fuel|gasoline|gas|diesel|solvents?|mineral spirits|kerosene)\b(?! (?:engines?|generators?|powered|cans?))/, chemname: /\b(?:acids?|solvents?|caustic|bleach|degreasers?|ammonia|chlorine|chemicals?)\b/, awkward: /\b(?:tight|awkward|cramped|confined|hard to reach|crawl ?spaces?|close quarters)\b/, cords: /\b(?:hoses?|cords?|leads)\b/,
   steel: /\bsteel\b/, metal: /\b(?:aluminum|sheet ?metal|metal|galvanized|tin)\b/, plate: /\b(?:plates?|pipes?)\b/, spindle: /\b(?:drill press|lathes?|spindles?|milling machines?)\b/, water: /\bwater hoses?\b/, volts: /\b(?:voltage|circuits?|wiring)\b/, lead: /\blead[- ]acid\b/, lith: /\b(?:lithium|li-ion)\b/, hurt: /\b(?:damaged|swollen|hot|leaking|smoking)\b/, bigb: /\b(?:fork ?(?:lifts?|trucks?)|trucks?|vehicles?|cars?|lifts?|equipment|machin(?:es?|ery)|carts?|excavators?|skid ?steers?|cranes?|loaders?|generators?|trailers?)\b/, truing: /\b(?:dis-?)?mount\w*\b|\binflat\w*\b|\bair(?:s|ing)? ?up\b|\bsplit rims?\b|\brepair\w*\b/, engine: /\bexhaust\b/, concrete: /\b(?:concrete|grout|mortar|cement|masonry|brick|cmu)\b/, process: /\b(?:process|acid|slurry|product|chemical|steam|ammonia)\b/
 };
@@ -8831,7 +8832,7 @@ function silP14Norm(t){
     .replace(/\btry(?:ing)?[ -]?out (.*?) ?after (?:the )?lockout\b/g, 'verify lockout').replace(/\b(?:shut(?:ting)? ?down|shut(?:ting)? ?off|turn(?:ing)? off|de-?energi[sz](?:e|ing)|isolat(?:e|ing))(?: (?:and|then|&|,))+ (?=lockout)/g, '').replace(/\bzero[- ]energy\b/g, 'zero energy')
     .replace(/\b(shut|turn|power)(s|ting|ing)? ((?:(?:the|all|any) )*(?:equipment|machin(?:es?|ery))) (down|off|on|back on)\b/g, '$1$2 $4 $3').replace(/\b(take|taking|put|putting) ((?:(?:the|all|any|belt|machine) )*guards?) (off|on|back on)\b/g, '$1 $3 $2').replace(/\bput(?:ting)? (?:back )?on (?=(?:(?:the|all|any) )*guards?\b)/g, 'reinstall ') /* "shut the machine down", "put guards back on" */
     .replace(/^((?:perform|do|complete)(?:ing)? )?(?:the )?pm'?s?(?= (?:on|for|equipment|machin|fork|truck|vehicle)| ?$)/, '$1preventive maintenance').replace(/^preventive maintenance (?=(?:equipment|machin|fork|truck|vehicle))/, 'preventive maintenance on ')
-    .replace(/\boil (?:and|&) (?:the )?(?:(?:oil|fuel) )?filters?\b/g, 'oil filter').replace(/\bblock(?:ing)? (?:and|&) crib(?:bing)?\b|\bcrib(?:bing)? (?:and|&) block(?:ing)?\b/g, 'crib');
+    .replace(/\b(?:oil(?: ?,? ?(?:and|&) | ?, ?)(?:the )?(?:filters?(?: ?,? ?(?:and|&) | ?, ?)(?:the )?)?fuel|fuel(?: ?,? ?(?:and|&) | ?, ?)(?:the )?oil) filters?\b/g, 'fuel filter').replace(/\boil (?:and|&) (?:the )?(?:oil )?filters?\b/g, 'oil filter').replace(/\bblock(?:ing)? (?:and|&) crib(?:bing)?\b|\bcrib(?:bing)? (?:and|&) block(?:ing)?\b/g, 'crib');
 }
 /* the steps of this package in a text: {jobs: [{k, t}], rest: [other parts], other: their text} */
 function silP14Read(t, text){
@@ -8839,11 +8840,11 @@ function silP14Read(t, text){
   if(SIL_P14_RIDE.test(t) || silP9Read(text) || /\blockout\b/.test(t) && (SIL_P14_SPACE.test(t.replace(/\bduct(?:s|work)?\b/g, '')) || silP10All(text))) return {jobs: [], rest: [t], other: t}; /* locking out a ride, or a tank or other space, stays with its own package */
   var P = t.split(SIL_P11_PART).map(function(x){ return x.trim().replace(/[.:;,"')]+$/, '').replace(/^["'(]+/, ''); }).filter(Boolean), pump = /\bpumps?\b/.test(t);
   P.forEach(function(p, i){
-    var k = ''; if(p === 'lockout' && P[i + 1] && /\b(?:(?:switch|control |electrical )?panels?|panelboards?|breakers?|circuits?|wir(?:e|es|ing)|conductors?|cables?|switchgear|transformers?|disconnects?|outlets?|light(?:s|ing)?|fixtures?)\b/.test(P[i + 1]) && !/^(?:repair|fix|servic|troubleshoot|replac|chang)/.test(P[i + 1])){ R.push(p); return; } /* "Lock out and terminate panel" locks out the panel, which keeps its own lines */
-    if(!SIL_P14_NO.test(p)) SIL_P14_JOBS.some(function(j){ if(!j[1].test(p) || (SIL_P14_NOTHERE[j[0]] || /^$/).test(p)) return false; k = j[0]; return true; });
+    var swap = J.length && J[J.length - 1].i === i - 1 && /^(?:chang|replac|swap)\w*/.exec(J[J.length - 1].t), k = ''; if(p === 'lockout' && P[i + 1] && /\b(?:(?:switch|control |electrical )?panels?|panelboards?|breakers?|circuits?|wir(?:e|es|ing)|conductors?|cables?|switchgear|transformers?|disconnects?|outlets?|light(?:s|ing)?|fixtures?)\b/.test(P[i + 1]) && !/^(?:repair|fix|servic|troubleshoot|replac|chang)/.test(P[i + 1])){ R.push(p); return; } /* "Lock out and terminate panel" locks out the panel, which keeps its own lines */
+    if(!SIL_P14_NO.test(p)) [p, swap ? swap[0] + ' ' + p : ''].some(function(q){ return q && SIL_P14_JOBS.some(function(j){ if(!j[1].test(q) || (SIL_P14_NOTHERE[j[0]] || /^$/).test(q)) return false; k = j[0]; p = q; return true; }); }); /* "Change oil, oil filter, and fuel filter": the verb covers the whole list */
     if(!k && /^(?:block|crib)(?:s|bing|ing)?(?: (?:it|them))?(?: up)?$/.test(p) && J.some(function(j){ return /^(?:jack|raise)$/.test(j.k); })) k = 'crib'; /* "Jack up trailer and block up" */
     if(k && P.length > 1 && /^(?:the )?(?:maintenance|repairs?)$/.test(p)) k = ''; /* "during maintenance" is when, not what */
-    if(k && !(pump && !SIL_P14_KIND.lock[k])) J.push({k: k, t: p}); else R.push(p);
+    if(k && !(pump && !SIL_P14_KIND.lock[k])) J.push({k: k, t: p, i: i}); else R.push(p);
   });
   return {jobs: J, rest: R, other: R.join(', ')};
 }
@@ -8882,19 +8883,20 @@ function silP14Build(text){
       var q = x.split('?'), n = q[0], why = q[1], h = n === 'START' ? START : n === 'STORED' ? STORED : L[n]; if(off2[n]) return;
       silP12Put(rows, at, h, !why || !!sure[n], N[why]); (from[h] = from[h] || []).push(j); (j.why = j.why || {})[n] = !why || sure[n] ? 'sure' : why;
     });
-    /* what comes off (§6) */
-    if(k === 'restart' || k === 'guardoff' || k === 'jam') drop(O.demo);
-    if((k === 'crib' || k === 'jam') && !has('concrete')) drop(O.concrete); if(k === 'mixer') drop(O.mixer);
+    /* what comes off (§6). A line stays when the step names the work it comes from, such as welding next to the welder being repaired */
+    var named = function(q){ return X[q].test(t); };
+    if((k === 'restart' || k === 'guardoff' || k === 'jam') && !named('demo')) drop(O.demo);
+    if((k === 'crib' || k === 'jam') && !has('concrete')) drop(O.concrete); if(k === 'mixer' && !named('breaker')) drop(O.mixer);
     if(k === 'filter' || k === 'oilfilter' || k === 'hyd') drop(O.filter);
     if(k === 'raise' && !has('lifting')) drop(O.rigging); if(k === 'bleed' && !has('process')) drop(O.process);
     if(/^(?:lock|heavy|batt|charge|bigcharge)$/.test(k) && !X.busy.test(t) && !has('lifting') && !/\boperat(?:e|es|ing)\b/.test(t)){ if(/\bcranes?\b/.test(p)) drop(O.crane); drop(O.vehicle); } /* nobody is operating it */
     if((j.lock || k === 'trouble') && !j.gen) drop([L.BURNS, L.EFIRE, L.GROUND]); if(j.lock || k === 'trouble' || k === 'elec') if(!has('cords')) drop([L.TRIPS]);
     if(k === 'conv' && /\blockout\b/.test(p)) drop([L.BURNS, L.EFIRE, L.GROUND, L.TRIPS]);
     if(k === 'elec') drop([L.CONFINED, L.CHEMS, L.AWK, L.HOTFIRE]);
-    if(K.oily[k] && !has('chemname')) drop(O.chem); if(k === 'hyd') drop(O.spray);
-    if(k === 'sawblade' || k === 'saw' || k === 'locksaw') drop(O.saw); if(k === 'toolcharge' || k === 'toolbatt') drop(O.drill);
-    if(k === 'ballast') drop(O.solar); if(k === 'tracks') drop(O.drywall); if(k === 'hose') drop(O.clean); if(k === 'belt' || k === 'beltq') drop(O.conveyor);
-    if(k === 'welder') drop(O.weld); if(k === 'pull') drop(O.handling); if(k === 'door') drop(O.overhead); if(k === 'inspect' && !has('awkward')) drop([L.AWK]);
+    if(K.oily[k] && !has('chemname')) drop(O.chem); if(k === 'hyd' && !named('wash')) drop(O.spray);
+    if((k === 'sawblade' || k === 'saw' || k === 'locksaw') && !named('cutting')) drop(O.saw); if((k === 'toolcharge' || k === 'toolbatt') && !named('drilling')) drop(O.drill);
+    if(k === 'ballast') drop(O.solar); if(k === 'tracks') drop(O.drywall); if(k === 'hose' && !named('tidy')) drop(O.clean); if((k === 'belt' || k === 'beltq') && !/\bconveyors?\b/.test(t)) drop(O.conveyor);
+    if(k === 'welder' && !named('welding')) drop(O.weld); if(k === 'pull') drop(O.handling); if(k === 'door') drop(O.overhead); if(k === 'inspect' && !has('awkward')) drop([L.AWK]);
   });
   if(at[START]) drop([L.START_L, L.START_S]); if(at[STORED]) drop([L.STORED_L, L.STORED_S]); /* no step shows both names (E-2) */
   oh.forEach(function(h){ var r = at[h]; if(r && !on[h]) r.e = true; }); /* what another part of the step shows as definite stays definite */
