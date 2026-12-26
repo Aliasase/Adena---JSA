@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 9,886 pass, 0 fail |
+| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 9,927 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg004.js` | 1,411 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
@@ -80,6 +80,7 @@
 | ED-P14-18 | Power coming back after a lockout is a restart: "Energize equipment after lockout" brings C-000735 and not C-000732. "Unlock equipment" and "Take locks off equipment" read as step 37. "Restart equipment after lockout" stays with Package 011, like "Restart equipment" | §4, restart steps; §6 |
 | ED-P14-19 | "Test run hydraulic system" and "Test hydraulic system" read as step 11, and "Test hydraulic system for zero energy" as step 8. The other listed machines may be named in a zero energy check too ("Test motor for zero energy") | Finding 1 of the build review (B-1) |
 | ED-P14-20 | A zero energy check that names a circuit, wiring or a panel brings C-000628 and C-000741 on Start and Stored alone. So does a repair, service or troubleshooting step that names wiring, a breaker or another electrical part ("Repair motor with exposed wiring"), and its Shock line is definite. A hydraulic circuit, an access panel and wiring that is only nearby are not | Finding 2 of the build review (B-2); §4, "Electrical" steps. The repair case was raised by the Codex review of `294f5f5` |
+| ED-P14-21 | On these steps' hydraulic machines, "Eye injury from pressure spray" brings the controls §4 lists for Spray (H-BT-024): C-000735, C-000698 and staying out of the line of fire on a restart or test run, and C-000736 *(if Raised shows)*, C-000060, C-000695, C-000063, C-000065, C-000066 and C-000331 on the others. The line itself stays where §5 keeps today's lines, and H-BT-024 takes its place only where §5 lists Spray | The second build review, of `c741feb` (B-4); E-12, the same exposure |
 
 ## 5. Still open
 

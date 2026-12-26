@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 014, Lockout and Maintenance, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-014.md`) with the app (v1.5.1-p1) and the registries. **Approved:** Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026. Implemented in build v1.5.2-p1 (`SIL-ENGINE-v1.5.2.md`). The text below is the approved r2 with the corrections B-1 to B-3, which the Architect asked for in the build review.
+> **Repository Record (AD-008 §6):** Package 014, Lockout and Maintenance, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-014.md`) with the app (v1.5.1-p1) and the registries. **Approved:** Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026. Implemented in build v1.5.2-p1 (`SIL-ENGINE-v1.5.2.md`). The text below is the approved r2 with the corrections B-1 to B-4, which the Architect asked for in the build review.
 
 # SIL Package 014 — Lockout and Maintenance: Reconciled, r2
 
@@ -13,6 +13,7 @@ The Architect's hazards, controls and step mapping are kept, apart from the Engi
 - **B-1, hydraulic systems (§5, steps 8 and 11).** "Test run hydraulic system" and "Test hydraulic system" read as step 11. "Test hydraulic system for zero energy" reads as step 8. A pressure test, a leak test, a pump and a ride stay as they are.
 - **B-2, proving a circuit dead (§4).** On a zero energy check that names a circuit, wiring or a panel, Start and Stored also bring C-000628 and C-000741. A plain zero energy check and a mechanical try-out do not.
 - **B-3, a parked machine (§6).** The operating lines come off every service step in §5 on a forklift or a crane, not only 40, 45 and 61. They stay when operation, traffic or a machine nearby is named, when the forklift does the lifting, and on a test run. "Tip-over" on a kept line brings C-000736.
+- **B-4, the general spray line (§4, E-12), from the second build review** (of `c741feb`, December 26, 2026, comment 8096715077). Where a hydraulic step in §5 still shows "Eye injury from pressure spray", that line brings the controls §4 lists for Spray. A pressure test, a leak test, a pump and a ride stay as they are.
 
 **The rule.** Only the steps in §5 change. On those steps:
 
@@ -98,7 +99,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | Sudden | "Struck-by from sudden release" | As Pressure. No vehicle controls |
 | Whip | H-BT-025 | C-000736 *(if Raised shows)*; C-000695; C-000060 *(if hydraulic)*; C-000070 and C-000068 *(if air)*; C-000074 |
 | Inject | H-BT-023 | C-000736 *(if Raised shows)*; C-000058; C-000059; C-000060; C-000061; C-000062; C-000695 |
-| Spray | H-BT-024 | C-000736 *(if Raised shows)*; C-000060; C-000695; C-000063; C-000065; C-000066; C-000331 |
+| Spray | H-BT-024; "Eye injury from pressure spray" where a hydraulic step still shows it *(B-4)* | C-000736 *(if Raised shows)*; C-000060; C-000695; C-000063; C-000065; C-000066; C-000331 |
 | Raised | H-LO-001 | §2. On step 11: C-000736; C-000735 and nothing else |
 | Cribbing | H-RH-069 | C-000736; C-000470; C-000471 |
 | Heavy part | H-RH-071 | C-000501; C-000503; C-000502; C-000242 |
