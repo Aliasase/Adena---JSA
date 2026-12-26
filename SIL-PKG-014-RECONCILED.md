@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 014, Lockout and Maintenance, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-014.md`) with the app (v1.5.1-p1) and the registries. **Proposed, not approved.** Nothing here is in the app.
+> **Repository Record (AD-008 §6):** Package 014, Lockout and Maintenance, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-014.md`) with the app (v1.5.1-p1) and the registries. **Approved:** Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026. Implemented in build v1.5.2-p1 (`SIL-ENGINE-v1.5.2.md`). The text below is the approved r2.
 
 # SIL Package 014 — Lockout and Maintenance: Reconciled, r2
 

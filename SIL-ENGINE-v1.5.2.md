@@ -1,0 +1,84 @@
+> **Repository Record (AD-008 §6):** Implementation record for build v1.5.2-p1 — SIL Package 014 (Lockout and maintenance, r2) built into the suggestion engine. Lane 2: needs the Architect's APPROVE on the exact head SHA and the Product Owner's authorization of that SHA before merge. Merging publishes to GitHub Pages; the Cloudflare site (jsa.sentriqsi.com) changes only when the Product Owner deploys. The Product Owner checks it there on iPad and iPhone after the deploy, and rolls back if it fails (rule of December 23, 2026).
+
+# Safety Intelligence Library Engine — v1.5.2-p1
+
+**Authority:** `SIL-PKG-014-RECONCILED.md` r2 (Architect review of `04c5a3a`: APPROVE, comment 8091396479; merged by the PO's authorization as `e29b7fb`, December 26, 2026) · PO request of December 26, 2026 ("Merge PR 56 and build", recorded in PR #56)
+**Branch:** `feat/pkg014-build` · **Build:** `APP_VERSION 1.5.2`, `APP_BUILD p1`, `CACHE_NAME adena-jsa-v1.5.2-p1`
+**Base:** v1.5.1-p1 (app as merged at `e83a9aa`; `main` at `e29b7fb`). The earlier engine records still apply unless changed below.
+**Rollback:** branch `rollback/v1.5.1-p1` (`e29b7fb`, the v1.5.1-p1 app).
+
+## 1. What changed in the application
+
+| Area | Change |
+|---|---|
+| SIL data (`SIL_DATA`) | 4 hazards, H-LO-001 to H-LO-004, and 10 controls, C-000732 to C-000741, with the conditions of `SIL-PKG-014-RECONCILED.md` §2. No existing control text changed |
+| SIL engine | A new layer in front of the earlier packages. It reads a step for the lockout and maintenance jobs of §5 (`silP14Read`). If it finds one, it shows that step's lines, keeps every other line the step showed before unless §6 names it, and sets what each line brings when picked alone (`silP14Build`, `silP14Own`, §4). If it finds none, the answer of the Package 013 layer goes out unchanged. That layer is unchanged under `silHazards13` and `silControls13` |
+| Suggestion drawer | A conditional line carries a "Confirm first" note that states its own condition (`silP14ConfirmNotes`), worded as in §5 |
+| Version identifiers | Header comment, `<meta application-version>`, `APP_VERSION 1.5.2`, `APP_BUILD p1`; `sw.js` `CACHE_NAME adena-jsa-v1.5.2-p1` |
+
+**Unchanged:** storage and saved JSAs; signatures and revision acknowledgment; PDF, print and sharing; branding; the lab page, the demo page and the library export. A saved JSA keeps its text.
+
+## 2. Counts as implemented
+
+| Item | Before | Now |
+|---|---|---|
+| Hazards in the app | 197 | 201 |
+| Controls in the app | 721 | 731 |
+| Policies | 10 | 10 |
+
+## 3. Tests
+
+| Suite | Result |
+|---|---|
+| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 9,334 pass, 0 fail |
+| `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
+| `tests/sil-pkg004.js` | 1,411 pass, 0 fail (unchanged) |
+| `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
+| `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg008.js` | 1,174, 4,958, 515, 1,610 and 3,896 pass, 0 fail — two library counts each |
+| `tests/sil-pkg010.js`, `sil-pkg012.js` | 3,181 and 4,834 pass, 0 fail — two library counts each |
+| `tests/sil-pkg009.js` | 7,238 pass, 0 fail — two library counts and two expectations (below) |
+| `tests/sil-pkg011.js` | 8,163 pass, 0 fail — two library counts and four expectations (below) |
+| `tests/sil-pkg013.js` | 6,327 pass, 0 fail — two library counts; its version check no longer names 1.5.1, and its drawer check names this package's notes too |
+| `tests/cf-deploy-pinned.test.sh` | 19 pass, 0 fail |
+| Script syntax (every inline script and `sw.js`) | pass |
+| `tests/browser-functional.js`, `tests/browser-update-path.js` | **not run** — no browser in the Engineer's environment. The PO's check on the live app covers loading, the update from v1.5.1-p1, the "Confirm first" notes, saved JSAs and offline use |
+
+**Older expectations that changed, each because the approved r2 says so:**
+
+| Suite and step | Was | Now | From |
+|---|---|---|---|
+| 009 "Lockout conveyor" | Compared with the finished app | Compared with the layer under this one. The new suite checks the finished app | §5, step 14 |
+| 009, ride steps beside "Apply lockout" | Must keep everything the finished app shows on "Apply lockout" alone | Must keep everything "Apply lockout" showed in v1.5.1-p1. A step with ride work is not read by this package (ED-P14-3) | §6 |
+| 011 "Replace belt", "Lockout conveyor", "Remove motor" | "Read as before" in the finished app | Read as before in the layers under this one | §5, steps 12, 14 and 47 |
+| 011 "Replace bearing", "Replace coupling", "Replace fan" | Six lines and their controls in the finished app | The same check, on the layer under this one. The finished app adds Stored, Shock (CF) and Heavy part (CF), and the new suite checks that the six lines stay definite | §5, step 46 |
+| 011, mixed electrical and mechanical isolation ("Lockout hydraulic system and terminate panel") | The mechanical set is "Identify ALL energy sources", "Apply LOTO per site energy control program" and "Verify zero energy state" | The mechanical set is "Identify ALL energy sources", C-000732 and C-000733. A conveyor keeps the old three on this line | E-4 |
+| 011 "Lockout hydraulic system" | "Unchanged" with the old mechanical set | The mechanical set in its new words, and still no electrical control | E-4, E-8 |
+
+**Side by side with v1.5.1-p1.** 5,093 phrases, taken from the earlier suites and the Engineer's step lists, were run through the v1.5.1-p1 app and this one. 4,806 are not read by this package, and for them the lines, their order, the notes, the controls of each line alone and the controls of all lines together are the same. The other 287 are lockout and maintenance steps: each keeps every old line that §6 or the access rule of §5 doesn't take off, no step shows both names for start-up or stored energy unless it did before, and every line this package adds brings a control.
+
+## 4. Engineer decisions made during implementation (for Architect validation)
+
+| # | Decision | Why |
+|---|---|---|
+| ED-P14-1 | The version is 1.5.2 | One package, one patch number |
+| ED-P14-2 | The restart rule of E-21 covers all five pressure lines (Pressure, Sudden, Whip, Inject and Spray), on "Test run hydraulic press" too: C-000735, C-000698 and staying out of the line of fire | The Architect's build note in the r2 review |
+| ED-P14-3 | **A lockout, restart or test step that names ride work is not read at all**, and keeps v1.5.1-p1's lines and controls. So "Apply lockout, set ride vehicle on track" shows today's lockout lines and the ride isolation control, not C-000732 A ride, a pump or a tank that is only a place or something nearby doesn't hide the job: "Charge forklift battery beside operating pump", "Repair equipment near coaster" and "Lock out fan in ride building" are read. Work on the ride or the pump itself is not | §6 leaves ride lockout to Package 009 and pump repair to a later package. The ride control names the ride's own supply. The nearby pump was raised by the Codex review of `425c361` |
+| ED-P14-4 | A step that has a lockout and names a tank, vessel or other space is not read. A duct alone doesn't count unless Package 010 reads the step: "Seal duct and lockout conveyor" is read | §6 |
+| ED-P14-5 | "Lock out and terminate panel" is read as locking out the panel, so it keeps today's electrical lines | §6, "Lock out panel" |
+| ED-P14-6 | Where a step has two jobs of this package, both show, definite over Confirm first, and one name for start-up and one for stored energy. If another part of the step already uses one of the names, that name stays. A part that isn't lockout or maintenance keeps the lines, certainty and controls it brings by itself | E-2; the mixed steps of Packages 007, 009 and 011 |
+| ED-P14-7 | "Change generator oil" keeps Exhaust and no other electrical line than Shock (CF). "Repair generator" shows Ground (CF, power), and it brings C-000700 when picked | §5, "Generator"; the Architect's build note |
+| ED-P14-8 | "Remove lockout" keeps the stored energy line it shows today, with the restart controls. "Return equipment to service" and "Repair tire" keep their other lines | §6 doesn't name them |
+| ED-P14-9 | "Replace water hose" reads as step 25 without Inject and Spray. "Replace garden hose" is not read | §5, "Water alone never brings Inject or Spray" |
+| ED-P14-10 | Zero energy wins over a test run: "Test equipment for zero energy" reads as step 8 | A test run brings restart controls, which would be wrong for proving it is off |
+| ED-P14-11 | **Ordinary ways of writing the listed steps are read too**, with no new words shown: "Shut the machine down", "Turn off equipment", "Put guards back on", "Apply personal locks", "Hang lock on lockbox", "Perform PM on equipment", "Repair AC unit", "Put equipment on jack stands", "Crawl under truck", "Raise truck with jack", "Grease forklift", "Lubricate motor", "Remove jam", "Change oil and filter", "Repair forklift hydraulic hose". Named shop machines (press, press brake, drill press, lathe, shear and grinder) read as "Lock out machine" | They miss the same hazards. A foreman writes them |
+| ED-P14-12 | "Block up", "block" and "crib" standing alone after a jack or a raised machine are about that machine. "Block walls" and "Lay CMU and block up" are masonry | §6, "The word is block, not masonry" |
+| ED-P14-13 | Not read, so today's lines stay: "Repair loader", "Repair telehandler", "Repair backhoe" and other machines §5 doesn't list; "Repair mixer"; "Clean filters"; lockout on a gas, sprinkler or process valve; torch, gas, fire and concrete hoses; seat and safety belts; chainsaws, chain falls and load binders; batteries of smoke detectors, radios, phones and emergency lights; transformer oil; coolant in a saw; a jammed nailer, pipe, drain or pump | §6 and E-20 limit the package to the listed steps. **Question for the Architect:** repair of a loader, telehandler or backhoe still shows a start-up line with no control, as in P14-U2. Should they join step 45 in this build, or wait? |
+| ED-P14-14 | The vehicle lines come off a forklift lockout, repair or battery step. On other maintenance steps that name one ("Repair hydraulic hose on forklift", "Change oil in forklift") they stay | §6 names 40, 45 and 61. Ambiguous wording keeps its hazards |
+| ED-P14-15 | A line §6 takes off stays when the step names the work it comes from: "Repair welder beside active welding" keeps the welding lines, "Remove guards during demolition" the demolition lines, "Clean concrete mixer with jackhammer" its two jackhammer lines, "Repair saw while others are cutting" the running saw lines, and "Replace drive belt near conveyor" the conveyor lines. Any other work or hazard a step says is around it ("beside", "near", "next to", "while", "during") is read as another part of the step, so it keeps the lines, certainty and controls it shows by itself: "Change generator oil beside active electrical work" keeps shock, arc flash, burns and electrical fire as definite. "Drive belt" with no conveyor named never shows them | §6, "They stay when welding is named", applied to every group. The words that keep a line are read anywhere in the step: "Inspect equipment, access is awkward" keeps the awkward position line, and "Change hydraulic hose on filter press" the ten process filter lines. Raised by the Codex reviews of `10cc1e6`, `6f8f99e`, `120a73b` and `f2850e0` |
+| ED-P14-16 | One verb covers a list: "Change oil, oil filter, and fuel filter" and "Change oil and tires" read each item. Fuel named beside the oil makes Flammable definite | §5, the "Fuel" rule. Raised by the Codex review of `10cc1e6` |
+| ED-P14-17 | A condition of the machine stays with the job, however it is joined on: "Repair forklift while raised on jack stands" shows what "Repair forklift on jack stands" shows. "Charge battery on forklift" reads as "Charge forklift battery", and "Change battery in drill" as "Change drill battery". "Charge forklift battery, battery is hot" reads as "Charge hot forklift battery". A condition the step already states makes its Confirm first line definite: "Change oil while engine is hot" (Hot), "Change tire while rim is damaged" (Tire), "Test run equipment indoors" (Exhaust) and an energized machine (Shock) | §5, "Raised", "on stands" and the battery rules. Raised by the Codex reviews of `825c132` and `3a62033` |
+| ED-P14-18 | Power coming back after a lockout is a restart: "Energize equipment after lockout" brings C-000735 and not C-000732. "Unlock equipment" and "Take locks off equipment" read as step 37. "Restart equipment after lockout" stays with Package 011, like "Restart equipment" | §4, restart steps; §6 |
+
+## 5. Still open
+
+`SIL-UNRESOLVED-REGISTER.md`: P14-U1 and P14-U2 stay open.

@@ -16,7 +16,7 @@
 **Package 012 (Site Work and General Steps, r6 — Architect review of `2b2f1e2`: APPROVE; merged by the PO as `e39614d`, December 25, 2026; implemented in build v1.5.0-p1, `SIL-ENGINE-v1.5.0.md`):** 6 identifiers H-SW-001 to H-SW-006, all **active**, all new lines. Next available: **H-SW-007**.
 **Package 013 (Steel Erection, r2 — Architect review of `8b7b7f8`: APPROVE; merged by the PO as `43e62b1`, December 25, 2026; implemented in build v1.5.1-p1, `SIL-ENGINE-v1.5.1.md`):** 2 identifiers H-SE-001 and H-SE-002, both **active**, both new lines. Next available: **H-SE-003**.
 
-**Package 014 (Lockout and Maintenance, r2, PR #56): proposed, not approved.** H-LO-001 to H-LO-004 are reserved (`SIL-PKG-014-RECONCILED.md`). They are not in the app.
+**Package 014 (Lockout and Maintenance, r2 — Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026; implemented in build v1.5.2-p1, `SIL-ENGINE-v1.5.2.md`):** 4 identifiers H-LO-001 to H-LO-004, all **active**, all new lines. Next available: **H-LO-005**.
 
 **Register status (P003 r2.1 and supplemental directive — implemented in production v1.4.1-p1, PO-009):** 123 identifiers — H-BT-001 to H-BT-036 (36), H-HW-001 to H-HW-043 (43), H-DF-001 to H-DF-044 (44). Next available: **H-HW-044**, **H-DF-045**, **H-RH-077**. H-HW-043 added by PO decision of December 20, 2026 (PR #10, build p12c; pending Architect review and PO authorization).
 - **Active:** 101 with H-HW-043 (PR #10, p12c); 100 before it = 74 in production v1.4.0-p1 + 26 Package 003 records implemented in the v1.4.1 test builds (H-DF-041 added by Architect Response 005 §9; H-DF-042 to H-DF-044 added in v1.4.1-dev4 by the Architect supplemental directive on temporary fall protection anchorage connectors). H-DF-017 has an assessment form for unconfirmed material (AD-010 §3.2).
@@ -281,3 +281,7 @@
 | H-SW-006 | Active — implemented v1.5.0-p1 | P012 | Vehicle crash while driving to, from or around the site | approved r6 (Architect review of `2b2f1e2`; PO merge e39614d, Dec 25 2026) |
 | H-SE-001 | Active — implemented v1.5.1-p1 | P013 | Steel rolling, tipping, shifting or springing when it is stacked, moved or unbanded | approved r2 (Architect review of `8b7b7f8`; PO merge 43e62b1, Dec 25 2026) |
 | H-SE-002 | Active — implemented v1.5.1-p1 | P013 | Loose deck or sheets catching the wind, sliding or falling | approved r2 (Architect review of `8b7b7f8`; PO merge 43e62b1, Dec 25 2026) |
+| H-LO-001 | Active — implemented v1.5.2-p1 | P014 | Raised equipment or parts dropping, rolling or shifting while being worked on | approved r2 (Architect review of `04c5a3a`; PO merge e29b7fb, Dec 26 2026) |
+| H-LO-002 | Active — implemented v1.5.2-p1 | P014 | Tire bursting, or wheel or rim parts being thrown by air pressure | approved r2 (Architect review of `04c5a3a`; PO merge e29b7fb, Dec 26 2026) |
+| H-LO-003 | Active — implemented v1.5.2-p1 | P014 | Battery acid or electrolyte splashing or leaking | approved r2 (Architect review of `04c5a3a`; PO merge e29b7fb, Dec 26 2026) |
+| H-LO-004 | Active — implemented v1.5.2-p1 | P014 | Fire, explosion or burns from battery gas or a short across the battery terminals | approved r2 (Architect review of `04c5a3a`; PO merge e29b7fb, Dec 26 2026) |
