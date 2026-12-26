@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 8,982 pass, 0 fail |
+| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 9,269 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg004.js` | 1,411 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
@@ -54,7 +54,7 @@
 | 011, mixed electrical and mechanical isolation ("Lockout hydraulic system and terminate panel") | The mechanical set is "Identify ALL energy sources", "Apply LOTO per site energy control program" and "Verify zero energy state" | The mechanical set is "Identify ALL energy sources", C-000732 and C-000733. A conveyor keeps the old three on this line | E-4 |
 | 011 "Lockout hydraulic system" | "Unchanged" with the old mechanical set | The mechanical set in its new words, and still no electrical control | E-4, E-8 |
 
-**Side by side with v1.5.1-p1.** 5,093 phrases, taken from the earlier suites and the Engineer's step lists, were run through the v1.5.1-p1 app and this one. 4,808 are not read by this package, and for them the lines, their order, the notes, the controls of each line alone and the controls of all lines together are the same. The other 285 are lockout and maintenance steps: each keeps every old line that §6 or the access rule of §5 doesn't take off, no step shows both names for start-up or stored energy unless it did before, and every line this package adds brings a control.
+**Side by side with v1.5.1-p1.** 5,093 phrases, taken from the earlier suites and the Engineer's step lists, were run through the v1.5.1-p1 app and this one. 4,807 are not read by this package, and for them the lines, their order, the notes, the controls of each line alone and the controls of all lines together are the same. The other 286 are lockout and maintenance steps: each keeps every old line that §6 or the access rule of §5 doesn't take off, no step shows both names for start-up or stored energy unless it did before, and every line this package adds brings a control.
 
 ## 4. Engineer decisions made during implementation (for Architect validation)
 
@@ -62,7 +62,7 @@
 |---|---|---|
 | ED-P14-1 | The version is 1.5.2 | One package, one patch number |
 | ED-P14-2 | The restart rule of E-21 covers all five pressure lines (Pressure, Sudden, Whip, Inject and Spray), on "Test run hydraulic press" too: C-000735, C-000698 and staying out of the line of fire | The Architect's build note in the r2 review |
-| ED-P14-3 | **A step that names ride work is not read at all**, and keeps v1.5.1-p1's lines and controls. So "Apply lockout, set ride vehicle on track" shows today's lockout lines and the ride isolation control, not C-000732 | §6 leaves ride lockout to Package 009. The ride control names the ride's own supply |
+| ED-P14-3 | **A lockout, restart or test step that names ride work is not read at all**, and keeps v1.5.1-p1's lines and controls. So "Apply lockout, set ride vehicle on track" shows today's lockout lines and the ride isolation control, not C-000732 A ride, a pump or a tank that is only a place or something nearby doesn't hide the job: "Charge forklift battery beside operating pump", "Repair equipment near coaster" and "Lock out fan in ride building" are read. Work on the ride or the pump itself is not | §6 leaves ride lockout to Package 009 and pump repair to a later package. The ride control names the ride's own supply. The nearby pump was raised by the Codex review of `425c361` |
 | ED-P14-4 | A step that has a lockout and names a tank, vessel or other space is not read. A duct alone doesn't count unless Package 010 reads the step: "Seal duct and lockout conveyor" is read | §6 |
 | ED-P14-5 | "Lock out and terminate panel" is read as locking out the panel, so it keeps today's electrical lines | §6, "Lock out panel" |
 | ED-P14-6 | Where a step has two jobs of this package, both show, definite over Confirm first, and one name for start-up and one for stored energy. If another part of the step already uses one of the names, that name stays. A part that isn't lockout or maintenance keeps the lines, certainty and controls it brings by itself | E-2; the mixed steps of Packages 007, 009 and 011 |
