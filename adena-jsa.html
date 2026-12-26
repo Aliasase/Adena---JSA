@@ -8863,7 +8863,7 @@ var SIL_P14_CLEAR = ['C-000033', 'C-000457', 'C-000469'], SIL_P14_NEAR = {
   'Power line contact': {by: ['H-RH-044'], c: ['C-000476']}, 'Communication failure between operator and rigger': {by: ['H-RH-050'], c: ['C-000465', 'C-000466']}, 'Ground bearing failure under outriggers': {by: ['H-RH-030'], c: ['C-000448', 'C-000449', 'C-000450']}
 };
 /* the weather, and the tools a crew names in a repair step */
-var SIL_P14_TOOL = /\b(?:heat|hot weather|humidity|compressed air|(?:air|power|hand|pneumatic|cordless|electric) tools?|(?:(?:angle|bench|hand|die|hammer|rotary|impact|mag|magnetic|core|cordless|air|chipping|cutting|plasma|circular|table|band|chop|miter|reciprocating|recip|skil|cut-?off|concrete|needle|nail|stud|heat|impact|pressure|belt|orbital) )*(?:grinders?|drills?|drivers?|torch(?:es)?|cutters?|saws?(?! blades?)|sawzalls?|sanders?|buffers?|welders?|guns?|hammers?|jack ?hammers?|sledges?|wrench(?:es)?|scalers?|washers?))\b/g;
+var SIL_P14_TOOL = /\b(?:heat|hot weather|humidity|compressed air|(?:air|power|hand|pneumatic|cordless|electric) tools?|(?:(?:angle|bench|hand|die|pneumatic|electric|corded|hammer|rotary|impact|mag|magnetic|core|cordless|air|chipping|cutting|plasma|circular|table|band|chop|miter|reciprocating|recip|skil|cut-?off|concrete|needle|nail|stud|heat|impact|pressure|belt|orbital) )*(?:grinders?|drills?|drivers?|torch(?:es)?|cutters?|saws?(?! blades?)|sawzalls?|sanders?|buffers?|welders?|guns?|hammers?|jack ?hammers?|sledges?|wrench(?:es)?|scalers?|washers?))\b/g;
 /* a condition goes to the job, ahead of what is beside it */
 function silP14With(p, s){ var c = silP14Cut(p); return c.length < p.length ? c.trim() + ' ' + s + ' ' + p.slice(c.length).trim() : p + ' ' + s; }
 /* the steps of this package in a text: {jobs: [{k, t}], rest: [other parts], other: their text} */
@@ -8893,10 +8893,10 @@ function silP14Build(text){
   var svc = f.jobs.some(function(j){ return !K.lock[j.k] && (!K.elec[j.k] || j.k === 'welder') && SIL_P14_SHOW[j.k].indexOf('START') !== -1; }), shown = function(s, l){ return oh.indexOf(s) !== -1 ? s : oh.indexOf(l) !== -1 ? l : svc ? s : l; }, START = shown(L.START_S, L.START_L), STORED = shown(L.STORED_S, L.STORED_L); /* another part of the step may already use one of the names */
   function drop(list){ list.forEach(function(h){ off[h] = true; }); }
   oh.forEach(function(h){ keep[h] = true; });
-  var tools = /\b(?:with|using|in|during) (.+)$/.exec(t); ((tools && tools[1].match(SIL_P14_TOOL)) || []).forEach(function(x){ silHazards13(x).concat(silHazards13('use ' + x)).forEach(function(h){ keep[h] = true; }); }); /* the weather and every tool the step names keep their own lines */
+  var tools = /\b(?:with|using|in|during) (.+)$/.exec(t); tools = (tools && tools[1].match(SIL_P14_TOOL)) || []; tools.forEach(function(x){ silHazards13(x).concat(silHazards13('use ' + x)).forEach(function(h){ keep[h] = true; }); }); /* the weather and every tool the step names keep their own lines */
   f.jobs.forEach(function(j){
     var k = j.k, p = silP14Here(whole ? t : j.t) /* only the job itself: a machine beside it is another part of the step */, has = function(q){ return X[q].test(p); }, S = SIL_P14_SHOW[k].split(' ').filter(Boolean), named = function(q){ return X[q].test(t); }, gen = has('gen'), sure = {}, off2 = {}, add = function(x){ if(!S.some(function(y){ return y.split('?')[0] === x.split('?')[0]; })) S.push(x); };
-    j.p = p; j.lock = !!K.lock[k]; j.restart = !!K.restart[k]; j.elec = !!K.elec[k]; j.volt = !/^(?:conv|chock|air|charge|bigcharge|toolcharge)$/.test(k) && ((k === 'zero' || !j.lock) && X.volts.test(silP14Here(p)) || X.bare.test(silP14Here(t))); /* a circuit being proven dead, or wiring named in the job, is electrical work (E-22, §4) */ if(j.volt){ add('SHOCK'); sure.SHOCK = true; } j.hyd = has('hyd'); j.air = has('pneu') && k !== 'work'; j.cool = has('cool') || k === 'coolant';
+    j.p = p; j.lock = !!K.lock[k]; j.restart = !!K.restart[k]; j.elec = !!K.elec[k]; j.volt = !/^(?:conv|chock|air|charge|bigcharge|toolcharge)$/.test(k) && ((k === 'zero' || !j.lock) && X.volts.test(silP14Here(p)) || X.bare.test(silP14Here(t))); /* a circuit being proven dead, or wiring named in the job, is electrical work (E-22, §4) */ if(j.volt){ add('SHOCK'); sure.SHOCK = true; } j.hyd = has('hyd'); j.air = has('pneu'); j.cool = has('cool') || k === 'coolant';
     /* words that change a step (§5) */
     if(k !== 'conv' && !/batt|charge|^(?:air|chock|elec|ballast|fuse)$/.test(k)){
       if(j.hyd){ add('PRESS'); add('INJECT'); sure.PRESS = sure.INJECT = true; }
@@ -8939,7 +8939,7 @@ function silP14Build(text){
   oh.forEach(function(h){ var same = SIL_P14_NEAR[h]; if(!at[h] && !(same && same.by.some(function(i){ return at[SIL_HZ[i].t]; }))) rows.push(at[h] = {text: h, e: !on[h], why: [], old: true, note: on[h] || ''}); }); /* what another part of the step shows by itself is never lost, however the whole step was worded. An older crane line stays off when its Package 004 line is there */
   var S = rows.filter(function(r){ return r.e; }), C = rows.filter(function(r){ return !r.e; });
   S.forEach(function(r){ r.note = ''; }); C.forEach(function(r){ if(!r.old) r.note = 'Confirm first: only if ' + r.why.join(', or '); });
-  return {f: {t: t, jobs: f.jobs, rest: f.rest, other: f.other, by: from, kept: rows.filter(function(r){ return r.old; }).map(function(r){ return r.text; })}, rows: S.concat(C)};
+  return {f: {t: t, tools: tools.filter(function(x){ return !/^(?:heat|hot weather|humidity)$/.test(x); }), jobs: f.jobs, rest: f.rest, other: f.other, by: from, kept: rows.filter(function(r){ return r.old; }).map(function(r){ return r.text; })}, rows: S.concat(C)};
 }
 /* "Lock out circuit" shows what "Lock out panel" shows (§5) */
 function silP14Circuit(text){ return /^lockout (?:the |all )*(?:electrical )?circuits?$/.test(silP14Norm(silP10Low(text).trim()).replace(/[.]+$/, '')); }
@@ -8997,6 +8997,8 @@ function silControls(hazardText, taskText){
       } else rest.push(line);
       return;
     }
+    f.tools.forEach(function(x){ var all = silControls13(line, 'use ' + x), plain = silHazards13('use ' + x).some(function(y){ return silNorm(y) === n; }) ? [] : silControls13(line, 'work'); first = first.concat(all.filter(function(y){ return plain.indexOf(y) === -1; })); }); /* a tool the step names keeps its own controls */
+    if(n === silNorm(SIL_P14.DROP) && /\bscaffold/.test(f.t)) first.push('C-000609');
     /* another part of the step keeps what the line brings there */
     if(f.other && silHazards13(f.other).some(function(y){ return silNorm(y) === n; })) first = first.concat(silControls13(line, f.other));
   });
