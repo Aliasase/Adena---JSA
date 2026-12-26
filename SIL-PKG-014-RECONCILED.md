@@ -39,6 +39,7 @@ The app reads only the words of the step. It does not read the job description o
 | E-16 | Label changes in §3: C-000733 cites 1910.333(b)(2)(iv)(A) for trying the controls. C-000741 is an OSHA requirement for the test itself, and a check of the tester before and after only above 600 volts. 1926.702(j) is limited to concrete and masonry equipment | The rule text, as read December 26, 2026 |
 | E-17 | C-000286 leads on blades and C-000006 is left off them | C-000006 is about plate, pipe and hole edges |
 | E-18 | "Trips from hoses and cords" comes off lockout steps, and is Confirm first on compressor and air line steps | The candidate keeps it only where hoses really are underfoot |
+| E-19 | The battery overheating line (H-DF-039) stays on every battery step that shows it today and is added to battery changes. It is definite when the step names a lithium or damaged battery, and Confirm first on other vehicle and equipment batteries. C-000385 comes off there | The candidate takes it off a forklift battery. Forklifts and lifts run on lithium packs too, the step may not say which, and C-000388 is the only control on what to do when a battery smokes or swells. C-000385 speaks of the tool manufacturer. Raised by the Codex review |
 
 **Checked:** every reused control and hazard number exists in the app with the meaning the candidate gives it. C-000675 is worded for a ride vehicle, so it is not added here; C-000736 covers rolling equipment.
 
@@ -111,7 +112,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | Exhaust | H-HW-041 | C-000180; C-000174; C-000181 |
 | Tire | H-LO-002 | §2 |
 | Acid; Battery fire | H-LO-003; H-LO-004 | §2 |
-| Tool battery | H-DF-039 | C-000384 to C-000388 |
+| Overheating | H-DF-039 | C-000384 to C-000388. On vehicle and equipment batteries: C-000388; C-000387; C-000384; C-000739; C-000386 |
 | Conveyor start | "Conveyor starting without warning" | C-000732; C-000733; then today's |
 | Conveyor tension | "Struck-by from belt snap or stored tension release" | C-000734; then today's, without the five vehicle controls |
 | Conveyor fall | "Fall from elevated conveyor gallery or structure" | Today's |
@@ -152,7 +153,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | rim | only if you take the tire off the rim, air it up, or it looks damaged |
 | lead | only if it is a lead-acid battery |
 | big | only if it is a vehicle or equipment battery |
-| tool | only if it is a tool battery |
+| lithium | only if it is a lithium battery or it is damaged |
 | engine | only if an engine runs indoors |
 | fixed | only if it is a stationary saw |
 | underfoot | only if hoses or cords cross where people walk |
@@ -184,7 +185,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | 30 | Work under equipment | Raised; Start; Moving; Stored; Fitting; Strain; Cribbing (CF, blocks); Pressure (CF, press) |
 | 31 | Change tire | Raised; Fitting; Strain; Tire (CF, rim); Cribbing (CF, blocks) |
 | 32 | Air up tires | Tire; Raised (CF, raised) |
-| 33 | Change battery | Battery fire; Start; Fitting; Strain; Acid (CF, lead); Tool battery (CF, tool) |
+| 33 | Change battery | Battery fire; Start; Fitting; Strain; Acid (CF, lead); Overheating (CF, lithium) |
 | 34, 35 | Replace fuse; Replace contactor | Shock; Start; Arc; Fitting; Stored (CF, charge); Ground (CF, power) |
 
 ### Part B — steps that show something today
@@ -198,7 +199,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | 39 | Lock out conveyor; Replace conveyor belt; Unjam conveyor | Today's 12 lines. Conveyor start and Conveyor tension bring the controls in §4 |
 | 39 | Replace belt | As 12, with Conveyor start, Conveyor tension and Conveyor fall (CF, conveyor) |
 | 40 | Lock out crane; Lock out forklift | As 1 |
-| 40 | Replace forklift battery | As 33, without Tool battery |
+| 40 | Replace forklift battery | As 33 |
 | 41 | Lock out valve | Pressure; Sudden; Start; Stored; Whip (CF, hose); Chemical (CF, fluid); and today's noise line |
 | 42 | Lock out compressor; Lock out air line | As 1, with Pressure and Whip definite, and Hose trips (CF, underfoot) |
 | 42 | Replace compressor | Start; Moving; Stored; Pressure; Whip; Heavy part; Fitting; Strain; Shock (CF, live); Hose trips (CF, underfoot) |
@@ -225,7 +226,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | 58 | Replace hoses | As 25 |
 | 59 | Replace tracks | Raised; Start; Moving; Stored; Fitting; Strain; Cribbing (CF, blocks); Pressure (CF, press) |
 | 60 | Repair welder | As 43, with Shock definite; Exhaust (CF, engine) |
-| 61 | Charge battery | Tool battery; Battery fire (CF, big); Acid (CF, lead) |
+| 61 | Charge battery | Overheating; Battery fire (CF, big); Acid (CF, lead) |
 | 62 | Troubleshoot equipment | As 43, with Arc (CF, live) |
 | 62 | Troubleshoot electrical | Shock; Start; Arc; Stored; Burns; Electrical fire; Ground; Walkway; Moving (CF, reach); Fall (CF, climb) |
 
@@ -237,7 +238,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 - "From ladder", "from lift" or "from scaffold" keeps that access method's lines, and takes the place of Fall.
 - "With crane", "with hoist" or "with chain fall" keeps the lifting lines the step shows today.
 - "Near traffic", "beside moving trucks", "while operating" or another machine working nearby keeps the equipment and traffic lines the step shows today.
-- "Forklift", "truck", "vehicle", "lift", "equipment" or "machine" with a battery makes Battery fire definite and takes off Tool battery. "Lead-acid" makes Acid definite. "Lithium" takes Acid off. "Drill battery" or "tool battery" shows Tool battery only.
+- "Forklift", "truck", "vehicle", "lift", "equipment" or "machine" with a battery makes Battery fire definite, and Overheating Confirm first (lithium). "Lithium" makes Overheating definite and takes Acid off. "Damaged", "swollen", "hot", "leaking" or "smoking" makes Overheating definite. "Lead-acid" makes Acid definite. "Drill battery" or "tool battery" shows Overheating, definite, and neither Battery fire nor Acid.
 - "Mount", "dismount", "inflate", "air up", "split rim" or "repair" with a tire or rim makes Tire definite.
 - "Fuel", "gas", "diesel" or "solvent" makes Flammable definite.
 - "Conveyor" keeps the conveyor lines. "Drive belt", "fan belt" or "V-belt" never shows them.
@@ -295,7 +296,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | "Overhead load exposure" | "Repair overhead door" | Raised and Drop cover it |
 | "Ergonomic strain from awkward access positions" | 44 | E-15 |
 
-**Controls that come off, only on the steps in §5:** the vehicle controls on Fall and Sudden; the electrical controls on the service stored energy line, unless the step is electrical; the H2S and ammonia control on oil, grease and fluid lines; and the dropped tool and tool guard controls on Arc for steps that are not electrical.
+**Controls that come off, only on the steps in §5:** the vehicle controls on Fall and Sudden; the electrical controls on the service stored energy line, unless the step is electrical; the H2S and ammonia control on oil, grease and fluid lines; the dropped tool and tool guard controls on Arc for steps that are not electrical; and C-000385 on vehicle and equipment batteries (E-19).
 
 **These do not change:**
 
@@ -358,8 +359,11 @@ The 62 steps, the wordings under them, every line in §4 picked alone, every ste
 | Change tire (Tire, CF) | Change tire (Tire, definite) |
 | Air up tires, tire alone (C-000737) | Walk around equipment (Tire) |
 | Mount split rim tire (Tire, definite) | Chock wheels (Tire) |
-| Charge forklift battery (Battery fire, definite) | Charge forklift battery (Tool battery) |
-| Charge drill battery (Tool battery) | Charge drill battery (Battery fire, Acid) |
+| Charge forklift battery (Battery fire, definite) | Charge forklift battery (Overheating, definite; it shows as CF) |
+| Charge lithium forklift battery (Overheating, definite) | Charge lithium forklift battery (Acid) |
+| Charge lithium forklift battery, overheating alone (C-000388, C-000387) | Charge lithium forklift battery, overheating alone (C-000385) |
+| Replace damaged battery (Overheating, definite) | Change battery (Overheating, definite; it shows as CF) |
+| Charge drill battery (Overheating, definite) | Charge drill battery (Battery fire, Acid) |
 | Change battery (Acid, CF) | Change lithium forklift battery (Acid) |
 | Repair welder (Shock, definite) | Repair welder (H-HW-009, H-HW-012) |
 | Weld steel (today's lines) | Weld steel (any change from today) |
