@@ -16,7 +16,7 @@
 **Package 012 (Site Work and General Steps, r6 — Architect review of `2b2f1e2`: APPROVE; merged by the PO as `e39614d`, December 25, 2026; implemented in build v1.5.0-p1, `SIL-ENGINE-v1.5.0.md`):** 6 identifiers H-SW-001 to H-SW-006, all **active**, all new lines. Next available: **H-SW-007**.
 **Package 013 (Steel Erection, r2 — Architect review of `8b7b7f8`: APPROVE; merged by the PO as `43e62b1`, December 25, 2026; implemented in build v1.5.1-p1, `SIL-ENGINE-v1.5.1.md`):** 2 identifiers H-SE-001 and H-SE-002, both **active**, both new lines. Next available: **H-SE-003**.
 
-**Package 014 (Lockout and Maintenance, r1, PR #56): proposed, not approved.** H-LO-001 to H-LO-004 are reserved (`SIL-PKG-014-RECONCILED.md`). They are not in the app.
+**Package 014 (Lockout and Maintenance, r2, PR #56): proposed, not approved.** H-LO-001 to H-LO-004 are reserved (`SIL-PKG-014-RECONCILED.md`). They are not in the app.
 
 **Register status (P003 r2.1 and supplemental directive — implemented in production v1.4.1-p1, PO-009):** 123 identifiers — H-BT-001 to H-BT-036 (36), H-HW-001 to H-HW-043 (43), H-DF-001 to H-DF-044 (44). Next available: **H-HW-044**, **H-DF-045**, **H-RH-077**. H-HW-043 added by PO decision of December 20, 2026 (PR #10, build p12c; pending Architect review and PO authorization).
 - **Active:** 101 with H-HW-043 (PR #10, p12c); 100 before it = 74 in production v1.4.0-p1 + 26 Package 003 records implemented in the v1.4.1 test builds (H-DF-041 added by Architect Response 005 §9; H-DF-042 to H-DF-044 added in v1.4.1-dev4 by the Architect supplemental directive on temporary fall protection anchorage connectors). H-DF-017 has an assessment form for unconfirmed material (AD-010 §3.2).
