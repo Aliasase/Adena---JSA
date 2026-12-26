@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 014, Lockout and Maintenance, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-014.md`) with the app (v1.5.1-p1) and the registries. **Approved:** Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026. Implemented in build v1.5.2-p1 (`SIL-ENGINE-v1.5.2.md`). The text below is the approved r2.
+> **Repository Record (AD-008 §6):** Package 014, Lockout and Maintenance, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-014.md`) with the app (v1.5.1-p1) and the registries. **Approved:** Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026. Implemented in build v1.5.2-p1 (`SIL-ENGINE-v1.5.2.md`). The text below is the approved r2 with the corrections B-1 to B-3, which the Architect asked for in the build review.
 
 # SIL Package 014 — Lockout and Maintenance: Reconciled, r2
 
@@ -7,6 +7,12 @@ The Architect's hazards, controls and step mapping are kept, apart from the Engi
 **r2 answers the Architect's review of r1** (`340a12d`, December 26, 2026, 08:14 UTC, VERDICT: CHANGES, comment 8088434460). E-2, E-4, E-6, E-8 to E-15, E-18 and E-19 were accepted. The six findings are answered in E-20 to E-25, and the rows they touch in §1 to §8 are corrected.
 
 **Scope.** On December 26, 2026 (01:51 UTC) the Product Owner answered "Start lockout". That covers lockout and everyday maintenance steps that show nothing, show wrong hazards, or bring up hazards with no controls. It does not authorize a merge, a build or a release.
+
+**Corrections from the build review** (Architect review of `6e12c64`, December 26, 2026, VERDICT: CHANGES, comment 8095863468). They are marked where they apply.
+
+- **B-1, hydraulic systems (§5, steps 8 and 11).** "Test run hydraulic system" and "Test hydraulic system" read as step 11. "Test hydraulic system for zero energy" reads as step 8. A pressure test, a leak test, a pump and a ride stay as they are.
+- **B-2, proving a circuit dead (§4).** On a zero energy check that names a circuit, wiring or a panel, Start and Stored also bring C-000628 and C-000741. A plain zero energy check and a mechanical try-out do not.
+- **B-3, a parked machine (§6).** The operating lines come off every service step in §5 on a forklift or a crane, not only 40, 45 and 61. They stay when operation, traffic or a machine nearby is named, when the forklift does the lifting, and on a test run. "Tip-over" on a kept line brings C-000736.
 
 **The rule.** Only the steps in §5 change. On those steps:
 
@@ -128,7 +134,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | Conveyor fall | "Fall from elevated conveyor gallery or structure" | Today's |
 | Hose trips | H-BT-027 | Today's |
 
-**A line kept from an older JSA.** On §5 steps "Tip-over" brings C-000736 when nobody is operating the machine. On "Lock out pump" the three old pump lines that bring nothing today get controls: "Stored pressure and process fluid release during disassembly" (as Pressure), "Heat from pump motor and bearings" (C-000147) and "Ergonomic strain from heavy pump components" (C-000697).
+**A line kept from an older JSA.** On §5 steps "Tip-over" brings C-000736, with or without traffic nearby *(B-3)*. On "Lock out pump" the three old pump lines that bring nothing today get controls: "Stored pressure and process fluid release during disassembly" (as Pressure), "Heat from pump motor and bearings" (C-000147) and "Ergonomic strain from heavy pump components" (C-000697).
 
 ## 5. What the steps show
 
@@ -295,7 +301,7 @@ References stay out of crew wording. 1910.147 does not cover construction. "Shop
 | Ten process filter lines | 49, 50 | They stay when a press, drum, disc, pan, belt or process filter is named |
 | Nine rigging lines | 54 | Raised covers it. They stay when a crane, hoist or rigging is named |
 | Four process pipe lines: process fluid, toxic vapor, hot piping and flammable process fluid | "Bleed air lines" | It is air. They stay when a process line is named |
-| Nine crane or nine vehicle operating lines | 40, 45, and 61 when a forklift is named | Nobody is operating it. They stay when operation, traffic or a machine nearby is named |
+| Nine crane or nine vehicle operating lines | 40, 45, and 61 when a forklift is named; every other service step on a forklift or a crane *(B-3)* | Nobody is operating it. They stay when operation, traffic or a machine nearby is named |
 | Burns, electrical fire, grounding | 36, 37, "Troubleshoot equipment" | E-5. They stay on electrical steps |
 | "Unexpected energization" and "Stored energy release" | "Troubleshoot equipment" | The two service lines say the same (E-2) |
 | "Trips from hoses and cords" | 36, 37, 62 | E-18. It stays when hoses or cords are named |
