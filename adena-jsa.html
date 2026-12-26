@@ -8823,7 +8823,7 @@ var SIL_P14_RX = {
   gen: /\b(?:generators?|gensets?)\b/, access: /\b(?:from|on|in|with|using) (?:an? |the )?(?:(?:[\w-]+) )?(?:ladders?|scaffold\w*|(?:scissor|boom|aerial|man) ?lifts?|lifts?|step ?ladders?|baskets?|bucket trucks?)\b/, lifting: /\b(?:with|using|by) (?:an? |the )?(?:[\w-]+ )?(?:cranes?|hoists?|chain ?falls?|come-?alongs?|boom trucks?|fork ?lifts?|tele-?handlers?)\b|\brigg(?:ing|ed)\b|\bslings?\b/,
   busy: /\b(?:traffic|haul roads?|operating|while (?:operating|running|moving)|moving (?:trucks?|equipment|vehicles?))\b|\b(?:near|beside|next to|around|close to|by|behind) (?:the |a |an |other |moving |working |operating |passing )*(?:equipment|machin\w*|trucks?|vehicles?|fork ?lifts?|cranes?|excavators?|loaders?|skid ?steers?|dozers?)\b/,
   wash: /\bpressure[- ]?wash\w*|\bblast(?:ing)?\b/, welding: /\bweld(?:s|ed|ing)?\b(?! (?:machines?|leads?|generators?|power|equipment|sources?|units?)\b)|\b(?:near|beside|next to|around|behind|close to) (?:the |a |an |other |active |working )*welders?\b/, demo: /\b(?:demo\w*|wreck\w*|tear(?:ing)? (?:down|out))\b/, breaker: /\b(?:jack ?hammer\w*|chip(?:ping)?|breakers?)\b/, cutting: /\b(?:cutting|sawing|ripping|running)\b/, drilling: /\bdrilling\b/, tidy: /\b(?:clean ?up|clean(?:ing)? up|house ?keeping)\b/,
-  fuel: /\b(?:fuel|gasoline|gas|diesel|solvents?|mineral spirits|kerosene)\b(?! (?:engines?|generators?|powered|cans?))/, chemname: /\b(?:acids?|solvents?|caustic|bleach|degreasers?|ammonia|chlorine|chemicals?)\b/, awkward: /\b(?:tight|awkward|cramped|confined|hard to reach|crawl ?spaces?|close quarters)\b/, cords: /\b(?:hoses?|cords?|leads)\b/,
+  fuel: /\b(?:fuel|gasoline|gas|diesel|solvents?|mineral spirits|kerosene)\b(?! (?:engines?|generators?|powered|cans?))/, chemname: /\b(?:acids?|solvents?|caustic|bleach|degreasers?|ammonia|chlorine|chemicals?)\b/, awkward: /\b(?:tight|awkward\w*|cramped|confined|hard to (?:reach|get)|crawl ?spaces?|close quarters|limited (?:access|room|space)|overhead)\b/, cords: /\b(?:hoses?|cords?|leads)\b/,
   steel: /\bsteel\b/, metal: /\b(?:aluminum|sheet ?metal|metal|galvanized|tin)\b/, plate: /\b(?:plates?|pipes?)\b/, spindle: /\b(?:drill press|lathes?|spindles?|milling machines?)\b/, water: /\bwater hoses?\b/, volts: /\b(?:voltage|circuits?|wiring)\b/, lead: /\blead[- ]acid\b/, lith: /\b(?:lithium|li-ion)\b/, hurt: /\b(?:damaged|cracked|swollen|bulging|hot(?! (?:work|weather|days?))|over ?heat(?:ed|ing)|leaking|smoking)\b/, bigb: /\b(?:fork ?(?:lifts?|trucks?)|trucks?|vehicles?|cars?|lifts?|equipment|machin(?:es?|ery)|carts?|excavators?|skid ?steers?|cranes?|loaders?|generators?|trailers?)\b/, truing: /\b(?:dis-?)?mount\w*\b|\binflat\w*\b|\bair(?:s|ing)? ?up\b|\bsplit rims?\b|\brepair\w*\b/, engine: /\bexhaust\b/, concrete: /\b(?:concrete|grout|mortar|cement|masonry|brick|cmu)\b/, process: /\b(?:process|acid|slurry|product|chemical|steam|ammonia)\b/
 };
 /* the many ways to write lockout and tagout become one word, so "lock and tag out" is not split at its "and" */
@@ -8897,17 +8897,17 @@ function silP14Build(text){
     });
     /* what comes off (§6). A line stays when the step names the work it comes from, such as welding next to the welder being repaired */
     if((k === 'restart' || k === 'guardoff' || k === 'jam') && !named('demo')) drop(O.demo);
-    if((k === 'crib' || k === 'jam') && !has('concrete')) drop(O.concrete); if(k === 'mixer' && !named('breaker')) drop(O.mixer);
+    if((k === 'crib' || k === 'jam') && !named('concrete')) drop(O.concrete); if(k === 'mixer' && !named('breaker')) drop(O.mixer);
     if(k === 'filter' || k === 'oilfilter' || k === 'hyd') drop(O.filter);
-    if(k === 'raise' && !has('lifting')) drop(O.rigging); if(k === 'bleed' && !has('process')) drop(O.process);
-    if(/^(?:lock|heavy|batt|charge|bigcharge)$/.test(k) && !X.busy.test(t) && !has('lifting') && !/\boperat(?:e|es|ing)\b/.test(t)){ if(/\bcranes?\b/.test(p)) drop(O.crane); drop(O.vehicle); } /* nobody is operating it */
-    if((j.lock || k === 'trouble') && !j.gen) drop([L.BURNS, L.EFIRE, L.GROUND]); if(j.lock || k === 'trouble' || k === 'elec') if(!has('cords')) drop([L.TRIPS]);
+    if(k === 'raise' && !named('lifting')) drop(O.rigging); if(k === 'bleed' && !named('process')) drop(O.process);
+    if(/^(?:lock|heavy|batt|charge|bigcharge)$/.test(k) && !X.busy.test(t) && !named('lifting') && !/\boperat(?:e|es|ing)\b/.test(t)){ if(/\bcranes?\b/.test(p)) drop(O.crane); drop(O.vehicle); } /* nobody is operating it */
+    if((j.lock || k === 'trouble') && !j.gen) drop([L.BURNS, L.EFIRE, L.GROUND]); if(j.lock || k === 'trouble' || k === 'elec') if(!named('cords')) drop([L.TRIPS]);
     if(k === 'conv' && /\blockout\b/.test(p)) drop([L.BURNS, L.EFIRE, L.GROUND, L.TRIPS]);
     if(k === 'elec') drop([L.CONFINED, L.CHEMS, L.AWK, L.HOTFIRE]);
-    if(K.oily[k] && !has('chemname')) drop(O.chem); if(k === 'hyd' && !named('wash')) drop(O.spray);
+    if(K.oily[k] && !named('chemname')) drop(O.chem); if(k === 'hyd' && !named('wash')) drop(O.spray);
     if((k === 'sawblade' || k === 'saw' || k === 'locksaw') && !named('cutting')) drop(O.saw); if((k === 'toolcharge' || k === 'toolbatt') && !named('drilling')) drop(O.drill);
     if(k === 'ballast') drop(O.solar); if(k === 'tracks') drop(O.drywall); if(k === 'hose' && !named('tidy')) drop(O.clean); if((k === 'belt' || k === 'beltq') && !/\bconveyors?\b/.test(t)) drop(O.conveyor);
-    if(k === 'welder' && !named('welding')) drop(O.weld); if(k === 'pull') drop(O.handling); if(k === 'door') drop(O.overhead); if(k === 'inspect' && !has('awkward')) drop([L.AWK]);
+    if(k === 'welder' && !named('welding')) drop(O.weld); if(k === 'pull') drop(O.handling); if(k === 'door') drop(O.overhead); if(k === 'inspect' && !named('awkward')) drop([L.AWK]);
   });
   if(at[START]) drop([L.START_L, L.START_S]); if(at[STORED]) drop([L.STORED_L, L.STORED_S]); /* no step shows both names (E-2) */
   oh.forEach(function(h){ var r = at[h]; if(r && !on[h]) r.e = true; }); /* what another part of the step shows as definite stays definite */
