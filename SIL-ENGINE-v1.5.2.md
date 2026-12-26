@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 9,338 pass, 0 fail |
+| `tests/sil-pkg014.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the words that change a step; every line of §4 picked alone; each step's lines together; the pairs of §7 in the order of the table; the steps named in §6 and a list of 90 that must not change, with lines, notes and controls compared with the layer under this one; lockout beside other work; and the app's words compared with the approved file. The step names, notes, short names and wordings are read from the approved file | 9,347 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-pkg004.js` | 1,411 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |

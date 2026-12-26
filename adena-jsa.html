@@ -8837,9 +8837,9 @@ function silP14Norm(t){
 }
 /* other work or a hazard the step says is around it: "beside active electrical work", "while others are welding". It reads as another part of the step, so its lines stay */
 var SIL_P14_BY = /\b(?:beside|near(?:by)?|next to|alongside|around|close to|adjacent to|during|while|amid|among|where|in the (?:area|vicinity) of|(?:under|below|beneath|over|above) (?=(?:the |an? )?(?:active|live|ongoing|energized|overhead|suspended|other)\b)|by (?=(?:the |an? )?(?:active|live|ongoing|energized|open|moving)\b)) (.+)$/;
-function silP14By(p){ var m = SIL_P14_BY.exec(p); return m && !/^(?:the |a |routine |scheduled |planned )*(?:maintenance|repairs?|service|shut ?down|outage|shift|day|night|lunch|break)$/.test(m[1]) ? m[1] : ''; }
+function silP14By(p){ var m = SIL_P14_BY.exec(p); if(m && /^(?:while|during|where)/.test(m[0]) && silP14State(m[1])) return ''; /* "while raised" is about the machine itself */ return m && !/^(?:the |a |routine |scheduled |planned )*(?:maintenance|repairs?|service|shut ?down|outage|shift|day|night|lunch|break)$/.test(m[1]) ? m[1] : ''; }
 /* the part without the places and the nearby work it names: a ride building or a pump beside the job is not what is being worked on */
-function silP14Here(p){ return p.split(SIL_P11_PART).map(function(x){ return silP14State(silP14By(x)) ? x : x.replace(SIL_P14_BY, ''); }).join(', ').replace(/\b(?:in|inside|at|for|on|to) (?:the |a |an )?(?:[\w-]+ )?(?:rides?|roller ?coasters?|coasters?|attractions?|pumps?) (?:buildings?|sites?|job ?sites?|projects?|shops?|(?:maintenance|mechanical|equipment|control|pump) (?:shops?|bays?|rooms?|buildings?)|rooms?|houses?)\b/g, ''); }
+function silP14Here(p){ return p.split(SIL_P11_PART).map(function(x){ return silP14By(x) ? x.replace(SIL_P14_BY, '') : x; }).join(', ').replace(/\b(?:in|inside|at|for|on|to) (?:the |a |an )?(?:[\w-]+ )?(?:rides?|roller ?coasters?|coasters?|attractions?|pumps?) (?:buildings?|sites?|job ?sites?|projects?|shops?|(?:maintenance|mechanical|equipment|control|pump) (?:shops?|bays?|rooms?|buildings?)|rooms?|houses?)\b/g, ''); }
 /* a condition of the machine being worked on, split off by "while" or a comma: "while raised on jack stands", "still under pressure" */
 var SIL_P14_STATE = /\b(?:raised|elevated|jacked|lifted|supported|cribbed|blocked|pressuri[sz]ed|under pressure|energi[sz]ed|damaged|cracked|swollen|bulging|leaking|smoking|hot(?! (?:work|weather|days?|taps?|tapping))|over ?heat(?:ed|ing)|lithium|li-ion|lead[- ]acid|(?:^|(?:it|its|engine|machine|equipment|motor|unit|truck|forklift|generator|compressor)(?: is| are)? )(?:still )?running(?: (?:indoors?|inside))?$|(?:on|with) (?:the |a |an )?(?:[\w-]+ )?(?:jacks?|stands?|blocks?|blocking|cribbing|cribs?)|(?:bucket|boom|bed|forks?|blade|attachment)s? (?:is |are )?up)\b/;
 function silP14State(p){ return SIL_P14_STATE.test(p) && !/\b(?:others?|crews?|nearby|adjacent|loads?|cranes?|panels?|lines?|wir\w+|circuits?|concrete|walls?|steel|beams?|traffic)\b/.test(p) && !/\b(?!(?:being|sitting|resting|leaking|smoking|bulging|overheating|heating|charging|running|blocking|cribbing|standing|during)\b)[a-z]+ing\b/.test(p) && !/^(?:block|crib|jack|raise|lift|support|set|put|place|remove|lower)\b/.test(p); }
@@ -8856,7 +8856,7 @@ function silP14Read(t, text){
     if(!k && /^(?:block|crib)(?:s|bing|ing)?(?: (?:it|them))?(?: up)?$/.test(p) && J.length) k = 'crib'; /* "Jack up trailer and block up" */
     if(/^(?:batt|charge)$/.test(k) && /\bbatter(?:y|ies) (?:on|in|for|of) (?:the |a |an )?(?:(?:cordless|power|hand) )*(?:tools?|drills?|drivers?|impacts?|saws?|grinders?)\b/.test(p)) k = k === 'batt' ? 'toolbatt' : 'toolcharge'; else if(k === 'charge' && SIL_P14_RX.bigb.test(p)) k = 'bigcharge'; /* "Charge battery on forklift" is a forklift battery */
     if(k && P.length > 1 && /^(?:the )?(?:maintenance|repairs?)$/.test(p)) k = ''; /* "during maintenance" is when, not what */
-    if(k && !(pump && !SIL_P14_KIND.lock[k])) { J.push({k: k, t: [p].concat(held).join(' '), i: i}); held = []; var by = silP14By(p); if(by && !silP14State(by)) R.push(by); } else if(silP14State(p)){ if(J.length) J[J.length - 1].t += ' ' + p; else held.push(p); } else R.push(p);
+    if(k && !(pump && !SIL_P14_KIND.lock[k])) { J.push({k: k, t: [p].concat(held).join(' '), i: i}); held = []; if(silP14By(p)) R.push(silP14By(p)); } else if(silP14State(p)){ if(J.length) J[J.length - 1].t += ' ' + p; else held.push(p); } else R.push(p);
   });
   if(/\b(?:after|once|following|when) (?:the )?lockout\b/.test(t) && (J.some(function(j){ return SIL_P14_KIND.restart[j.k]; }) || R.some(function(p){ return /^(?:re-?start|start|bump|energi|re-?energi|test|power|turn)/.test(p); }))) J = J.filter(function(j){ return !/^lockout\b/.test(j.t); }); /* "Energize equipment after lockout": the lockout is when, and power is coming back */
   R = R.concat(held); return {jobs: J, rest: R, other: R.join(', ')};
@@ -8883,11 +8883,11 @@ function silP14Build(text){
     }
     if(k !== 'conv' && has('raised')){ add('RAISED'); sure.RAISED = true; } if(k !== 'conv' && has('blocks')){ add('CRIB'); sure.CRIB = true; }
     if(has('energ') && !K.lock[k]) sure.SHOCK = true; if(k === 'door') sure.RAISED = true; if(k === 'repcomp') sure.PRESS = sure.WHIP = true; if(k === 'welder') sure.SHOCK = true;
-    if(k === 'hose' && has('water')) off2.INJECT = off2.SPRAY = true;
+    if(k === 'hose' && has('water') && !named('hyd')) off2.INJECT = off2.SPRAY = true;
     if(k === 'zero' && has('volts')) sure.SHOCK = sure.ARC = true;
     if((k === 'tire' || k === 'air') && has('truing')) sure.TIRE = true;
     if(has('fuel') && S.some(function(x){ return /^(?:FLAM|CHEM)/.test(x); }) && !j.lock){ add('FLAM'); sure.FLAM = true; }
-    if(/^(?:batt|charge|bigcharge)$/.test(k)){ if(has('lith')){ sure.HEAT = true; off2.ACID = true; } if(named('hurt')) sure.HEAT = true; if(has('lead')) sure.ACID = true; if(k === 'charge') sure.HEAT = true; j.big = k === 'bigcharge' || has('bigb'); }
+    if(/^(?:batt|charge|bigcharge)$/.test(k)){ if(has('lith')){ sure.HEAT = true; if(!named('lead') && X.lith.test(silP14Here(p))) off2.ACID = true; } /* acid comes off only when the battery being worked on is lithium */ if(named('hurt')) sure.HEAT = true; if(has('lead')) sure.ACID = true; if(k === 'charge') sure.HEAT = true; j.big = k === 'bigcharge' || has('bigb'); }
     if(gen && K.mech[k]){ add('SHOCK?live'); if(!named('wired')) drop(O.gen); if(old.indexOf(L.EXHAUST) !== -1) keep[L.EXHAUST] = true; }
     else if(gen && !j.restart && k !== 'elec'){ add('ARC?live'); add('BURNS?live'); add('EFIRE?live'); add('GROUND?power'); j.gen = true; }
     if(has('access')) off2.FALL = off[L.FALL] = true;
