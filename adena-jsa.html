@@ -8783,7 +8783,7 @@ var SIL_P14_JOBS = [
   ['conv', silP14Rx('lockout|un-?jam(?:s|ming)?|clear(?:s|ing)? (?:a |the )?jams? (?:on|in|from)|' + SIL_P14_SWAP, '(?:belt )?conveyors?|conveyor belts?')], ['conv', silP14Rx(SIL_P14_SWAP, 'belts? on (?:the )?conveyors?')],
   ['restart', silP14Rx('(?:clear|releas|remov|pull|tak)(?:e|es|ing|s)?(?: off)?', 'lockout(?: devices?| locks?)?|locktags|locks?' + SIL_P14_KEYED + '|(?:lockout )?tags?' + SIL_P14_KEYED + ')|(?:lockout removal')],
   ['restart', silP14Rx('un-?lock(?:s|ing)?|(?:remov|pull|clear|tak)(?:e|es|ing|s)?(?: off)? (?:(?:the|all|your|my|their|our) )*(?:lockout|locktags|locks?|tags?)(?: devices?| locks?)? (?:from|off(?: of)?|on|in)', SIL_P14_EQ + '|motors?|fans?|generators?|gensets?|conveyors?|mixers?|' + SIL_P14_IRON)],
-  ['restart', silP14Rx('re-?energi[sz](?:e|es|ing)|energi[sz](?:e|es|ing)|restor(?:e|es|ing) power to|turn(?:s|ing)? (?:back )?on', SIL_P14_EQ)], ['restart', /^(?:restor(?:e|es|ing) (?:the )?power|turn(?:s|ing)? (?:the )?power (?:back )?on|turn(?:s|ing)? (?:back )?on (?:the )?power)(?=$| (?:in|at|with|using|before|after|when|once|near|safely)\b)/], ['restart', silP14Rx('return(?:s|ing)?|put(?:s|ting)?', SIL_P14_EQ + ' (?:back )?(?:in ?to|to|in) (?:service|operation)')],
+  ['restart', silP14Rx('re-?energi[sz](?:e|es|ing)|energi[sz](?:e|es|ing)|restor(?:e|es|ing) power to|turn(?:s|ing)? (?:back )?on', SIL_P14_EQ)], ['restart', /^(?:restor(?:e|es|ing) (?:the )?power|turn(?:s|ing)? (?:the )?power (?:back )?on|turn(?:s|ing)? (?:back )?on (?:the )?power)(?=$| ?[,;(]| (?:in|at|with|using|before|after|when|once|near|beside|next|alongside|around|by|during|while|for|per|as|so|if|because|due|on (?:the )?[\w-]+ (?:floor|level|roof|site)|\w+ly)\b)/], ['restart', silP14Rx('return(?:s|ing)?|put(?:s|ting)?', SIL_P14_EQ + ' (?:back )?(?:in ?to|to|in) (?:service|operation)')],
   ['zero', new RegExp('^(?:test|check|verify|confirm|prov)(?:e|s|es|ing|ying)?(?: (?:that )?' + SIL_P14_THE + SIL_P14_TESTED + ')?(?: (?:for|is at|are at|is|at|to))?(?: (?:the|a))? zero[- ]?energy(?: state)?(?: (?:on|of|in|at) ' + SIL_P14_THE + SIL_P14_TESTED + ')?' + SIL_P11_END)], /* before the test run: "Test equipment for zero energy" proves it is off */
   ['run', silP14Rx('test(?:s|ing)?(?: run)?|trial run|run test', SIL_P14_EQ + '|' + SIL_P14_HYDSYS)], ['run', silP14Rx('test run(?:s|ning)?', SIL_P14_REP + '|' + SIL_P14_IRON + '|generators?|gensets?|(?:air )?compressors?|(?:drill |hydraulic |punch )?press(?:es)?')], ['run', /^(?:check(?:s|ing)?|verify(?:ing)?|test(?:s|ing)?) (?:the )?(?:motor )?rotation$/],
   ['lock', /^(?:verify|check|ensure|make sure|confirm)(?:ing)?(?: that)? (?:the )?(?:equipment|machin\w*|power|energy) (?:is|are|has been) lockout$|^(?:appl|install|hang|plac|put|attach|use)(?:y|e|ing|ying)?(?: on| up)? (?:(?:the|a|your|my|their|own|group) )*(?:(?:personal|safety|red) locks?(?: and tags?)?|locks? (?:to|on|in) (?:the )?(?:group )?lock ?box(?:es)?|lock ?box(?:es)?)$/], ['valve', silP14Rx('lockout', 'valves?')], ['lockpump', silP14Rx('lockout', 'pumps?')], ['lockair', silP14Rx('lockout', '(?:air )?compressors?|(?:compressed )?air (?:lines?|hoses?|supply)')], ['locksaw', silP14Rx('lockout', '(?:table |band |chop |miter |panel |cut-?off )?saws?')],
@@ -8840,10 +8840,12 @@ var SIL_P14_COND = /\b(?:leak\w*|fail\w*|fault\w*|problems?|issues?|malfunction\
 function silP14Join(t){
   function cond(c){ return SIL_P14_COND.test(c) && !/ (?:and|then|or) /.test(c) && !/^(?:and|then|or|while|when|near|beside|in|on|at|before|after)\b/.test(c) && !SIL_P14_ACT.test(c) && !/^(?:lockout|verify|remove|shut|restart|re-energize)\b/.test(c) && !/^(?:block|crib|jack|raise|lift|prop|set|put|lower|chock)(?: (?:up|down|it|the|under|on)\b|$)/.test(c) && !SIL_P14_JOBS.some(function(j){ return j[1].test(c); }); }
   var q = t.replace(/^(?:with|due to|because of|there is|found) (?:the )?/, '').replace(/[ ,;:(-]* (?:and |but |that |which |it |because it )?(?:has|have|having|due to|because of) (?=[a-z\d])/g, ' with ').replace(/ (?:and|but) with (?=[a-z\d])/g, ' with ').split(/ ?[,;:()]+ ?| -+ |\. /).map(function(x){ return x.trim().replace(/\.$/, ''); }).filter(Boolean), lead = [];
-  q = [].concat.apply([], q.map(function(x){ var y = x.split(/ (?:and|plus|as well as|along with|&) (?:also )?/), out = [y.shift()]; y.forEach(function(z){ if(cond(z.replace(/^(?:the|an?) /, '')) && !/\b(?:hoses?|filters?|belts?|lines?|cylinders?|batter(?:y|ies)|panels?|motors?|pumps?|oil|coolant|fuel|brakes?|locks?|tags?|parts?)$/.test(z)) out.push(z); else out[out.length - 1] += ' and ' + z; }); return out; })); /* "with exposed wiring and hydraulic leak" */
-  while(q.length > 1 && cond(q[0])) lead.push(q.shift()); /* "Hydraulic leak - repair forklift" */
+  q = [].concat.apply([], q.map(function(x){ var y = x.split(/( then | (?:and|plus|as well as|along with|&) (?:also |then )?)/), out = [{s: ', ', x: y[0]}]; for(var i = 1; i < y.length; i += 2) out.push({s: / then /.test(y[i]) ? ', then ' : ' and ', x: y[i + 1]}); return out; })).filter(function(y){ return y.x; }); /* "with exposed wiring and hydraulic leak" */
+  function plain(y){ return y.x.replace(/^(?:the|an?) /, ''); }
+  function is(y){ return cond(plain(y)) && !(y.s === ' and ' && /\b(?:hoses?|filters?|belts?|lines?|cylinders?|batter(?:y|ies)|panels?|motors?|pumps?|oil|coolant|fuel|brakes?|locks?|tags?|parts?)$/.test(y.x)); } /* "Change oil and fuel filter" is a list */
+  while(q.length > 1 && is(q[0])) lead.push(q.shift()); /* "Hydraulic leak - repair forklift" */
   if(q.length) q.splice.apply(q, [1, 0].concat(lead));
-  var first = q.shift() || ''; return q.reduce(function(a, x){ var m = /^(?:and |but |also )?with (.*)$/.exec(x), c = m ? m[1] : x; return a + (m || cond(c) ? ' with ' + c : ', ' + x); }, first).replace(/ for (?=(?:the )?(?:[\w-]+ ){0,2}(?:leaks?|faults?|failures?|problems?|issues?|malfunctions?|wir(?:es|ing))\b)/g, ' with ');
+  var first = q.shift() || {x: ''}; return q.reduce(function(a, y){ var m = /^with (.*)$/.exec(y.x), c = m ? m[1] : y.x; return a + (m || lead.indexOf(y) !== -1 || is(y) ? ' with ' + c : y.s + y.x); }, first.x).replace(/ for (?=(?:the )?(?:[\w-]+ ){0,2}(?:leaks?|faults?|failures?|problems?|issues?|malfunctions?|wir(?:es|ing))\b)/g, ' with ');
 }
 /* how the machine stands, written right after its name: "Repair truck raised on jack stands", "Repair hose leaking oil" */
 var SIL_P14_TRAIL = /^((?:\w+ly )?[a-z][\w-]*(?: (?!(?:while|when|as|because|if|once|after|before|then|with|without|near|beside|and|or)\b)[\w-]+)*? (?!(?:while|when|is|are|was|with|the|and|or|still|be|being|it|its|if|once|after|before|then|near|under|beside|on|by|of|from|in|at|to|over|around|for)\b)[a-z][\w-]*) ((?:raised|elevated|lifted|jacked|propped|supported|suspended|cribbed|blocked|hanging|sitting|resting|covered|leaking|weighing|spring[- ]loaded|energi[sz]ed|pressuri[sz]ed)(?= (?:the |about |over )?\d| (?:up|on|by|from|in|with|over|off|oil|coolant|fluid|hydraulic|fuel|gas|air|water)\b|$))/;
@@ -8913,7 +8915,7 @@ function silP14Alt(p){ return SIL_P14_ALT.filter(function(a){ return a[0].test(p
 /* the steps of this package in a text: {jobs: [{k, t}], rest: [other parts], other: their text} */
 function silP14Read(t, text){
   var J = [], R = [], took = [], held = []; /* held: conditions named before the first job, as in "With truck on jack stands, change oil" */
-  if(/\b(?:lockout|locktags|locks?|tags?|re-?start\w*|(?:re-?)?energi\w+|power|test\w*)\b/.test(t) && SIL_P14_RIDE.test(silP14Here(t)) || silP9Read(text) || /\blockout\b/.test(t) && (SIL_P14_SPACE.test(t.replace(/\bduct(?:s|work)?\b/g, '')) || silP10All(text))) return {jobs: [], rest: [t], other: t}; /* locking out a ride, or a tank or other space, stays with its own package */
+  if(/\b(?:lockout|locktags|locks?|tags?|re-?start\w*|(?:re-?)?energi\w+|power|test\w*)\b/.test(t) && SIL_P14_RIDE.test(silP14Here(t)) || silP9Read(text) || /\blockout\b/.test(t) && (SIL_P14_SPACE.test(silP14Here(t).replace(/\bduct(?:s|work)?\b/g, '')) || silP10All(text) && silP10All(silP14Here(t)))) return {jobs: [], rest: [t], other: t}; /* locking out a ride, or a tank or other space, stays with its own package */
   var P = t.split(SIL_P11_PART).map(function(x){ return x.trim().replace(/[.:;,"')]+$/, '').replace(/^["'(]+/, ''); }).filter(Boolean);
   P.forEach(function(p, i){
     var here = silP14Here(p), pump = /\bpumps?\b/.test(silP14Bare(here)), swap = !/\b(?:is|are) [a-z]+|\b(?:pressuri[sz]ed|under pressure)$/.test(p) && J.length && J[J.length - 1].i === i - 1 && /^(?:chang|replac|swap)\w*/.exec(J[J.length - 1].t), k = ''; if(p === 'lockout' && P[i + 1] && /\b(?:(?:switch|control |electrical )?panels?|panelboards?|breakers?|circuits?|wir(?:e|es|ing)|conductors?|cables?|switchgear|transformers?|disconnects?|outlets?|light(?:s|ing)?|fixtures?)\b/.test(P[i + 1]) && !/^(?:repair|fix|servic|troubleshoot|replac|chang)/.test(P[i + 1])){ R.push(p); return; } /* "Lock out and terminate panel" locks out the panel, which keeps its own lines */
@@ -8929,12 +8931,14 @@ function silP14Read(t, text){
 }
 function silP14OldNotes(x){ return Object.assign(silP13OldNotes(x), silP13ConfirmNotes(x)); }
 /* {f, rows} for a step this package reads, or null */
-function silP14Build(text){
+function silP14Build(text, inner){
+  text = text.replace(/\b(?:no|without|little|not enough)(?: any| good| proper)? ventilation\b/gi, 'poor ventilation'); /* a condition of the place, not work left out */
   var t = silP14Norm(silP13Low(text)), raw = silP14Read(silP14Norm(silP10Low(text).trim()), text); if(!t || !raw.jobs.length) return null;
   var f = silP14Read(t, text); if(!f.jobs.length) f = raw;
   var L = SIL_P14, N = SIL_P14_NOTE, X = SIL_P14_RX, K = SIL_P14_KIND, O = SIL_P14_OFF, rows = [], at = {}, off = {}, keep = {}, from = {}, whole = f.jobs.length === 1 && !f.rest.length;
-  f.other = raw.rest.length ? raw.other : '';
-  var old = silP14OldH(text), notes = silP14OldNotes(text), oh = f.other ? silP14OldH(f.other) : [], on = f.other ? silP14OldNotes(f.other) : {};
+  f.other = raw.rest.length ? raw.other : ''; f.others = !f.other ? [] : [f.other].concat(raw.rest.length > 1 ? raw.rest : []); /* the other work together, and each piece of it by itself */
+  var old = silP14OldH(text), notes = silP14OldNotes(text), oh = [], on = {};
+  f.others.forEach(function(x){ var nx = silP14OldNotes(x); silP14OldH(x).forEach(function(h){ if(oh.indexOf(h) === -1){ oh.push(h); on[h] = nx[h] || ''; } else if(!nx[h]) on[h] = ''; }); });
   var svc = f.jobs.some(function(j){ return !K.lock[j.k] && (!K.elec[j.k] || j.k === 'welder') && SIL_P14_SHOW[j.k].indexOf('START') !== -1; }), shown = function(s, l){ return oh.indexOf(s) !== -1 ? s : oh.indexOf(l) !== -1 ? l : svc ? s : l; }, START = shown(L.START_S, L.START_L), STORED = shown(L.STORED_S, L.STORED_L); /* another part of the step may already use one of the names */
   function drop(list){ list.forEach(function(h){ off[h] = true; }); }
   oh.forEach(function(h){ keep[h] = true; });
@@ -8983,15 +8987,22 @@ function silP14Build(text){
   old.forEach(function(h){ if(at[h] || off[h] && !keep[h]) return; rows.push(at[h] = {text: h, e: !notes[h], why: [], old: true, note: notes[h] || ''}); });
   oh.forEach(function(h){ var same = SIL_P14_NEAR[h]; if(!at[h] && !(same && same.by.some(function(i){ return at[SIL_HZ[i].t]; }))) rows.push(at[h] = {text: h, e: !on[h], why: [], old: true, note: on[h] || ''}); }); /* what another part of the step shows by itself is never lost, however the whole step was worded. An older crane line stays off when its Package 004 line is there */
   /* each job in the step keeps every line, and every definite line, that it shows when it is typed by itself */
-  var plain = silP14End(t), solo = f.jobs.length < 2 ? plain !== t ? [plain] : [] : f.jobs.filter(function(j){ return j.t && j.t !== t && silP14Norm(j.t).length < t.length; }).map(function(j){ return j.t; }), joined = silP14Join(t); if(joined !== t) solo.push(joined);
-  if(f.jobs.length > 1 || f.rest.length) (joined.match(/ with (?:the )?(?:(?! (?:with|using|and|then|or|near|beside|before|after|while|on|in|at|to)\b)[^,;])+/g) || []).forEach(function(c){ c = c.trim(); if(!SIL_P14_COND.test(c) || (c.match(SIL_P14_TOOL) || []).length || silP14Tools(c).length && !/\b(?:leaks?|faults?|failures?|problems?|wir(?:es|ing)|up|off|open|running|raised|pressure|exposed|damaged)\b/.test(c)) return; f.jobs.forEach(function(j){ if(j.t.indexOf(c) === -1){ var x = silP14With(j.t, c); if(x !== t && solo.indexOf(x) === -1) solo.push(x); } }); }); /* a condition said once in a step with two jobs may be about either: "Coolant leak - repair truck and change battery" */
-  solo.forEach(function(x){ var r = silP14All(x); if(r) r.rows.forEach(function(y){
+  var plain = silP14End(t), solo = f.jobs.length < 2 && !f.rest.length ? plain !== t ? [plain] : [] : f.jobs.filter(function(j){ return j.t && j.t !== t && silP14Norm(j.t).length < t.length; }).map(function(j){ return j.t; }), joined = silP14Join(t); if(joined !== t) solo.push(joined);
+  /* a long step keeps what each of its pieces shows: every job with each condition, tool and nearby work the step names, one at a time. A condition said once may be about any of the jobs: "Coolant leak - repair truck and change battery" */
+  var SEG = / (with|using) ((?:the )?(?:(?! (?:with|using|and|then|or|near|beside|next to|before|after|while|during|on|in|at|to|for)\b)[^,;])+)/g, segs = (joined.match(SEG) || []).filter(function(c, i, a){ return a.indexOf(c) === i; }).slice(0, 6), by14 = silP14By(joined).split(/[,;]| (?:then|and) /)[0].trim();
+  if(!inner) if(segs.length > 1 || segs.length + (by14 ? 1 : 0) > 1 || (f.jobs.length > 1 || f.rest.length) && (segs.length || by14)) f.jobs.forEach(function(j){
+    var core = segs.reduce(function(a, c){ return a.replace(' ' + c.trim().replace(/^(?:with|using) /, ''), ''); }, silP14Cut(j.t).replace(SEG, '')).replace(/ +/g, ' ').trim(), add14 = function(x){ if(x !== t && x !== joined && / /.test(core) && solo.indexOf(x) === -1) solo.push(x); };
+    segs.forEach(function(c){ c = c.trim(); var tool = !SIL_P14_COND.test(c) || (c.match(SIL_P14_TOOL) || []).length > 0; if(tool ? j.t.indexOf(c) !== -1 || f.jobs.length === 1 : true) add14(core + ' ' + c); });
+    if(by14) add14(core + ' near ' + by14);
+  });
+  solo = solo.filter(function(x){ return x.length <= t.length + 5; }); /* a reading is never longer than the step */
+  solo.forEach(function(x){ var r = silP14All(x, true); if(r) r.rows.forEach(function(y){
     var h = y.text, twin = h === L.START_L || h === L.START_S ? START : h === L.STORED_L || h === L.STORED_S ? STORED : h, z = at[h] || at[twin]; if(z){ if(!y.note) z.e = true; return; }
     rows.push(at[h] = {text: h, e: !y.note, why: [], old: true, note: y.note});
   }); });
   var S = rows.filter(function(r){ return r.e; }), C = rows.filter(function(r){ return !r.e; });
   S.forEach(function(r){ r.note = ''; }); C.forEach(function(r){ if(!r.old) r.note = 'Confirm first: only if ' + r.why.join(', or '); });
-  return {f: {t: t, tools: tools.filter(function(x){ return !/^(?:heat|hot weather|humidity)$/.test(x); }), jobs: f.jobs, rest: f.rest, other: f.other, by: from, solo: solo, kept: rows.filter(function(r){ return r.old; }).map(function(r){ return r.text; })}, rows: S.concat(C)};
+  return {f: {t: t, tools: tools.filter(function(x){ return !/^(?:heat|hot weather|humidity)$/.test(x); }), jobs: f.jobs, rest: f.rest, other: f.other, others: f.others, by: from, solo: solo, kept: rows.filter(function(r){ return r.old; }).map(function(r){ return r.text; })}, rows: S.concat(C)};
 }
 /* "Lock out circuit" shows what "Lock out panel" shows (§5) */
 function silP14Circuit(text){ return /^lockout (?:the |all )*(?:electrical )?circuits?$/.test(silP14Norm(silP10Low(text).trim()).replace(/[.]+$/, '')); }
@@ -9000,7 +9011,8 @@ var SIL_P14_MEMO = {all: {}, n: 0, deep: 0, old: {}, k: 0};
 function silP14Keep(k, f){ var m = SIL_P14_MEMO; if(m.old[k]) return m.old[k].slice(); if(++m.k > 1500){ m.old = {}; m.k = 0; } var v = f(); m.old[k] = v; return v.slice(); }
 function silP14OldC(line, task){ return silP14Keep('c$' + line + '$' + task, function(){ return silControls13(line, task); }); }
 function silP14OldH(task){ return silP14Keep('h$' + task, function(){ return silHazards13(task); }); }
-function silP14All(text){ var k = '$' + text, m = SIL_P14_MEMO; if(m.all[k] !== undefined) return m.all[k]; if(++m.n > 200){ m.all = {}; m.n = 0; } m.all[k] = null; /* a wording that leads back to itself adds nothing */ return m.all[k] = silP14Build(text || ''); }
+/* inner = one of the shorter readings of a step, which is not split into its pieces again */
+function silP14All(text, inner){ var k = (inner ? '~' : '$') + text, m = SIL_P14_MEMO; if(m.all[k] !== undefined) return m.all[k]; if(++m.n > 200){ m.all = {}; m.n = 0; } m.all[k] = null; /* a wording that leads back to itself adds nothing */ return m.all[k] = silP14Build(text || '', inner); }
 function silHazards(text){ if(silP14Circuit(text)) return silP14OldH('Lock out panel'); var r = silP14All(text); return r ? r.rows.map(function(x){ return x.text; }) : silP14OldH(text); }
 function silP14ConfirmNotes(text){ if(silP14Circuit(text)) return silP14OldNotes('Lock out panel'); var out = {}, r = silP14All(text); if(r) r.rows.forEach(function(x){ out[x.text] = x.note; }); return out; }
 var SIL_P14_OLD = {ident: 'Identify ALL energy sources before starting work — electrical, hydraulic, pneumatic, spring, gravity', never: 'Never reach into operating or coasting equipment', body: 'Position body out of the direct line of fire', crush: 'Keep body parts out of all crush zones', glove: 'Wear proper cut-resistant gloves appropriate for the task',
@@ -9037,8 +9049,9 @@ function silP14Own(line, j, f, task){
 }
 function silControls(hazardText, taskText){
   if(silP14Circuit(taskText || '')) return silP14OldC(hazardText, 'Lock out panel');
-  var r = silP14All(taskText || ''), f = r && r.f, first = [], rest = [], also = [], out = [], dup = {}, lines = (hazardText || '').split('\n'), mine = function(l){ var h = SIL_HZ_BY_TEXT[silNorm(l)]; return !!h && h.id.indexOf('H-LO') === 0; };
+  var r = silP14All(taskText || '', SIL_P14_MEMO.deep > 0), f = r && r.f, first = [], rest = [], also = [], out = [], dup = {}, lines = (hazardText || '').split('\n'), mine = function(l){ var h = SIL_HZ_BY_TEXT[silNorm(l)]; return !!h && h.id.indexOf('H-LO') === 0; };
   if(!f && !lines.some(mine)) return silP14OldC(hazardText, taskText);
+  function beside(line){ var out = []; f.others.forEach(function(x){ if(silP14OldH(x).some(function(y){ return silNorm(y) === silNorm(line); })) out = out.concat(silP14OldC(line, x)); }); return out; }
   lines.forEach(function(line){
     var n = silNorm(line), who = [], got = false; if(!n) return;
     if(!f){ if(mine(line)) SIL_HZ_BY_TEXT[n].c.forEach(function(c){ if(c[1] !== 'p14:if hydraulic' || SIL_P14_RX.hyd.test(silP13Low(taskText || ''))) first.push(c[0]); }); else rest.push(line); return; }
@@ -9047,19 +9060,19 @@ function silControls(hazardText, taskText){
     who.forEach(function(j){ var own = silP14Own(line, j, f, taskText); if(own){ got = true; first = first.concat(own); } });
     if(!got){
       if(mine(line)) SIL_HZ_BY_TEXT[n].c.forEach(function(c){ first.push(c[0]); });
-      else if(f.other && !silP14OldC(line, taskText).length){ /* from work beside the job, with nothing in the older engine for the whole step */
-        var near = silP14OldH(f.other).some(function(y){ return silNorm(y) === n; }) ? silP14OldC(line, f.other) : [], same = Object.keys(SIL_P14_NEAR).filter(function(y){ return silNorm(y) === n; })[0];
-        first = first.concat(near.length ? near : same ? SIL_P14_NEAR[same].c : []);
-      } else rest.push(line);
+      else { /* from work beside the job: what the line brings there, and what the older engine has for the whole step */
+        var near = beside(line), same = Object.keys(SIL_P14_NEAR).filter(function(y){ return silNorm(y) === n; })[0];
+        if(f.other && !silP14OldC(line, taskText).length) first = first.concat(near.length ? near : same ? SIL_P14_NEAR[same].c : []); else { rest.push(line); also = also.concat(near); }
+      }
       return;
     }
     if(!["START_L", "START_S", "STORED_L", "STORED_S"].some(function(h){ return silNorm(SIL_P14[h]) === n; })) f.tools.forEach(function(x){ var all = silP14OldC(line, 'use ' + x), plain = silP14OldH('use ' + x).some(function(y){ return silNorm(y) === n; }) ? [] : silP14OldC(line, 'work'); first = first.concat(all.filter(function(y){ return plain.indexOf(y) === -1; })); }); /* a tool the step names keeps its own controls */
     if(n === silNorm(SIL_P14.DROP) && /\bscaffold/.test(f.t)) first.push('C-000609');
     /* another part of the step keeps what the line brings there */
-    if(f.other && silP14OldH(f.other).some(function(y){ return silNorm(y) === n; })) first = first.concat(silP14OldC(line, f.other));
+    first = first.concat(beside(line));
   });
   /* and each job keeps the controls that the line brings there */
-  if(f && SIL_P14_MEMO.deep < 4) f.solo.forEach(function(x){ var q = x !== taskText && silP14All(x); if(q) lines.forEach(function(line){ if(q.rows.some(function(y){ return silNorm(y.text) === silNorm(line); })) { SIL_P14_MEMO.deep++; also = also.concat(silControls(line, x)); SIL_P14_MEMO.deep--; } }); });
+  if(f && SIL_P14_MEMO.deep < 1) f.solo.forEach(function(x){ var q = x !== taskText && silP14All(x, true); if(q) lines.forEach(function(line){ if(q.rows.some(function(y){ return silNorm(y.text) === silNorm(line); })) { SIL_P14_MEMO.deep++; also = also.concat(silControls(line, x)); SIL_P14_MEMO.deep--; } }); });
   function show(s){ var k = silNorm(s), e = SIL_CTRL_EQ[s]; if(!dup[k] && !(e && dup[silNorm(SIL_DATA.controls[e])])){ dup[k] = true; out.push(s); } }
   first.forEach(function(x){ show(SIL_DATA.controls[x] || x); }); if(rest.length) silP14OldC(rest.join('\n'), taskText).forEach(show);
   also.forEach(show);
