@@ -8,8 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
-/* Package 015 rewrites these demolition and removal steps. This suite keeps checking the layers under them, and sil-pkg015.js checks the finished app */
-{ const P15 = /^(?:Remove wall|Demo wall|Demo equipment|Demolish concrete|demolition)$/i, g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !P15.test(t || '') ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
+/* Package 015 rewrites these demolition and removal steps. This suite checks the layers under them, and sil-pkg015.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P15 = /^(?:Remove wall|Demo wall|Demo equipment|Demolish concrete|demolition)$/i, was15 = t => !P15.off && P15.test(t || ''); { const g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was15(t) ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -23,7 +23,7 @@ const L = {}; sec('## 4. ', '**A line kept').split('\n').forEach(l => { const m 
 check('every short name of §4 is read', Object.keys(L).length === 44, Object.keys(L).length + ': ' + Object.keys(L).join());
 const KIND = {Start: ['Unexpected energization', 'Unexpected energization during maintenance'], Stored: ['Stored energy release', 'Stored energy release (hydraulic, pneumatic, gravity, spring)'], Chemical: ['Chemical exposure through skin or inhalation', 'Chemical exposure from lubricants and process fluids']};
 Object.keys(KIND).forEach(k => check('§4 gives both wordings of ' + k, KIND[k].join() === L[k].join(), L[k].join()));
-const older = t => Object.assign(E.silP13OldNotes(t), E.silP13ConfirmNotes(t)), memo = {}, get = t => memo[t] || (memo[t] = {h: E.getSuggestions('hazard', t, {}), n: Object.assign(older(t), E.silP14ConfirmNotes(t))});
+const older = t => Object.assign(E.silP13OldNotes(t), E.silP13ConfirmNotes(t)), memo = {}, get = t => memo[t] || (memo[t] = {h: E.getSuggestions('hazard', t, {}), n: Object.assign(older(t), E.silP14ConfirmNotes(t), was15(t) ? {} : E.silP15ConfirmNotes(t))});
 const id = x => ctlId[norm(x)] || x, pretty = r => r.h.map(x => (r.n[x] ? '?' : '') + (hzId[norm(x)] || x)).join(' | ');
 /* a name as it stands on one step: the wording that step uses */
 const lines = (t, k) => { if(/^H-/.test(k)) return [H(k)]; const w = L[k]; if(!w) throw new Error('unknown name ' + k); if(!KIND[k]) return w; const on = w.filter(x => get(t).h.includes(x)); return on.length ? on : [w[1]]; };

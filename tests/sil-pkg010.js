@@ -8,8 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
-/* Package 015 rewrites these demolition and removal steps. This suite keeps checking the layers under them, and sil-pkg015.js checks the finished app */
-{ const P15 = /^(?:Demolish concrete wall|Demolish tank|Install trash chute|Remove tank with crane|(?:.* and )?demo old wall(?:, .*)?|Remove manhole cover and vault walls|Remove debris and asbestos from tank|Remove vault lid and roof slab|Remove tank|Remove concrete from tank|Remove sludge, sand and debris from tank|Remove sludge and tank)$/i, g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !P15.test(t || '') ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
+/* Package 015 rewrites these demolition and removal steps. This suite checks the layers under them, and sil-pkg015.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P15 = /^(?:Demolish concrete wall|Demolish tank|Install trash chute|Remove tank|Remove tank with crane|Remove manhole cover and vault walls|Remove debris and asbestos from tank|Remove vault lid and roof slab|Remove concrete from tank|Remove sludge, sand and debris from tank)$/i, was15 = t => !P15.off && P15.test(t || ''); { const g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was15(t) ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -32,7 +32,7 @@ const by = rx => E.TASK_TO_HAZARD.find(e => e.haz.some(h => rx.test(h))).haz;
 const MINE = by(/^Blast flyrock exposure$/), DEMO = by(/^Falling debris from demolition$/).concat(by(/^Unstable structure during phased demolition$/)), HOUSE = by(/^Impalement from protruding objects$/);
 const DEMO9 = E.silHazardsLib('Remove old wall').filter(h => DEMO.includes(h));
 const list = s => split(s).map(k => { if(!L[k]) throw new Error('unknown name ' + k); return L[k]; });
-const memo = {}, get = t => memo[t] || (memo[t] = (() => { const h = E.getSuggestions('hazard', t, {}); return {h, n: Object.assign({}, E.silMethodConfirmNotes(t), E.silP6ConfirmNotes(t), E.silP7ConfirmNotes(t), E.silP8ConfirmNotes(t), E.silP9ConfirmNotes(t), E.silP10ConfirmNotes(t))}; })());
+const memo = {}, get = t => memo[t] || (memo[t] = (() => { const h = E.getSuggestions('hazard', t, {}); return {h, n: Object.assign({}, E.silMethodConfirmNotes(t), E.silP6ConfirmNotes(t), E.silP7ConfirmNotes(t), E.silP8ConfirmNotes(t), E.silP9ConfirmNotes(t), E.silP10ConfirmNotes(t), was15(t) ? {} : E.silP15ConfirmNotes(t))}; })());
 /* E: definite; cf: {why: lines} possible, with that note; no: must not show; also: other lines that must show as today */
 function show(n, t, s){
   const r = get(t), P = n + ' ' + t;

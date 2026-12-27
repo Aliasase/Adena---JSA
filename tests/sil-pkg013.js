@@ -8,8 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
-/* Package 015 rewrites these demolition and removal steps. This suite keeps checking the layers under them, and sil-pkg015.js checks the finished app */
-{ const P15 = /^(?:Demo steel beams(?: near excavation)?|Demo steel|Remove steel stairs|Remove beams|Demo block wall and set structural steel columns|Set structural steel columns and demo block wall|Demo concrete columns|Remove trees)$/i, g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !P15.test(t || '') ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
+/* Package 015 rewrites these demolition and removal steps. This suite checks the layers under them, and sil-pkg015.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P15 = /^(?:Demo steel beams(?: near excavation)?|Demo steel|Remove steel stairs|Remove beams|Demo concrete columns|Remove trees|Demo block wall and set structural steel columns|Set structural steel columns and demo block wall)$/i, was15 = t => !P15.off && P15.test(t || ''); { const g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was15(t) ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -29,7 +29,7 @@ const OLDCRANE = ['Suspended load / struck-by', 'Equipment tip-over from overloa
 const FORK = ['Struck-by from equipment', 'Caught-between equipment and fixed object', 'Crushing from equipment movement', 'Tip-over', 'Dropped load from equipment', 'Blind spots around equipment', 'Pedestrian interaction in equipment zones', 'Backing hazard', 'Uneven ground instability'];
 const lines = k => k === 'Weld' ? WELD : k === 'Pins' ? PINS : k === 'Crane' ? CRANE : k === 'Fork' ? FORK : k === 'OldCrane' ? OLDCRANE : k === 'Overhead' ? OVER : /^H-/.test(k) ? [H(k)] : L[k] ? [L[k]] : (() => { throw new Error('unknown name ' + k); })();
 const older = t => Object.assign({}, E.silMethodConfirmNotes(t), E.silP6ConfirmNotes(t), E.silP7ConfirmNotes(t), E.silP8ConfirmNotes(t), E.silP9ConfirmNotes(t), E.silP10ConfirmNotes(t), E.silP11ConfirmNotes(t), E.silP12ConfirmNotes(t));
-const memo = {}, get = t => memo[t] || (memo[t] = {h: E.getSuggestions('hazard', t, {}), n: Object.assign(older(t), E.silP13ConfirmNotes(t))});
+const memo = {}, get = t => memo[t] || (memo[t] = {h: E.getSuggestions('hazard', t, {}), n: Object.assign(older(t), E.silP13ConfirmNotes(t), was15(t) ? {} : E.silP15ConfirmNotes(t))});
 const id = x => ctlId[norm(x)] || x, alone = (t, k) => E.getSuggestions('control', lines(k).join('\n'), {task: t}).map(id);
 const pretty = r => r.h.map(x => (r.n[x] ? '?' : '') + (hzId[norm(x)] || x)).join(' | ');
 /* the conditions of §5: the ones in its table, and the ones written in the step rows */
