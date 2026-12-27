@@ -45,6 +45,7 @@ The app reads only the words of the step. It does not read the job description o
 | E-20 | Label changes in §3: C-000742 also cites 1926.854(c) for wind and weather on a wall. C-000743 cites 1926.853 only for shoring weakened floors. C-000748's cab and water sentence is one way to comply. C-000751 is guidance only | The rule text, as read December 27, 2026 |
 | E-21 | C-000742 gains "Stay off the top of a wall in high wind or bad weather" | 1926.854(c) is an ordinary field condition and no approved control says it for demolition |
 | E-22 | "Reduced communication in noisy areas" stays on jackhammer and saw steps with the old hand signal and radio control. "Vibration exposure from jackhammer", "Fatigue from prolonged vibration" and "Musculoskeletal strain" fold into H-BT-020 and the strain line | The candidate asks for no duplicate vibration lines |
+| E-23 | "Demo", "Demolition" and "Selective demolition" with nothing named get their own set, GENERAL. What comes down, how high and what it is made of are Confirm first | Candidate §6, item 9. Raised by the Codex review of `ae5a5a5`: r1 first read them as a whole building, with collapse stated as fact |
 
 **Checked:** every reused control and hazard number exists in the app with the meaning the candidate gives it. The candidate's C-000718 is about driving, so it is used only for backing and hauling. C-000669 is about drilling, so it is not used; the old 811 and hand dig controls are.
 
@@ -189,6 +190,7 @@ A step that shows a real trench keeps today's trench controls on its trench line
 | MASONRY WALL | Collapse; Falling piece; Hidden; Cuts; Flying; Silica; Strain; Asbestos (CF, surveyed); Below (CF, below); Floor (CF, suspended); Fall (CF, climb); Noise (CF, power); Vibration (CF, hammer) |
 | CEILING | Below; Falling piece; Hidden; Cuts; Flying; Dust; Strain; Collapse (CF, holds); Asbestos (CF, surveyed); Fall (CF, climb); Noise (CF, power) |
 | FINISH | Cuts; Flying; Dust; Strain; Trips; Asbestos (CF, surveyed); Silica (CF, masonry); Hidden (CF, behind); Nails (CF, nails); Noise (CF, power) |
+| GENERAL | Cuts; Flying; Falling piece; Dust; Strain; Trips; Collapse (CF, holds); Below (CF, below); Hidden (CF, behind); Floor (CF, suspended); Opening (CF, opening); Fall (CF, climb); Asbestos (CF, surveyed); Silica (CF, masonry); Glass (CF, glass); Noise (CF, power); Machine nearby (CF, machine) |
 | BUILDING | Collapse; Below; Falling piece; Hidden; Cuts; Flying; Dust; Strain; Trips; Floor (CF, suspended); Opening (CF, opening); Fall (CF, climb); Asbestos (CF, surveyed); Silica (CF, masonry); Glass (CF, glass); Noise (CF, power); Machine nearby (CF, machine) |
 | SLAB | Hidden; Cuts; Flying; Silica; Strain; Trips; Falling piece (CF, suspended); Collapse (CF, holds); Floor (CF, suspended); Opening (CF, opening); Noise (CF, power); Vibration (CF, hammer) |
 | PAVEMENT | Buried; Cuts; Flying; Strain; Trips; Noise (CF, power); Vibration (CF, hammer); Machine nearby (CF, machine); Backing (CF, traffic) |
@@ -206,7 +208,7 @@ A step that shows a real trench keeps today's trench controls on its trench line
 |---|---|---|
 | 1, 2 | Take down wall; Knock out wall | WALL |
 | 3 | Take down ceiling | CEILING |
-| 4 | Gut interior | BUILDING, with Collapse (CF, holds) and without Machine nearby |
+| 4 | Gut interior | GENERAL, with Below and Hidden definite |
 | 5 | Take out cabinets | Falling piece; Cuts; Strain; Hidden (CF, behind); Fall (CF, climb); Dust (CF, dusty); Asbestos (CF, surveyed); Nails (CF, nails) |
 | 6 | Rip out carpet | Cuts; Strain; Trips; Nails (CF, nails); Dust (CF, dusty); Asbestos (CF, surveyed) |
 | 7 | Rip up floor | FINISH, with Falling piece (CF, suspended); Collapse (CF, holds); Floor (CF, suspended); Opening (CF, opening) |
@@ -229,7 +231,8 @@ A step that shows a real trench keeps today's trench controls on its trench line
 
 | # | Step | Shows |
 |---|---|---|
-| 23 | Demolition; Demolish building; Selective demolition | BUILDING |
+| 23 | Demolition; Selective demolition | GENERAL |
+| 23 | Demolish building | BUILDING |
 | 23 | Demo wall; Tear out wall | WALL |
 | 23 | Demo ceiling | CEILING |
 | 23 | Demo floor | As 7 |
@@ -320,7 +323,8 @@ A step that shows a real trench keeps today's trench controls on its trench line
 | 5 | "Demo countertops", "Remove countertop", "Tear out cabinets", "Remove shelving", "Remove lockers" |
 | 6 | "Remove carpet", "Demo carpet", "Pull up carpet" |
 | 7 | "Tear out flooring" |
-| 9, 23 | "Raze building", "Wreck building", "Deconstruct building", "Tear down structure", "Tear down shed", "Demolish structure", "Demo", "Start demo", "Continue demo", "Demo shed", "Disassemble structure" |
+| 9, 23 | "Raze building", "Wreck building", "Deconstruct building", "Tear down structure", "Tear down shed", "Demolish structure", "Demo shed", "Disassemble structure" |
+| 23, as "Demolition" | "Demo", "Start demo", "Continue demo", "Finish demo", "Assist with demo", "Mechanical demolition" (with Machine nearby definite) |
 | 10, 40 | "Disassemble steel", "Remove beam", "Remove joists", "Remove girders", "Remove trusses", "Cut and remove steel", "Demo columns", "Demo beams" |
 | 12, 13 | "Remove asphalt", "Demo asphalt"; "Remove sidewalk", "Demo sidewalk", "Remove curb", "Demo curb" |
 | 14 | "Remove sign" |
@@ -329,7 +333,6 @@ A step that shows a real trench keeps today's trench controls on its trench line
 | 19 | "Install temporary walls" and "Install temporary protection" (without Asbestos), "Control dust" and "Spray water for dust" (Dust, and Slips on wet surfaces) |
 | 20 | "Sort scrap" |
 | 24, 27 | "Remove VCT", "Pull up tile", "Pull up flooring", "Demo flooring", "Demo sheetrock" |
-| 26 | "Finish demo" (as "Demo": the word "finish" is not drywall finishing) |
 | 30, 31 | "Remove concrete", "Remove slab", "Remove concrete slab", "Demo slab", "Break up concrete", "Break up slab" |
 | 32 | "Remove block wall", "Demo CMU wall", "Remove brick", "Demo masonry" |
 | 33 | "Use jackhammer", "Operate jackhammer" |
@@ -419,7 +422,8 @@ The 62 steps, the wordings under them, every line in §4 picked alone, every ste
 | Remove light fixtures (Shock, definite) | Remove light fixtures (Collapse) |
 | Demo pipe, pressure alone (C-000747, C-000695) | Remove pipe (any change from today) |
 | Strip drywall (Falling piece) | Sand drywall (any change from today) |
-| Demo (Collapse, Asbestos as CF) | Demo (Silica, definite; it shows as CF) |
+| Demo (Collapse, CF; C-000112 on cuts) | Demo (Collapse, definite; it shows as CF) |
+| Demolish building (Collapse, definite) | Start demo (Silica, definite; it shows as CF) |
 
 ## 8. Still open
 
