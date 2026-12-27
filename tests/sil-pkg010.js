@@ -161,7 +161,7 @@ check('the notes reach the drawer', html.includes('silP10ConfirmNotes(sourceText
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000683' && k <= 'C-000692'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-CS-/.test(h.id));
-check('197 hazards, 1 of them H-CS', E.SIL_DATA.hazards.length === 197 && NEWH.length === 1); check('721 controls, 10 of them new', Object.keys(E.SIL_DATA.controls).length === 721 && NEWC.length === 10);
+check('201 hazards, 1 of them H-CS', E.SIL_DATA.hazards.length === 201 && NEWH.length === 1); check('731 controls, 10 of them new', Object.keys(E.SIL_DATA.controls).length === 731 && NEWC.length === 10);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-010-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '', want = row.split('|')[3].trim().split('; ').map(x => { const m = /^(C-\d+)(?: \*\((.*)\)\*)?$/.exec(x); return m[1] + '|p10:' + (m[2] ? 'if ' + m[2] : ''); }); check('approved record and conditions ' + h.id, h.c.map(r => r.join('|')).join(';') === want.join(';'), h.c.map(r => r.join('|')).join(';')); h.c.forEach(r => { if(/^p10:if /.test(r[1])) check('known condition ' + r[1], String(E.silP10Cond).includes("'" + r[1].slice(7) + "'")); }); });
