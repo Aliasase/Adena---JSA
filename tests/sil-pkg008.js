@@ -8,6 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+/* Package 015 rewrites these demolition and removal steps. This suite keeps checking the layers under them, and sil-pkg015.js checks the finished app */
+{ const P15 = /^(?:Demo wall(?: (?:away from|near|beside|next to|behind) .*)?)$/i, g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !P15.test(t || '') ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -224,8 +226,8 @@ E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id)).forEach(h => { const got = E
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000658' && k <= 'C-000671'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-DR-/.test(h.id));
-check('201 hazards, 5 of them H-DR', E.SIL_DATA.hazards.length === 201 && NEWH.length === 5);
-check('731 controls, 14 of them new', Object.keys(E.SIL_DATA.controls).length === 731 && NEWC.length === 14);
+check('205 hazards, 5 of them H-DR', E.SIL_DATA.hazards.length === 205 && NEWH.length === 5);
+check('741 controls, 14 of them new', Object.keys(E.SIL_DATA.controls).length === 741 && NEWC.length === 14);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-008-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '';

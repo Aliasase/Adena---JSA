@@ -1,0 +1,84 @@
+> **Repository Record (AD-008 §6):** Implementation record for build v1.5.3-p1 — SIL Package 015 (Demolition, r3) built into the suggestion engine. Lane 2: needs the Architect's APPROVE on the exact head SHA and the Product Owner's authorization of that SHA before merge. Merging publishes to GitHub Pages; the Cloudflare site (jsa.sentriqsi.com) changes only when the Product Owner deploys. The Product Owner checks it there on iPad and iPhone after the deploy, and rolls back if it fails (rule of December 23, 2026).
+
+# Safety Intelligence Library Engine — v1.5.3-p1
+
+**Authority:** `SIL-PKG-015-RECONCILED.md` r3 (Architect review of `91589ff45569d1d9f2bac24d97f42620e7ca85f6`: APPROVE, comment 8130268283; merged by the PO's authorization as `492c745`, December 27, 2026) · PO request of December 27, 2026 ("Merge PR 60 and build", recorded in PR #60)
+**Branch:** `feat/pkg015-build` · **Build:** `APP_VERSION 1.5.3`, `APP_BUILD p1`, `CACHE_NAME adena-jsa-v1.5.3-p1`
+**Base:** v1.5.2-p1 (app as merged at `0f69b6a`; `main` at `492c745`). The earlier engine records still apply unless changed below.
+**Rollback:** branch `rollback/v1.5.2-p1` (`0f69b6a`, the v1.5.2-p1 app).
+
+## 1. What changed in the application
+
+| Area | Change |
+|---|---|
+| SIL data (`SIL_DATA`) | 4 hazards, H-DM-001 to H-DM-004, and 10 controls, C-000742 to C-000751, with the conditions of `SIL-PKG-015-RECONCILED.md` §2. No existing control text changed |
+| SIL engine | A new layer in front of the earlier packages. It reads a step for the jobs of §5 (`silP15Read`). If it finds one, it shows that step's lines, keeps every other line the step showed before unless §6 names it, and sets what each line brings when picked alone (`silP15Build`, `silP15Own`, §4). If it finds none, the answer of the Package 014 layer goes out unchanged. That layer is unchanged under `silHazards14` and `silControls14` |
+| Suggestion drawer | A conditional line carries a "Confirm first" note that states its own condition (`silP15ConfirmNotes`), worded as in §5 |
+| Version identifiers | Header comment, `<meta application-version>`, `APP_VERSION 1.5.3`, `APP_BUILD p1`; `sw.js` `CACHE_NAME adena-jsa-v1.5.3-p1` |
+
+**Unchanged:** storage and saved JSAs; signatures and revision acknowledgment; PDF, print and sharing; branding; the HIGH RISK banner; the lab page, the demo page and the library export. A saved JSA keeps its text.
+
+## 2. Counts as implemented
+
+| Item | Before | Now |
+|---|---|---|
+| Hazards in the app | 201 | 205 |
+| Controls in the app | 731 | 741 |
+| Policies | 10 | 10 |
+
+## 3. Tests
+
+| Suite | Result |
+|---|---|
+| `tests/sil-pkg015.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the ordinary items; the words that change a step; every line of §4 picked alone, with its controls in order; lines kept from an older JSA; the pairs of §7; two jobs in one step; tools, machines, access and places named in a step; the steps named in §6 and others that must not change, with lines, notes and controls compared with the layer under this one; and the app's words compared with the approved file. The step names, sets, notes, short names and wordings are read from the approved file | 19,645 pass, 0 fail |
+| `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
+| `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
+| `tests/sil-pkg003.js`, `sil-pkg005.js` | 1,174 and 4,958 pass, 0 fail — two library counts each |
+| `tests/sil-pkg004.js`, `sil-pkg006.js` to `sil-pkg014.js` | 1,411, 515, 1,610, 3,896, 7,238, 3,181, 8,163, 4,834, 6,327 and 22,394 pass, 0 fail — library counts (except 004) and the demolition steps below. 013 and 014 also name this package's notes in their drawer check, and 014 no longer names version 1.5.2 |
+| `tests/cf-deploy-pinned.test.sh` | 19 pass, 0 fail |
+| Script syntax (every inline script and `sw.js`) | pass |
+| `tests/browser-functional.js`, `tests/browser-update-path.js` | **not run** — no browser in the Engineer's environment. The PO's check on the live app covers loading, the update from v1.5.2-p1, the "Confirm first" notes, saved JSAs and offline use |
+
+**Older expectations that changed, each because the approved r3 says so.** Suites 004 and 006 to 014 used some demolition and removal steps as examples of "keeps what it showed before". r3 rewrites those steps. No check was deleted or loosened: near its top, each of these suites now names the steps, and checks them on the layer under this one (`silHazards14`, `silControls14`), where they still pass word for word. `sil-pkg015.js` checks what the finished app shows.
+
+| Suite | Steps checked on the layer below | From |
+|---|---|---|
+| 004 | "Demolish roof slab and remove debris with crane", "Remove roof decking and lift debris with crane" | §5, steps 30, 39 and 50 |
+| 006 | "Demo reinforced concrete" | §5, step 30 |
+| 007 | "Jackhammer concrete", "Place concrete in wall forms and jackhammer old curb" | §5, step 33; E-22 |
+| 008, 009, 010, 011 | "Demo wall", "Demo old wall", "Demolish wall" and "Demolish concrete wall", alone and beside those packages' own steps; "Demo concrete slab" | §5, steps 23 and 30 |
+| 010 | "Demolish tank", "Remove tank" (alone, with a crane, with sludge); concrete, debris, asbestos, a vault wall or a roof slab taken out of a space; "Install trash chute" | §5, steps 43, 50, 53 and 57 |
+| 011 | "Demo pipe", "Demo duct", "Demo conduit", "Remove valve"; "Remove pipe insulation, ceiling tile and conduit"; "Remove duct and wall panels" | §5, step 46, the ordinary items and UNCLEAR |
+| 012 | "Remove trees" and its variants, stumps, brush, fence and barricades; "Demobilize" | §5, steps 58, 59 and 62; E-14 |
+| 013 | "Demo steel", "Demo steel beams", "Remove beams", "Remove steel stairs", "Demo concrete columns", a block wall beside steel columns, "Remove trees" | §5, steps 39, 40 and 58 |
+| 014 | "Remove wall", "Demo wall", "Demo equipment", "Demolish concrete" and the word "demolition" | §5, steps 23, 24, 30 and 42 |
+
+**Side by side with v1.5.2-p1.** 5,093 phrases, taken from the earlier suites and the Engineer's step lists, were run through the v1.5.2-p1 app and this one. 4,994 are not read by this package, and for them the lines, their order, the notes, the controls of each line alone and the controls of all lines together are the same. The other 99 are demolition and removal steps: each keeps every old line that §6 doesn't take off, and every line this package adds brings a control.
+
+**Joined steps.** 3,780 random pairs of steps ("Demo wall and haul debris") were checked for lines, certainty and controls lost by joining them. Seven were flagged, all odd pairings no crew would write in one step.
+
+## 4. Engineer decisions made during implementation (for Architect validation)
+
+| # | Decision | Why |
+|---|---|---|
+| ED-P15-1 | The version is 1.5.3 | One package, one patch number |
+| ED-P15-2 | **Ordinary ways of writing the listed steps are read too**, with no new words shown: "Wall demo", "Ceiling removal", "Demo existing walls", "Selective demo of ceiling", "Rip out bathroom", "Take apart equipment", "Break and remove concrete", "Load rubble", "Demo prep" (as "Set up demo area"), "Demo cleanup" (as "Clean up after demo"), "Set up barricades for demo", "Mark demo area", "Throw debris down chute" (as "Use debris chute"). A place, a size or an ordinary describing word in front of the thing is skipped | "The rule" in r3 |
+| ED-P15-3 | Not read, so today's lines stay: "Demo platform", "Demo handrail", "Demo scaffold", "Demo utilities", "Demo ramp", "Demo soffit", "Strip floor", "Remove temporary structure", "Remove rebar mat" and other wordings §5 doesn't name. The UNCLEAR things are read with "remove" only | "These only" in §5; §6 |
+| ED-P15-4 | "Cut deck openings" and "Cut hole in deck" are not read. "Cut opening in roof" is not read either | They are steel erection and roofing steps (Packages 013 and 005), and §5 names a floor and a wall |
+| ED-P15-5 | **Two jobs in one step both show**, definite over Confirm first. A verb covers the things listed after it ("Demo walls, ceiling and floor"), and "remove and replace door" covers the door twice. "Demo and haul off concrete" reads as the concrete and its debris. Work that isn't in this package keeps the lines, certainty and controls it brings by itself | §5, "Two named services"; the mixed steps of Packages 007 to 014 |
+| ED-P15-6 | A tool, machine, access method or place in the step keeps the lines it brings today, with their certainty: "Demo wall on roof" shows the fall line as definite, "Load debris with forklift" shows Machine nearby and the forklift lines as definite | "The rule" in r3; an exposure the step names is definite |
+| ED-P15-7 | Work that gets a place ready ("Shut off power for demo", "Lock out power before demo", "Cover floor openings before demolition") shows what the same step shows without "for demo". The demolition lines come off, and C-000747 leads on Hidden, Buried, Shock, Pressure and Gas | §5, "Before demo"; §4, "Before demolition" |
+| ED-P15-8 | A demolition named only as going on nearby ("Remove tools during demolition") keeps today's demolition lines, and does not make the step actual demolition | An exposure the step names always shows |
+| ED-P15-9 | The eleven ordinary removals of E-14 read as the approved step with the rest of the words kept: "Remove trees with chainsaw" reads as "Clear trees with chainsaw", and the plain "Clear trees" lines stay too. "Tear down fence" and "Dismantle fence" read as "Take down fence"; "Take down fence" itself is untouched | E-14 |
+| ED-P15-10 | C-000701 comes on the asbestos line when the step names insulation and when the line's own note is "only if it is insulated" (equipment, pipe, duct, conduit) | §4, "C-000701 *(insulation)*". It also keeps the control "Demo pipe" brought on that line |
+| ED-P15-11 | C-000695 comes on Contents on demolishing pipe, where Pressure is definite. On a tank it comes only when pressure is named | §2 and the pair in §7 |
+| ED-P15-12 | "Disconnect gas line", "Disconnect water and gas" and "Demo water line" are read. The electrical lines come off when only gas, water or steam is named | §5, "Water, steam or air", "Gas" |
+| ED-P15-13 | "Demo roof deck" shows H-FP-001 as its edge line. It showed no fall line before | §5, step 39, needs an edge line, and §5 gives it "Remove roof decking" as its reading |
+| ED-P15-14 | The eight electrical panel lines also come off "roof panels" and "metal roof panels", which read as roofing. The seven drywall lines also come off "Tape off demo area" | The same reasons as §6 gives |
+| ED-P15-15 | H-DF-022 and the two pouring lines come off every step that only takes something out ("Remove plaster", "Load concrete debris", "Demo tile with chipping hammer"). They stay when the step names pouring or grouting | §5, "Hardened concrete never brings wet cement burns" |
+| ED-P15-16 | "Remove steel beam with crane" and "Remove rooftop unit with crane" are read, and keep their rigging lines. "Rig and remove equipment" and "Remove and lift equipment" are not | §6 names "Rig and remove equipment" |
+| ED-P15-17 | "Slab on grade forms", "finish slab", drill steel, guy wires, manhole and manway covers, a lift hill chain and an electrical panel are not the thing being demolished | §6 |
+
+## 5. Still open
+
+`SIL-UNRESOLVED-REGISTER.md`: P15-U1 and P15-U2 stay open.

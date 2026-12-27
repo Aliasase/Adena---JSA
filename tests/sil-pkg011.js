@@ -8,6 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+/* Package 015 rewrites these demolition and removal steps. This suite keeps checking the layers under them, and sil-pkg015.js checks the finished app */
+{ const P15 = /^(?:Demo pipe|Demo duct|Demo conduit|Remove valve|Remove pipe insulation, ceiling tile and conduit|Remove duct and wall panels|(?:.* and )?demolish wall(?:, .*)?)$/i, g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !P15.test(t || '') ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -248,7 +250,7 @@ check('the notes reach the drawer', html.includes('silP11ConfirmNotes(sourceText
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const CT = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000693' && k <= 'C-000703'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-PE-/.test(h.id));
-check('201 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 201 && NEWH.length === 3); check('731 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 731 && NEWC.length === 11);
+check('205 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 205 && NEWH.length === 3); check('741 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 741 && NEWC.length === 11);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-011-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + CT(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || ''; check('approved record ' + h.id, row.length > 0); check('approved controls ' + h.id, (row.match(/C-\d{6}/g) || []).join() === h.c.map(r => r[0]).join(), h.c.map(r => r.join('|')).join(';')); h.c.forEach(r => check('condition ' + h.id + ' ' + r[0], /^C-0001(09|10)$/.test(r[0]) ? r[1] === 'p11:if a test hose is named' : r[1] === 'p11:', r[1])); });

@@ -9,6 +9,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const code = html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2);
 const E = {}; vm.createContext(E); vm.runInContext(code, E);
+/* Package 015 rewrites these demolition and removal steps. This suite keeps checking the layers under them, and sil-pkg015.js checks the finished app */
+{ const P15 = /^(?:Demolish roof slab and remove debris with crane|Remove roof decking and lift debris with crane)$/i, g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !P15.test(t || '') ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}; E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
 const ctlId = {}; Object.keys(E.SIL_DATA.controls).forEach(k => { ctlId[norm(E.SIL_DATA.controls[k])] = k; });

@@ -8,6 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+/* Package 015 rewrites these demolition and removal steps. This suite keeps checking the layers under them, and sil-pkg015.js checks the finished app */
+{ const P15 = /^(?:Remove trees(?: with chainsaw| with excavator)?|Remove fallen tree|Tree removal|Remove (?:tree )?stumps?|Remove brush|Remove fence|Remove barricades|Demobilize)$/i, g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !P15.test(t || '') ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -167,7 +169,7 @@ check('the notes reach the drawer', html.includes('silP11ConfirmNotes(sourceText
   check('600 odd word orders all return suggestions once, without an error, and never change a line of today', !bad, bad); }
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3, §5) ---------- */
 const CT = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000704' && k <= 'C-000721'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-SW-/.test(h.id));
-check('201 hazards, 6 of them H-SW', E.SIL_DATA.hazards.length === 201 && NEWH.length === 6); check('731 controls, 18 of them new', Object.keys(E.SIL_DATA.controls).length === 731 && NEWC.length === 18);
+check('205 hazards, 6 of them H-SW', E.SIL_DATA.hazards.length === 205 && NEWH.length === 6); check('741 controls, 18 of them new', Object.keys(E.SIL_DATA.controls).length === 741 && NEWC.length === 18);
 NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + CT(k) + ' |')));
 NEWH.forEach(h => { const row = h.c.map(r => r[0] + (r[1] === 'p12:' ? '' : ' *(' + r[1].slice(4) + ')*')).join('; '); check('approved record ' + h.id, spec.includes('| ' + h.id + ' | ' + h.t + ' | ' + row + ' |'), row); });
 Object.values(E.SIL_P12_NOTE).forEach(n => check('approved note condition: ' + n, spec.includes('only if ' + n), n)); check('the suite and the app hold the same conditions', Object.keys(W).every(k => W[k] === E.SIL_P12_NOTE[k]) && Object.keys(W).length === Object.keys(E.SIL_P12_NOTE).length);

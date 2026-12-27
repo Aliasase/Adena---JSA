@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 015, Demolition, r3. Engineer reconciliation of the Architect candidate (`SIL-PKG-015.md`) with the app (v1.5.2-p1) and the registries. **Not approved.** It needs the Architect's review and the Product Owner's authorization of the same commit. Nothing in the app has changed.
+> **Repository Record (AD-008 §6):** Package 015, Demolition, r3. Engineer reconciliation of the Architect candidate (`SIL-PKG-015.md`) with the app (v1.5.2-p1) and the registries. **Approved:** Architect review of `91589ff`: APPROVE; merged by the PO as `492c745`, December 27, 2026. Implemented in build v1.5.3-p1 (`SIL-ENGINE-v1.5.3.md`). The text below is the approved r3.
 
 # SIL Package 015 — Demolition: Reconciled, r3
 
