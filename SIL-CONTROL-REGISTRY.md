@@ -31,7 +31,7 @@
 | C-000704 to C-000721 | Package 012 r6 (`SIL-PKG-012-RECONCILED.md`, site work and general steps; Architect review of `2b2f1e2`: APPROVE; merged by the PO as `e39614d`, December 25, 2026; implemented v1.5.0-p1). |
 | C-000722 to C-000731 | Package 013 r2 (`SIL-PKG-013-RECONCILED.md`, steel erection; Architect review of `8b7b7f8`: APPROVE; merged by the PO as `43e62b1`, December 25, 2026; implemented v1.5.1-p1). |
 | C-000732 to C-000741 | Package 014 r2 (`SIL-PKG-014-RECONCILED.md`, lockout and maintenance; Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026; implemented v1.5.2-p1). Next available: **C-000742**. |
-| C-000742 to C-000751 | **Proposed, not approved** — Package 015 r1 (`SIL-PKG-015-RECONCILED.md`, demolition; PR #60). Reserved so the numbers are not reused. |
+| C-000742 to C-000751 | **Proposed, not approved** — Package 015 r2 (`SIL-PKG-015-RECONCILED.md`, demolition; PR #60). Reserved so the numbers are not reused. |
 | C-000406 to C-000407 | PO field testing of v1.4.1-dev1 (ED-1 clamp-type anchors); C-000406 revised and C-000407 accepted by the Architect disposition of dev2 |
 | C-000408 to C-000418 | Architect supplemental directive — temporary fall protection anchorage connectors (v1.4.1-dev4) |
 
