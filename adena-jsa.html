@@ -9146,7 +9146,7 @@ var SIL_P15_SET = {
 };
 /* what each job of §5 shows. In a4 the work itself is demolition, so the cuts line leads with C-000112 (§4). In take the job takes something down, so a machine can be doing it */
 var SIL_P15_JOB = (function(S, but){ return {
-  wall: {s: S.WALL, a4: 1, take: 1}, loadwall: {s: but(S.WALL, 'BELOW'), a4: 1, take: 1}, drywall: {s: but(S.WALL, 'COLL?holds'), a4: 1, take: 1, off: ['drywall']}, cladding: {s: but(S.WALL, 'COLL?holds BELOW'), a4: 1, take: 1, off: ['panel']}, masonry: {s: S.MASONRY, a4: 1, take: 1, hard: 1},
+  wall: {s: S.WALL, a4: 1, take: 1, off: ['wood']}, loadwall: {s: but(S.WALL, 'BELOW'), a4: 1, take: 1, off: ['wood']}, drywall: {s: but(S.WALL, 'COLL?holds'), a4: 1, take: 1, off: ['drywall']}, cladding: {s: but(S.WALL, 'COLL?holds BELOW'), a4: 1, take: 1, off: ['panel']}, masonry: {s: S.MASONRY, a4: 1, take: 1, hard: 1},
   ceiling: {s: S.CEILING, a4: 1, take: 1}, ceilgrid: {s: S.CEILING, a4: 1, take: 1, off: ['drywall']}, interior: {s: but(S.GENERAL, 'BELOW HIDDEN'), a4: 1, take: 1}, cabinets: {s: S.CABINETS, a4: 1, take: 1}, carpet: {s: S.CARPET, a4: 1, take: 1}, floor: {s: but(S.FINISH, 'PIECE?suspended COLL?holds FLOOR?suspended OPEN?opening'), a4: 1, take: 1, flat: 1, deck: 1}, finish: {s: S.FINISH, a4: 1, take: 1, flat: 1}, scrape: {s: but(S.FINISH, '-HIDDEN'), take: 1, flat: 1},
   building: {s: S.BUILDING, a4: 1, take: 1}, general: {s: S.GENERAL, a4: 1, take: 1, off: ['drywall']}, steel: {s: S.STEEL, a4: 1, take: 1, metal: 1}, slab: {s: S.SLAB, a4: 1, take: 1, flat: 1, hard: 1}, chip: {s: S.SLAB, take: 1, flat: 1, hard: 1}, jack: {s: but(S.SLAB, 'NOISE VIB SIGNAL'), take: 1, flat: 1, hard: 1}, runjack: {s: but(S.SLAB, 'NOISE VIB SIGNAL SILICA?masonry HIDDEN?behind DUST?dusty'), flat: 1, hard: 1},
   pavement: {s: S.PAVEMENT, a4: 1, take: 1, flat: 1, hard: 1}, sidewalk: {s: but(S.PAVEMENT, 'SILICA'), a4: 1, take: 1, flat: 1, hard: 1}, jackpavement: {s: but(S.PAVEMENT, 'SILICA NOISE VIB SIGNAL'), take: 1, flat: 1, hard: 1}, footing: {s: 'BURIED CUTS FLY SILICA STRAIN TRIPS COLL?holds NOISE?power VIB?hammer IMPALE?rebar NEAR?machine CAVE?dig DIGFALL?dig', a4: 1, take: 1, hard: 1, off: ['trench', 'pour']},
@@ -9348,6 +9348,7 @@ function silP15Read(text){
   P.forEach(function(p, i){ var n = jobs.length; read(p, i); p.job = jobs.length > n; });
   function read(p, i){
     var v = p.v, w = p.w, r = p.r, c, k, raw = p.raw;
+    if(v === 'other' && /^(?:lift|hoist|lower|fly|pick|rig|sling|crane)/.test(w) && /\b(?:debris|rubble)\b/.test(r) && jobs.some(function(j){ return (SIL_P15_JOB[j.k] || {}).a4; })){ rest.push(raw); jobs.push({k: 'demodebris', as: '', np: 'debris', x: '', raw: 'haul debris', v: 'load', w: 'load'}); return; } /* "remove roof decking and lift debris with crane" */
     if(v === 'other'){ var pre = /^(.+?) (?:before|for|prior to|ahead of) (?:the )?(?:\w+ )?demo(?:lition)?$/.exec(raw); if(pre) jobs.push({k: 'before', as: pre[1], np: '', x: '', raw: raw, v: v, w: w}); else rest.push(raw); return; }
     if(p.had && i && P[i - 1].r && (P[i - 1].tool || /\b(?:with|using|by) /.test(' ' + P[i - 1].r)) && /^(?:(?:the|an?|jack|chipping|demo|cut-?off|cutting|concrete|hand|power|hammer) )*(?:(?:jack)?hammers?|saws?|torch|torches|grinders?|breakers?|chisels?|drills?)$/.test(raw)){ r = raw; p.had = false; }
     if(!p.had && i && P[i - 1].r && (P[i - 1].tool || /\b(?:with|using|by(?! hand\b)) /.test(' ' + P[i - 1].r) || / by hand$/.test(' ' + P[i - 1].r) && SIL_P15_RX.with.test(' with ' + r + ' ')) && /^(?:(?:the|an?) )?(?:[\w-]+ ){0,2}[\w-]+$/.test(r)){ /* "with excavator and sledgehammer", "by hand and excavator": the same job done with the next tool too, so each tool brings its own lines */
@@ -9370,6 +9371,7 @@ function silP15Read(text){
   }
   var runs = []; P.forEach(function(p){ if(p.job || p.tool) return void runs.push(''); var z = runs.length - 1; if(runs[z]) runs[z] += p.sep.replace(/ *; */, ' and ') + p.src; else if(p.had || !p.after) runs.push(p.src); else runs.push(''); }); runs = runs.filter(Boolean);
   if(!runs.length && rest.length > 1) rest.push(rest.join(', ')); runs.forEach(function(x){ rest.push(x); }); if(runs.length > 1) rest.push(runs.join(' and ')); /* the other work as it was written, "test and adjust ride brakes" */
+  jobs.forEach(function(j, i){ var d = {debris: 'demodebris', dropdebris: 'dropdemo', dropfloor: 'dropfloordemo'}[j.k]; if(d && /\b(?:debris|rubble)\b/.test(j.np) && jobs.slice(0, i).some(function(q){ return (SIL_P15_JOB[q.k] || {}).a4 && !q.as; })) j.k = d; }); /* debris handled after a demolition job in the same step is that job's debris (E-24) */
   jobs.forEach(function(j){ j.own = ' ' + j.w + ' ' + j.np + ' ' + j.x + ' '; j.all = j.own + (j.tool || j.x === tail ? '' : ' , ' + tail) + (said.length ? ' , ' + said.join(' , ') : '') + ' '; if(jobs.length === 1) j.own = j.all; j.solo = jobs.length === 1 && !rest.length; });
   return {jobs: jobs, rest: rest, said: said, soft: soft};
 }
@@ -9408,6 +9410,7 @@ function silP15Set(j){
   if(ground && !upper){ del('FLOOR'); if(J.flat || j.k === 'footing') ['COLL', 'PIECE', 'OPEN', 'FALL'].forEach(function(n){ del(n, true); }); if(j.k === 'window' || j.k === 'door'){ var i = at('WOPEN'); if(i !== -1 && !SIL_P15_SAID.drop.test(T)) S[i][1] = 'drop'; } }
   if(upper){ if(slab){ sure('COLL'); sure('PIECE'); } if((slab && j.k !== 'chip' || j.k === 'floor') && at('FLOOR') !== -1) put('FLOOR'); /* the floor itself is coming out */ if(j.mach && at('FLOOR') !== -1 || J.deck) put('FLOOR'); if(j.k === 'window' || j.k === 'door') put('WOPEN'); }
   /* trucks and chutes */
+  if(J.waste && at('HOUSEFALL') !== -1 && /\b(?:from|on|at|off) (?:the )?(?:ground|grade)\b/.test(T) && !/\b(?:bed|roof|ladders?|platform|scaffold\w*|top of)\b/.test(T)) S[at('HOUSEFALL')][1] = 'climb'; /* work from the ground */
   j.chute = !!J.chute || J.waste && X.chute.test(T); j.truck = !!J.waste && X.truck.test(T); var bed = J.waste && (/^(?:load|haul|throw|toss|drop|dump|pitch|mov|dispos)/.test(j.w) ? /\b(?:climb\w*|stand\w*|tarp\w*|from (?:the |a )?(?:truck|trailer) ?bed)\b/ : X.bed).test(T); if(j.truck || bed){ put('BACKING'); put('SHIFT'); put('TRUCK', bed ? '' : 'bed'); }
   if(/^cut/.test(j.v) && J.util && !el && /^cutcap$/.test(j.v)){ /* cutting and capping always opens the line */ }
   return S;
@@ -9420,28 +9423,32 @@ function silP15Note(list){
   w = w.filter(function(x, i){ return w.indexOf(x) === i; }).sort(function(a, b){ return /\. /.test(a) - /\. /.test(b); }); return pre + w.map(function(x, i){ return i < w.length - 1 ? x.replace(/\. .*$/, '') : x; }).join(', or ');
 }
 /* {f, rows} for a step this package reads, or null */
+var SIL_P15_BESIDE = /\b(?:near|beside|next to|around|close to|adjacent to|under|below|above|over|during|while|inside)\b.*\bdemo(?:lition|lish\w*|ing)?\b(?! (?:saws?|hammers?|debris))/;
 function silP15Build(text){
   var f = silP15Read(text); if(!f.jobs.length) return null;
   var L = SIL_P15, rows = [], by = {}, at = {}, off = {}, X = SIL_P15_RX, old = silP15OldH(text), notes = silP15OldNotes(text);
   function put(h, sure, why, note, old2){ var r = at[h]; if(!r){ rows.push(r = at[h] = {text: h, e: false, why: [], notes: [], note: '', old: !!old2}); } if(sure) r.e = true; else if(why && r.why.indexOf(why) === -1) r.why.push(why); else if(note && r.notes.indexOf(note) === -1) r.notes.push(note); }
   function drop(list){ list.forEach(function(h){ off[h] = true; }); }
+  /* demolition going on beside other work ("remove tools during demolition"): what can fall or collapse on that work, never the lines of doing the demolition */
+  function beside(j){ if(!SIL_P15_BESIDE.test(' ' + (j.raw || '') + ' ' + (j.all || ''))) return; j.beside = true; [[L.BELOW, ''], [L.COLL, 'weak']].forEach(function(x){ put(x[0], !x[1], x[1] ? SIL_P15_NOTE[x[1]] : ''); (j.show = j.show || {})[x[0]] = x[1] || 'sure'; (by[x[0]] = by[x[0]] || []).push(j); }); }
   f.jobs.forEach(function(j){
     var J = SIL_P15_JOB[j.k], mine = {}, S;
     if(j.k === 'fence') { j.as = 'take down fence'; } 
     if(j.as){
       j.a4 = /\bdemo/.test(' ' + j.w + ' '); j.S = []; j.base = j.as; if(j.x && j.k !== 'before') j.as += ' ' + j.x;
+      if(SIL_P15_BESIDE.test(' ' + j.as) && !/\bdemo/.test(j.base)) j.as = (' ' + j.as).replace(SIL_P15_BESIDE, '').replace(/ +/g, ' ').trim() || j.base; /* that work itself, without the demolition beside it */
       var n = silP15OldNotes(j.as), eq = /\b(?:from|on|off|of|in) (?:the |an? )?(?:[\w-]+ ){0,2}(?:equipment|machin(?:es?|ery)|pumps?|motors?|compressors?|generators?|engines?|fork ?lifts?|lifts?|trucks?|excavators?|skid ?steers?|loaders?|cranes?|tools?|units?|fans?|air handlers?|presses|press|welders?)\b/.test(j.x);
       if(j.base && j.base !== j.as){ var n0 = silP15OldNotes(j.base); silP15OldH(j.base).forEach(function(h){ (by[h] = by[h] || []).push(j); put(h, !n0[h], '', n0[h]); }); }
-      silP15OldH(j.as).forEach(function(h){ if((by[h] = by[h] || []).indexOf(j) === -1) by[h].push(j); put(h, !n[h] || eq && (h === L.MSTART || h === 'Pinch points from rotating or moving parts'), '', n[h]); });
-      drop(SIL_P15_FOURTEEN); return;
+      var nearby = SIL_P15_BESIDE.test(' ' + (j.raw || '') + ' ' + (j.all || '')) && !/\bdemo/.test(j.base); silP15OldH(j.as).forEach(function(h){ if(nearby && SIL_P15_FOURTEEN.indexOf(h) !== -1) return; if((by[h] = by[h] || []).indexOf(j) === -1) by[h].push(j); put(h, !n[h] || eq && (h === L.MSTART || h === 'Pinch points from rotating or moving parts'), '', n[h]); });
+      drop(SIL_P15_FOURTEEN); if(nearby) beside(j); return;
     }
     S = j.S = silP15Set(j); j.show = {};
     S.forEach(function(x){
       (x[0] === 'MACH' ? SIL_P15_MACH : [x[0] === 'CUTS' ? silP15CutLine(j) : (x[0] === 'START' || x[0] === 'STORED') && J.mach ? L['M' + x[0]] : L[x[0]]]).forEach(function(h){ put(h, !x[1], x[1] ? SIL_P15_NOTE[x[1]] : ''); if(!j.show[h]) j.show[h] = x[1] || 'sure'; (by[h] = by[h] || []).push(j); mine[h] = true; });
     });
     /* what comes off (§6) */
-    var T = j.all, gone = !j.a4 && !J.prep && /\b(?:near|beside|next to|around|close to|adjacent to|under|below|above|over|during|while|inside)\b.*\bdemo(?:lition|lish\w*|ing)?\b(?! (?:saws?|hammers?|debris))/.test(T) ? [] : SIL_P15_FOURTEEN.slice(); /* demolition beside the job keeps its lines */
-    (J.off || []).forEach(function(o){ if(o === 'drywall' && /\b(?:hang\w*|tap(?:e|ing) (?:and|&|joints|drywall|seams)|sand\w*|mud\w*)\b/.test(text.toLowerCase()) || o === 'trench' && j.dig || o === 'panel' && X.electric.test(T) || o === 'wiring' && X.electric.test(T)) return; gone = gone.concat(SIL_P15_OFF[o]); });
+    var T = j.all, gone = SIL_P15_FOURTEEN.slice(); if(!j.a4 && !J.prep) beside(j);
+    (J.off || []).forEach(function(o){ if(o === 'wood'){ if(!/\b(?:wood\w*|timber|lumber|2 ?x ?\d+s?)\b/.test(j.own) || /\bmetal\b/.test(j.own)) return; o = 'drywall'; } /* taking down wood framing finishes no drywall */ if(o === 'drywall' && /\b(?:hang\w*|tap(?:e|ing) (?:and|&|joints|drywall|seams)|sand\w*|mud\w*)\b/.test(text.toLowerCase()) || o === 'trench' && j.dig || o === 'panel' && X.electric.test(T) || o === 'wiring' && X.electric.test(T)) return; gone = gone.concat(SIL_P15_OFF[o]); });
     if(J.hard || j.conc && J.take) gone = gone.concat(SIL_P15_OFF.hard, SIL_P15_OFF.pour); if(j.k === 'nothing' && X.dig.test(T)) gone = SIL_P15_FOURTEEN.slice();
     if(J.util && !X.electric.test(T) && !/\b(?:panels?|breakers?|energi[sz]ed|transformers?|switch ?gear|conduits?|live)\b/.test(T) && (X.gas.test(j.np) || X.water.test(j.np))) gone = gone.concat(SIL_P15_OFF.elec, SIL_P15_OFF.wiring); if((J.take || J.waste) && !/\b(?:pour|plac|mix|grout)\w*\b/.test(j.raw)) gone = gone.concat(SIL_P15_OFF.pour, SIL_HZ['H-DF-022'].t); if(j.k === 'roofing') gone = gone.concat(SIL_P15_OFF.panel);
     if(j.mach) gone = gone.concat(SIL_P15_OFF.hammer); if(j.near) gone = gone.concat(SIL_P15_MACH, [L.TIP]); if(j.show[L.SILICA] === 'sure' && !j.show[L.DUST]) gone.push(L.DUST);
@@ -9472,6 +9479,8 @@ var SIL_P15_CTL = {glove: 'Wear proper cut-resistant gloves appropriate for the 
 /* what a line brings on one job when picked alone (§4). null = what it brings today */
 function silP15Own(line, j, task){
   var L = SIL_P15, O = SIL_P15_CTL, X = SIL_P15_RX, J = SIL_P15_JOB[j.k], n = silNorm(line), is = function(h){ return n === silNorm(h); }, any = function(a){ return a.some(is); }, T = j.all || '', np = ' ' + j.np + ' ', c = function(s){ return s.split(' ').map(function(x){ return 'C-000' + x; }); }, on = function(x, s){ return x ? c(s) : []; }, today = function(){ return silP15OldC(line, task); }, show = j.show || {};
+  if(j.beside && (is(L.BELOW) || is(L.COLL))) return is(L.BELOW) ? c('047 231 609 054 055 111') : c('742 234 235 236');
+  if(/^agitator or mechanical hazard/i.test(line) && (j.k === 'tank' || j.k === 'equipment')){ var goesIn = /\b(?:enter\w*|entry|inside|climb\w* in\w*)\b/.test(T); return c('732 734 733 698').concat(goesIn ? today() : []); }
   if(j.k === 'before'){ var b = silP15OldC(line, j.as); return [L.HIDDEN, L.SHOCK, L.PRESS, L.GAS, L.BURIED].some(is) && b.length ? c('747').concat(b) : b.length ? b : null; }
   if(j.as){ if(j.a4 && (is(L.CUTG) || is(L.CUTM))) return c('112').concat(silP15OldC(line, j.as).filter(function(x){ return x !== O.glove; })); return null; }
   if(J.today && !show[line]){ var was = silP15OldC(line, j.solo ? task : j.raw); if(was.length) return was; }
@@ -9511,16 +9520,17 @@ function silControls(hazardText, taskText){
   function show(s){ var k = silNorm(s), e = SIL_CTRL_EQ[s]; if(k && !dup[k] && !(e && dup[silNorm(SIL_DATA.controls[e])])){ dup[k] = true; out.push(s); } }
   function add(list){ list.forEach(function(x){ show(SIL_DATA.controls[x] || x); }); }
   lines.forEach(function(line){
-    var n = silNorm(line), who = [], got = false; if(!n) return;
+    var n = silNorm(line), who = [], got = false, before = out.length; if(!n) return;
     if(!f){ if(mine(line)) SIL_HZ_BY_TEXT[n].c.forEach(function(c){ if(!/^p15:/.test(c[1]) || c[1] === 'p15:') add([c[0]]); }); else add(silControls14(line, taskText)); return; }
     Object.keys(f.by).forEach(function(x){ if(silNorm(x) === n) who = f.by[x]; });
     var beside = f.others.filter(function(x){ return silP15OldH(x).some(function(y){ return silNorm(y) === n; }); });
     who = who.concat(f.jobs.filter(function(j){ return !j.as && who.indexOf(j) === -1 && !(j.gone || []).some(function(y){ return silNorm(y) === n; }) && silP15OldH(j.raw).some(function(y){ return silNorm(y) === n; }); })); /* every job the line comes from, listed for it in §5 or kept from before */
     if(!who.length && !beside.length) who = f.jobs; /* a line kept from before, or from an older JSA */
-    who.forEach(function(j){ var own = silP15Own(line, j, taskText); if(own){ got = true; add(own); } else if(j.as && [j.as, j.base].some(function(z){ return z && silP15OldH(z).some(function(y){ return silNorm(y) === n; }) && silP15OldC(line, z).length; })){ got = true; add(silP15OldC(line, j.as)); if(j.base && j.base !== j.as) add(silP15OldC(line, j.base)); } else if(!own && !j.as && f.jobs.length + f.others.length > 1){ var c0 = silP15OldC(line, j.raw); if(c0.length) got = true; add(c0); } });
+    who.forEach(function(j){ var own = silP15Own(line, j, taskText); if(own){ got = true; add(own); } else if(j.as && /^replace hydraulic hose/.test(j.as) && silP15OldC(line, j.as).length){ got = true; add(silP15OldC(line, j.as)); } else if(j.as && [j.as, j.base].some(function(z){ return z && silP15OldH(z).some(function(y){ return silNorm(y) === n; }) && silP15OldC(line, z).length; })){ got = true; add(silP15OldC(line, j.as)); if(j.base && j.base !== j.as) add(silP15OldC(line, j.base)); } else if(!own && !j.as && f.jobs.length + f.others.length > 1){ var c0 = silP15OldC(line, j.raw); if(c0.length) got = true; add(c0); } });
     beside.forEach(function(x){ var c = silP15OldC(line, x); if(c.length) got = true; add(c); });
     if(got && f.others.length){ var theirs = {}; f.jobs.forEach(function(j){ [j.raw].concat(j.as ? [j.as, j.base] : []).forEach(function(z){ if(z) silP15OldC(line, z).forEach(function(c){ theirs[c] = true; }); }); }); add(silP15OldC(line, taskText).filter(function(c){ return !theirs[c]; })); } /* what the other work in the step brought before, however it is worded */
     if(!got) add(silP15OldC(line, taskText));
+    if(out.length === before && !silP15OldC(line, taskText).length) f.jobs.some(function(j){ var own = silP15Own(line, j.as ? {k: 'general', np: j.np || '', w: '', x: '', raw: j.raw, own: j.own, all: j.all, show: {}} : j, taskText); if(own) add(own); return !!own; }); /* a line of §4 never comes up empty */
   });
   return out;
 }
