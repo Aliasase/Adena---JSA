@@ -9249,6 +9249,8 @@ function silP15Parts(text){
   });
   return out;
 }
+/* concrete that hasn't set, and concrete that may not have */
+var SIL_P15_WET = /\b(?:wet|fresh(?:ly \w+)?|uncured|unset|green)\b.*\b(?:concrete|cement|slabs?|footings?|sidewalks?|curbs?|pads?|floors?|grout|mortar)\b/, SIL_P15_FRESH = /\b(?:wet|fresh(?:ly \w+)?|uncured|unset|green|spilled|spilt|excess|extra|leftover|left over|waste|splattered)\b.*\b(?:concrete|cement|slabs?|footings?|sidewalks?|curbs?|pads?|floors?|grout|mortar)\b/;
 /* words that say what shape a thing is in, not what it is */
 var SIL_P15_ADJ = /^(?:(?:the|all|any|old|existing|damaged|abandoned|rusted|rusty|rotted|broken|worn|remaining) )+/;
 /* the job a part of the step names, or null. np is the thing, x the words after it */
@@ -9256,6 +9258,7 @@ function silP15Job(v, w, np, x, whole){
   var is = function(k){ return silP15Is(k, np); }, demo = v === 'demo', gut = /^gut/.test(w), took = demo || v === 'take', out = took || v === 'remove' || v === 'cutout' || v === 'strip', any = out || v === 'takeup', all = np + ' ' + x, mach = SIL_P15_RX.with.test(' ' + x), bare = np === '' || /^(?:(?:selective|mechanical|manual|light|heavy|soft|partial|final|general|full|complete|some|more|exterior|structural|the|hand|work|area|existing|site|everything) ?)+$/.test(np);
   if(v === 'demob') return /^(?:|(?:the |all )?(?:equipment|tools|crew|site|jobsite|trailer))$/.test(np) ? 'nothing' : null;
   if(SIL_P15_NEVER.test(whole) || SIL_P15_NOT.test(np)) return null;
+  if(any && !demo && SIL_P15_WET.test(np)) return null; /* cleaning up wet concrete isn't demolition: it keeps what it shows today */
   if(any && np && SIL_P15_FROM.test(' ' + x) && !demo) return null;
   /* getting ready, before the wrecking starts */
   if((v === 'setup' || v === 'barricade' || v === 'walk') && (/\bdemo(?:lition)?\b/.test(all) && /\b(?:areas?|zones?|sites?|space|perimeter)\b|^for\b|^$/.test(np || x) || (v === 'walk' || v === 'barricade') && /\b(?:before|prior to) (?:the )?(?:\w+ )?(?:demo|demolition)\b/.test(x) && /\b(?:structures?|buildings?|areas?|walls?|floors?|ceilings?|roofs?|site|zone)\b/.test(np))) return /^walk/.test(v) ? 'walk' : 'setup';
@@ -9478,12 +9481,13 @@ function silP15Build(text){
     /* what comes off (§6) */
     var T = j.all, gone = SIL_P15_FOURTEEN.slice(); if(!j.a4 && !J.prep) beside(j);
     (J.off || []).forEach(function(o){ if(o === 'wood'){ if(!/\b(?:wood\w*|timber|lumber|2 ?x ?\d+s?)\b/.test(j.own) || /\bmetal\b/.test(j.own)) return; o = 'drywall'; } /* taking down wood framing finishes no drywall */ if(o === 'drywall' && /\b(?:hang\w*|tap(?:e|ing) (?:and|&|joints|drywall|seams)|sand\w*|mud\w*)\b/.test(text.toLowerCase()) || o === 'trench' && j.dig || o === 'panel' && X.electric.test(T) || o === 'wiring' && X.electric.test(T)) return; gone = gone.concat(SIL_P15_OFF[o]); });
-    if(J.hard || j.conc && J.take) gone = gone.concat(SIL_P15_OFF.hard, SIL_P15_OFF.pour); if(j.k === 'nothing' && X.dig.test(T)) gone = SIL_P15_FOURTEEN.slice();
-    if(J.util && !X.electric.test(T) && !/\b(?:panels?|breakers?|energi[sz]ed|transformers?|switch ?gear|conduits?|live)\b/.test(T) && (X.gas.test(j.np) || X.water.test(j.np))) gone = gone.concat(SIL_P15_OFF.elec, SIL_P15_OFF.wiring); if((J.take || J.waste) && !/\b(?:pour|plac|mix|grout)\w*\b/.test(j.raw)) gone = gone.concat(SIL_P15_OFF.pour, SIL_HZ['H-DF-022'].t); if(j.k === 'roofing') gone = gone.concat(SIL_P15_OFF.panel);
+    var fresh = SIL_P15_FRESH.test(j.np) || SIL_P15_WET.test(T); if((J.hard || j.conc && J.take) && !fresh) gone = gone.concat(SIL_P15_OFF.hard, SIL_P15_OFF.pour); if(j.k === 'nothing' && X.dig.test(T)) gone = SIL_P15_FOURTEEN.slice();
+    if(J.util && !X.electric.test(T) && !/\b(?:panels?|breakers?|energi[sz]ed|transformers?|switch ?gear|conduits?|live)\b/.test(T) && (X.gas.test(j.np) || X.water.test(j.np))) gone = gone.concat(SIL_P15_OFF.elec, SIL_P15_OFF.wiring); if((J.take || J.waste) && !fresh && !/\b(?:pour|plac|mix|grout)\w*\b/.test(j.raw)) gone = gone.concat(SIL_P15_OFF.pour, SIL_HZ['H-DF-022'].t); if(j.k === 'roofing') gone = gone.concat(SIL_P15_OFF.panel);
     if(j.mach) gone = gone.concat(SIL_P15_OFF.hammer); if(j.near) gone = gone.concat(SIL_P15_MACH, [L.TIP]); if(j.show[L.SILICA] === 'sure' && !j.show[L.DUST]) gone.push(L.DUST);
     if(/\b(?:saw\w*|grind\w*|torch\w*|\w*hammer\w*|weld\w*|drill\w*|hot work|breakers?)\b/.test(T)) gone = gone.filter(function(h){ return h !== L.NOISE; });
     var side = / (?:next to|near|beside|adjacent to|close to|around|alongside|above|below|under|over) (?!demo).+/.exec(T); if(side){ var there = silP15OldH('sweep floor' + side[0]), here = silP15OldH('sweep floor'); gone = gone.filter(function(h){ return SIL_P15_FOURTEEN.indexOf(h) !== -1 || SIL_P15_MACH.indexOf(h) !== -1 || h === L.TIP || h === L.DUST || there.indexOf(h) === -1 || here.indexOf(h) !== -1; }); } /* what the place beside the work brings is there whatever is being removed */
     if(/\b(?:power ?lines?|overhead (?:electric\w* )?lines?|service drops?|transformers?|switch ?gear)\b/.test(T)){ var plain = silP15OldH('sweep floor'), live = silP15OldH('sweep floor near energized lines').filter(function(h){ return plain.indexOf(h) === -1; }); gone = gone.filter(function(h){ return live.indexOf(h) === -1; }); } /* power lines named by the crew are there too */
+    if(/\b(?:pour\w*|plac(?:e|es|ing) (?:\w+ )?concrete)\b/.test(T)) gone = gone.filter(function(h){ return h !== SIL_P15_OFF.pour[0] && h !== SIL_HZ['H-DF-022'].t; }); if(j.dig && j.k !== 'footing') gone = gone.filter(function(h){ return h !== SIL_P15_OFF.pour[1]; }); /* pouring or an excavation the step names */
     j.gone = gone; drop(gone);
     if(J.edge && !SIL_P15_EDGE.some(function(h){ return silP15OldH(j.raw).indexOf(h) !== -1; })){ put(SIL_P15_EDGE[0], true); mine[SIL_P15_EDGE[0]] = true; (by[SIL_P15_EDGE[0]] = by[SIL_P15_EDGE[0]] || []).push(j); }
     if(j.k === 'tank'){ var inside = silP15Entry(), was = silP15OldH(j.raw); if(!Object.keys(inside).some(function(h){ return was.indexOf(h) !== -1; })){ j.entry = inside; j.entryOf = 'Remove tank'; Object.keys(inside).forEach(function(h){ if(gone.indexOf(h) !== -1) return; put(h, false, '', inside[h], true); mine[h] = true; (by[h] = by[h] || []).push(j); }); } }
