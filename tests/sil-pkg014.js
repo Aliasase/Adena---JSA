@@ -8,6 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+/* Package 015 rewrites these demolition and removal steps. This suite checks the layers under them, and sil-pkg015.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P15 = /^(?:Remove wall|Demo wall|Demo equipment|Demolish concrete|demolition)$/i, was15 = t => !P15.off && P15.test(t || ''); { const g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was15(t) ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -21,7 +23,7 @@ const L = {}; sec('## 4. ', '**A line kept').split('\n').forEach(l => { const m 
 check('every short name of §4 is read', Object.keys(L).length === 44, Object.keys(L).length + ': ' + Object.keys(L).join());
 const KIND = {Start: ['Unexpected energization', 'Unexpected energization during maintenance'], Stored: ['Stored energy release', 'Stored energy release (hydraulic, pneumatic, gravity, spring)'], Chemical: ['Chemical exposure through skin or inhalation', 'Chemical exposure from lubricants and process fluids']};
 Object.keys(KIND).forEach(k => check('§4 gives both wordings of ' + k, KIND[k].join() === L[k].join(), L[k].join()));
-const older = t => Object.assign(E.silP13OldNotes(t), E.silP13ConfirmNotes(t)), memo = {}, get = t => memo[t] || (memo[t] = {h: E.getSuggestions('hazard', t, {}), n: Object.assign(older(t), E.silP14ConfirmNotes(t))});
+const older = t => Object.assign(E.silP13OldNotes(t), E.silP13ConfirmNotes(t)), memo = {}, get = t => memo[t] || (memo[t] = {h: E.getSuggestions('hazard', t, {}), n: Object.assign(older(t), E.silP14ConfirmNotes(t), was15(t) ? {} : E.silP15ConfirmNotes(t))});
 const id = x => ctlId[norm(x)] || x, pretty = r => r.h.map(x => (r.n[x] ? '?' : '') + (hzId[norm(x)] || x)).join(' | ');
 /* a name as it stands on one step: the wording that step uses */
 const lines = (t, k) => { if(/^H-/.test(k)) return [H(k)]; const w = L[k]; if(!w) throw new Error('unknown name ' + k); if(!KIND[k]) return w; const on = w.filter(x => get(t).h.includes(x)); return on.length ? on : [w[1]]; };
@@ -374,6 +376,6 @@ check('a raised part line on a step outside the package brings its controls', on
 /* ---------- the approved words ---------- */
 [...sec('## 3. New controls', '## 4. ').matchAll(/^\| (C-000\d{3}) \| (.*?) \| /gm)].forEach(m => check(m[1] + ' is worded as approved', E.SIL_DATA.controls[m[1]] === m[2])); [...sec('## 2. New hazards', '## 3. ').matchAll(/^\| (H-LO-\d{3}) \| (.*?) \| (.*?) \|$/gm)].forEach(m => { check(m[1] + ' is worded as approved', E.SIL_HZ[m[1]].t === m[2]); check(m[1] + ' lists its controls in order', E.SIL_HZ[m[1]].c.map(x => x[0]).join() === m[3].match(/C-\d{6}/g).join()); });
 c('732 733 734 735 736 737 738 739 740 741').forEach(k => check(k + ' shows no citation', !/\b(?:19\d\d\.\d+|CFR|OSHA|MSHA|NFPA|ANSI)\b/.test(C(k)))); Object.keys(W).forEach(k => check('the app words the condition ' + k, 'Confirm first: only if ' + E.SIL_P14_NOTE[k] === W[k]));
-check('hazard library: 201 records, 4 with Package 014', E.SIL_DATA.hazards.length === 201 && E.SIL_DATA.hazards.filter(h => h.id.startsWith('H-LO')).length === 4); check('control library: 731 controls with Package 014', Object.keys(E.SIL_DATA.controls).length === 731);
-check('the app reads the Confirm first notes of Package 014', html.includes('silP13ConfirmNotes(sourceText), silP14ConfirmNotes(sourceText)) : {};')); { const v = html.match(/var APP_VERSION = '([^']+)'/)[1], b2 = html.match(/var APP_BUILD\s*=\s*'([^']+)'/)[1], sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8'); check('APP_VERSION, APP_BUILD and CACHE_NAME match', sw.includes("var CACHE_NAME = 'adena-jsa-v" + v + '-' + b2 + "';") && v === '1.5.2'); }
+check('hazard library: 205 records, 4 with Package 014', E.SIL_DATA.hazards.length === 205 && E.SIL_DATA.hazards.filter(h => h.id.startsWith('H-LO')).length === 4); check('control library: 741 controls with Package 015', Object.keys(E.SIL_DATA.controls).length === 741);
+check('the app reads the Confirm first notes of Package 014', html.includes('silP13ConfirmNotes(sourceText), silP14ConfirmNotes(sourceText), silP15ConfirmNotes(sourceText)) : {};')); { const v = html.match(/var APP_VERSION = '([^']+)'/)[1], b2 = html.match(/var APP_BUILD\s*=\s*'([^']+)'/)[1], sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8'); check('APP_VERSION, APP_BUILD and CACHE_NAME match', sw.includes("var CACHE_NAME = 'adena-jsa-v" + v + '-' + b2 + "';")); }
 console.log(fails.slice(0, 200).join('\n')); console.log('PASS ' + pass + ' FAIL ' + fail); process.exit(fail ? 1 : 0);

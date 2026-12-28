@@ -8,6 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+/* Package 015 rewrites these demolition and removal steps. This suite checks the layers under them, and sil-pkg015.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P15 = /^(?:Demo reinforced concrete)$/i, was15 = t => !P15.off && P15.test(t || ''); { const g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was15(t) ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -119,8 +121,8 @@ E.SIL_DATA.hazards.filter(h => /^H-RB-/.test(h.id)).forEach(h => { const got = E
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000631' && k <= 'C-000644'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-RB-/.test(h.id));
-check('201 hazards with Package 014, 6 of them H-RB', E.SIL_DATA.hazards.length === 201 && NEWH.length === 6);
-check('731 controls with Package 014, 14 of them Package 006', Object.keys(E.SIL_DATA.controls).length === 731 && NEWC.length === 14);
+check('205 hazards with Package 015, 6 of them H-RB', E.SIL_DATA.hazards.length === 205 && NEWH.length === 6);
+check('741 controls with Package 015, 14 of them Package 006', Object.keys(E.SIL_DATA.controls).length === 741 && NEWC.length === 14);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-006-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = (spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '').replace('only if slings', 'if slings').replace(', its approved scope', '');

@@ -8,6 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+/* Package 015 rewrites these demolition and removal steps. This suite checks the layers under them, and sil-pkg015.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P15 = /^(?:Demo pipe|Demo duct|Demo conduit|Demolish wall|Remove valve|Remove pipe insulation, ceiling tile and conduit|Remove duct and wall panels)$/i, was15 = t => !P15.off && P15.test(t || ''); { const g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was15(t) ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -31,7 +33,7 @@ const L = {Fit: H('H-BT-001'), Cuts: H('H-BT-002'), Rot: H('H-BT-010'), Fall: H(
   PShock: 'Electrical shock from pump motor', PPinch: 'Pinch from pump coupling and rotating shaft', Noise: H('H-BT-019'), Inject: H('H-BT-023'), Eye: 'Eye injury from pressure spray', Force: H('H-BT-007'), MPinch: 'Pinch points from material handling', Path: 'Slip and trip from material in path', EBurn: 'Burns from electrical contact', EFire: 'Fire from electrical fault', Cords: H('H-BT-027'),
   Hid: 'Hidden utilities in walls and floors', Hid2: 'Hidden utilities in walls and slabs', Unst: 'Unstable structure during phased demo', Unst2: 'Unstable structure during phased demolition', Asb2: 'Lead or asbestos exposure in older structures'};
 const list = s => split(s).map(k => { if(!L[k]) throw new Error('unknown name ' + k); return L[k]; });
-const notesOf = t => Object.assign({}, E.silMethodConfirmNotes(t), E.silP6ConfirmNotes(t), E.silP7ConfirmNotes(t), E.silP8ConfirmNotes(t), E.silP9ConfirmNotes(t), E.silP10ConfirmNotes(t), E.silP11ConfirmNotes(t));
+const notesOf = t => Object.assign({}, E.silMethodConfirmNotes(t), E.silP6ConfirmNotes(t), E.silP7ConfirmNotes(t), E.silP8ConfirmNotes(t), E.silP9ConfirmNotes(t), E.silP10ConfirmNotes(t), E.silP11ConfirmNotes(t), was15(t) ? {} : E.silP15ConfirmNotes(t));
 /* the three long loops can run in parts side by side: RUN_PARTS=4 RUN_PART=0 to 3. With neither set, everything runs */
 const RUN_PARTS = +process.env.RUN_PARTS || 1, RUN_PART = +process.env.RUN_PART || 0; let turn = 0, loops = 0;
 const mine = f => (...a) => { if(turn++ % RUN_PARTS === RUN_PART){ const was = pass + fail; f(...a); loops += pass + fail - was; } };
@@ -132,6 +134,7 @@ brings('Remove pipe insulation', 'Asb', '701 324'); sure('Insulate new pipe', 'A
   .forEach(t => { const r = E.silP11All(t), h = ['Install steel deck over pipe', 'Set column near conduit', 'Install roof deck', 'Set steel beam', 'Replace belt', 'Lockout conveyor', 'Remove motor'].includes(t) ? E.silHazards12(t) : get(t).h, b = E.silHazards10(t); /* Package 013 reads the first four, Package 014 the last three, and no later package reads another step here. What the finished app shows on them is checked in sil-pkg013.js and sil-pkg014.js */ check('"' + t + '" is read as before', (!r || !r.f.jobs.length) && h.join() === b.join(), h.filter(x => !b.includes(x)).join(' | ')); });
 
 /* ---------- other work in the step keeps its lines, and nothing weakens ---------- */
+P15.off = true; Object.keys(memo).forEach(k => delete memo[k]); /* in the paired steps below every step, plain demolition included, runs on the finished app */
 { const lc = s => s[0].toLowerCase() + s.slice(1), WITH = ['Set steel column with crane', 'Weld steel beam', 'Drill anchors in concrete', 'Paint handrail', 'Dig trench', 'Enter tank', 'Demolish wall', 'Lockout conveyor', 'Unload material', 'Set ride vehicle on track', 'Pour concrete slab', 'Install metal deck', 'Work from scissor lift', 'Remove floor grating', 'Replace pump seal'],
     ctl = {}, C1 = (t, h) => ctl[t + '|' + h] || (ctl[t + '|' + h] = E.getSuggestions('control', h, {task: t}).map(c => ctlId[norm(c)] || c));
   ['Install pipe', 'Pressure test pipe', 'Tie into existing pipe', 'Insulate pipe', 'Seal duct', 'Remove conduit', 'Remove pipe insulation', 'Install light fixtures', 'Replace motor', 'Replace valve', 'Install valve', 'Thread pipe on powered threader', 'Install pipe supports', 'Replace hydraulic cylinder', 'Purge gas line'].forEach(a => WITH.forEach(b => [a + ' and ' + lc(b), b + ', then ' + lc(a)].forEach(mine(t => { const m = get(t);
@@ -143,6 +146,7 @@ brings('Remove pipe insulation', 'Asb', '701 324'); sure('Insulate new pipe', 'A
 { const lc = s => s[0].toLowerCase() + s.slice(1), J = ['Install steel pipe', 'Glue PVC pipe', 'Seal duct', 'Replace pump', 'Replace valve', 'Remove pipe insulation', 'Run EMT', 'Pressure test pipe', 'Install light fixtures', 'Break flange', 'Replace hydraulic cylinder', 'Insulate new cold pipe', 'Install process piping', 'Replace motor', 'Seal pipe spool', 'Glue PVC pipe spool', 'Install pipe spool'];
   J.forEach(a => J.forEach(mine(b => { if(a === b) return; const t = a + ' and ' + lc(b), m = get(t); [a, b].forEach(o => { const g = get(o), lost = g.h.filter(h => !m.h.includes(h)), less = g.h.filter(h => m.h.includes(h) && !g.n[h] && m.n[h]); check('"' + t + '" keeps every line of "' + o + '"', !lost.length, lost.join(' | ')); check('"' + t + '" keeps the certainty of "' + o + '"', !less.length, less.join(' | '));
     const c = E.getSuggestions('control', m.h.join('\n'), {task: t}).map(x => ctlId[norm(x)] || x), was = E.getSuggestions('control', g.h.join('\n'), {task: o}).map(x => ctlId[norm(x)] || x), gone = was.filter(x => !c.includes(x) && !c.includes(E.SIL_CTRL_EQ[x])); check('"' + t + '" keeps every control of "' + o + '"', !gone.length, gone.join(' | ')); }); }))); }
+P15.off = false; Object.keys(memo).forEach(k => delete memo[k]);
 /* something else removed in the same step keeps every demolition line (E-14, Codex review of `7feebcc`) */
 ['Remove ductwork and floor grating', 'Remove pipe and steel bracing', 'Remove floor grating and conduit', 'Remove pipe insulation, ceiling tile and conduit', 'Remove duct and wall panels'].forEach(t => { const d = E.silHazards10('Remove old wall'), r = get(t), miss = d.filter(h => !r.h.includes(h) || r.n[h]); check('"' + t + '" keeps every demolition line', d.length === 9 && !miss.length, miss.join(' | ')); });
 ['Remove ductwork', 'Remove pipe and conduit', 'Remove pipe insulation and pipe hangers', 'Remove conduit and pull wire'].forEach(t => hasnt(t, 'Unst'));
@@ -248,7 +252,7 @@ check('the notes reach the drawer', html.includes('silP11ConfirmNotes(sourceText
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const CT = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000693' && k <= 'C-000703'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-PE-/.test(h.id));
-check('201 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 201 && NEWH.length === 3); check('731 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 731 && NEWC.length === 11);
+check('205 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 205 && NEWH.length === 3); check('741 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 741 && NEWC.length === 11);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-011-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + CT(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || ''; check('approved record ' + h.id, row.length > 0); check('approved controls ' + h.id, (row.match(/C-\d{6}/g) || []).join() === h.c.map(r => r[0]).join(), h.c.map(r => r.join('|')).join(';')); h.c.forEach(r => check('condition ' + h.id + ' ' + r[0], /^C-0001(09|10)$/.test(r[0]) ? r[1] === 'p11:if a test hose is named' : r[1] === 'p11:', r[1])); });

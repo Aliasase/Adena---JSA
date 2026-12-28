@@ -18,7 +18,7 @@
 
 **Package 014 (Lockout and Maintenance, r2 — Architect review of `04c5a3a`: APPROVE; merged by the PO as `e29b7fb`, December 26, 2026; implemented in build v1.5.2-p1, `SIL-ENGINE-v1.5.2.md`):** 4 identifiers H-LO-001 to H-LO-004, all **active**, all new lines. Next available: **H-LO-005**.
 
-**Package 015 (Demolition, r3, PR #60): proposed, not approved.** H-DM-001 to H-DM-004 are reserved (`SIL-PKG-015-RECONCILED.md`). They are not in the app.
+**Package 015 (Demolition, r3 — Architect review of `91589ff`: APPROVE; merged by the PO as `492c745`, December 27, 2026; implemented in build v1.5.3-p1, `SIL-ENGINE-v1.5.3.md`):** 4 identifiers H-DM-001 to H-DM-004, all **active**, all new lines. Next available: **H-DM-005**.
 
 **Register status (P003 r2.1 and supplemental directive — implemented in production v1.4.1-p1, PO-009):** 123 identifiers — H-BT-001 to H-BT-036 (36), H-HW-001 to H-HW-043 (43), H-DF-001 to H-DF-044 (44). Next available: **H-HW-044**, **H-DF-045**, **H-RH-077**. H-HW-043 added by PO decision of December 20, 2026 (PR #10, build p12c; pending Architect review and PO authorization).
 - **Active:** 101 with H-HW-043 (PR #10, p12c); 100 before it = 74 in production v1.4.0-p1 + 26 Package 003 records implemented in the v1.4.1 test builds (H-DF-041 added by Architect Response 005 §9; H-DF-042 to H-DF-044 added in v1.4.1-dev4 by the Architect supplemental directive on temporary fall protection anchorage connectors). H-DF-017 has an assessment form for unconfirmed material (AD-010 §3.2).
@@ -287,3 +287,7 @@
 | H-LO-002 | Active — implemented v1.5.2-p1 | P014 | Tire bursting, or wheel or rim parts being thrown by air pressure | approved r2 (Architect review of `04c5a3a`; PO merge e29b7fb, Dec 26 2026) |
 | H-LO-003 | Active — implemented v1.5.2-p1 | P014 | Battery acid or electrolyte splashing or leaking | approved r2 (Architect review of `04c5a3a`; PO merge e29b7fb, Dec 26 2026) |
 | H-LO-004 | Active — implemented v1.5.2-p1 | P014 | Fire, explosion or burns from battery gas or a short across the battery terminals | approved r2 (Architect review of `04c5a3a`; PO merge e29b7fb, Dec 26 2026) |
+| H-DM-001 | Active — implemented v1.5.3-p1 | P015 | Floor or work surface giving way under equipment, debris or workers | approved r3 (Architect review of `91589ff`; PO merge 492c745, Dec 27 2026) |
+| H-DM-002 | Active — implemented v1.5.3-p1 | P015 | Cuts or punctures from broken or falling glass | approved r3 (Architect review of `91589ff`; PO merge 492c745, Dec 27 2026) |
+| H-DM-003 | Active — implemented v1.5.3-p1 | P015 | Harmful or flammable contents left in a pipe, tank or equipment being removed | approved r3 (Architect review of `91589ff`; PO merge 492c745, Dec 27 2026) |
+| H-DM-004 | Active — implemented v1.5.3-p1 | P015 | Breathing in or touching mold on damaged material | approved r3 (Architect review of `91589ff`; PO merge 492c745, Dec 27 2026) |

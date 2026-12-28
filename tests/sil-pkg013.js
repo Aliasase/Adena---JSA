@@ -8,6 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+/* Package 015 rewrites these demolition and removal steps. This suite checks the layers under them, and sil-pkg015.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P15 = /^(?:Demo steel beams(?: near excavation)?|Demo steel|Remove steel stairs|Remove beams|Demo concrete columns|Remove trees|Demo block wall and set structural steel columns|Set structural steel columns and demo block wall)$/i, was15 = t => !P15.off && P15.test(t || ''); { const g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was15(t) ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -27,7 +29,7 @@ const OLDCRANE = ['Suspended load / struck-by', 'Equipment tip-over from overloa
 const FORK = ['Struck-by from equipment', 'Caught-between equipment and fixed object', 'Crushing from equipment movement', 'Tip-over', 'Dropped load from equipment', 'Blind spots around equipment', 'Pedestrian interaction in equipment zones', 'Backing hazard', 'Uneven ground instability'];
 const lines = k => k === 'Weld' ? WELD : k === 'Pins' ? PINS : k === 'Crane' ? CRANE : k === 'Fork' ? FORK : k === 'OldCrane' ? OLDCRANE : k === 'Overhead' ? OVER : /^H-/.test(k) ? [H(k)] : L[k] ? [L[k]] : (() => { throw new Error('unknown name ' + k); })();
 const older = t => Object.assign({}, E.silMethodConfirmNotes(t), E.silP6ConfirmNotes(t), E.silP7ConfirmNotes(t), E.silP8ConfirmNotes(t), E.silP9ConfirmNotes(t), E.silP10ConfirmNotes(t), E.silP11ConfirmNotes(t), E.silP12ConfirmNotes(t));
-const memo = {}, get = t => memo[t] || (memo[t] = {h: E.getSuggestions('hazard', t, {}), n: Object.assign(older(t), E.silP13ConfirmNotes(t))});
+const memo = {}, get = t => memo[t] || (memo[t] = {h: E.getSuggestions('hazard', t, {}), n: Object.assign(older(t), E.silP13ConfirmNotes(t), was15(t) ? {} : E.silP15ConfirmNotes(t))});
 const id = x => ctlId[norm(x)] || x, alone = (t, k) => E.getSuggestions('control', lines(k).join('\n'), {task: t}).map(id);
 const pretty = r => r.h.map(x => (r.n[x] ? '?' : '') + (hzId[norm(x)] || x)).join(' | ');
 /* the conditions of §5: the ones in its table, and the ones written in the step rows */
@@ -163,8 +165,8 @@ show('Install steel deck over pipe', DK); show('Set column near conduit', CO); s
 /* ---------- the app's words against the approved file ---------- */
 sec('## 3. New controls', '## 4. ').split('\n').forEach(l => { const m = l.match(/^\| (C-000\d{3}) \| (.*?) \| /); if(m) check(m[1] + ' is worded as approved', E.SIL_DATA.controls[m[1]] === m[2]); });
 sec('## 2. New hazards', '## 3. ').split('\n').forEach(l => { const m = l.match(/^\| (H-SE-\d{3}) \| (.*?) \| (.*?) \|$/); if(m){ check(m[1] + ' is worded as approved', H(m[1]) === m[2]); check(m[1] + ' has the approved controls', E.SIL_HZ[m[1]].c.map(x => x[0]).join() === m[3].match(/C-\d{6}/g).join()); } });
-check('no new control names a regulation', c('722 723 724 725 726 727 728 729 730 731').every(k => !/\b19\d\d\b|OSHA|CFR/.test(E.SIL_DATA.controls[k]))); check('library counts', E.SIL_DATA.hazards.length === 201 && Object.keys(E.SIL_DATA.controls).length === 731);
-check('the notes reach the drawer', html.includes('silP12ConfirmNotes(sourceText), silP13ConfirmNotes(sourceText), silP14ConfirmNotes(sourceText)) : {};'));
+check('no new control names a regulation', c('722 723 724 725 726 727 728 729 730 731').every(k => !/\b19\d\d\b|OSHA|CFR/.test(E.SIL_DATA.controls[k]))); check('library counts', E.SIL_DATA.hazards.length === 205 && Object.keys(E.SIL_DATA.controls).length === 741);
+check('the notes reach the drawer', html.includes('silP12ConfirmNotes(sourceText), silP13ConfirmNotes(sourceText), silP14ConfirmNotes(sourceText), silP15ConfirmNotes(sourceText)) : {};'));
 { const v = (html.match(/var APP_VERSION = '([^']+)'/) || [])[1], b = (html.match(/var APP_BUILD\s*= '([^']+)'/) || [])[1], sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8'); check('version, meta tag and cache name agree', !!v && html.includes('<meta name="application-version" content="' + v + '">') && sw.includes("'adena-jsa-v" + v + '-' + b + "'"), v + ' ' + b); }
 /* ---------- odd word orders never stop the app ---------- */
 { const WD = 'set erect connect bolt up plumb unload shake out land spread shoot steel beams columns joists deck decking bundles bracing temporary crane forklift truck ground level by hand weld cut and then , near opening edge the on from with trusses studs rebar wood concrete'.split(' '); let s = 13, bad = ''; const r = n => { s = (s * 1103515245 + 12345) % 2147483648; return Math.floor(s / 65536) % n; };
