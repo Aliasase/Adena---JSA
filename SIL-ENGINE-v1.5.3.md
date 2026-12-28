@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg015.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the ordinary items; the words that change a step; every line of §4 picked alone, with its controls in order; lines kept from an older JSA; the pairs of §7; two jobs in one step; tools, machines, access and places named in a step; the steps named in §6 and others that must not change, with lines, notes and controls compared with the layer under this one; and the app's words compared with the approved file. The step names, sets, notes, short names and wordings are read from the approved file | 20,039 pass, 0 fail |
+| `tests/sil-pkg015.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the ordinary items; the words that change a step; every line of §4 picked alone, with its controls in order; lines kept from an older JSA; the pairs of §7; two jobs in one step; tools, machines, access and places named in a step; the steps named in §6 and others that must not change, with lines, notes and controls compared with the layer under this one; and the app's words compared with the approved file. The step names, sets, notes, short names and wordings are read from the approved file | 20,149 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` | 1,174 and 4,958 pass, 0 fail — two library counts each |
@@ -54,7 +54,7 @@
 
 **Side by side with v1.5.2-p1.** 5,093 phrases, taken from the earlier suites and the Engineer's step lists, were run through the v1.5.2-p1 app and this one. 4,994 are not read by this package, and for them the lines, their order, the notes, the controls of each line alone and the controls of all lines together are the same. The other 99 are demolition and removal steps: each keeps every old line that §6 doesn't take off, and every line this package adds brings a control.
 
-**Joined steps.** 4,352 random pairs with a step of this package in them ("Demo wall and haul debris") were checked for lines, certainty, and controls the live app still shows, lost by joining them. Thirteen were flagged, odd pairings such as "Tear out drywall, then lower boom and block". All 6,642 pairs of 82 of this package's own steps keep every line, its certainty and every control of both.
+**Joined steps.** 4,352 random pairs with a step of this package in them ("Demo wall and haul debris") were checked for lines, certainty, and controls the live app still shows, lost by joining them. Twelve were flagged, odd pairings such as "Tear out drywall, then lower boom and block". All 6,642 pairs of 82 of this package's own steps keep every line, its certainty and every control of both.
 
 ## 4. Engineer decisions made during implementation (for Architect validation)
 
@@ -80,6 +80,7 @@
 | ED-P15-18 | A roof, deck, mezzanine, balcony, structural or elevated slab coming out ("Demo roof slab") shows Collapse, Falling piece, Floor and Silica as definite | §5, step 30: a slab above grade; the floor itself is what comes out |
 | ED-P15-19 | A second thing with no verb of its own is something else to demolish ("Demo wall and floor"). If its first word means work of its own ("Demo drywall and detail steel"), that work's lines show too | The PO's rule of December 19, 2026: when wording is ambiguous, keep the lines |
 | ED-P15-20 | A step that lists two or more tools ("Demo block wall with excavator and sledgehammer") is read as the job done with each tool, and shows the lines and controls of each | "The rule" in r3; an exposure the step names always shows |
+| ED-P15-21 | "Cut and cap power lines" and "Cap power line" read as step 47 with Shock and Start definite. "Demo power lines", "Demo electrical lines" and "Remove power lines" read as "Demo wiring" and "Remove wire". Live wires or energized equipment named in a demolition step show Shock and Arc as definite. "Shut off", "Cap", "Cut and cap" and "Disconnect" with two named services show both | §5: "Power" makes Shock and Start definite, and two named services show the lines of both |
 
 ## 5. Still open
 
