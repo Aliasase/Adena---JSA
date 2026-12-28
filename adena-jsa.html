@@ -9395,6 +9395,7 @@ function silP15Set(j){
   j.conc = !!J.hard && j.k !== 'pavement' || X.masonry.test(np) || /^open/.test(j.k) && X.masonry.test(O); j.rebar = X.rebar.test(T);
   if((J.take || J.waste) && (X.masonry.test(np) || /^open/.test(j.k) && X.masonry.test(O)) && !/^(?:pavement|window|door|skylight|equipment|lights|electrical)$/.test(j.k)){ put('SILICA'); if(!X.soft.test(np)) del('DUST'); }
   if(at('SILICA') !== -1 && !S[at('SILICA')][1] && J.hard && !X.soft.test(np)) del('DUST');
+  if(!J.take && !J.waste && at('SILICA') !== -1 && / (?:on|in|into|through|against|to) (?:(?:the|an?|old|existing|[\w-]+) ){0,3}(?=\S)/.test(' ' + j.x) && X.masonry.test(j.x.replace(/ ?\b(?:near|beside|next to|around|close to|adjacent to|by|over|above|below|under)\b.*$/, ''))) sure('SILICA'); /* "use jackhammer on concrete slab" names what is being broken */
   if(X.asb.test(T) || X.lead.test(T)) put('ASB'); if(/\binsulation\b/.test(np)) { put('INSUL'); put('ASB', 'surveyed'); } if(X.mold.test(T)) put('MOLD'); if(/\bplaster\b/.test(np) && J.take) put('SILICA', 'masonry'); if(X.glass.test(np) && (J.take || J.waste) && !/\bframes?\b/.test(np)) put('GLASS');
   if(j.rebar && (J.take || J.waste || J.hard)) put('IMPALE');
   /* tools. A machine that carries the breaker is not a hand tool */
