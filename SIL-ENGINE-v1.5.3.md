@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg015.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the ordinary items; the words that change a step; every line of §4 picked alone, with its controls in order; lines kept from an older JSA; the pairs of §7; two jobs in one step; tools, machines, access and places named in a step; the steps named in §6 and others that must not change, with lines, notes and controls compared with the layer under this one; and the app's words compared with the approved file. The step names, sets, notes, short names and wordings are read from the approved file | 19,913 pass, 0 fail |
+| `tests/sil-pkg015.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the ordinary items; the words that change a step; every line of §4 picked alone, with its controls in order; lines kept from an older JSA; the pairs of §7; two jobs in one step; tools, machines, access and places named in a step; the steps named in §6 and others that must not change, with lines, notes and controls compared with the layer under this one; and the app's words compared with the approved file. The step names, sets, notes, short names and wordings are read from the approved file | 20,039 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` | 1,174 and 4,958 pass, 0 fail — two library counts each |
@@ -79,6 +79,7 @@
 | ED-P15-17 | "Slab on grade forms", "finish slab", drill steel, guy wires, manhole and manway covers, a lift hill chain and an electrical panel are not the thing being demolished | §6 |
 | ED-P15-18 | A roof, deck, mezzanine, balcony, structural or elevated slab coming out ("Demo roof slab") shows Collapse, Falling piece, Floor and Silica as definite | §5, step 30: a slab above grade; the floor itself is what comes out |
 | ED-P15-19 | A second thing with no verb of its own is something else to demolish ("Demo wall and floor"). If its first word means work of its own ("Demo drywall and detail steel"), that work's lines show too | The PO's rule of December 19, 2026: when wording is ambiguous, keep the lines |
+| ED-P15-20 | A step that lists two or more tools ("Demo block wall with excavator and sledgehammer") is read as the job done with each tool, and shows the lines and controls of each | "The rule" in r3; an exposure the step names always shows |
 
 ## 5. Still open
 

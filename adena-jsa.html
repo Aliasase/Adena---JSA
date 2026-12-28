@@ -9346,7 +9346,10 @@ function silP15Read(text){
   function read(p, i){
     var v = p.v, w = p.w, r = p.r, c, k, raw = p.raw;
     if(v === 'other'){ var pre = /^(.+?) (?:before|for|prior to|ahead of) (?:the )?(?:\w+ )?demo(?:lition)?$/.exec(raw); if(pre) jobs.push({k: 'before', as: pre[1], np: '', x: '', raw: raw, v: v, w: w}); else rest.push(raw); return; }
-    if(!p.had && i && P[i - 1].r && (P[i - 1].tool || /\b(?:with|using|by(?! hand\b)) /.test(' ' + P[i - 1].r) || / by hand$/.test(' ' + P[i - 1].r) && SIL_P15_RX.with.test(' with ' + r + ' ')) && /^(?:(?:the|an?) )?(?:[\w-]+ ){0,2}[\w-]+$/.test(r)){ p.tool = true; said.push('with ' + r); return; } /* "with skid steer and breaker", "by hand and excavator": the next tool */
+    if(p.had && i && P[i - 1].r && / (?:hammers?|jack ?hammers?|chipping hammers?|saws?|torch|torches|grinders?|breakers?|chisels?|drills?) $/.test(' ' + raw + ' ')){ r = raw; p.had = false; }
+    if(!p.had && i && P[i - 1].r && (P[i - 1].tool || /\b(?:with|using|by(?! hand\b)) /.test(' ' + P[i - 1].r) || / by hand$/.test(' ' + P[i - 1].r) && SIL_P15_RX.with.test(' with ' + r + ' ')) && /^(?:(?:the|an?) )?(?:[\w-]+ ){0,2}[\w-]+$/.test(r)){ /* "with excavator and sledgehammer", "by hand and excavator": the same job done with the next tool too, so each tool brings its own lines */
+      if(!P[i - 1].job && !P[i - 1].tool) return; var last = jobs[jobs.length - 1]; p.tool = true; if(!last || last.as){ said.push('with ' + r); return; }
+      jobs.push({k: last.k, as: '', np: last.np, x: 'with ' + r, raw: last.raw.replace(/ (?:with|using|by) .*$/, '') + ' with ' + r, v: last.v, w: last.w, tool: true}); last.tool = true; tail = ''; return; }
     if(!p.had && !p.after && (c = /^(.+?) (?:before|prior to|ahead of) (?:the )?(?:\w+ )?demo(?:lition)?$/.exec(raw))){ jobs.push({k: 'before', as: c[1], np: '', x: '', raw: raw, v: v, w: w}); return; }
     if(!p.had){ if(!p.after || SIL_P15_PREP.test(' ' + r + ' ') && SIL_P15_PREP.exec(' ' + r + ' ').index === 0){ said.push(r); if(!p.after) rest.push(raw); return; } v = p.after.v; w = p.after.w; raw = w + ' ' + r; }
     c = cut(r); c.np = thing(c.np);
@@ -9364,7 +9367,7 @@ function silP15Read(text){
   }
   var runs = []; P.forEach(function(p){ if(p.job || p.tool) return void runs.push(''); var z = runs.length - 1; if(runs[z]) runs[z] += p.sep.replace(/ *; */, ' and ') + p.src; else if(p.had || !p.after) runs.push(p.src); else runs.push(''); }); runs = runs.filter(Boolean);
   if(!runs.length && rest.length > 1) rest.push(rest.join(', ')); runs.forEach(function(x){ rest.push(x); }); if(runs.length > 1) rest.push(runs.join(' and ')); /* the other work as it was written, "test and adjust ride brakes" */
-  jobs.forEach(function(j){ j.own = ' ' + j.w + ' ' + j.np + ' ' + j.x + ' '; j.all = j.own + (j.x === tail ? '' : ' , ' + tail) + (said.length ? ' , ' + said.join(' , ') : '') + ' '; if(jobs.length === 1) j.own = j.all; j.solo = jobs.length === 1 && !rest.length; });
+  jobs.forEach(function(j){ j.own = ' ' + j.w + ' ' + j.np + ' ' + j.x + ' '; j.all = j.own + (j.tool || j.x === tail ? '' : ' , ' + tail) + (said.length ? ' , ' + said.join(' , ') : '') + ' '; if(jobs.length === 1) j.own = j.all; j.solo = jobs.length === 1 && !rest.length; });
   return {jobs: jobs, rest: rest, said: said, soft: soft};
 }
 /* what one job shows, as [[name, condition]] with '' for definite, and the flags its controls need */
