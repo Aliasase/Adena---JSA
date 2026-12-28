@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg015.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the ordinary items; the words that change a step; every line of §4 picked alone, with its controls in order; lines kept from an older JSA; the pairs of §7; two jobs in one step; tools, machines, access and places named in a step; the steps named in §6 and others that must not change, with lines, notes and controls compared with the layer under this one; and the app's words compared with the approved file. The step names, sets, notes, short names and wordings are read from the approved file | 20,244 pass, 0 fail |
+| `tests/sil-pkg015.js` (new) — every step of §5 and every wording under "The same reading covers", with every line, every note, definite lines first and nothing extra; the ordinary items; the words that change a step; every line of §4 picked alone, with its controls in order; lines kept from an older JSA; the pairs of §7; two jobs in one step; tools, machines, access and places named in a step; the steps named in §6 and others that must not change, with lines, notes and controls compared with the layer under this one; and the app's words compared with the approved file. The step names, sets, notes, short names and wordings are read from the approved file | 20,272 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` | 1,174 and 4,958 pass, 0 fail — two library counts each |
@@ -85,6 +85,7 @@
 | ED-P15-23 | Debris handled "from ground" shows "Falls from elevated unprotected surfaces" as Confirm first (climb). A step that names a bed, roof, ladder, platform or scaffold keeps it definite | Finding 2 |
 | ED-P15-24 | "Remove hydraulic hose": "Eye injury from pressure spray" brings what "Replace hydraulic hose" brings on it (Package 014). A tank or equipment with an agitator: the agitator line brings C-000732, C-000734, C-000733 and C-000698, and the entry controls only when someone goes in | Finding 3 |
 | ED-P15-25 | A line of §4 that would come up empty when picked alone brings its §4 controls. Lines of the old library that §4 doesn't name and that bring nothing in v1.5.2-p1, such as "Ventilation deficiency", still bring nothing | §4, "No line in this table comes up empty" |
+| ED-P15-26 | A list with a tool in it is also read part by part. "Demo drywall with hand tools and HVAC equipment" is read as "demo drywall with hand tools" and "demo HVAC equipment" too, so the order of the words hides no line, certainty or control of either. A name that is only ever a tool, a machine or gear ("Sawzall", "water", "helpers", "equipment" by itself) stays a tool. A name that can be either, such as "hoses" or "generator", is read both ways. The fourteen old lines are never added this way. | §5, PO rule on ambiguous wording |
 
 ## 5. Still open
 
