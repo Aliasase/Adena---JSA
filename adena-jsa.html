@@ -9206,7 +9206,7 @@ var SIL_P15_NOUN = {
   ceilgrid: '(?:ceiling|t-?bar|acoustical?) grids?', ceiling: '(?:drop |suspended |acoustic(?:al)? |hard )*ceilings?(?: tiles?)?', cabinets: 'cabinets?|cabinetry|counter ?tops?|counters|shelving|shelves|lockers|trim|base ?boards?|casework|millwork', carpet: 'carpet(?:s|ing)?(?: tiles?| pad(?:ding)?)?', floor: '(?:sub-?)?floors?|flooring', flooring: 'flooring|(?:floor |ceramic |wall |quarry |porcelain )*tiles?|vct|vinyl|linoleum|laminate|hardwood', tile: '(?:floor |ceramic |wall |quarry |porcelain )*tiles?|vct', scrape: 'thin-?set|epoxy(?: floors?| flooring| coating)?',
   building: '(?:(?:steel|metal|wood|brick|concrete) )?(?:buildings?|structures?|sheds?|houses?|garages?|warehouses?|bridges?|chimneys?|silos?|stacks?|cooling towers?|barns?)', interior: 'interiors?|bath ?rooms?|rest ?rooms?|kitchens?|offices?(?: spaces?| areas?)?|lobby|rooms?|apartments?|tenant space', steel: '(?:structural |existing )*steel(?: (?:structures?|frames?|framing|beams?|columns?|members?|joists?|trusses|girders?))?|(?:steel |wood |bar |roof |floor |i-?)*(?:beams?|columns?|joists?|girders?|truss(?:es)?)', concbeam: 'concrete (?:beams?|columns?|girders?)', slab: 'concrete(?: slabs?| floors?| pads?| decks?)?|slabs?(?: on[- ]grade)?|(?:concrete |equipment |housekeeping )?pads?', footing: '(?:concrete )?(?:footings?|footers?|foundations?|grade beams?)', pavement: 'asphalt|pavement|parking lots?|black ?top|paving', sidewalk: '(?:concrete )?(?:side ?walks?|curbs?(?: gutters?)?|driveways?)',
   window: 'windows?|store ?fronts?|(?:window )?glass|glazing|curtain ?walls?', door: '(?:door|window) frames?|doors?', roofing: 'roofing|shingles?|roof(?:ing)? (?:membranes?|coverings?|panels?|sheets?)', roofdeck: '(?:roof|metal|steel) deck(?:s|ing)?', mezz: 'mezzanines?', roof: 'roofs?', stairs: 'stairs?|stair ?ways?|stair ?cases?|stair ?wells?', skylight: 'sky ?lights?', equipment: 'equipment|machin(?:es?|ery)|(?:hvac|ac|a/c)(?: units?| equipment)?|air ?conditioners?|air handlers?|roof ?top units?|rtus?|appliances?|boilers?', tank: '(?:(?!underground|septic|propane|fuel)[\\w-]+ )?tanks?',
-  electrical: 'electrical|(?<=^|existing |old |electrical |breaker |distribution |control |power |main |lighting )panels?', lights: 'light(?:ing)? fixtures?|lights?|lighting', wire: '(?<!(?:guy|barbed|tie|hog|bale|baling|welding|weld|support|hanger|safety|razor|chicken|binding|stay|piano|pull|tag|loose tie) )(?:electrical )?(?:wire|wires|wiring)|(?:power|electrical)(?: service)? lines?', plumbfix: 'plumbing fixtures?|toilets?|urinals?|sinks?', pipe: 'plumbing|pip(?:e|es|ing)', conduit: 'conduits?', duct: 'duct ?work|ducts?', insulation: 'insulation',
+  electrical: 'electrical|(?<=^|existing |old |damaged |abandoned |rusted |broken |electrical |breaker |distribution |control |power |main |lighting )panels?', lights: 'light(?:ing)? fixtures?|lights?|lighting', wire: '(?<!(?:guy|barbed|tie|hog|bale|baling|welding|weld|support|hanger|safety|razor|chicken|binding|stay|piano|pull|tag|loose tie) )(?:electrical )?(?:wire|wires|wiring)|(?:power|electrical)(?: service)? lines?', plumbfix: 'plumbing fixtures?|toilets?|urinals?|sinks?', pipe: 'plumbing|pip(?:e|es|ing)', conduit: 'conduits?', duct: 'duct ?work|ducts?', insulation: 'insulation',
   coat: 'paint|coatings?|caulk(?:ing)?|adhesives?|glue|mastic', unclear: 'platforms?|panels?|canop(?:y|ies)|awnings?|scenery|rock ?work|racking', fixtures: 'fixtures?', show: 'canop(?:y|ies)|stages?|sets?|rock ?work|pools?|trailers?', pumpride: 'pumps?|rides?', fence: '(?:chain ?link |temporary |wood |construction |perimeter )*fenc(?:e|es|ing)(?: lines?)?', sign: 'signs?|signage',
   sharp: '(?:sheet metal |wood |drywall |machine )*screws?|clips?|shims?|stakes?|packaging', sharpheavy: 'tools?|pallets?|crates?|furniture', heavy: '(?:tree )?stumps?|dirt|mud|snow|tarps?|(?<=^(?:(?:the|all|old|temporary|dust|plastic|protective|canvas|equipment|seat|weather) )*)covers?', holding: '(?<!(?:hill|lift|drive|roller|conveyor|hoist|timing|anti-?rollback|brake|pipe|saw) )(?:chains?|straps?)', plain: '(?<!caution |barricade |danger )tape|fasteners?|bolts?|valves?|flanges?|gaskets?|disconnected components?', nothing: '(?:standing )?water|plastic|(?:caution|barricade|danger) tape', debris: 'debris|rubble|(?:demo(?:lition)? )(?:material|waste|trash)s?', scrap: 'scrap(?: metal| steel| iron)?', dumpster: 'dumpsters?|roll-?off(?: dumpster| container)?s?', chute: '(?:debris |trash |demo |demolition )?chutes?', utilities: 'utilit(?:y|ies)(?: lines?| services?)?', lines: '(?:utility |water |gas |sewer |steam |air |abandoned )*lines?|(?:the )?(?:water|gas|steam)(?: lines?| pipes?| piping| mains?| service)?|(?:gas |water |steam |sewer |utility )*(?:pipes?|piping|plumbing)'
 };
@@ -9249,6 +9249,8 @@ function silP15Parts(text){
   });
   return out;
 }
+/* words that say what shape a thing is in, not what it is */
+var SIL_P15_ADJ = /^(?:(?:the|all|any|old|existing|damaged|abandoned|rusted|rusty|rotted|broken|worn|remaining) )+/;
 /* the job a part of the step names, or null. np is the thing, x the words after it */
 function silP15Job(v, w, np, x, whole){
   var is = function(k){ return silP15Is(k, np); }, demo = v === 'demo', gut = /^gut/.test(w), took = demo || v === 'take', out = took || v === 'remove' || v === 'cutout' || v === 'strip', any = out || v === 'takeup', all = np + ' ' + x, mach = SIL_P15_RX.with.test(' ' + x), bare = np === '' || /^(?:(?:selective|mechanical|manual|light|heavy|soft|partial|final|general|full|complete|some|more|exterior|structural|the|hand|work|area|existing|site|everything) ?)+$/.test(np);
@@ -9301,8 +9303,8 @@ function silP15Job(v, w, np, x, whole){
   if(v === 'scrape') return is('floor') || is('scrape') || /^(?:floor )?(?:glue|adhesive|mastic)$/.test(np) && /\bfloor|slab/.test(all) ? 'scrape' : null;
   if(!any) return null;
   /* named materials that need their own procedure */
-  if(/^(?:(?:the|old|existing|any) )*(?:lead(?:[- ]based)? paint|lead)$/.test(np) && v !== 'takeup' || /^(?:(?:the|old|existing|any) )*(?:asbestos|acm)$/.test(np)) return 'abate';
-  if(/^(?:(?:black|the) )*mou?ld$/.test(np)) return 'mold';
+  var bareNp = np.replace(SIL_P15_ADJ, ''); if(/^(?:lead(?:[- ]based)? paint|lead)$/.test(bareNp) && v !== 'takeup' || /^(?:asbestos|acm)$/.test(bareNp)) return 'abate';
+  if(/^(?:black )?mou?ld$/.test(bareNp)) return 'mold';
   if(bare){ return demo ? (gut ? null : 'general') : null; }
   if(is('insulation')) return v === 'takeup' || v === 'strip' || /\b(?:pip(?:e|es|ing)|ducts?|ductwork|lines?|vessels?|tanks?)\b/.test(np + (/^(?:from|on|off|around)\b/.test(x) ? ' ' + x : '')) && !SIL_P15_RX.asb.test(all) ? null : 'insulation';
   if(demo && is('interior') || gut && (is('building') || is('interior')) || v === 'take' && /^(?:rip|tear)/.test(w) && is('interior') || v === 'take' && /^strip/.test(w) && is('interior') || v === 'strip' && is('interior')) return 'interior';
@@ -9328,7 +9330,7 @@ function silP15Job(v, w, np, x, whole){
   if(v !== 'remove') return null;
   if(is('coat')) return 'coat';
   /* ordinary removals, the ones §5 names */
-  var plain = np.replace(/^(?:(?:the|all|old|any|temporary|used|excess|extra|remaining) )+/, '');
+  var plain = np.replace(/^(?:(?:the|all|old|any|temporary|used|excess|extra|remaining|existing|damaged|abandoned|rusted|rusty|rotted|broken|worn) )+/, '');
   if(/^(?:trash|garbage)$/.test(plain)) return 'as:haul trash'; if(/^brush$/.test(plain)) return 'as:clear brush'; if(/^(?:(?:dead|dying|fallen|small|large|big|existing|oak|pine|palm) )*trees?$/.test(plain)) return 'as:clear trees'; if(/^(?:traffic )?(?:barricades?|cones?)$/.test(plain)) return 'as:take down barricades';
   if(/^(?:[\w-]+ )?wheels?$/.test(plain)) return 'as:replace wheels'; if(/^(?:[\w-]+ )?hoses?$/.test(plain) && !/\b(?:garden|fire|vacuum)\b/.test(plain)) return 'as:replace ' + plain; if(/^(?:[\w-]+ )?batter(?:y|ies)$/.test(plain)) return 'as:replace ' + plain; if(/^(?:(?:air|oil|hvac|furnace|fuel|dirty) )?filters?$/.test(plain)) return 'as:change ' + plain;
   if(is('nothing')) return 'nothing'; if(is('plain')) return 'plain'; if(is('sharp')) return 'sharp'; if(is('sharpheavy')) return 'sharpheavy'; if(is('holding')) return 'holding'; if(is('heavy')) return SIL_P15_GREEN.test(np) && !/^(?:tree )?stumps?$/.test(plain) || /covers?$/.test(np) && /\b(?:hole|opening|floor|hatch|manholes?|manways?|tanks?|vaults?|vessels?|pits?|machines?|guards?|valves?|pumps?|motors?|panels?|trench)\b/.test(all) ? null : 'heavy';
@@ -9448,6 +9450,8 @@ function silP15Note(list){
   w = w.filter(function(x, i){ return w.indexOf(x) === i; }).sort(function(a, b){ return /\. /.test(a) - /\. /.test(b); }); return pre + w.map(function(x, i){ return i < w.length - 1 ? x.replace(/\. .*$/, '') : x; }).join(', or ');
 }
 /* {f, rows} for a step this package reads, or null */
+/* the entry lines of §5 step 43 with their conditions, as "Remove tank" shows them. "Old", "existing" or a named agitator doesn't take them off */
+function silP15Entry(){ var n = silP15OldNotes('Remove tank'), out = {}; silP15OldH('Remove tank').forEach(function(h){ if(n[h]) out[h] = n[h]; }); return out; }
 var SIL_P15_BESIDE = /\b(?:near|beside|next to|around|close to|adjacent to|under|below|above|over|during|while|inside)\b.*\bdemo(?:lition|lish\w*|ing)?\b(?! (?:saws?|hammers?|debris))/;
 function silP15Build(text){
   var f = silP15Read(text); if(!f.jobs.length) return null;
@@ -9482,6 +9486,8 @@ function silP15Build(text){
     if(/\b(?:power ?lines?|overhead (?:electric\w* )?lines?|service drops?|transformers?|switch ?gear)\b/.test(T)){ var plain = silP15OldH('sweep floor'), live = silP15OldH('sweep floor near energized lines').filter(function(h){ return plain.indexOf(h) === -1; }); gone = gone.filter(function(h){ return live.indexOf(h) === -1; }); } /* power lines named by the crew are there too */
     j.gone = gone; drop(gone);
     if(J.edge && !SIL_P15_EDGE.some(function(h){ return silP15OldH(j.raw).indexOf(h) !== -1; })){ put(SIL_P15_EDGE[0], true); mine[SIL_P15_EDGE[0]] = true; (by[SIL_P15_EDGE[0]] = by[SIL_P15_EDGE[0]] || []).push(j); }
+    if(j.k === 'tank'){ var inside = silP15Entry(), was = silP15OldH(j.raw); if(!Object.keys(inside).some(function(h){ return was.indexOf(h) !== -1; })){ j.entry = inside; j.entryOf = 'Remove tank'; Object.keys(inside).forEach(function(h){ if(gone.indexOf(h) !== -1) return; put(h, false, '', inside[h], true); mine[h] = true; (by[h] = by[h] || []).push(j); }); } }
+    var bareRaw = j.raw.replace(j.w + ' ' + j.np, j.w + ' ' + j.np.replace(SIL_P15_ADJ, '')); if(!j.entry && j.np && bareRaw !== j.raw && !/ $/.test(bareRaw)){ var n1 = silP15OldNotes(bareRaw), had = silP15OldH(j.raw); silP15OldH(bareRaw).forEach(function(h){ if(mine[h] || gone.indexOf(h) !== -1 || had.indexOf(h) !== -1) return; j.entry = j.entry || {}; j.entryOf = bareRaw; j.entry[h] = n1[h]; put(h, !n1[h], '', n1[h], true); (by[h] = by[h] || []).push(j); }); } /* "remove existing bolts" shows what "remove bolts" shows */
     var n2 = silP15OldNotes(j.raw); silP15OldH(j.raw).forEach(function(h){ if(mine[h] || gone.indexOf(h) !== -1) return; put(h, !n2[h], '', n2[h], true); });
   });
   /* the other work in the step keeps what it shows by itself */
@@ -9511,6 +9517,7 @@ var SIL_P15_CTL = {glove: 'Wear proper cut-resistant gloves appropriate for the 
 /* what a line brings on one job when picked alone (§4). null = what it brings today */
 function silP15Own(line, j, task){
   var L = SIL_P15, O = SIL_P15_CTL, X = SIL_P15_RX, J = SIL_P15_JOB[j.k], n = silNorm(line), is = function(h){ return n === silNorm(h); }, any = function(a){ return a.some(is); }, T = j.all || '', np = ' ' + j.np + ' ', c = function(s){ return s.split(' ').map(function(x){ return 'C-000' + x; }); }, on = function(x, s){ return x ? c(s) : []; }, today = function(){ return silP15OldC(line, task); }, show = j.show || {};
+  if(j.entry && Object.keys(j.entry).some(is)) return silP15OldC(line, j.entryOf);
   if(j.beside && (is(L.BELOW) || is(L.COLL))) return is(L.BELOW) ? c('047 231 609 054 055 111') : c('742 234 235 236');
   if(/^agitator or mechanical hazard/i.test(line) && (j.k === 'tank' || j.k === 'equipment')){ var goesIn = /\b(?:enter\w*|entry|inside|climb\w* in\w*)\b/.test(T); return c('732 734 733 698').concat(goesIn ? today() : []); }
   if(j.k === 'before'){ var b = silP15OldC(line, j.as); return [L.HIDDEN, L.SHOCK, L.PRESS, L.GAS, L.BURIED].some(is) && b.length ? c('747').concat(b) : b.length ? b : null; }
