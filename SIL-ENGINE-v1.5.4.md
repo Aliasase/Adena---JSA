@@ -1,0 +1,84 @@
+> **Repository Record (AD-008 §6):** Implementation record for build v1.5.4-p1 — SIL Package 016 (Heavy Equipment and Material Handling, r3) built into the suggestion engine. Lane 2: needs the Architect's APPROVE on the exact head SHA and the Product Owner's authorization of that SHA before merge. Merging publishes to GitHub Pages; the Cloudflare site (jsa.sentriqsi.com) changes only when the Product Owner deploys. The Product Owner checks it there on iPad and iPhone after the deploy, and rolls back if it fails (rule of December 23, 2026).
+
+# Safety Intelligence Library Engine — v1.5.4-p1
+
+**Authority:** `SIL-PKG-016-RECONCILED.md` r3 (Architect review of `32d9448`: APPROVE; merged by the PO's authorization as `1598420`, December 29, 2026) · PO answer of December 29, 2026 ("Yes" to "Should I merge PR 64 and start the build?", recorded in PR #64)
+**Branch:** `feat/pkg016-build` · **Build:** `APP_VERSION 1.5.4`, `APP_BUILD p1`, `CACHE_NAME adena-jsa-v1.5.4-p1`
+**Base:** v1.5.3-p1 (app as merged at `45e78c1`; `main` at `1598420`). The earlier engine records still apply unless changed below.
+**Rollback:** branch `rollback/v1.5.3-p1` (`45e78c1`, the v1.5.3-p1 app).
+
+## 1. What changed in the application
+
+| Area | Change |
+|---|---|
+| SIL data (`SIL_DATA`) | 4 hazards, H-HE-001 to H-HE-004, and 11 controls, C-000752 to C-000762, word for word from `SIL-PKG-016-RECONCILED.md` §2 and §3. No existing control text changed |
+| SIL engine | A new layer in front of the earlier packages. It reads a step for the jobs of §5 (`silP16Read`), for overhead power lines (`silP16Power`) and for the places of §6 (`silP16Place`). If it finds one, it shows that step's lines, keeps every other line the step showed before unless §7 names it, and sets what each line brings when picked alone (§4). If it finds none, the answer of the Package 015 layer goes out unchanged, apart from controls added to an empty "Tip-over" line (E-14, `silP16TipOnly`). That layer is unchanged under `silHazards15` and `silControls15` |
+| Suggestion drawer | A conditional line carries a "Confirm first" note that states its own condition (`silP16ConfirmNotes`), worded as in §5 |
+| Version identifiers | Header comment, `<meta application-version>`, `APP_VERSION 1.5.4`, `APP_BUILD p1`; `sw.js` `CACHE_NAME adena-jsa-v1.5.4-p1` |
+
+**Unchanged:** storage and saved JSAs; signatures and revision acknowledgment; PDF, print and sharing; branding; the HIGH RISK banner; the lab page, the demo page and the library export. A saved JSA keeps its text.
+
+## 2. Counts as implemented
+
+| Item | Before | Now |
+|---|---|---|
+| Hazards in the app | 205 | 209 |
+| Controls in the app | 741 | 752 |
+| Policies | 10 | 10 |
+
+## 3. Tests
+
+| Suite | Result |
+|---|---|
+| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 19,293 pass, 0 fail |
+| `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
+| `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
+| `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg010.js` | 1,174, 4,958, 515, 1,610 and 3,181 pass, 0 fail — two library counts each |
+| `tests/sil-pkg004.js`, `sil-pkg008.js`, `sil-pkg009.js`, `sil-pkg011.js` to `sil-pkg015.js` | 1,411, 3,896, 7,238, 8,163, 4,834, 6,327, 22,399 and 20,472 pass, 0 fail — library counts (except 004) and the steps below. 013 to 015 name this package's notes in their drawer check, and 015 no longer names version 1.5.3 |
+| `tests/cf-deploy-pinned.test.sh` | 19 pass, 0 fail |
+| Script syntax (every inline script and `sw.js`) | pass |
+| `tests/browser-functional.js`, `tests/browser-update-path.js` | **not run** — no browser in the Engineer's environment. The PO's check on the live app covers loading, the update from v1.5.3-p1, the "Confirm first" notes, saved JSAs and offline use |
+
+**Older expectations that changed, each because the approved r3 says so.** The older suites used some equipment and handling steps as examples of "keeps what it showed before", and r3 rewrites those steps. No check was deleted or loosened. Near its top, each suite below names exactly the steps r3 rewrites and checks those on the layer under this one (`silHazards15`, `silControls15`), where they still pass word for word. Every other step in every older suite runs on the finished app.
+
+| Suite | Steps checked on the layer below | From |
+|---|---|---|
+| 004 | "Work from forklift-mounted work platform" | §5, step 62 (C-000760, H-RH-073) |
+| 008 | "Load spoils into dump truck"; "Auger holes for foundations by excavator"; a drilling step joined with "operate forklift" or "run excavator" | §5, dump trucks, the auger attachment and running machines; E-3 takes "Blind spots around equipment" off |
+| 009 | "Recover stuck truck"; "Carry material on ride track before testing" | §5, steps 40 and 66 |
+| 011 | "Install pipe piles"; "Unload pipe with forklift" | §5, steps 34 and 35, and unloading with a forklift |
+| 012 | "Operate loader", "Operate forklift", "Move equipment with forklift", "Move furniture", "Drive piles", fueling, loading equipment on and off a trailer; "Clear trees", "Push over trees", "Clear brush", "Haul dirt" and "Load dumpster" with a machine (E-14); "Mow grass near pond", "Site walk near open edge", "Set up barricades in traffic", "Install fence near trench" (places). The 600 random word orders check that nothing breaks on the finished app, and check today's lines on the layer below | §5; E-14; §6, places |
+| 013 | "Drive forklift", "Unload" materials, rebar, pipe, steel pipe, lumber, and steel and pipe. The 500 random word orders skip a step this package reads | §5 |
+| 014 | "Operate", "Drive" and "Move forklift", "Unload truck with forklift", "Change bucket teeth", "Fuel equipment", "Inspect excavator", "Set", "Unload" and "Operate equipment", "Change oil, then operate forklift", "Raise dump bed" | §5; H-SW-004 as Confirm first on a raised bed (§6) |
+| 015 | "Break down pallets", "Unload equipment", "Run excavator" | §5 |
+
+**Side by side with v1.5.3-p1.** The 5,093 phrases used for Package 015 were run through the v1.5.3-p1 app and this one. 4,957 are not read by this package, and for them the lines, their order, the notes, the controls of each line alone and the controls of all lines together are the same (E-14 only adds). The other 136 keep every old line that §6 and §7 don't take off. Another 2,580 made-up equipment and handling steps, and 500 joined pairs of them, were run the same way to look for lines lost and for lines with no control. What was left is in P16-U3.
+
+**Joined steps.** 1,956 random pairs with a step of this package in them were checked for lines lost, or softened to "Confirm first", by joining them. One was flagged: "Get on and off equipment and install fence near trench" doesn't show the cuts line of "Install fence near trench". Both are Package 012 steps, and v1.5.3-p1 doesn't show it either.
+
+## 4. Engineer decisions made during implementation (for Architect validation)
+
+| # | Decision | Why |
+|---|---|---|
+| ED-P16-1 | The version is 1.5.4 | One package, one patch number |
+| ED-P16-2 | Where §5 gives a line a condition and the step's own words already meet it, the line is definite: "Use electric pallet jack" shows Equip and Between, and "Stage material with telehandler" shows Stack | The condition is stated in the step |
+| ED-P16-3 | A hydraulic hammer (step 49) reads the same as "Use hoe ram" (step 9). The five hose and pressure lines that came from the word "hydraulic" come off, unless the step names a hose or a leak | The hose lines belong to hooking the hammer up, where §5 shows them |
+| ED-P16-4 | H-RH-029 and H-RH-032 stay on a telehandler or forklift lift where they show today. The other crane and rigging lines come off. When a hook, jib or lifting attachment is named (step 60), today's crane lines all stay | E-11; Package 004 requires them |
+| ED-P16-5 | Dozers, graders and scrapers have no "Dropped load" line. A loader or skid steer moving dirt shows it as definite | They push or cut. A bucket carries |
+| ED-P16-6 | A strap that ties goods to a pallet, a truck or each other is not a hook. A load hanging somewhere else is not either. "Unload pallets with forklift and straps" reads as forks | Package 004's reading, and the Product Owner's rule that slings never go on or around forks |
+| ED-P16-7 | Not read, so today's lines stay: "Move equipment by hand" and the other steps of Package 012; steel that Package 013 reads; ride parts; "Change auger" and auger teeth (008); "Pull wire" and "Pull cable" (011); "Roll out carpet"; an attachment on a boom or scissor lift; and any step with a crane named beside it | "These do not change" in §7; the Product Owner's rule of December 19, 2026 on ambiguous wording |
+| ED-P16-8 | **Power lines.** A step that already shows one of the four overhead lines keeps it with its order and controls. A step whose own words show two of them today ("Drive lift under power lines to trim trees") keeps both. A boom truck gets the crane line, H-RH-044 | §6: "A step that already shows one of the four keeps it" |
+| ED-P16-9 | Near power lines, the panel lines, "Overhead load exposure" and dropped tools come off when only the words that name the line bring them. They stay when the plain step shows them, or when a load is called suspended, hanging, overhead or on the hook | §6 |
+| ED-P16-10 | "Near live wires" on a demolition step keeps Shock and Arc as definite. H-FP-023 stays beside lifts and scaffolds near energized lines. Electrical work near electrical lines ("Install conduit", "Install solar panels") is unchanged | ED-P15-21; E-15 |
+| ED-P16-11 | On the steps of Package 012, the words for road and night keep Package 012's own reading, "in the heat" adds only H-HW-021, and "with spotter" adds nothing | §6, places |
+| ED-P16-12 | Other work joined to a step of this package keeps the lines, certainty and controls it shows by itself, also when it names a trench, traffic or a place of its own ("Load excavator on trailer, clean up debris near trench") | Two jobs in one step both show |
+| ED-P16-13 | "Work from forklift-mounted work platform" reads as step 62, and "Load spoils into dump truck" as loading dump trucks | Ordinary wordings of the listed steps |
+| ED-P16-14 | "Auger holes with skid steer" and "with excavator" show their machine lines from §5 and keep the drilling lines and controls of Package 008 | §5, step 10; Package 008 stays in force for the hole and the shaft |
+| ED-P16-15 | "Tip-over" on a step outside the package (E-14) gains the controls at the end of the list when several lines are picked together, so nothing that shows today changes place | E-14 adds only |
+| ED-P16-16 | A line this package shows that would come up empty brings what it brings in v1.5.3-p1. "Raised equipment" picked by hand on a step that doesn't show it brings its Package 014 controls | §4, "No line in this table comes up empty" |
+| ED-P16-17 | A lift gate, duct lift, material lift, material hoist or vacuum lifter named as the way the goods move reads as that machine's own step: "Unload boxes with lift gate", "Raise duct with duct lift". "Install duct with duct lift" stays with Package 011 | §5, "A machine does the work when it is named with 'with'" |
+| ED-P16-18 | More ordinary wordings read as the listed step: "Spotter for excavator", "Back up forklift" (as driving it), "Manual material handling", "Dump gravel with dump truck", "Move pallets with skid steer forks", portable toilets and storage containers as goods. A generator moved with a forklift brings no electrical panel lines | §5, ordinary equivalents and "Handling any other material" |
+
+## 5. Still open
+
+`SIL-UNRESOLVED-REGISTER.md`: P16-U1 and P16-U2 stay open, and P16-U3 is new. The overhead power line part of P15-U3 is closed by this build.

@@ -8,6 +8,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+/* Package 016 rewrites these equipment and material handling steps. This suite checks the layers under them, and sil-pkg016.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P16 = /^(?:Recover stuck truck|Carry material on ride track before testing)$/i, was16 = t => P16.test(t || ''); { const g16 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was16(t) ? g16(kind, text, o) : kind === 'hazard' ? E.silHazards15(t) : E.silControls15(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
@@ -216,7 +218,7 @@ E.SIL_DATA.hazards.filter(h => /^H-RT-/.test(h.id)).forEach(h => ['Prepare work 
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000672' && k <= 'C-000682'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-RT-/.test(h.id));
-check('205 hazards, 4 of them H-RT', E.SIL_DATA.hazards.length === 205 && NEWH.length === 4); check('741 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 741 && NEWC.length === 11);
+check('209 hazards, 4 of them H-RT', E.SIL_DATA.hazards.length === 209 && NEWH.length === 4); check('752 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 752 && NEWC.length === 11);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-009-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '', want = [];
