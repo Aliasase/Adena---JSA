@@ -1,9 +1,8 @@
-> **Repository Record (AD-008 §6):** Package 016, Heavy Equipment and Material Handling, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-016.md`) with the app (v1.5.3-p1) and the registries. **Proposed, not approved.** It needs the Architect's review at an exact commit, then the Product Owner's own OK to merge. Nothing here is in the app.
+> **Repository Record (AD-008 §6):** Package 016, Heavy Equipment and Material Handling, r3. Engineer reconciliation of the Architect candidate (`SIL-PKG-016.md`) with the app (v1.5.3-p1) and the registries. **Proposed, not approved.** It needs the Architect's review at an exact commit, then the Product Owner's own OK to merge. Nothing here is in the app.
 
-# SIL Package 016 — Heavy Equipment and Material Handling: Reconciled, r2
+# SIL Package 016 — Heavy Equipment and Material Handling: Reconciled, r3
 
-r2 answers the Architect's review of `a29c7b80a7af30ea4d50f5040afdfea7afb44ab3` (CHANGES, comment 8169823624), which accepted the rest of r1. §10 lists what changed for each finding.
-The Architect's hazards, controls and step mapping are kept, apart from the Engineer's changes in §1. Totals: **4 new hazards, 11 new controls, no new policy, no change to the text of any existing control.**
+r3 answers the Architect's review of `aff1dec56ef314cd67bbf2b4ebce548de0815125` (CHANGES, comment 8172910614), which closed five of the six findings on r1 and accepted Part C. §10 lists what changed in r3 and r2.
 
 **Scope.** On December 28, 2026 (22:27 UTC) the Product Owner answered "Start heavy equipment". That covers planning. It does not authorize a merge, a build or a release.
 
@@ -36,10 +35,10 @@ The app reads only the words of the step. It does not read the job description o
 | E-8 | C-000757: the brake and chock rule is a general industry rule. On a construction site it is labeled best practice | 1910.178(k) and (m). The candidate asks for the same distinction |
 | E-9 | C-000759 says to steady the machine before anyone unloads it or digs around it, and adds "farther than the line could reach". It also names a bumper | The crew needs the act in short words. The Purdue page gives digging out and keeping back as main steps. Architect review, finding 5 |
 | E-10 | C-000760 keeps overhead protection as a condition, only where something could fall on the people on the platform, and names the approved anchor for tie-off. It comes on every platform line, picked alone. H-FP-017 also shows, with C-000607, for being crushed against something overhead | 1926.602(c)(1)(viii)(C). Architect review, finding 1 |
-| E-11 | A hanging load on a forklift, telehandler or excavator shows H-RH-066. On that step "Tip-over" and "Dropped load from equipment" bring C-000499, C-000500 and C-000547, with C-000704 for the ground and the belt, and **not C-000752**. C-000752 is only for a load on the forks, and says so in its first words. H-RH-029 and H-RH-032 are not added, but stay where they show today | A load on a hook can't be kept against the back of the forks. Architect review, finding 2 |
+| E-11 | How the load is carried decides the controls on "Tip-over" and "Dropped load from equipment" (table in §4). Forks bring C-000752 and no hook control. A hook brings C-000499, C-000500 and C-000547 and never C-000752. A lift that doesn't say brings both, and each says in its own words which kind of load it is for. All three bring C-000704 for the ground and the belt. The hanging load itself shows as H-RH-066. H-RH-029 and H-RH-032 are not added, but stay where they show today | A foreman may pick one line alone on "Lift material with telehandler". Architect reviews of r1 and r2, finding 2 |
 | E-12 | "Raised equipment" on a dump truck (H-LO-001) is Confirm first. C-000761 joins it | Nobody works under the bed on an ordinary dump |
 | E-13 | "Drive sheet pile" shows "Falls into open excavation" and "Cave-in / trench collapse" as Confirm first (cut), each with its own controls from today. A named open excavation, trench, cut, pit or edge makes them definite. The other nine trench lines come only when the step digs, shores or enters | Sheet pile is often driven from the ground above, before there is a dig. Architect review, finding 4 |
-| E-14 | On a step outside this package where a named machine does the work ("Set HVAC unit with forklift"), "Tip-over" gains C-000752 or C-000704, with C-000448, **only where that line shows today and brings nothing**. No line is added and none comes off. It does not reach a step for people walking near a machine, or one where the machine is parked, serviced or inspected | It is the same empty line. Architect review, finding 3 |
+| E-14 | On a step outside this package where a named machine does the work ("Set HVAC unit with forklift"), "Tip-over" gains the controls §4 gives for that machine and load, **only where that line shows today and brings nothing**. No line is added and none comes off. It does not reach a step for people walking near a machine, or one where the machine is parked, serviced or inspected | It is the same empty line. Architect review, finding 3 |
 | E-15 | "Near electrical lines" or "near live wires" on a step that is not electrical work: the plain step's lines and controls all show, the overhead line shows as Confirm first (overhead), and "Electrical shock" shows with C-000478, C-000585 or C-000706, and C-000480. The seven other panel lines come off, with their testing and panel PPE controls. Electrical work, such as "Demo wiring" or "Install conduit", keeps its approved electrical lines and controls | Today "Move pipe near electrical lines" shows eight panel lines and nothing about the pipe. Architect review, finding 3 |
 | E-16 | "Install helical piles" has no hammer line and no H-HE-004. It shows H-DR-001 for the turning shaft | It is screwed in |
 | E-17 | More ordinary wordings from the same 376 are placed in §5. "Move glass", "Move block", "Use vacuum lifter", "Back up dump truck" and "Wash equipment" get their own row. Glass uses the approved line H-DM-002, and wind on sheets and panels uses H-SE-002. "Load test pile" and "Warm up equipment" stay as they are (P16-U2) | Every wording that was run has a place. A crew names many materials, so one rule for handling covers the ones no table can list |
@@ -77,15 +76,15 @@ On a mine site the rules read for this package (30 CFR 56.9305, 56.12071, 56.141
 
 ## 4. What each line brings on these steps when picked alone
 
-"Old" is a control from the old library. The words in brackets say when the control comes. "Load on the forks" includes a forklift or telehandler step that doesn't say how the load is carried. "Opening a hose" is setting up, changing or taking off a hammer or attachment, or any step that disconnects, changes or repairs a hose. No line in this table comes up empty: "Tip-over" always meets one of its conditions.
+"Old" is a control from the old library. The words in brackets say when the control comes. "Forks", "hook" and "not stated" are set by the table under this one. "Opening a hose" is setting up, changing or taking off a hammer or attachment, or any step that disconnects, changes or repairs a hose. No line in this table comes up empty: "Tip-over" always meets one of its conditions.
 
 | Short name | Line | Controls |
 |---|---|---|
 | Equip | "Struck-by from equipment" | C-000753; C-000736 *(parking)*; C-000469; old "Establish barricades and exclusion zones around equipment and work areas"; old "Use spotters when equipment is operating near workers"; old "Wear high-visibility clothing in all equipment and traffic areas" |
 | Backing | "Backing hazard" | C-000753; C-000469; C-000718 *(truck or trailer)*; old "Use spotters when equipment is operating near workers"; old "Wear high-visibility clothing in all equipment and traffic areas" |
 | Between | "Caught-between equipment and fixed object" | C-000753; C-000754 *(changing an attachment)*; C-000713 *(hooking up a trailer)*; C-000759 *(pulling out stuck equipment)*; C-000469; old "Do not place any body part between a moving load and a fixed object" |
-| Tip | "Tip-over" | C-000752 *(load on the forks)*; C-000499 *(load on a hook)*; C-000500 *(load on a hook)*; C-000547 *(load on a hook)*; C-000760 *(added platform or basket)*; C-000761 *(dumping)*; C-000762 *(duct or material lift)*; C-000756 *(cart, pallet jack, skates)*; C-000704 *(load on a hook, and any other machine, truck or pile driver)*; C-000705 *(trailer or ramps)*; C-000448 *(machine, truck or pile driver)* |
-| Load | "Dropped load from equipment" | C-000752 *(load on the forks)*; C-000499 *(load on a hook)*; C-000500 *(load on a hook)*; C-000547 *(load on a hook)*; C-000033 *(load on a hook)*; C-000761 *(dumping)*; C-000762 *(lift gate, hoist, duct lift)*; C-000755 *(stacking or truck)*; C-000714 *(tied load)*; C-000753; C-000469; C-000471; C-000231 |
+| Tip | "Tip-over" | C-000704 *(machine, truck or pile driver)*; C-000448 *(machine, truck or pile driver)*; C-000752 *(forks, or not stated)*; C-000499 *(hook, or not stated)*; C-000500 *(hook, or not stated)*; C-000547 *(hook, or not stated)*; C-000760 *(added platform or basket)*; C-000761 *(dumping)*; C-000762 *(duct or material lift)*; C-000756 *(cart, pallet jack, skates)*; C-000705 *(trailer or ramps)* |
+| Load | "Dropped load from equipment" | C-000704 *(forklift or telehandler, or a hook)*; C-000752 *(forks, or not stated)*; C-000499 *(hook, or not stated)*; C-000500 *(hook, or not stated)*; C-000547 *(hook, or not stated)*; C-000033 *(hook)*; C-000761 *(dumping)*; C-000762 *(lift gate, hoist, duct lift)*; C-000755 *(stacking or truck)*; C-000714 *(tied load)*; C-000753; C-000469; C-000471; C-000231 |
 | Shift | "Struck-by from shifting material" | C-000755; C-000756 *(cart, pallet jack, skates, wheelbarrow)*; C-000696 *(pipe, piles, equipment)*; C-000657 *(lumber, forms)*; C-000726 *(steel)*; C-000714 *(tied load)*; C-000655 *(sheet goods)*; C-000471 |
 | Crush | "Crush hazard from dropped material" | C-000755 *(stacking, loading or unloading)*; C-000696 *(pipe, piles, equipment)*; C-000697; C-000756 *(cart, pallet jack, skates)*; C-000471; old "Keep hands and body clear of all pinch points and nip points" |
 | Strain | "Strains and sprains from improper lifting" | C-000697; C-000655; C-000671 *(shoveling)* |
@@ -107,7 +106,7 @@ On a mine site the rules read for this package (30 CFR 56.9305, 56.12071, 56.141
 | Below | H-BT-018 | C-000760 *(added platform or basket)*; C-000047; C-000231; C-000609; C-000469 |
 | Hung | H-RH-066 | C-000499; C-000500; C-000547; C-000033; C-000469 |
 | Platform | H-RH-073 | C-000760 |
-| Fall | H-BT-017 | C-000760 *(added platform or basket)*; C-000039; C-000042; C-000043; C-000044 |
+| Fall | H-BT-017 | C-000760 *(added platform or basket)*; C-000042; C-000039; C-000043; C-000044 |
 | Overhead | H-FP-017 | C-000607; C-000760 *(added platform or basket)*; C-000753 |
 | Pile | H-HE-004 | C-000758; C-000231; C-000469 |
 | Pull | H-RH-023 | C-000759; C-000231; C-000469 |
@@ -130,6 +129,16 @@ On a mine site the rules read for this package (30 CFR 56.9305, 56.12071, 56.141
 | PowerH | H-FP-019 | C-000585; C-000478; C-000480 |
 | PowerL | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 *(hung from a machine)*; C-000529 *(crane, or a hook, jib or winch on a forklift or telehandler)*; C-000530 *(moving with no load)* |
 | NearWire | "Electrical shock" | C-000478; C-000585 *(work by hand)*; C-000706 *(machine or truck)*; C-000480 |
+
+**How the load is carried, on a forklift, telehandler or lull:**
+
+| The step says | Read as | Tip and Load bring |
+|---|---|---|
+| It operates, drives or runs the machine, loaded or not; unloads, loads, moves, stages, stacks or places material with it; or names forks or a pallet | Forks | C-000704; C-000752. No hook control |
+| A hook, jib, truss boom, lifting lug, sling or strap that it lifts with, or a hanging load | Hook | C-000704; C-000499; C-000500; C-000547. No C-000752 |
+| It lifts, picks, hoists or sets something with the machine and doesn't say how | Not stated | C-000704; C-000752; C-000499; C-000500; C-000547 |
+
+Tip also brings C-000448 on all three. The load instruction in C-000752 opens with "With a load on the forks", and C-000499 and C-000500 are for "a suspended load", so neither tells the crew to do the other's job. The belt, the edges and staying out from under the forks apply either way. An excavator or loader lifting something is a hook.
 
 - **No crane rigging control** (slings, shackles, tag lines, riggers, load charts) comes on any line here unless the step names a crane, hoist or rigging. C-000547 comes with every hanging load on a forklift, telehandler or excavator.
 - **Gloves.** Handling steel keeps C-000004 (P-000001). A knife brings C-000112 (P-000002). Old "Wear proper cut-resistant gloves appropriate for the task" comes only where neither applies.
@@ -208,7 +217,7 @@ On a mine site the rules read for this package (30 CFR 56.9305, 56.12071, 56.141
 | STUCK | Pull; Equip; Between; Tip; Pinch; Backing; Strain (CF, hand); Traffic (CF, traffic) |
 | PEOPLE | Platform; Fall; Tip; Overhead; Equip; Below (CF, below); PowerH (CF, reach) |
 
-A dozer, grader or scraper does not show Load. C-000760 is for a platform or basket added to a machine. An order picker's own platform brings the machine's instructions through C-000752, and tie-off through C-000039 and C-000042.
+A dozer, grader or scraper does not show Load. C-000760 is for a platform or basket added to a machine. An order picker's own platform is part of the truck. Its rider ties off to the truck's approved anchor, as the manufacturer requires, at any height: C-000042, C-000039, C-000043 and C-000044 on Fall. Its Tip brings C-000704, C-000448 and C-000752. A forklift driven with no load brings the same three.
 
 ### Part A — steps that show nothing today
 
@@ -273,8 +282,8 @@ A dozer, grader or scraper does not show Load. C-000760 is for a platform or bas
 | 53 | Unload truck with forklift; Unload truck with telehandler; Unload material with forklift | MUNLOAD. Telehandler: with PowerM (CF, reach) |
 | 54 | Move material with forklift; Stage material with telehandler | MUNLOAD; without Bed, Vehicle |
 | 55 | Load floor with telehandler; Place material on upper floor with telehandler | FORKS; Landing; Below; Shift; Stack (CF, stack); Strain (CF, hand); PowerM (CF, reach). C-000755 brings the floor load |
-| 56 | Lift material with forklift; Lift material with telehandler; Pick material with telehandler | FORKS; Shift; Hung (CF, hung); PowerM (CF, reach). Tip and Load bring C-000752. The hook controls come only on Hung. A hook, jib, lug, sling or strap named: reads as 60. Crane lines come off when no crane is named |
-| 57 | Operate order picker | Tip; Fall; Equip; Between; Load; Below; Overhead. Crane lines come off. No C-000760 |
+| 56 | Lift material with forklift; Lift material with telehandler; Pick material with telehandler | FORKS; Shift; Hung (CF, hung); PowerM (CF, reach). **Not stated.** Tip and Load each bring the general controls, C-000752 for forks and C-000499, C-000500 and C-000547 for a hook. "On forks" or "on pallet" named: Hung comes off, and so do the hook controls. A hook, jib, lug, sling or strap named: reads as 60. Crane lines come off when no crane is named |
+| 57 | Operate order picker | Tip; Fall; Equip; Between; Load; Below; Overhead. Forks. Fall brings tie-off to the approved anchor, C-000042 first. Crane lines come off. No C-000760 |
 | 57 | Operate reach lift | As Operate telehandler. Crane lines come off |
 | 58 | Set pipe with excavator | Hung; Load; Tip; Equip; Backing; Between; Shift; Crush; Pinch. With its pipe lines from today |
 | 59 | Set manhole with excavator | Hung; Load; Tip; Equip; Backing; Between; Shift; Crush; Pinch. With its entry and opening lines from today, Confirm first as they are |
@@ -346,7 +355,7 @@ A dozer, grader or scraper does not show Load. C-000760 is for a platform or bas
 | 38 | "Unload piles" |
 | 43 | "Work near heavy equipment" |
 | 53 | "Unload material with telehandler", "Unload materials with lull", "Load truck with forklift", "Load trailer with forklift" |
-| 54 | "Move material with telehandler", "Move pallets with forklift", "Stage material with forklift", "Place material with telehandler", "Move pipe with forklift", "Set equipment with forklift" |
+| 54 | "Move material with telehandler", "Move pallets with forklift", "Stage material with forklift", "Place material with telehandler", "Move pipe with forklift" |
 | 56 | "Hoist material with telehandler", "Pick and carry with telehandler" |
 | 60 | "Lift load with telehandler and strap" |
 | 64 | "Fuel equipment", "Inspect excavator", "Inspect telehandler", "Pre-op inspection", "Do equipment inspection" |
@@ -368,6 +377,7 @@ A dozer, grader or scraper does not show Load. C-000760 is for a platform or bas
 | 42 (Load dump trucks) | "Load dump truck with excavator", "Load haul trucks", "Load truck with loader", "Load trucks with excavator" |
 | 44, 48 | "Excavate with trackhoe", "Dig with mini excavator" |
 | 55 (with their roof or scaffold lines from today) | "Load roof with telehandler", "Load scaffold with telehandler" |
+| 56 (with Crush, Pinch and Strain, CF, hand) | "Set equipment with forklift" |
 | 65 (with its traffic lines from today) | "Unload delivery truck" |
 | 66 (with its roof, stair or rebar lines from today) | "Load material on roof", "Carry material up stairs", "Unload rebar" |
 | 66 (Stage material) | "Stage materials", "Stage pipe", "Stage conduit" |
@@ -382,7 +392,7 @@ The same machine by another name reads the same: excavator, trackhoe, mini excav
 2. **What is being done comes first, then the machine.** Park, refuel, charge, inspect, grease, repair, service, or change a bucket or forks is not driving. It does not bring RUN or FORKS. "Test drive" or "function test" does.
 3. **A machine does the work** when it is named with "with", "using", "by" or "from", or is what the step operates, runs or drives. The lines it brings are definite and the hand lines are Confirm first (hand). "Around", "near", "beside" or "next to" a machine is FOOT.
 4. **"By hand", "carry" or "hand carry"** makes the hand lines definite and takes off the Confirm first machine lines.
-5. **"Hook", "jib", "truss boom", "lifting lug", "sling", "strap" or "suspended" with a lift** makes Hung definite, and Tip and Load bring the hook controls in place of C-000752. Ordinary forks do not. When the step doesn't say, the forks lines are definite and Hung is Confirm first (hung).
+5. **"Hook", "jib", "truss boom", "lifting lug", "sling", "strap" or "suspended" with a lift** makes Hung definite. Ordinary forks do not. When a lift doesn't say, Hung is Confirm first (hung). Tip and Load follow the table in §4.
 6. **"Crane", "hoist", "rig" or "rigging"** keeps the Package 004 lines. A step that names no crane loses them only where §5 says so.
 7. **Two materials, two machines or two tasks in one step** show the lines and the controls of both.
 
@@ -491,9 +501,12 @@ The 82 steps, the 376 wordings, every line in §4 picked alone, the 91 kinds of 
 | Install drywall track (its drywall lines) | Install drywall track (any change from today) |
 | Operate grader (Tip) | Set grade stakes (any change from today) |
 | Operate excavator, tip-over alone (C-000704, C-000448) | Operate excavator, tip-over alone (C-000752) |
-| Drive forklift, tip-over alone (C-000752) | Any §5 step (Tip-over with no control) |
-| Lift material with telehandler, tip-over alone and dropped load alone (C-000752) | Lift material with telehandler using jib, tip-over alone and dropped load alone (C-000752) |
-| Lift material with telehandler using jib, tip-over alone and dropped load alone (C-000499, C-000500, C-000547) | Lift material with telehandler, tip-over alone (C-000547) |
+| Drive forklift, tip-over alone (C-000704, C-000448, C-000752) | Any §5 step (Tip-over with no control) |
+| Operate order picker, tip-over alone (C-000704, C-000448, C-000752) | Operate order picker (C-000760) |
+| Operate order picker, fall alone (C-000042, C-000039) | Drive forklift (H-BT-017) |
+| Lift material with telehandler, tip-over alone and dropped load alone (C-000704, C-000752, C-000499, C-000500, C-000547) | Lift material with telehandler (Hung, definite; it shows as CF) |
+| Lift pallet on forks with telehandler, tip-over alone and dropped load alone (C-000704, C-000752) | Lift pallet on forks with telehandler, tip-over alone and dropped load alone (C-000499, C-000500, C-000547) |
+| Lift material with telehandler using jib, tip-over alone and dropped load alone (C-000704, C-000499, C-000500, C-000547) | Lift material with telehandler using jib, tip-over alone and dropped load alone (C-000752) |
 | Lift material with telehandler using jib near power lines (H-RH-044, C-000476 to C-000480) | Move pallets with forklift near power lines (C-000529) |
 | Unload truck with forklift, dropped load alone (C-000752, C-000755) | Unload truck with forklift, dropped load alone (slings, shackles, tag lines) |
 | Lift material with telehandler using jib (Hung, definite, C-000547) | Lift material with telehandler (Hung, definite; it shows as CF) |
@@ -536,6 +549,9 @@ The 82 steps, the 376 wordings, every line in §4 picked alone, the 91 kinds of 
 | Repair hydraulic system, stored pressure alone (C-000695) | Repair pump (any change from today) |
 | Haul dirt near overhead power lines (the eight lines of "Haul dirt", H-SW-004 definite) | Haul dirt near overhead power lines ("Overhead load exposure") |
 | Install roofing near power lines (H-FP-019, definite) | Install roofing (H-FP-019) |
+| Drive sheet pile beside overhead power lines (the lines of "Drive sheet pile", H-SW-004 once, definite) | Drive sheet pile (H-SW-004, definite; it shows as CF) |
+| Raise dump truck bed beside overhead power lines (the lines of "Raise dump truck bed", H-SW-004 once, definite) | Raise dump truck bed (H-SW-004, definite; it shows as CF) |
+| Lift material with telehandler near power lines (H-SW-004 definite, H-RH-044 as CF) | Lift pallet on forks with telehandler near power lines (H-RH-044) |
 | Dig trench near overhead power lines (H-SW-004 and "Underground utility strike") | Dig trench near buried power lines (H-SW-004) |
 | Pump concrete near power lines (H-SW-004) | Pump concrete (H-SW-004) |
 | Set steel with crane near power lines (H-RH-044, its rigging lines) | Set steel with crane near power lines (H-SW-004 or H-FP-019) |
@@ -558,15 +574,25 @@ After this round, odd wordings are logged in `SIL-UNRESOLVED-REGISTER.md` and do
 - **P16-U2:** steps seen and left out: "Repair pump", "Repair roof", a wider fix for repair steps, place words on the steps of other packages, "Load test pile", "Warm up equipment", "Operate compactor", which has two lines with no controls, and "Uneven ground instability", which keeps housekeeping controls on steps outside this package.
 - The Product Owner's own OK is needed for the merge of this record, then for the build, and then for the release. Each is asked separately.
 
-## 10. What changed in r2
+## 10. What changed in r3 and r2
 
-| Finding (review of `a29c7b8`) | Change |
+**r3**, from the review of `aff1dec`:
+
+| Finding | Change |
+|---|---|
+| 2, the open part: a lift that doesn't say forks or hook | New table in §4 with three cases. Tip and Load each bring C-000704, then forks controls, hook controls or both. Step 56, rule 5 in §5 and the paired checks in §8 are changed together. C-000704 also joins C-000752 on every ordinary forklift step |
+| Order picker and unloaded forklift | Tip brings C-000704, C-000448 and C-000752. The order picker's rider ties off to the truck's approved anchor. C-000760 stays off it (step 57) |
+| Part C, two more pairs | "Drive sheet pile" and "Raise dump truck bed" beside overhead power lines (§8) |
+
+**r2**, from the review of `a29c7b8`:
+
+| Finding | Change |
 |---|---|
 | 1. Platform on a forklift or telehandler | C-000760 gets overhead protection as a condition, the platform's approved anchor, and the site's travel limits. It comes on Platform, Fall, Tip, Overhead and Below, each picked alone (E-10, §4, §8) |
-| 2. Load on a hook | Tip and Load bring C-000499, C-000500 and C-000547 on a hook, never C-000752. Steps 58 to 60 are rewritten. C-000752 starts with "With a load on the forks". A hung load near power lines gets H-RH-044 with C-000476 to C-000480 from any machine (E-11, §4 to §6, §8) |
+| 2. Load on a hook | Tip and Load bring C-000499, C-000500 and C-000547 on a hook, never C-000752 (r3 adds the lift that doesn't say). Steps 58 to 60 are rewritten. C-000752 starts with "With a load on the forks". A hung load near power lines gets H-RH-044 with C-000476 to C-000480 from any machine (E-11, §4 to §6, §8) |
 | 3. Other trades and "near electrical lines" | E-14 only fills an empty Tip-over line where the machine does the work. E-15 keeps every line of the plain step, and gives "Electrical shock" its own short controls with no testing or panel PPE |
 | 4. Sheet pile | Cave-in and falls are Confirm first, definite at a named cut or edge, with today's controls (E-13, step 74) |
 | 5. Recovery and hydraulics | C-000759 steadies the machine first. Hose brings support, lowering, isolation and zero pressure when a hose is opened. H-BT-023 and H-BT-024 come on a named hydraulic line or leak. Step 80 drops Pressure only when no hydraulic line is named |
 | 6. Handling | Crush brings C-000755 and C-000696. Glass gets its own row with cuts and breakage. Wind is Confirm first on plywood, panels and glass. Stack is definite only when material is stacked, staged or taken off a stack |
 
-No number was added. The Architect accepted E-1 to E-8, E-12 and E-16, E-1 and E-2 subject to these corrections.
+No number was added in either round. The Architect has accepted every Engineer change except the open part of E-11.
