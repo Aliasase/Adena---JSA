@@ -9810,7 +9810,7 @@ function silP16Job(q){
     var pm = ft || 'X', ph = silP16Hooked(p) && !crane ? 'hook' : ft ? 'ns' : ''; /* the pile hangs from the machine; a forklift step may not say how */
     if(dv && sheet) return J('sheetpile', {m: pm, how: ph, dug: dug}); if(dv && /\bconcrete\b/.test(np)) return J('concpile', {m: pm, how: ph}); if(dv && /\b(?:steel|h|pipe)\b/.test(np)) return J(/\bsteel\b/.test(np) ? 'steelpile' : 'piles', {m: pm, how: ph, off: 'steel'}); if(dv && !/^(?:pull|remov|hammer|press)/.test(v)) return J('piles', {m: pm, how: ph}); if(dv && /^(?:pull|press|hammer)/.test(v)) return J('piles', {m: pm, how: ph});
     if(is(V('splice'))) return J('splice'); if(is(V('cut'))) return J('cutpile', {spinOff: 1});
-    if(is(V('stage|unload|offload|stack|store|move')) && !crane){ var pc = silP16Carry(p, is(V('unload|offload'))); return !ft ? J('stagepile', {th: 'piles'}) : pc === 'hook' ? J('hang', {m: ft, th: 'piles', how: pc, also: 'munload'}) : J('munload', {m: ft, th: 'piles', how: pc}); }
+    if(is(V('stage|unload|offload|stack|store|move')) && !crane){ var pm2 = ft || (/[XL]/.test(tool || '') ? tool : /[XL]/.test(on || '') ? on : null), pc = pm2 === 'X' ? 'hook' : silP16Carry(p, is(V('unload|offload')) && ft); if(pm2 === 'L' && pc === 'forks') pc = SIL_P16_RX.forks.test(p) ? pc : ''; return !pm2 ? J('stagepile', {th: 'piles'}) : pc === 'hook' ? J('hang', {m: pm2, th: 'piles', how: pc, also: 'munload'}) : J('munload', {m: pm2, th: 'piles', how: pc}); }
   }
   if(is(V('cut')) && new RegExp('^off ' + pile + '$').test(np)) return J('cutpile');
   if(is(V('cut')) && /^off (?:(?:the|steel|concrete|timber|sheet|h) )*pil(?:e|es|ing|ings)(?: tops?)?\b/.test(q.r) || is(V('cut')) && /^pile tops?\b/.test(np)) return J('cutpile');
