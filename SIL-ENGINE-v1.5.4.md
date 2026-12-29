@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 24,925 pass, 0 fail |
+| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 24,970 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg010.js` | 1,174, 4,958, 515, 1,610 and 3,181 pass, 0 fail — two library counts each |
@@ -83,6 +83,7 @@
 | ED-P16-21 | A second job after "and" or a comma is a job of its own, whatever its verb: "Unload truck and saw concrete" keeps every line and control of "Saw concrete". Where the first word could also describe goods, both readings show what the step shows today. "Forklift to unload truck" and "Forklift unloading truck" read as "Unload truck with forklift" | §5, rule 7; the PO's rule of December 19, 2026; Codex on `767ed61` |
 | ED-P16-22 | Lifting straps, slings, chains or a hook named with a forklift or telehandler carry the load when loading and unloading too: Tip and Load bring the hook controls, not C-000752, and Hung is definite. "With forklift and straps" when loading or unloading doesn't say which, so both show. Straps on a pallet or a truck are still ties (ED-P16-6) | §4, how the load is carried; Codex on `197aea3` |
 | ED-P16-23 | A power line or a place of §6 on a step outside §5 keeps the E-14 controls on "Tip-over" too | E-14; Codex on `197aea3` |
+| ED-P16-24 | ED-P16-22 holds on every job a forklift or telehandler does, piles and floors or roofs too. A forklift or telehandler named on a step that sets, drives or pulls piles is that machine, with the load hanging or not stated, not an excavator. Any other machine but a crane with rigging named carries the load hanging | §4, how the load is carried; Codex on `292260c` |
 
 ## 5. Still open
 
