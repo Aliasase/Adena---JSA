@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 27,898 pass, 0 fail |
+| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 32,201 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg010.js` | 1,174, 4,958, 515, 1,610 and 3,181 pass, 0 fail — two library counts each |
@@ -89,6 +89,8 @@
 | ED-P16-27 | A load in the air beside a step ("near suspended load", "under hanging load", "near steel erection") keeps the lines and controls it adds in v1.5.3 on every job, sheet piles too | Stated exposures stay; Codex on `c6a47c8` |
 | ED-P16-28 | Equipment beside the step that brings its own exposure ("near energized equipment", "near running machinery", "near hot equipment") is a stated exposure like "near energized panel", so what it adds in v1.5.3 stays, on parked machines too. H-BT-014 that comes only from the word "equipment" beside a delivery or a hoist stays off | Stated exposures stay; Codex on `e94f454` |
 | ED-P16-29 | A skid steer that loads, unloads or moves goods carries them on forks, however the step names it. A pallet jack, cart or hand truck named first ("Pallet jack to unload pallets") reads as the tool, and "by hand truck" is the truck, not work by hand | §4; own check of 5,481 rewordings |
+| ED-P16-30 | Forks named with a forklift or telehandler are how the load is carried, in any order: "with telehandler using forks", "with forks on telehandler", "on the forklift forks", "use telehandler forks to". Fork controls only, no hanging load, and near overhead power lines the machine line only. A jib, truss boom, hook, lug or slings named in any order hang the load the same way. "Lift material with telehandler" still doesn't say, so both show | E-11, §4, §5 step 56, §6; Architect review of `d271afe`, finding 1 |
+| ED-P16-31 | E-14 reads a step in either order too: "Use forklift to set HVAC unit" as "Set HVAC unit with forklift". Forks named there bring the fork controls. A skid steer or loader lifting on forks stays outside §5: "Tip-over" gains the fork controls and nothing else changes | E-14 |
 
 ## 5. Still open
 
