@@ -9958,9 +9958,11 @@ var SIL_P16_COND = (function(){
   return new RegExp(' ' + pre + ' (?:(?! ' + pre + ' ).)+', 'g');
 })(), SIL_P16_CNOT = new RegExp('\\b' + SIL_P16_M.any + '|\\b(?:equipment|machin\\w+|trucks?|trailers?|flat ?beds?|straps?|slings?|chains?|hooks?|jibs?|carts?|doll(?:y|ies)|jacks?|skates?|hoists?|cranes?|rigging|spotters?|vacuum lifters?|hand|place|position|laydown|yard|attachments?|hammers?|couplers?)\\b');
 function silP16Bare(raw){ return (' ' + raw).replace(SIL_P16_COND, function(x){ return SIL_P16_CNOT.test(x) ? x : ''; }).trim(); }
+/* a load somebody else has in the air beside the step */
+var SIL_P16_ALOFT = /\b(?:suspended|hanging|hoisted|lifted|raised|swinging|overhead|crane|moving) (?:loads?|picks?|lifts?)\b|\b(?:loads?|picks?|lifts?) (?:overhead|above)\b|\b(?:near|around|under|below|beside|by|next to|adjacent to) (?:the |other |active )*(?:steel erection|(?:lifting|hoisting) (?:operations?|work|activit\w+))\b/;
 function silP16Named(j){
   var bare = silP16Bare(j.raw); if(!bare || bare === j.raw) return null;
-  var b = silP16OldH(bare), no = SIL_P16_MACH.concat(SIL_P16_HAND, /\btracks?\b/.test(j.raw) ? silP16Off('drywall') : [], /\bgrade/.test(j.raw) ? silP16Off('layout') : [], silP16Off('crane')).filter(function(h){ return h !== SIL_P16_LINE.Fall[0] && h !== SIL_P16_LINE.Below[0]; }), had = silP16OldH(j.raw);
+  var b = silP16OldH(bare), no = SIL_P16_MACH.concat(SIL_P16_HAND, /\btracks?\b/.test(j.raw) ? silP16Off('drywall') : [], /\bgrade/.test(j.raw) ? silP16Off('layout') : [], (SIL_P16_ALOFT.test(j.raw) && !SIL_P16_ALOFT.test(bare) ? [] : silP16Off('crane'))).filter(function(h){ return h !== SIL_P16_LINE.Fall[0] && h !== SIL_P16_LINE.Below[0]; }), had = silP16OldH(j.raw);
   return {lines: had.filter(function(h){ return !silP16Has(b, h) && !silP16Has(no, h); }), ctl: function(l){ if(!silP16Has(had, l) || silP16Has(no, l)) return []; var x = silP16Has(b, l) ? silP16OldC(l, bare) : []; return silP16OldC(l, j.raw).filter(function(c){ return x.indexOf(c) === -1; }); }};
 }
 /* the jobs of §5 in a step, with the other work beside them. {rows, ctl, jobs} or null */
