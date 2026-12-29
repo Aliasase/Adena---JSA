@@ -9732,8 +9732,11 @@ var SIL_P16_FORKED = (function(){
     [r('\\b(?:' + by + ') ' + m + ' (?:and|with|using|by|on|(?:supported|carried|resting) on) ' + f), 'with $1 on forks'],
     [r('\\b(?:using|by|via|by using|supported by|supported on|carried on) ' + f), 'on forks']]};
 })();
+var SIL_P16_AFTERNOT = new RegExp(SIL_P16_M.any), SIL_P16_AFTER = new RegExp(' ((?:near|past|under|underneath|beneath|below|around|beside|next to|close to|adjacent to|alongside|away from|clear of|over(?= (?:the |open |live )?(?:water|traffic|people|public|roads?|river|canal|energi\\w+))|in(?= (?:the |high |strong |a |an )?(?:rain|winds?|heat|dark|snow|cold|fog|traffic|trench|excavation|permit|confined|public|wet|storm|lightning))|inside(?= (?:the |a |an )?(?:tank|vessel|confined|trench|excavation|building|silo|bin))|at(?= (?:the |an? )?(?:night|edge|open|leading|roof))|during|along(?= (?:the |an? )?(?:road|highway|edge|track|trench)))) (?!,|and |then |with |using )((?:(?!,| and | then | near | with | using | by hand| on (?:the )?forks).)+?) ((?:with|using) (?:(?:the|its|an?|approved|lifting|hoisting|rigging|nylon|synthetic|pallet|fork|electric) )*(?:jibs?|truss booms?|lugs?|hooks?|slings?|chokers?|straps?|chains?|forks|fork attachments?|pallet jacks?|hand ?trucks?|carts?|doll(?:y|ies)|' + SIL_P16_M.any + ')(?: (?:and|with|using|on) (?:(?:the|an?|lifting|nylon) )*(?:jibs?|hooks?|slings?|straps?|chains?|forks|' + SIL_P16_M.any + '))*|on (?:the )?forks|by hand)(?= ?,| near | and | then |$)', 'g');
 /* the same for a jib, a hook, a lug or slings on the machine */
 function silP16Forked(s){
+  /* how the crew does it, said after what is nearby: "with forklift near energized equipment using slings" */
+  s = s.replace(SIL_P16_AFTER, function(all, near, what, how){ return SIL_P16_AFTERNOT.test(what) && !/^(?:using|by hand)/.test(how) ? all : ' ' + how + ' ' + near + ' ' + what; });
   var rig = /\b(?:jibs?|truss booms?|lugs?|hooks?|slings?|chokers?|straps?|chains?)\b/.test(s), forks = /\bfork(?:s| attachment)/.test(s); if(!rig && !forks) return s;
   (rig ? SIL_P16_FORKED.rig : []).concat(forks ? SIL_P16_FORKED.forks : []).forEach(function(x){ s = s.replace(x[0], x[1]); }); return s.replace(/ +/g, ' ').trim(); }
 function silP16Turn(p){
