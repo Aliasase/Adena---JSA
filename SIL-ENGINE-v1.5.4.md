@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 39,047 pass, 0 fail |
+| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 40,129 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg010.js` | 1,174, 4,958, 515, 1,610 and 3,181 pass, 0 fail — two library counts each |
@@ -100,6 +100,8 @@
 | ED-P16-38 | "Tip-over" gains its controls (E-14) on a step that drives the machine too, not only one done with it: "Drive forklift near suspended load" | E-14 |
 | ED-P16-39 | A load in the air beside a step ("near suspended load", "under hanging load", "near steel erection") is read like a place of §6: the job keeps its own lines and controls, and the load's lines from v1.5.3 are added, the first of them first as today. A step near a crane is a crane step and stays as it is today | §6; ED-P16-27; Codex on `524a48e` |
 | ED-P16-40 | Other work or a condition named beside a step doesn't switch its job off: "Move heavy equipment near demolition", "Swap bucket near concrete pour", "Stack pipe in high winds". What the words add in v1.5.3 stays | §6; ED-P16-19; own check |
+| ED-P16-41 | A small job (cart, pallet jack, skates, bucket change) or a truck loaded with a machine that carries by slings, a hook, a jib or chains is a rigged lift, with those controls and not the fork one: "Move cart with forklift using slings", "Load truck with excavator using slings". Chains or straps that tow a trailer only pull it | §4, step 60; ED-P16-35; Codex on `e241c6c` |
+| ED-P16-42 | On a step that lifts people on a forklift or telehandler, "Tip-over" brings the platform control and never the load controls, on another trade's step too (E-14 only adds): "Use lull and work platform", "Install lights from man basket on telehandler". The other lines of that trade's step stay as today, P16-U3 | §5 steps 61 and 62; E-14; own check |
 
 ## 5. Still open
 

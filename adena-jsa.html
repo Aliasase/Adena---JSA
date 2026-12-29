@@ -9723,10 +9723,11 @@ var SIL_P16_PLAT = '(?:man ?|people ?|crew |personnel |work ?|safety |fork ?lift
 var SIL_P16_FORKED = (function(){
   var m = '((?:(?:the|an?|our|electric|propane|diesel|rough[- ]terrain|all[- ]terrain) )*(?:fork ?lifts?|fork ?trucks?|lift trucks?|tele ?handlers?|lulls?|reach (?:fork)?lifts?|sky ?traks?|skid ?steers?(?: loaders?)?|bob ?cats?|(?:(?:front[- ]?end|wheel|track|compact track) )?loaders?))', a = '(?:(?:the|its|an?|pallet|lift(?:ing)?) )*', g = '(?:(?:the|its|an?|approved|lifting|hoisting|rigging|nylon|synthetic|wire rope|fork|crane|swivel|telehandler) )*(?:jibs?(?: attachments?| booms?)?|truss booms?|lugs?|hooks?(?: attachments?)?|slings?|chokers?|(?:glass )?vacuum lift(?:er|ing device)s?|(?<=(?:lifting|hoisting|rigging|nylon) )(?:straps?|chains?))', f = a + '(?:forks|fork attachments?)', by = '(?:with|using|by|via|on|onto|from|by using|by means of)', r = function(x){ return new RegExp(x + '(?= |$)', 'g'); }, mx = m.slice(0, -2) + '|(?:mini )?excavators?|track ?hoes?|mini ?ex|back ?hoes?))'; /* a hook, slings or a vacuum lifter hang from these too */
   var hw = '(?:hanging|hung|suspended|slung|swinging)', hl = '(loads?|materials?|pipes?|steel|beams?)';
-  return {runs: new RegExp('^ (?:drive|driving|operate|operating|run|running|use|using) (?=' + mx + ')'), carrying: new RegExp('^((?:drive|driving|operate|operating|run|running|use|using) ' + mx + ') (?:while )?(?:carrying|holding|transporting) '), hung: [[r('\\b' + mx + ' (?:with|carrying|holding|and) (?:(?:the|an?|its|freely) )*' + hw + ' ' + hl), '$1 with suspended $2'], [r('\\b' + mx + ' (?:with|carrying|holding|and) (?:(?:the|an?|its) )*' + hl + ' (?:freely )?(?!hung )' + hw + '(?! (?:from|on|off|under|below|by|with) (?!' + g + '))'), '$1 with suspended $2'],
-    [r('\\b' + hl + ' (?:freely )?' + hw + ' (?:from|on|off|under|below|by|with) (?:(?:the )?(?:forks|boom|bucket)(?: teeth)? (?:of|on) )?' + mx), 'suspended $1 with $2']], rig: [[new RegExp('\\b(use|using|operate|operating|run|running) (' + g + ') (?:on|of|with|from|attached to|mounted on) ' + mx + ' (?=(?:to|for) )', 'g'), '$1 $3 with $2 '],
+  return {basket: new RegExp('^((?:use|using|operate|operating) ' + SIL_P16_FT + ') and ((?:(?:the|an?|approved) )*' + SIL_P16_PLAT + ')(?= |$)'), runs: new RegExp('^ (?:drive|driving|operate|operating|run|running|use|using) (?=' + mx + ')'), carrying: new RegExp('^((?:drive|driving|operate|operating|run|running|use|using) ' + mx + ') (?:while )?(?:carrying|holding|transporting) '), hung: [[r('\\b' + mx + ' (?:with|carrying|holding|and) (?:(?:the|an?|its|freely) )*' + hw + ' ' + hl), '$1 with suspended $2'], [r('\\b' + mx + ' (?:with|carrying|holding|and) (?:(?:the|an?|its) )*' + hl + ' (?:freely )?(?!hung )' + hw + '(?! (?:from|on|off|under|below|by|with) (?!' + g + '))'), '$1 with suspended $2'],
+    [r('\\b(?!(?:slings?|chokers?|chains?|straps?|hooks?|jibs?|booms?|lugs?|lifters?|devices?|is|are|and|with|using) )(\\w+) (?:freely )?' + hw + ' (?:from|on|off|under|below|by|with) (?:(?:the )?(?:forks|boom|bucket)(?: teeth)? (?:of|on) )?' + mx), 'suspended $1 with $2']], rig: [[new RegExp('\\b(use|using|operate|operating|run|running) (' + g + ') (?:on|of|with|from|attached to|mounted on) ' + mx + ' (?=(?:to|for) )', 'g'), '$1 $3 with $2 '],
     [r('^(use|using|operate|operating|run|running) (?!.*\\b(?:jibs?|truss)\\b)(' + g + ') (?:on|with|from|and) ' + mx), '$1 $3 with $2'],
-    [r('\\b(?:(?:hanging|hung|suspended|supported|carried|raised|lifted|rigged) )?(?:with|using|by|via|from|off|on|by means of) (' + g + ') (?:on|of|from|using|with|by|attached to|mounted on) ' + mx), 'with $2 using $1'],
+    [r('\\b(?:(?:hanging|hung|suspended|supported|carried|raised|lifted|rigged) )?(?:with|using|by|via|from|off|on|by means of) (' + g + ') (?:on|of|from|using|with|by|and|attached to|mounted on) ' + mx), 'with $2 using $1'],
+    [new RegExp('^(use|using|operate|operating|run|running) ' + mx + ' and (' + g + '|chains?|straps?) (?=(?:to|for) )'), '$1 $2 with $3 '], [r('\\bby ' + mx + ' (?:with|using|and) (' + g + '|chains?|straps?)'), 'with $1 using $2'],
     [r('\\bwith ' + mx + ' (?:by|via|(?:hanging|hung|suspended) (?:from|on)) (' + g + ')'), 'with $1 using $2']], forks: [[new RegExp('\\b(use|using|operate|operating|run|running) ' + f + ' (?:on|of|with|from|attached to|mounted on) ' + m + ' (?=(?:to|for) )', 'g'), '$1 $2 with forks '],
     [r('\\b(?:(?:supported|carried|resting|held|sitting|raised|lifted|balanced|centered|loaded) )?(?<!\\b(?:work|working|weld|welding|stand|standing|ride|riding|climb|climbing|maintenance|service|repairs?) )(?:with|using|by|via|on|onto|by using|by means of) ' + f + ' (?:(?:on|of|with|from|using|by|attached to|mounted on) )' + m), 'with $1 on forks'],
     [r('\\b(use|operate|operating|run|running) ' + m + ' (?:forks|fork attachments?)'), '$1 $2 with forks'],
@@ -9740,11 +9741,11 @@ var SIL_P16_AFTERNOT = new RegExp(SIL_P16_M.any), SIL_P16_AFTER = new RegExp(' (
 function silP16Forked(s){
   /* how the crew does it, said after what is nearby: "with forklift near energized equipment using slings" */
   s = s.replace(SIL_P16_AFTER, function(all, near, what, how){ return SIL_P16_AFTERNOT.test(what) && !/^(?:using|by hand)/.test(how) ? all : ' ' + how + ' ' + near + ' ' + what; });
-  s = s.replace(SIL_P16_FORKED.carrying, '$1 with '); /* "drive forklift carrying pallets" */
+  s = s.replace(SIL_P16_FORKED.basket, '$1 with $2'); s = s.replace(SIL_P16_FORKED.carrying, '$1 with '); /* "drive forklift carrying pallets" */
   /* a hanging load, however the step says it: "with load suspended", "carrying a suspended load", "load hanging from forklift" */
   if(/\b(?:hanging|hung|suspended|slung|swinging)\b/.test(s)) SIL_P16_FORKED.hung.forEach(function(x){ s = s.replace(x[0], x[1]); });
   var rig = /\b(?:jibs?|truss booms?|lugs?|hooks?|slings?|chokers?|straps?|chains?|vacuum)\b/.test(s), forks = /\bfork(?:s| attachment)/.test(s); if(!rig && !forks) return s;
-  s = s.replace(/\b((?:vacuum lift(?:er|ing device)s?|jibs?|truss booms?|hooks?|slings?|chokers?|lugs?|(?:lifting|hoisting|rigging|nylon) (?:chains?|straps?))) (?:(?:attached|mounted|fitted) (?:to|on)|(?:hung|hanging|suspended) from) /g, '$1 on ').replace(/^((?:lift|hoist|pick|raise|lower|set|remove|unload)\w* .*\bwith )(?=(?:chains?|cables?|straps?) (?:on|from) )/, '$1lifting ');
+  s = s.replace(/\b(chains?|straps?) (?=(?:hung|hanging|suspended) from )/g, 'lifting $1 ').replace(/\b((?:vacuum lift(?:er|ing device)s?|jibs?|truss booms?|hooks?|slings?|chokers?|lugs?|(?:lifting|hoisting|rigging|nylon) (?:chains?|straps?))) (?:(?:attached|mounted|fitted) (?:to|on)|(?:hung|hanging|suspended) from) /g, '$1 on ').replace(/^((?:lift|hoist|pick|raise|lower|set|remove|unload)\w* .*\b(?:with|using) )(?=(?:chains?|cables?|straps?) (?:on|from|and) )/, '$1lifting ').replace(/^((?:mov|load|swap|chang|splic|skat|stag|plac|install|carr)\w* .*\b(?:with|using) )(?=(?:chains?|cables?) (?:on|from|and) )/, '$1lifting ');
   (rig ? SIL_P16_FORKED.rig : []).concat(forks ? SIL_P16_FORKED.forks : []).forEach(function(x){ s = s.replace(x[0], x[1]); }); return s.replace(/ +/g, ' ').trim(); }
 function silP16Turn(p){
   var m; p = p.replace(/^(?:(?:then|next|also|first|finally|crews?|workers|[a-z]+(?:ers|men|ors|ians)(?= will )|we|will|to|begin(?:ning)?|start(?:ing)?(?= (?:to |\w+ing\b))|continu(?:e|ing)|help(?:ing)?|assist(?:ing)?(?: with)?|safely|carefully|slowly|the) )+(?=[a-z])/, '').trim();
@@ -9782,11 +9783,11 @@ var SIL_P16_CARTS = / (?:with|using|on|in|by) (?:(?:the|an?|hand|electric|powere
 /* a hook, strap or sling that carries the load. One that is only near, or that ties the goods to a pallet, a truck or each other, is not one (Package 004) */
 /* the step without what is beside it */
 function silP16Far(p){ return p.replace(/ (?:near|beside|next to|close to|adjacent to|alongside|around) .*$/, ' '); }
-function silP16Hooked(p){ var t = p.replace(/ (?:near|past|under|beneath|below|around|beside|by|next to|away from|clear of|adjacent to) .*$/, ' ').replace(/\b(?:un-?)?(?:strap|chain)\w* (?:down|off|to)\b/g, ' ').replace(/\b(?:straps?|chains?) (?:holding|on|around|over|securing|off|from) .*$/, ' '); if(/\bpallet|\btrailers?\b|\btrucks?\b/.test(t)) t = t.replace(/(?<!\b(?:lifting|hoisting|rigging|nylon|choker) )\b(?:straps?|chains?)\b/g, ' '); return SIL_P16_RX.hook.test(t); }
+function silP16Hooked(p){ var t = p.replace(/ (?:near|past|under|beneath|below|around|beside|by|next to|away from|clear of|adjacent to) .*$/, ' ').replace(/\b(?:un-?)?(?:strap|chain)\w* (?:down|off|to)\b/g, ' ').replace(/\b(?:straps?|chains?) (?:holding|on|around|over|securing|off|from) .*$/, ' '); if(/\bpallet|\btrailers?\b|\btrucks?\b/.test(t.replace(/\b(?:pallet (?:jacks?|trucks?)|hand ?trucks?|fork ?trucks?|lift trucks?)\b/g, ''))) t = t.replace(/(?<!\b(?:lifting|hoisting|rigging|nylon|choker) )\b(?:straps?|chains?)\b/g, ' '); return SIL_P16_RX.hook.test(t); }
 /* a skid steer handles goods on forks */
 var SIL_P16_SKID = /\b(?:skid ?steers?|bob ?cats?|(?:compact )?track loaders?)\b/;
 /* rigging named that can only carry the load, not tie it down */
-function silP16Rigged(p){ return /\b(?:lifting|hoisting|rigging|nylon|choker) (?:straps?|chains?|slings?)\b|\b(?:jibs?|truss booms?|slings?|lugs?|hooks?|chokers?)\b|\b(?:suspended|hanging|slung) (?:loads?|materials?|pipes?|steel|beams?)\b/.test(p); }
+function silP16Rigged(p){ return /\b(?:lifting|hoisting|rigging|nylon|choker) (?:straps?|chains?|slings?)\b|\b(?:jibs?|truss booms?|slings?|lugs?|hooks?|chokers?)\b|\b(?:suspended|hanging|slung) (?:loads?|materials?|pipes?|steel|beams?)\b|\b(?:suspended|slung) (?!(?:acoustic|drop|drywall|grid|metal) )(?!ceil|scaffold|platform|slab|deck|walkway|stage|grid|sign|floor|light|track|work|from|by|on|in|with)[a-z]+/.test(p); }
 /* how a forklift carries a load that is loaded, unloaded, staged or moved */
 function silP16Carry(p, trucked){ return !silP16Hooked(p) ? 'forks' : !trucked || silP16Rigged(p) ? 'hook' : 'ns'; }
 function silP16Which(s){ var a = ['O', 'X', 'L', 'D', 'F', 'T', 'H', 'W'], i, best = null, at = 1e9; for(i = 0; i < a.length; i++){ var m = new RegExp('(?:^| )' + SIL_P16_M[a[i]]).exec(' ' + s); if(m && m.index < at){ at = m.index; best = a[i]; } } return best; }
@@ -9794,8 +9795,14 @@ function silP16What(np){ var K = ['pallets', 'crates', 'drums', 'piles', 'block'
 /* a job with no machine of its own, done with one: "tow trailer with forklift". The machine's lines and load controls come with it */
 function silP16Helper(j, q){
   if(!/^(?:tow|change|teeth|bands|asis|splice|cutpile|skates|vacuum|jack|cart|gang|gate|duct|hoist|tarp)$/.test(j.k)) return;
-  var m = SIL_P16_RX.with.exec(' ' + q.r + ' ') || (/^(?:tow|skates|gang|tarp|cart|jack)$/.test(j.k) ? / (?:on|from) (?=\S)/.exec(' ' + q.r + ' ') : null), w = m ? silP16Which((' ' + q.r + ' ').slice(m.index + m[0].length - 1)) : null; if(!w || !/[FTXL]/.test(w) || /[XL]/.test(w) && /^(?:change|teeth)$/.test(j.k)) return;
-  j.also = /[FT]/.test(w) ? 'forks' : 'run'; j.by = {m: w, how: /[FT]/.test(w) ? 'forks' : '', noload: 1};
+  var m = SIL_P16_RX.with.exec(' ' + q.r + ' ') || (/^(?:tow|skates|gang|tarp|cart|jack)$/.test(j.k) ? / (?:on|from) (?=\S)/.exec(' ' + q.r + ' ') : null), w = m ? silP16Which((' ' + q.r + ' ').slice(m.index + m[0].length - 1)) : null; if(!w || !/[FTXL]/.test(w) || /[XL]/.test(w) && /^(?:change|teeth)$/.test(j.k) && !silP16Hooked((' ' + q.r + ' ').slice(m.index + m[0].length - 1))) return;
+  Object.assign(j, silP16With(w, (' ' + q.r + ' ').slice(m.index + m[0].length - 1), j.k));
+}
+/* the machine beside a small job, by how it carries: rigging named after the machine carries the load. Chains and straps that tow a trailer only pull it */
+function silP16With(w, tail, k){
+  var pull = k === 'tow', hook = pull ? silP16Rigged(tail) : silP16Hooked(tail), ft = /[FT]/.test(w);
+  if(hook) return pull && ft ? {also: 'mlift', by: {m: w, how: 'ns'}} : {also: 'hang', by: {m: w, how: 'hook'}};
+  return ft ? {also: 'forks', by: {m: w, how: 'forks', noload: 1}} : {also: 'run', by: {m: w, how: '', noload: 1}};
 }
 /* the job of §5 one part of a step names: {k: job, m: machine, how: how the load is carried, th: what is handled, as: a step it reads as}, or null */
 function silP16Job(q){
@@ -9825,7 +9832,7 @@ function silP16Job(q){
   var ft0 = /[FT]/.test(tool || '') ? tool : /[FT]/.test(on || '') ? on : null, ov = /[FTXL]/.test(own || '') && whole && is(V('use|operate|run|drive')) && /^ (?:with|using|and) (?:(?:the|an?|glass) )*(?:vacuum lift\w*|suction cups?)/.test(rest);
   /* a small machine used with a bigger one: both */
   var vac = function(w){ return J('vacuum', {also: 'mlift', by: {m: w, how: /[FT]/.test(w) ? 'ns' : 'hook'}}); };
-  var ow = tool || on, ju = function(k, o){ return J(k, ft0 ? Object.assign(o || {}, {also: 'forks', by: {m: ft0, how: 'forks', noload: 1}}) : /[XL]/.test(ow || '') ? Object.assign(o || {}, {also: 'run', by: {m: ow, how: '', noload: 1}}) : o); };
+  var ow = tool || on, ju = function(k, o){ return J(k, ft0 || /[XL]/.test(ow || '') ? Object.assign(o || {}, silP16With(ft0 || ow, rest, k)) : o); };
   if(is(V('use|operate|run|raise|lower|load')) && /^lift ?gates?$/.test(np)) return ju('gate', {m: 'H'});
   if(is(V('use|operate|run|set|raise')) && /^(?:up )?(?:duct|material|hand crank(?:ed)?(?: material)?|genie material) lifts?$/.test(np)) return ju('duct');
   if(is(V('use|operate|run|load|unload')) && /^(?:buck|material) hoists?$/.test(np)) return ju('hoist');
@@ -9841,6 +9848,7 @@ function silP16Job(q){
   /* people lifted on a forklift or telehandler, and loads that hang from one */
   var plat = /\b(?:man ?baskets?|work ?platforms?|personnel (?:baskets?|platforms?)|safety (?:cages?|baskets?)|man ?cages?|people ?baskets?|(?:lift|fork ?lift) (?:cages?|baskets?|platforms?)|crew baskets?)\b/.test(p), ft = tool === 'F' || tool === 'T' || on === 'F' || on === 'T' ? (tool || on) : null, held = /[FTXL]/.test(own || '') && whole && !crane && (is(V('use|operate|run|drive')) || is(V('move|walk|track|travel')) && / with suspended /.test(rest)) ? (/ (?:with|using|and) .*$/.exec(rest.replace(/ (?:near|under|by|beside|around|at|past|below|on|to|in|inside) .*$/, '')) || [''])[0] : ''; /* the machine is the object: "use telehandler with man basket" */
   if(held && plat && /[FT]/.test(own) && new RegExp('^ (?:with|using|and) (?:(?:the|an?|approved|attached) )*' + SIL_P16_PLAT + '(?= |$)').test(held)) return J('people', {m: own});
+  if(whole && /[FT]/.test(own) && !crane && new RegExp('^ (?:with|carrying) (?:workers?|people|crews?|men|employees|personnel) (?:in|on) (?:(?:the|an?|approved|attached) )*' + SIL_P16_PLAT + '(?= |$)').test(rest)) return J('people', {m: own});
   if(held && silP16Hooked(p) && silP16Rigged(held)) return J('hang', {m: own, how: 'hook'});
   if(plat && ft && !crane || is(V('lift|raise|hoist')) && /^(?:people|workers?|crews?|person(?:nel)?|employees|men|man)$/.test(np) && ft) return J('people', {m: ft});
   if(is(V('use|attach|install|put|operate')) && /\b(?:jib|truss boom|lifting lug|lifting hook|fork hook|lift hook)s?\b/.test(np) && ft) return J('hang', {m: ft, how: 'hook'});
@@ -9872,7 +9880,7 @@ function silP16Job(q){
   if(is(V('work|walk')) && new RegExp('^' + X.near.source).test(q.r)) return J('foot', {m: silP16Which(q.r) || 'G', near: 1});
   if(/^dump/.test(v) && (/^truck (?:loads?|dirt|fill|material)$|^truck dump(?:s|ing)\b/.test(np) || (tool === 'H' || on === 'H') && (!np || /^(?:the )?(?:loads?|materials?)$/.test(np) || SIL_P16_THING.earth.test(np)))) return J('haul', {m: 'H'});
   if(is(V('operate|run|drive|use')) && whole && own === 'H') return J('haul', {m: 'H', noload: 1}); if(is(V('operate|run|drive|use')) && whole && own === 'W') return J('water', {m: 'W', noload: 1});
-  if(is(V('load|fill')) && (/^(?:.* )?(?:dump|haul|off[- ]?road|rock|articulated) trucks?$/.test(bare) || /^trucks?$/.test(np) && (/[XLD]/.test(tool || '') || SIL_P16_THING.earth.test(rest.replace(/^ with /, '').replace(SIL_P16_ADJ, '')) && / with /.test(rest)) || SIL_P16_THING.earth.test(np) && / (?:in|into|onto|on) (?:the |an? )*(?:dump |haul )?trucks?\b/.test(rest)) && !/[FT]/.test(tool || '')) return J('loadtrucks', {m: tool || 'L'});
+  if(is(V('load|fill')) && (/^(?:.* )?(?:dump|haul|off[- ]?road|rock|articulated) trucks?$/.test(bare) || /^trucks?$/.test(np) && (/[XLD]/.test(tool || '') || SIL_P16_THING.earth.test(rest.replace(/^ with /, '').replace(SIL_P16_ADJ, '')) && / with /.test(rest)) || SIL_P16_THING.earth.test(np) && / (?:in|into|onto|on) (?:the |an? )*(?:dump |haul )?trucks?\b/.test(rest)) && !/[FT]/.test(tool || '')) return J('loadtrucks', /[XL]/.test(tool || '') && (silP16Rigged(p) || /\bchains?\b/.test(p)) ? {m: tool, also: 'hang', by: {m: tool, how: 'hook'}} : {m: tool || 'L'});
   if(is(V('stockpile')) || is(V('build|make')) && /^(?:.* )?stock ?piles?$/.test(np)) return J('pileup', {m: tool || 'L', how: /[FT]/.test(tool || '') ? 'forks' : ''}); if(is(V('load|haul|move')) && / from (?:the )?(?:.* )?stock ?piles?\b/.test(rest)) return J('frompile', {m: tool || 'L'});
   /* a machine operated, run or driven */
   if(is(V('use|operate|run|break|hammer')) && (/^(?:hoe ?rams?|hydraulic (?:hammers?|breakers?)|excavator (?:hammers?|breakers?))$/.test(np) || /\b(?:with|using) (?:(?:the|an?) )?(?:hoe ?ram|hydraulic (?:hammer|breaker))\b/.test(p) && (/^(?:.* )?(?:rocks?|boulders?|cap ?rock|lime ?rock)$/.test(np)))) return J('ram', {m: 'X', rock: 1});
@@ -9923,6 +9931,7 @@ function silP16Job(q){
   else if(th === 'pipe' && un) k = 'truckhand'; else if(st) k = 'stack'; else if(sg) k = 'stage'; else if(up && !hand) k = 'lift'; else k = 'hand'; if(!k) return null;
   if(k === 'panels' && silP16Elec(p)) return null; return J(k, o);
 }
+var SIL_P16_ONPLAT = new RegExp(' (?:' + SIL_P16_PLAT + ' (?:(?:on|with|and|attached to|mounted on|off) (?:the )?(?:forks (?:of|on) )?|(?:lifted|raised|carried|held) by )' + SIL_P16_FT + '|' + SIL_P16_FT + ' (?:with|and|using) (?:(?:workers?|people|crews?|men|employees|personnel) (?:in|on) )?(?:(?:the|an?|approved|attached) )*' + SIL_P16_PLAT + ')(?= |$)');
 function silP16Read(text){
   var P = silP16Parts(text), jobs = [], rest = [], run = [], own = []; if(!P.length) return {jobs: jobs, rest: rest, own: own};
   P.forEach(function(q){ q.job = silP16Job(q); }); var any = P.some(function(q){ return q.job; });
@@ -10146,7 +10155,7 @@ function silP16Each(text){
 }
 /* "Tip-over" that brings nothing today, where a named machine does the work (E-14) */
 function silP16TipOnly(text){
-  var t = ' ' + silP16Turn(silP16Low(text)) + ' ', X = SIL_P16_RX, m = X.with.exec(t) || !/\bcranes?\b/.test(t) && SIL_P16_FORKED.runs.exec(t); if(!m || !silP16Has(silP16OldH(text), 'Tip-over') || silP16OldC('Tip-over', text).length) return null; if(/^ (?:park|refuel|fuel|charg|inspect|check|greas|lubricat|repair|servic|wash|clean|chang)/.test(t)) return null;
+  var t = ' ' + silP16Turn(silP16Low(text)) + ' ', X = SIL_P16_RX, m = X.with.exec(t) || !/\bcranes?\b/.test(t) && SIL_P16_FORKED.runs.exec(t), up = SIL_P16_ONPLAT.test(t); if(!m && !up || !silP16Has(silP16OldH(text), 'Tip-over') || silP16OldC('Tip-over', text).length) return null; if(up) return {k: 'people', J: SIL_P16_JOB.people, T: t, m: 'T', th: '', how: ''}; if(/^ (?:park|refuel|fuel|charg|inspect|check|greas|lubricat|repair|servic|wash|clean|chang)/.test(t)) return null;
   var w = silP16Which(t.slice(m.index + m[0].length)); if(!w) return null; var lift = /\b(?:lift|hoist|pick|set|rais|install|hang|erect|plac|land|fly|mount|remov)\w*\b/.test(t), forks = /\bforks\b|\bpallets?\b/.test(t), hook = silP16Hooked(t), fork = /[FTO]/.test(w);
   return {k: 'run', J: SIL_P16_JOB.run, T: t, m: w, th: '', how: hook ? 'hook' : fork ? (lift && !forks ? 'ns' : 'forks') : forks && w === 'L' ? 'forks' : lift && /[XL]/.test(w) ? 'hook' : ''};
 }
