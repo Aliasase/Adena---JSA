@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 36,220 pass, 0 fail |
+| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 36,315 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg010.js` | 1,174, 4,958, 515, 1,610 and 3,181 pass, 0 fail — two library counts each |
@@ -96,6 +96,8 @@
 | ED-P16-34 | A word before the verb of a second job doesn't hide it: "Unload truck and dry cut concrete" is two jobs, like "Unload truck and saw concrete" | ED-P16-7; Codex on `63b81f7` |
 | ED-P16-35 | A listed job with no machine of its own, done with one, shows both: "Use vacuum lifter on forklift", "Tow trailer with forklift", "Move cart with forklift", "Swap bucket with forklift" | §5, own-row jobs; Codex on `63b81f7` |
 | ED-P16-36 | Slings, a hook, a lug or a vacuum lifter on, attached to or hung from an excavator, backhoe, loader or skid steer reads like the same gear with that machine: a rigged lift, with its controls | ED-P16-32 for forklifts; Codex on `7095030` |
+| ED-P16-37 | A hanging, suspended or slung load is a hanging load with no rigging named: "Operate forklift with hanging load", "Drive telehandler with load suspended", "Move load hanging from forklift". "Drive forklift carrying pallets" is on the forks | §4; Codex on `84fc1cc` |
+| ED-P16-38 | "Tip-over" gains its controls (E-14) on a step that drives the machine too, not only one done with it: "Drive forklift near suspended load" | E-14 |
 
 ## 5. Still open
 
