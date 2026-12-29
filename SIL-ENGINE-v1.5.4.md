@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 19,293 pass, 0 fail |
+| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 19,700 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg010.js` | 1,174, 4,958, 515, 1,610 and 3,181 pass, 0 fail — two library counts each |
@@ -54,7 +54,7 @@
 
 **Side by side with v1.5.3-p1.** The 5,093 phrases used for Package 015 were run through the v1.5.3-p1 app and this one. 4,957 are not read by this package, and for them the lines, their order, the notes, the controls of each line alone and the controls of all lines together are the same (E-14 only adds). The other 136 keep every old line that §6 and §7 don't take off. Another 2,580 made-up equipment and handling steps, and 500 joined pairs of them, were run the same way to look for lines lost and for lines with no control. What was left is in P16-U3.
 
-**Joined steps.** 1,956 random pairs with a step of this package in them were checked for lines lost, or softened to "Confirm first", by joining them. One was flagged: "Get on and off equipment and install fence near trench" doesn't show the cuts line of "Install fence near trench". Both are Package 012 steps, and v1.5.3-p1 doesn't show it either.
+**Joined steps.** 1,956 random pairs with a step of this package in them were checked for lines lost, or softened to "Confirm first", by joining them. None was flagged. Another 1,087 pairs were checked for lost controls too, with five odd ones left. **Named conditions.** 2,590 steps of this package with a condition after them ("with leaking hydraulic hose", "near welding", "on ladder") were checked against v1.5.3-p1. What a condition adds there still shows, with its controls, apart from crane and steel setting lines, and drywall lines from the word "track", which §7 takes off.
 
 ## 4. Engineer decisions made during implementation (for Architect validation)
 
@@ -78,6 +78,8 @@
 | ED-P16-16 | A line this package shows that would come up empty brings what it brings in v1.5.3-p1. "Raised equipment" picked by hand on a step that doesn't show it brings its Package 014 controls | §4, "No line in this table comes up empty" |
 | ED-P16-17 | A lift gate, duct lift, material lift, material hoist or vacuum lifter named as the way the goods move reads as that machine's own step: "Unload boxes with lift gate", "Raise duct with duct lift". "Install duct with duct lift" stays with Package 011 | §5, "A machine does the work when it is named with 'with'" |
 | ED-P16-18 | More ordinary wordings read as the listed step: "Spotter for excavator", "Back up forklift" (as driving it), "Manual material handling", "Dump gravel with dump truck", "Move pallets with skid steer forks", portable toilets and storage containers as goods. A generator moved with a forklift brings no electrical panel lines | §5, ordinary equivalents and "Handling any other material" |
+| ED-P16-19 | A condition the step names keeps every line and control it adds to the plain step in v1.5.3-p1, whatever §7 takes off, on a parked machine too: "Inspect loader with leaking hydraulic hose", "Change bucket near exposed rebar", "Drive piles near welding". The old machine and hand lists, crane lines and the drywall and layout lines still come off as §7 says | "What the step names stays" (§5, rule 1); Codex on `e114f01` |
+| ED-P16-20 | Two or more jobs outside §5, one of them at a power line or a place of §6 ("Site walk near open edge, then service equipment"), show what each part shows by itself. In a joined step a lift outside this package keeps its E-14 controls on "Tip-over" | §5, rule 7; E-14 |
 
 ## 5. Still open
 

@@ -9717,7 +9717,7 @@ function silP16Low(text){
 }
 /* "use forklift to unload truck", "truck unloading", "excavator operation" in the usual order */
 function silP16Turn(p){
-  var m; p = p.replace(/^(?:(?:then|next|also|first|finally|crews?|workers|we|will|to|begin(?:ning)?|start(?:ing)?(?= (?:to |\w+ing\b))|continu(?:e|ing)|help(?:ing)?|assist(?:ing)?(?: with)?|safely|carefully|slowly|the) )+(?=[a-z])/, '').trim();
+  var m; p = p.replace(/^(?:(?:then|next|also|first|finally|crews?|workers|[a-z]+(?:ers|men|ors|ians)(?= will )|we|will|to|begin(?:ning)?|start(?:ing)?(?= (?:to |\w+ing\b))|continu(?:e|ing)|help(?:ing)?|assist(?:ing)?(?: with)?|safely|carefully|slowly|the) )+(?=[a-z])/, '').trim();
   if((m = /^(?:us(?:e|es|ing)|operat(?:e|es|ing)|run(?:s|ning)?) (.+?) (?:to|for) ((?:[a-z]+) .+)$/.exec(p)) && SIL_P16_RX.verb.test(m[2])) p = m[2] + ' with ' + m[1];
   p = p.replace(/^spotter for (?=.)/, 'spot for ').replace(/^(?:back|backing) up (?=(?:the |an? )?(?:fork ?lift|lift truck|tele ?handler|lull|reach (?:fork ?)?lift|skid ?steer|bob ?cat|loader|front end loader|excavator|mini excavator|back ?hoe|track ?hoe|dozer|bull ?dozer)s?\b)/, 'drive ');
   if(/^(?:manual|hand) (?:material |materials )?handling(?: of materials?)?$/.test(p)) p = 'move material by hand';
@@ -9728,7 +9728,7 @@ function silP16Turn(p){
 function silP16Parts(text){
   var t = silP16Low(text).replace(new RegExp(' while (' + SIL_P16_M.any + ')(?: is| are)? (?:operating|working|running|digging|moving|in use)', 'g'), ' near $1'), A = t.split(/ *(?:[;,.](?!\d)|\band then\b|\bthen\b|\band\b|\bplus\b|\bwhile\b|\bas well as\b) */).map(function(x){ return x.trim(); }).filter(Boolean), out = [], last = null;
   A.forEach(function(a, i){
-    var x = silP16Turn(a), m = SIL_P16_RX.verb.exec(x), other = !m && (/^(?:.* )?(?:work|inspections?|checks?|pre-? ?op|site walks?|site visits?|meetings?|tool ?box talks?|walk-?throughs?|clean ?up)$/.test(x) || /^(?:strap|tie|chain|post|mow|trim|tension|torque|plumb|align|grout|caulk|patch|prime|sand|sweep|mop|rake|water|seed|flag|direct|tape|mark|cone|light|test|suspended|hanging|decking|grub) ?/.test(x) && !/^(?:straps?|chains?|light|sand|water|tape|seed|flag|post|patch|cone)(?: \w+s)?$/.test(x) || SIL_P15_OTHER.test(x) || SIL_P15_VERB.test(x));
+    var x = silP16Turn(a), m = SIL_P16_RX.verb.exec(x), other = !m && (/^(?:.* )?(?:work|inspections?|checks?|pre-? ?op|site walks?|site visits?|meetings?|tool ?box talks?|walk-?throughs?|clean ?up)$/.test(x) || /^(?:un-?strap|pre-? ?drill|snap|rack|drill(?! (?:bits?|rods?|rigs?|press|steel|motors?)\b)|strap|tie|chain|post|mow|trim|tension|torque|plumb|align|grout|caulk|patch|prime|sand|sweep|mop|rake|water|seed|flag|direct|tape|mark|cone|light|test|suspended|hanging|decking|grub) ?/.test(x) && !/^(?:racks?|drills?|straps?|chains?|light|sand|water|tape|seed|flag|post|patch|cone)(?: \w+s)?$/.test(x) || SIL_P15_OTHER.test(x) || SIL_P15_VERB.test(x));
     if(m && x === m[0] && A[i + 1]){ var y = silP16Turn(A[i + 1]), n = SIL_P16_RX.verb.exec(y); if(n && y !== n[0]) x = x + y.slice(n[0].length); else if(n = /^(?:strap|tie|chain|secure|band|tarp|wrap|cover)(?: down)? (?!down\b)(.+)$/.exec(y)) x = x + ' ' + n[1]; m = SIL_P16_RX.verb.exec(x); } /* "load and unload truck" */
     if(m){ out.push(last = {v: m[0], r: x.slice(m[0].length).trim(), p: x, raw: x, src: a, run: i}); return; }
     if(other || !last){ out.push({v: '', r: '', p: x, raw: a, src: a, other: true}); last = other ? null : last; return; }
@@ -9934,6 +9934,17 @@ function silP16Gone(j){
   if(j.k === 'ram' && !/\b(?:hoses?|leak\w*)\b/.test(T)) out = out.concat([L.Release[0], L.Hose[0], L.Inject[0], L.Spray[0], L.Pressure[0], 'Eye injury from pressure spray']);
   return out;
 }
+/* a condition the step names ("with leaking hydraulic hose", "near exposed rebar", "on ladder") keeps the lines and the controls it adds to the plain step in v1.5.3. Machines, trucks, straps, carts and spotters are not conditions */
+var SIL_P16_COND = (function(){
+  var pre = '(?:with|using|by|near|next to|beside|around|under|underneath|beneath|below|above|over|in|inside|at|while|during|after|along|alongside|close to|adjacent to|on(?= (?:(?:the|an?|wet|icy|slick|steep|extension|step|rolling|mobile) )*(?:ladders?|scaffold\\w*|roofs?|ice|snow|slopes?|stairs?|mezzanines?|decks?|floors?|ground|surfaces?|boom lifts?|scissor lifts?|lifts?|platforms?|beams?)\\b))';
+  return new RegExp(' ' + pre + ' (?:(?! ' + pre + ' ).)+', 'g');
+})(), SIL_P16_CNOT = new RegExp('\\b' + SIL_P16_M.any + '|\\b(?:equipment|machin\\w+|trucks?|trailers?|flat ?beds?|straps?|slings?|chains?|hooks?|jibs?|carts?|doll(?:y|ies)|jacks?|skates?|hoists?|cranes?|rigging|spotters?|vacuum lifters?|hand|place|position|laydown|yard|attachments?|hammers?|couplers?)\\b');
+function silP16Bare(raw){ return (' ' + raw).replace(SIL_P16_COND, function(x){ return SIL_P16_CNOT.test(x) ? x : ''; }).trim(); }
+function silP16Named(j){
+  var bare = silP16Bare(j.raw); if(!bare || bare === j.raw) return null;
+  var b = silP16OldH(bare), no = SIL_P16_MACH.concat(SIL_P16_HAND, /\btracks?\b/.test(j.raw) ? silP16Off('drywall') : [], /\bgrade/.test(j.raw) ? silP16Off('layout') : [], silP16Off('crane')).filter(function(h){ return h !== SIL_P16_LINE.Fall[0] && h !== SIL_P16_LINE.Below[0]; }), had = silP16OldH(j.raw);
+  return {lines: had.filter(function(h){ return !silP16Has(b, h) && !silP16Has(no, h); }), ctl: function(l){ if(!silP16Has(had, l) || silP16Has(no, l)) return []; var x = silP16Has(b, l) ? silP16OldC(l, bare) : []; return silP16OldC(l, j.raw).filter(function(c){ return x.indexOf(c) === -1; }); }};
+}
 /* the jobs of §5 in a step, with the other work beside them. {rows, ctl, jobs} or null */
 function silP16Core(text){
   var f = silP16Read(text); if(!f.jobs.length) return null;
@@ -9943,9 +9954,10 @@ function silP16Core(text){
     if(j.as){ var an = silP16OldNotes(j.as); j.asH = silP16OldH(j.as); j.asH.forEach(function(h){ var note = an[h]; if(j.charge && h === SIL_HZ['H-LO-004'].t) note = ''; j.show[silNorm(h)] = 'as'; R.put(h, !note, note); }); }
     if(J.both){ var bn = silP16OldNotes(j.raw); silP16OldH(j.raw).forEach(function(h){ var n = silP16Name(h); if(n && S[n] && !silP16Has(j.gone, h) && !bn[h]) S[n] = ''; }); }
     Object.keys(S).forEach(function(n){ var h = SIL_P16_LINE[n][0]; if(!S[n]) R.put(h, true); else S[n].split('+').forEach(function(w){ R.put(h, false, pre + SIL_P16_NOTE[w]); }); j.show[silNorm(h)] = n; });
-    /* what the step shows today and §7 doesn't take off. A parked machine keeps only what a named hot tool brings */
-    var raw = silP16OldH(j.raw), n0 = silP16OldNotes(j.raw), cold = J.none ? (SIL_P16_RX.hot.test(j.T) ? silP16OldH(j.raw.replace(/ (?:with|using|by) .*$/, '')) : raw) : [];
+    /* what the step shows today and §7 doesn't take off. On a parked machine the machine, hand and old maintenance lines come off, and what else the step names (a leak, rebar beside it, a hot tool) stays */
+    var raw = silP16OldH(j.raw), n0 = silP16OldNotes(j.raw), bare = J.none ? silP16OldH(silP16Bare(j.raw)).concat(SIL_P16_MACH, SIL_P16_HAND) : [], cold = raw.filter(function(h){ return silP16Has(bare, h); });
     j.left = raw.filter(function(h){ return !silP16Has(j.gone, h) && cold.indexOf(h) === -1 && !j.show[silNorm(h)]; }); if(J.none) gone = gone.concat(cold);
+    j.named = silP16Named(j); if(j.named) j.named.lines.forEach(function(h){ keep[silNorm(h)] = true; R.put(h, !n0[h], n0[h]); });
     if(f.jobs.length + f.rest.length > 1) j.left.forEach(function(h){ R.put(h, !n0[h], n0[h]); });
   });
   f.rest.forEach(function(x){ var n = silP16OldNotes(x); silP16OldH(x).forEach(function(h){ keep[silNorm(h)] = true; R.put(h, !n[h], n[h]); }); });
@@ -9961,6 +9973,9 @@ function silP16Ctl(line, f, text){
     if(s && s !== 'as'){ got = true; out = out.concat(silP16Bring(s, j)); if(j.J.both && !silP16Has(j.gone, line) && silP16Has(silP16OldH(j.raw), line)) out = out.concat(silP16OldC(line, j.raw)); }
   });
   f.rest.forEach(function(x){ if(silP16Has(silP16OldH(x), line)){ var c = silP16OldC(line, x); if(c.length) got = true; out = out.concat(c); } });
+  if(got) f.jobs.forEach(function(j){ if(silP16Has(j.left, line) && !j.show[n]) out = out.concat(silP16OldC(line, j.raw)); });
+  f.jobs.forEach(function(j){ if(j.named) out = out.concat(j.named.ctl(line)); });
+  if(n === 'tip-over') f.rest.forEach(function(x){ var z = silP16TipOnly(x); if(z) out = out.concat(silP16Bring('Tip', z)); });
   if(got && f.rest.length){ f.jobs.forEach(function(j){ if(silP16Has(silP16OldH(j.raw), line)) silP16OldC(line, j.raw).forEach(function(c){ theirs[c] = true; }); }); out = out.concat(silP16OldC(line, text).filter(function(c){ return !theirs[c]; })); }
   if(!got) f.jobs.forEach(function(j){ if(silP16Has(j.left, line)){ var c = silP16OldC(line, j.raw); if(c.length) got = true; out = out.concat(c); } });
   if(!got && !f.rest.length && SIL_P16_KEPT[line]) f.jobs.forEach(function(j){ SIL_P16_KEPT[line].split(' ').forEach(function(k){ out = out.concat(silP16Bring(k, j)); }); got = true; });
@@ -9997,6 +10012,7 @@ function silP16Power(text){
     R = silP16Rows(); var sn = silP16OldNotes(src), crane = touch === SIL_P16_FOUR[0]; silP16OldH(src).forEach(function(h){ if(!silP16Has(pl, h) && (silP16Has(noise, h) || src !== text && !silP16Has(was, h) && !silP16OldC(h, src).length || base.jobs && !silP16Has(SIL_P16_FOUR, h) || !crane && src !== text && h !== touch && h !== SIL_HZ['H-FP-023'].t && !silP15All(plain))) return; R.put(h, !sn[h], sn[h]); extra[silNorm(h)] = src; }); base.rows.forEach(function(r){ R.put(r.text, r.e, r.note); });
   } else R = silP16From(base);
   if(def && !src && !base.jobs && silP15All(plain)) was.forEach(function(h){ if(R.at[silNorm(h)] || silP16Has(noise, h) || silP16Has(SIL_P16_FOUR, h)) return; R.put(h, !wn[h], wn[h]); extra[silNorm(h)] = text; });
+  if(base.jobs && base.f.rest.length) silP16Read(text).rest.forEach(function(x){ var z = ' ' + silP16Low(x) + ' ', y = P.def.test(z) || (P.def.lastIndex = 0, P.near.test(z)); P.def.lastIndex = P.near.lastIndex = 0; if(!y || silNorm(x) === silNorm(text)) return; silP16View(x).rows.forEach(function(w){ R.put(w.text, w.e, w.note); extra[silNorm(w.text)] = extra[silNorm(w.text)] || x; }); });
   if(def && base.jobs && base.f.rest.length) SIL_P16_FOUR.forEach(function(h){ if(!R.at[silNorm(h)] && silP16Has(was, h)){ R.put(h, !wn[h], wn[h]); extra[silNorm(h)] = text; } }); /* other work in the step keeps its own */
   if(def){ R.put(touch, true); if(ns) R.put(SIL_P16_FOUR[0], false, cf + SIL_P16_NOTE.hung); else SIL_P16_FOUR.forEach(function(h){ if(silP16Has(pl, h) && h !== touch) R.put(h, true); }); }
   else { R.put(touch, false, cf + SIL_P16_NOTE.overhead); R.put('Electrical shock', true); if(silP15All(plain) && /\b(?:live|energi[sz]ed)\b/.test(near.join(' ')) && silP16Has(was, SIL_P15.ARC)){ R.put(SIL_P15.ARC, true); extra[silNorm(SIL_P15.ARC)] = text; } }
@@ -10047,6 +10063,14 @@ function silP16Place(text){
     if(extra[n]) out = out.concat(silP16OldC(l, extra[n])); if(!out.length && !had && (n === silNorm(SIL_HZ['H-FP-021'].t) || n === silNorm(SIL_HZ['H-HW-021'].t))) out = silP16OldC(l, plain + (n === silNorm(SIL_HZ['H-FP-021'].t) ? ' near water' : ' in the heat')); return out.length ? out : base.ctl(l);
   }};
 }
+/* two or more jobs, none of them in §5, where one names a power line or a place of §6: each part as it reads by itself */
+function silP16Each(text){
+  var P = silP16Parts(text), S = P.map(function(q){ return q.shared || q.tool ? q.raw : q.src || q.raw; }); if(S.length < 2) return null;
+  var V = S.map(function(x){ return silNorm(x) === silNorm(text) ? null : silP16All(x); }); if(!V.some(Boolean)) return null;
+  var R = silP16Rows(), was = silP16OldH(text), wn = silP16OldNotes(text), off = []; V = V.map(function(v, i){ if(v) silP16OldH(S[i]).forEach(function(h){ if(!v.rows.some(function(x){ return silNorm(x.text) === silNorm(h); })) off.push(h); }); return v || silP16View(S[i]); });
+  V.forEach(function(v){ v.rows.forEach(function(x){ R.put(x.text, x.e, x.note); }); }); was.forEach(function(h){ if(!R.at[silNorm(h)] && !silP16Has(off, h)) R.put(h, !wn[h], wn[h]); });
+  return {rows: R.done(), jobs: null, ctl: function(l){ var out = []; V.forEach(function(v){ if(v.rows.some(function(x){ return silNorm(x.text) === silNorm(l); })) out = out.concat(v.ctl(l)); }); return out.concat(silP16OldC(l, text)); }};
+}
 /* "Tip-over" that brings nothing today, where a named machine does the work (E-14) */
 function silP16TipOnly(text){
   var t = ' ' + silP16Low(text) + ' ', X = SIL_P16_RX, m = X.with.exec(t); if(!m || !silP16Has(silP16OldH(text), 'Tip-over') || silP16OldC('Tip-over', text).length) return null; if(/^ (?:park|refuel|fuel|charg|inspect|check|greas|lubricat|repair|servic|wash|clean|chang)/.test(t)) return null;
@@ -10055,7 +10079,7 @@ function silP16TipOnly(text){
 }
 function silP16All(text){
   var k = '$' + text, m = SIL_P16_MEMO; if(m.all[k] !== undefined) return m.all[k]; if(++m.n > 300){ m.all = {}; m.n = 0; }
-  m.all[k] = null; return m.all[k] = (text || '').trim() ? silP16Power(text) || silP16Place(text) || silP16Core(text) : null;
+  m.all[k] = null; return m.all[k] = (text || '').trim() ? silP16Power(text) || silP16Place(text) || silP16Core(text) || silP16Each(text) : null;
 }
 function silHazards(text){ var r = silP16All(text); return r ? r.rows.map(function(x){ return x.text; }) : silHazards15(text); }
 /* the notes this package decides. '' takes an earlier package's note off a line that is definite here */
