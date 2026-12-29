@@ -9719,23 +9719,28 @@ function silP16Low(text){
 function silP16Turn(p){
   var m; p = p.replace(/^(?:(?:then|next|also|first|finally|crews?|workers|[a-z]+(?:ers|men|ors|ians)(?= will )|we|will|to|begin(?:ning)?|start(?:ing)?(?= (?:to |\w+ing\b))|continu(?:e|ing)|help(?:ing)?|assist(?:ing)?(?: with)?|safely|carefully|slowly|the) )+(?=[a-z])/, '').trim();
   if((m = /^(?:us(?:e|es|ing)|operat(?:e|es|ing)|run(?:s|ning)?) (.+?) (?:to|for) ((?:[a-z]+) .+)$/.exec(p)) && SIL_P16_RX.verb.test(m[2])) p = m[2] + ' with ' + m[1];
+  if((m = new RegExp('^(' + SIL_P16_M.any + ') (?:to |for |will |will be |is |are )?((?:[a-z]+) .+)$').exec(p)) && SIL_P16_RX.verb.test(m[2]) && !/ (?:with|using) /.test(m[2]) && !/^(?:operat|run|work|us)/.test(m[2])) p = m[2] + ' with ' + m[1]; /* "forklift to unload truck" */
   p = p.replace(/^spotter for (?=.)/, 'spot for ').replace(/^(?:back|backing) up (?=(?:the |an? )?(?:fork ?lift|lift truck|tele ?handler|lull|reach (?:fork ?)?lift|skid ?steer|bob ?cat|loader|front end loader|excavator|mini excavator|back ?hoe|track ?hoe|dozer|bull ?dozer)s?\b)/, 'drive ');
   if(/^(?:manual|hand) (?:material |materials )?handling(?: of materials?)?$/.test(p)) p = 'move material by hand';
   if(m = /^(.+?) (unloading|offloading|loading|stacking|staging|storage|handling|hauling|delivery|deliveries|operations?|driving)$/.exec(p)) if(!SIL_P16_RX.verb.test(p)) p = {unloading: 'unload', offloading: 'offload', loading: 'load', stacking: 'stack', staging: 'stage', storage: 'store', handling: 'move', hauling: 'haul', delivery: 'receive', deliveries: 'receive', operation: 'operate', operations: 'operate', driving: 'drive'}[m[2]] + ' ' + m[1];
   return p;
 }
+/* other work named without a handling verb: it is a job of its own and never "unload saw concrete" (Codex on `767ed61`) */
+var SIL_P16_DO = /^(?:saw(?! (?:horses?|blades?))|saw[- ]?cut|chip(?!s\b)|jack ?hammer|scarify|(?:shot|sand|water|grit)[- ]?blast|blast|burn|scrape|buff|polish|hydro(?:[- ]?(?:blast|test|demo|vac))?|shovel|stain|glue|epoxy|float|trowel|screed|cure|crimp|solder|braze|groove|flare|bend|notch|ream|tap|pry|chisel|rivet|staple|scribe|pave|stripe|prune|fell|climb|erect|dismantle|assemble|signal|degrease|pressure[- ]?wash|power ?wash|dust|shim|stress|shore|brace|wrap|flash|shingle|glaze|commission|start ?up|fabricate|fit(?= )|tack|gouge|heat|pre-?heat|melt|mix|batch|pump|survey|stake|barricade|escort|sample|rope off|blow|spray|wet down|break|crush|cut|torch|tie|rig|hang|hoist|fence|plant|roof|tile|brick(?= )|pull) (?!(?:board|panels?|rods?|wire|supplies|materials?|cans?|tools?|boxes|bags?|bits?|hoses?)\b)/;
+/* first words that only describe goods */
+var SIL_P16_MOD = /^(?:concrete|cement|mortar|stucco|grout|thinset|blocks?|bricks?|cinder|cmu|masonry|paver|dry|sheet|gyp\w*|wall|panel|metal|steel|wood\w*|fiber|plastic|pvc|precast|electric\w*|bags?|sacks?|pallets?|bundles?|rolls?|box(?:es)?|loads?|buckets?|cans?|drums?|crates?|studs?|joint|corner)\b/;
 /* the parts of a step: [{v, r, p, raw}]. A part with no verb of its own takes the one before it, and a tool named after the last thing goes with every thing the verb covers */
 function silP16Parts(text){
   var t = silP16Low(text).replace(new RegExp(' while (' + SIL_P16_M.any + ')(?: is| are)? (?:operating|working|running|digging|moving|in use)', 'g'), ' near $1'), A = t.split(/ *(?:[;,.](?!\d)|\band then\b|\bthen\b|\band\b|\bplus\b|\bwhile\b|\bas well as\b) */).map(function(x){ return x.trim(); }).filter(Boolean), out = [], last = null;
   A.forEach(function(a, i){
-    var x = silP16Turn(a), m = SIL_P16_RX.verb.exec(x), other = !m && (/^(?:.* )?(?:work|inspections?|checks?|pre-? ?op|site walks?|site visits?|meetings?|tool ?box talks?|walk-?throughs?|clean ?up)$/.test(x) || /^(?:un-?strap|pre-? ?drill|snap|rack|drill(?! (?:bits?|rods?|rigs?|press|steel|motors?)\b)|strap|tie|chain|post|mow|trim|tension|torque|plumb|align|grout|caulk|patch|prime|sand|sweep|mop|rake|water|seed|flag|direct|tape|mark|cone|light|test|suspended|hanging|decking|grub) ?/.test(x) && !/^(?:racks?|drills?|straps?|chains?|light|sand|water|tape|seed|flag|post|patch|cone)(?: \w+s)?$/.test(x) || SIL_P15_OTHER.test(x) || SIL_P15_VERB.test(x));
+    var x = silP16Turn(a), m = SIL_P16_RX.verb.exec(x), other = !m && (/^(?:.* )?(?:work|inspections?|checks?|pre-? ?op|site walks?|site visits?|meetings?|tool ?box talks?|walk-?throughs?|clean ?up)$/.test(x) || SIL_P16_DO.test(x) || /^(?:un-?strap|pre-? ?drill|snap|rack|drill(?! (?:bits?|rods?|rigs?|press|steel|motors?)\b)|strap|tie|chain|post|mow|trim|tension|torque|plumb|align|grout|caulk|patch|prime|sand|sweep|mop|rake|water|seed|flag|direct|tape|mark|cone|light|test|suspended|hanging|decking|grub) ?/.test(x) && !/^(?:racks?|drills?|straps?|chains?|light|sand|water|tape|seed|flag|post|patch|cone)(?: \w+s)?$/.test(x) || SIL_P15_OTHER.test(x) || SIL_P15_VERB.test(x));
     if(m && x === m[0] && A[i + 1]){ var y = silP16Turn(A[i + 1]), n = SIL_P16_RX.verb.exec(y); if(n && y !== n[0]) x = x + y.slice(n[0].length); else if(n = /^(?:strap|tie|chain|secure|band|tarp|wrap|cover)(?: down)? (?!down\b)(.+)$/.exec(y)) x = x + ' ' + n[1]; m = SIL_P16_RX.verb.exec(x); } /* "load and unload truck" */
     if(m){ out.push(last = {v: m[0], r: x.slice(m[0].length).trim(), p: x, raw: x, src: a, run: i}); return; }
     if(other || !last){ out.push({v: '', r: '', p: x, raw: a, src: a, other: true}); last = other ? null : last; return; }
     var w = / (?:with|using|by|on|from) (?!hand\b).*$/.exec(' ' + last.r), tool = new RegExp('^(?:with |using |by )?(?:' + SIL_P16_M.any + '|' + SIL_P16_TOOLS + ')').test(x);
     if(w && /^(?:with |using )?(?:(?:the|an?|nylon|lifting|wire rope) )*(?:straps?|slings?|chains?|winch|(?:hooks?|jibs?|truss booms?|lifting lugs?)(?: attachments?)?|hand)$/.test(x)){ last.r += ' and ' + x; last.p = last.raw = last.v + ' ' + last.r; return; }
     if(w && (tool || /^(?:with|using|by) /.test(x))){ out.push(last = {v: last.v, r: (' ' + last.r).slice(0, w.index).trim() + ' with ' + x.replace(/^(?:with|using|by) /, ''), p: '', raw: '', run: last.run, tool: true}); last.p = last.raw = last.v + ' ' + last.r; return; }
-    out.push(last = {v: last.v, r: x, p: last.v + ' ' + x, raw: last.v + ' ' + x, src: a, run: last.run, shared: true});
+    out.push(last = {v: last.v, r: x, p: last.v + ' ' + x, raw: last.v + ' ' + x, src: a, run: last.run, shared: true, own: (function(z){ return / /.test(z) && !SIL_P16_MOD.test(z) ? x : ''; })(x.replace(SIL_P16_ADJ, ''))});
   });
   for(var i = out.length - 1; i > 0; i--){ var a = out[i], b = out[i - 1]; if(!a.shared || b.run !== a.run) continue; var w = / (?:with|using|by|on|at|in|near|to|from|into|onto|around|over|under|beside|next to) .*$/.exec(' ' + a.r); if(w && !/ (?:with|using|by|on|at|in|near|to|from|into|onto|around|over|under|beside|next to) /.test(' ' + b.r + ' ')){ b.r += w[0]; b.p += w[0]; } }
   return out;
@@ -9865,14 +9870,15 @@ function silP16Job(q){
   if(k === 'panels' && SIL_P16_ELEC.test(p)) return null; return J(k, o);
 }
 function silP16Read(text){
-  var P = silP16Parts(text), jobs = [], rest = [], run = []; if(!P.length) return {jobs: jobs, rest: rest};
+  var P = silP16Parts(text), jobs = [], rest = [], run = [], own = []; if(!P.length) return {jobs: jobs, rest: rest, own: own};
   P.forEach(function(q){ q.job = silP16Job(q); }); var any = P.some(function(q){ return q.job; });
+  P.forEach(function(q){ if(q.own && silP16OldH(q.own).length) own.push(q.own); });
   P.forEach(function(q){
     if(!q.job && any && /^(?:disconnect|connect|open|unhook|change|remov)\w* (?:the )?hydraulic (?:hoses?|lines?|fittings?)\b/.test(q.p)) q.job = {k: 'hoseoff', as: 'Replace hydraulic hose', m: 'G', how: '', th: ''};
     if(!q.job){ rest.push(q.raw); run.push(q.src || q.raw); return; } if(run.length > 1) rest.push(run.join(' and ')); run = [];
     var j = q.job; j.T = ' ' + q.p + ' '; j.raw = q.raw; j.J = SIL_P16_JOB[j.k]; jobs.push(j); if(j.also){ var z = Object.assign({}, j, {k: j.also, J: SIL_P16_JOB[j.also], also: '', truck: j.k !== 'mfloor'}); jobs.push(z); }
   });
-  if(run.length > 1) rest.push(run.join(' and ')); return {jobs: jobs, rest: rest};
+  if(run.length > 1) rest.push(run.join(' and ')); return {jobs: jobs, rest: rest, own: own};
 }
 /* what one job shows, as {short name: condition}, '' for definite */
 function silP16Set(j){
@@ -9962,6 +9968,7 @@ function silP16Core(text){
   });
   f.rest.forEach(function(x){ var n = silP16OldNotes(x); silP16OldH(x).forEach(function(h){ keep[silNorm(h)] = true; R.put(h, !n[h], n[h]); }); });
   if(f.jobs.some(function(j){ return j.k === 'spot'; }) && /\bspotter/i.test(text) && !/\b(?:traffic|roads?|streets?|highways?)\b/i.test(text)) gone = gone.concat(silP16OldH('Spotter for truck')); /* the word "spotter" is not public traffic (§6) */
+  f.own.forEach(function(x){ var n = silP16OldNotes(x); silP16OldH(x).forEach(function(h){ if(silP16Has(full, h) && !silP16Has(SIL_P16_MACH, h) && !silP16Has(SIL_P16_HAND, h)){ keep[silNorm(h)] = true; R.put(h, !n[h], n[h]); } }); }); /* words after "and" that could be work of their own keep what the step shows for them today */
   full.forEach(function(h){ var k = silNorm(h); if(R.at[k] || silP16Has(gone, h) && !keep[k]) return; R.put(h, !fn[h], fn[h]); });
   return {rows: R.done(), f: f, jobs: f.jobs, ctl: function(line){ return silP16Ctl(line, f, text); }};
 }
@@ -9974,6 +9981,7 @@ function silP16Ctl(line, f, text){
   });
   f.rest.forEach(function(x){ if(silP16Has(silP16OldH(x), line)){ var c = silP16OldC(line, x); if(c.length) got = true; out = out.concat(c); } });
   if(got) f.jobs.forEach(function(j){ if(silP16Has(j.left, line) && !j.show[n]) out = out.concat(silP16OldC(line, j.raw)); });
+  f.own.forEach(function(x){ if(silP16Has(silP16OldH(x), line)) out = out.concat(silP16OldC(line, x)); });
   f.jobs.forEach(function(j){ if(j.named) out = out.concat(j.named.ctl(line)); });
   if(n === 'tip-over') f.rest.forEach(function(x){ var z = silP16TipOnly(x); if(z) out = out.concat(silP16Bring('Tip', z)); });
   if(got && f.rest.length){ f.jobs.forEach(function(j){ if(silP16Has(silP16OldH(j.raw), line)) silP16OldC(line, j.raw).forEach(function(c){ theirs[c] = true; }); }); out = out.concat(silP16OldC(line, text).filter(function(c){ return !theirs[c]; })); }
