@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 41,303 pass, 0 fail |
+| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 41,561 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg010.js` | 1,174, 4,958, 515, 1,610 and 3,181 pass, 0 fail — two library counts each |
@@ -109,6 +109,7 @@
 | ED-P16-47 | A loader or skid steer named with forks carries on forks when it loads a truck, helps with a small job, or only drives: "Load truck with skid steer using pallet forks", "Move cart with loader using forks", "Drive skid steer carrying pallets". With no forks or pallets named, loading a truck stays the dirt job of §5 | §4, ED-P16-31; Codex on `acd9fb5` |
 | ED-P16-48 | Chokers, a lifting eye, a lifting beam, a spreader bar, shackles, wire rope or a boom attachment named as what the machine lifts with is a rigged lift: "Tip-over" brings the hook controls and not the fork one. Rigging named as the goods ("Unload wire rope with forklift", "Load slings on truck with forklift") does not say how the load hangs | §4; ED-P16-32; own check |
 | ED-P16-49 | Words that say what stands beside the step never turn it into another job. When a step reads as another job without them, its own job counts, and what the words add in v1.5.3 stays: "Operate excavator next to parked forklift", "Operate loader past stacked lumber", "Move heavy equipment with two spotters". A crane beside the step stays as today | ED-P16-39, ED-P16-40 and ED-P16-46, now one rule; own check |
+| ED-P16-50 | Rigging named with a vacuum lifter is how it hangs, on a forklift or telehandler too: "Use vacuum lifter on forklift using slings" is a rigged lift. With no rigging named, a forklift or telehandler gets both methods, the hanging one as Confirm first | §4, §6; ED-P16-31 and ED-P16-32; Codex on `c79e45d` |
 
 ## 5. Still open
 
