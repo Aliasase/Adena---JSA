@@ -10019,7 +10019,9 @@ var SIL_P16_COND = (function(){
 })(), SIL_P16_CNOT = new RegExp('\\b' + SIL_P16_M.any + '|\\b(?:equipment|machin\\w+|trucks?|trailers?|flat ?beds?|straps?|slings?|chains?|hooks?|jibs?|carts?|doll(?:y|ies)|jacks?|skates?|hoists?|cranes?|rigging|spotters?|vacuum lifters?|hand|place|position|laydown|yard|attachments?|hammers?|couplers?)\\b');
 /* equipment beside the step that brings an exposure of its own */
 var SIL_P16_BESIDE = /^ (?:near|next to|beside|past|behind|around|by|close to|adjacent to|alongside|under|underneath|beneath|below|above|over|in|inside|at|during|while) .*\b(?:energi[sz]ed|live|electrical|high[- ]voltage|hot|steam|pressuri[sz]ed|running|rotating|unguarded|leaking|burning|process|chemical|exposed)\b/;
-function silP16Bare(raw){ return (' ' + raw).replace(SIL_P16_COND, function(x){ return SIL_P16_CNOT.test(x) && !SIL_P16_BESIDE.test(x) ? x : ''; }).trim(); }
+/* a part of the machine with something wrong with it is a stated exposure, whatever the part is called: "with leaking hydraulic coupler" */
+var SIL_P16_FAULT = /^ (?:with|after|while|during) .*\b(?:leak\w*|pressuri[sz]ed|under pressure|burst|blown|ruptured|energi[sz]ed|hot|smoking|overheat\w*|exposed|spill\w*|damaged|broken|cracked|frayed|stuck|jammed)\b/;
+function silP16Bare(raw){ return (' ' + raw).replace(SIL_P16_COND, function(x){ return SIL_P16_CNOT.test(x) && !SIL_P16_BESIDE.test(x) && !SIL_P16_FAULT.test(x) ? x : ''; }).trim(); }
 /* a load somebody else has in the air beside the step */
 var SIL_P16_ALOFT = /\b(?:suspended|hanging|hoisted|lifted|raised|swinging|overhead|crane|moving) (?:loads?|picks?|lifts?)\b|\b(?:loads?|picks?|lifts?) (?:overhead|above)\b|\b(?:near|around|under|below|beside|by|next to|adjacent to) (?:the |other |active )*(?:steel erection|(?:lifting|hoisting) (?:operations?|work|activit\w+))\b/;
 function silP16Named(j){
