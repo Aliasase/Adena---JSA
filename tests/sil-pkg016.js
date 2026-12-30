@@ -229,6 +229,14 @@ check('"Use telehandler with man basket near suspended load": the platform contr
   /* with no power line named, the same hanging pair as Confirm first */
   'Use hook on excavator|Use vacuum lifter on excavator|Unload pipe with excavator'.split('|').forEach(t => { const x = get(t); check('"' + t + '" asks about the hanging line, with no crane control', !!x.n[L.PowerL] && !x.h.includes(L.PowerM) && same(nums(t, L.PowerL), HANG)); });
 }
+/* E-15 asks whether the step is electrical work, not whether it shows a shock line or stands beside something energized (Codex on e8f9442) */
+'near live wires|near electrical lines'.split('|').forEach(w => {
+  ['Operate generator', 'Start generator', 'Fuel generator', 'Move generator', 'Set up light tower', 'Drive forklift near energized equipment', 'Unload transformer', 'Deliver conduit', 'Haul wire spools', 'Move wire spools', 'Cut bands on conduit', 'Install wire mesh'].forEach(p => { const t = p + ' ' + w, x = get(t), y = get(p), c = alone(t, 'Electrical shock');
+    check('"' + t + '" keeps every line of the plain step', y.h.every(h => x.h.includes(h) && (!!y.n[h] || !x.n[h]) && alone(p, h).every(q => alone(t, h).includes(q))));
+    check('"' + t + '" shows an overhead line and the shock line', [L.PowerL, L.PowerM, L.PowerH].some(h => x.h.includes(h)) && x.h.includes('Electrical shock') && !x.n['Electrical shock']);
+    check('"' + t + '", shock alone: the wire clearance controls', ['C-000478', 'C-000480'].every(q => c.includes(q)) && (c.includes('C-000585') || c.includes('C-000706'))); });
+  ['Install conduit', 'Demo wiring', 'Replace breaker', 'Pull wire', 'Lock out panel', 'Connect generator', 'Repair generator', 'Wire generator', 'Terminate cable'].forEach(p => { const t = p + ' ' + w; check('"' + t + '" is electrical work and stays as it was', JSON.stringify(get(t).h) === JSON.stringify(E.silHazards15(t)) && !get(t).h.some(h => [L.PowerL, L.PowerM].includes(h))); });
+});
 /* a crane working beside the step, goods rolled out, and wire pulled stay as they were */
 ['Park backhoe next to crane', 'Operate forklift near crane', 'Roll out carpet', 'Pull wire rope', 'Install duct with duct lift'].forEach(kept);
 /* other work joined to a step of this package keeps its own place lines */
