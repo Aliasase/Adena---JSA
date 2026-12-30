@@ -9603,12 +9603,12 @@ var SIL_P16_LINE = {
   Cuts: ['Cuts and lacerations', '654 653?crate 112?knife 004?steelglove !glove?glove'], Trips: ['Slip and trip from material in path', '755?stacked 653?crate !walk !shoes'],
   Stack: ['H-HE-002', '755 657?lumber 696?pipeonly 726?steel'], Glass: ['H-DM-002', '655 654 !glove 054 055'], Wind: ['H-SE-002', '655 755'],
   Release: ['Struck-by from sudden release', '755 714 726?steel 054 055 !fire'], Attach: ['H-HE-001', '754 469 231'], Raised: ['H-LO-001', '736 734 754?change 761?dump'],
-  Start: ['Unexpected energization during maintenance', '732 734 733 242 754?change'], Pressure: ['Stored pressure release injury', '736 734 695 060'], Vehicle: ['H-HE-003', '757 469'],
+  Start: ['Unexpected energization during maintenance', '732 734 733 242 754?change'], Pressure: ['Stored pressure release injury', '736 734?still 695?still 060?still'], Vehicle: ['H-HE-003', '757 469'],
   Bed: ['H-FP-020', '610 611 612 757?ontrailer'], Landing: ['H-FP-022', '614 039 042 609 762?hoist'], Edge: ['H-FP-001', '614 039 042 043 044 609'], Below: ['H-BT-018', '760?platform 047 231 609 469'],
   Hung: ['H-RH-066', '499 500 547 033 469'], Platform: ['H-RH-073', '760'], Fall: ['H-BT-017', '760?platform 042 039 043 044'], Overhead: ['H-FP-017', '607 760?platform 753'],
   Pile: ['H-HE-004', '758 231 469'], Pull: ['H-RH-023', '759 231 469'], Vacuum: ['H-RH-063', '497 231'], Crash: ['H-SW-006', '718 713?trailer 714?tied'],
   Buried: ['Underground utility strike (gas, electric, water, communications)', '!call !dig 304 305'], Hose: ['H-BT-025', '736?hose 734?hose 695?hose 060?hose 758?hammer 063 231'],
-  Inject: ['H-BT-023', '736 695 060 058 059 061 062'], Spray: ['H-BT-024', '736 695 060 063 331 065 066'], CutEnd: ['H-HW-032', '758 230 231 232'], Flying: ['H-HW-029', '054 055 753?machine 079?pins'],
+  Inject: ['H-BT-023', '736 695?still 060?still 058 059 061 062'], Spray: ['H-BT-024', '736 695?still 060?still 063 331 065 066'], CutEnd: ['H-HW-032', '758 230 231 232'], Flying: ['H-HW-029', '054 055 753?machine 079?pins'],
   Noise: ['H-BT-019', '049 !limit'], Signals: ['Reduced communication in noisy areas', '!radio 753?machine'], Dust: ['Dust inhalation', '320 396 164'], Silica: ['H-DF-017', '319 396 164'], Traffic: ['Struck-by from vehicle', '711 753 469 !vis'],
   Spill: ['Spill and slip hazard', '!spill !kit 334'], Chem: ['Chemical exposure through skin or inhalation', '334 !cglove !ceye'],
   PowerM: ['H-SW-004', '706 478 480 530?noload'], PowerH: ['H-FP-019', '585 478 480'], PowerL: ['H-RH-044', '476 477 478 479 480 516 706?machine 529?cranehook 530?noload'], NearWire: ['Electrical shock', '478 585?byhand 706?machine 480'],
@@ -9827,7 +9827,7 @@ function silP16Job(q){
   if(is(V('repair|service|fix')) && !silP14All(q.raw) && (own === 'X' || own === 'L' || own === 'D' || own === 'T') && whole && !/\bskid ?steer|excavator/.test(bare)) return J('repair', {as: (/^serv/.test(v) ? 'Service' : 'Repair') + ' excavator', m: own});
   if(is(V('grease|lubricate')) && !silP14All(q.raw) && whole && !/\bexcavator/.test(bare) && !/[HW]/.test(own)) return J('repair', {as: 'Grease excavator', m: own});
   if((is(V('refuel|fuel|gas')) || is(V('fill|top')) && /\bwith (?:gas|gasoline|diesel|fuel)\b/.test(p)) && (isMach || /^up\b/.test(q.r) && silP16Which(q.r.slice(3)) || is(V('fuel|gas')) && /^(?:up )?(?:the )?equipment/.test(q.r)) && !(heavy && /^re/.test(v)) && !/[HW]/.test(own || '')) return J('refuel', {as: 'Refuel equipment', m: own || 'G'});
-  if(is(V('inspect|check')) && (whole && !/[HW]/.test(own) && !/ (?:for|to) /.test(rest))) return J(has('\\b(?:test driv\\w*|function test\\w*|test run\\w*)\\b') ? 'drivetest' : 'inspect', {as: 'Inspect equipment', m: own});
+  if(is(V('inspect|check')) && (whole && !/[HW]/.test(own) && !/ (?:for|to) /.test(rest.replace(SIL_P16_LOOK, ' ')))) return J(has('\\b(?:test driv\\w*|function test\\w*|test run\\w*)\\b') ? 'drivetest' : 'inspect', {as: 'Inspect equipment', m: own});
   if(is(V('charge')) && (whole && /[FO]/.test(own) || /^(?:electric )?pallet jacks?$/.test(np))) return J('asis', {as: 'Charge battery', m: 'F', charge: 1});
   if(is(V('wash|clean')) && isMach && !/[HW]/.test(own || '') && !(heavy && /^clean/.test(v))) return J('asis', {as: 'Clean equipment', m: own || 'G'});
   if(is(V('park')) && (isMach || own)) return J('park', {m: own || 'G'});
@@ -9952,6 +9952,9 @@ function silP16Read(text){
   if(run.length > 1) rest.push(run.join(' and ')); return {jobs: jobs, rest: rest, own: own};
 }
 /* what one job shows, as {short name: condition}, '' for definite */
+/* what an inspection looks for: "Inspect loader for hydraulic leaks" is still inspecting the loader */
+var SIL_P16_LOOK = / for (?:(?:any|all|visible|possible|signs of|hydraulic|hydraulics|oil|fluid|fuel|coolant|air|and|or) )*(?:leak(?:s|ing|age)?|damages?|wear|defects?|cracks?)(?: (?:and|or) (?:leaks?|damages?|wear|defects?|cracks?))?(?= |$)/;
+function silP16Leak(t){ return /\b(?:leak\w*|drip\w*|burst|blown|ruptured|spraying)\b/.test(t) && /\b(?:hydraulics?|quick[- ]?(?:couplers?|couplings?|connects?|disconnects?)|(?:boom|bucket|lift|tilt|arm|stick|swing|steering|mast|outrigger|stabilizer) (?:cylinders?|rams?))\b/.test(t); }
 function silP16Set(j){
   var J = j.J, X = SIL_P16_RX, T = j.T, S = {}, near = X.near.test(T) && j.k !== 'foot';
   function put(x){ if(x[0] === '-'){ delete S[x.slice(1)]; return; } if(SIL_P16_SET[x]){ SIL_P16_SET[x].split(' ').forEach(put); return; } var q = x.split('?'), n = q[0]; if(!q[1] || S[n] === '') S[n] = ''; else S[n] = S[n] ? (S[n].split('+').indexOf(q[1]) === -1 ? S[n] + '+' + q[1] : S[n]) : q[1]; }
@@ -9972,6 +9975,8 @@ function silP16Set(j){
   if(j.dug){ S.Hole = ''; S.Cave = ''; } if(j.k === 'teeth' && /\bhydraulic (?:hoses?|lines?|fittings?)\b/.test(T)) S.Pressure = '';
   if((j.k === 'change' || j.k === 'teeth') && /\bhydraulic (?:hoses?|lines?|fittings?)\b/.test(T)) add('Pressure Hose Inject Spray');
   if(j.k === 'stuck' && /\bby hand\b/.test(T)) S.Strain = '';
+  /* a named hydraulic leak, on any part: the four lines of §4 are definite. A machine that runs gets no bleed-down control */
+  if(j.leak = silP16Leak(T)){ j.leakrun = !J.none && !J.change && S.Pressure === undefined; add('Pressure Hose Inject Spray'); }
   return S;
 }
 /* the conditions of §4 */
@@ -9983,7 +9988,7 @@ function silP16Is(c, j){
     case 'tied': return !!J.tied || /\b(?:strap\w*|chain\w*|tied?|tarp\w*|banded|bands?)\b/.test(T); case 'pipe': return !!J.pipe || /^(?:pipe|piles|equipment|manhole)$/.test(j.th) || /\bpip(?:e|es|ing)\b|\bpoles?\b/.test(T); case 'pipeonly': return /^(?:pipe|piles)$/.test(j.th) || /\bpip(?:e|es|ing)\b|\bpoles?\b|\bpiles\b/.test(T);
     case 'lumber': return !!J.lumber || /\b(?:lumber|ply ?wood|wood|timbers?|forms?|formwork|osb|cribbing|2 ?x ?\d+s?)\b/.test(T); case 'steel': return steel; case 'sheet': return !!J.sheet || /\b(?:ply ?wood|osb|dry ?wall|sheet ?rock|sheets?|sheathing|panels?|glass|windows?|doors?)\b/.test(T); case 'shovel': return /\bshovel/.test(T);
     case 'crate': return !!J.crate || /\b(?:crates?|pallets?|used lumber|bands?|banding)\b/.test(T); case 'machine': return !!j.m && j.m !== 'F' || !!j.m; case 'hose': return !!J.hose || /\bhydraulic (?:hoses?|lines?|fittings?)\b/.test(T) && !!(J.change); case 'pins': return !!J.change;
-    case 'noload': return !!j.noload; case 'byhand': return !j.m; case 'knife': return knife; case 'steelglove': return steel && !knife; case 'glove': return !steel && !knife;
+    case 'still': return !j.leakrun; case 'noload': return !!j.noload; case 'byhand': return !j.m; case 'knife': return knife; case 'steelglove': return steel && !knife; case 'glove': return !steel && !knife;
   } return !!J[c];
 }
 /* what a short name brings on one job */
@@ -10014,13 +10019,13 @@ function silP16Gone(j){
 }
 /* a condition the step names ("with leaking hydraulic hose", "near exposed rebar", "on ladder") keeps the lines and the controls it adds to the plain step in v1.5.3. Machines, trucks, straps, carts and spotters are not conditions */
 var SIL_P16_COND = (function(){
-  var pre = '(?:with|using|by|near|next to|beside|past|behind|around|under|underneath|beneath|below|above|over|in|inside|at|while|during|after|along|alongside|close to|adjacent to|on(?= (?:(?:the|an?|wet|icy|slick|steep|extension|step|rolling|mobile) )*(?:ladders?|scaffold\\w*|roofs?|ice|snow|slopes?|stairs?|mezzanines?|decks?|floors?|ground|surfaces?|boom lifts?|scissor lifts?|lifts?|platforms?|beams?)\\b))';
+  var pre = '(?:with|using|by|near|next to|beside|past|behind|around|under|underneath|beneath|below|above|over|in|inside|at|while|during|after|along|alongside|close to|adjacent to|for(?= (?:(?:any|all|visible|possible|signs of|hydraulic|hydraulics|oil|fluid|fuel|coolant|air) )*(?:leak|damage|wear|defect|crack))|on(?= (?:(?:the|an?|wet|icy|slick|steep|extension|step|rolling|mobile) )*(?:ladders?|scaffold\\w*|roofs?|ice|snow|slopes?|stairs?|mezzanines?|decks?|floors?|ground|surfaces?|boom lifts?|scissor lifts?|lifts?|platforms?|beams?)\\b))';
   return new RegExp(' ' + pre + ' (?:(?! ' + pre + ' ).)+', 'g');
 })(), SIL_P16_CNOT = new RegExp('\\b' + SIL_P16_M.any + '|\\b(?:equipment|machin\\w+|trucks?|trailers?|flat ?beds?|straps?|slings?|chains?|hooks?|jibs?|carts?|doll(?:y|ies)|jacks?|skates?|hoists?|cranes?|rigging|spotters?|vacuum lifters?|hand|place|position|laydown|yard|attachments?|hammers?|couplers?)\\b');
 /* equipment beside the step that brings an exposure of its own */
 var SIL_P16_BESIDE = /^ (?:near|next to|beside|past|behind|around|by|close to|adjacent to|alongside|under|underneath|beneath|below|above|over|in|inside|at|during|while) .*\b(?:energi[sz]ed|live|electrical|high[- ]voltage|hot|steam|pressuri[sz]ed|running|rotating|unguarded|leaking|burning|process|chemical|exposed)\b/;
 /* a part of the machine with something wrong with it is a stated exposure, whatever the part is called: "with leaking hydraulic coupler" */
-var SIL_P16_FAULT = /^ (?:with|after|while|during) .*\b(?:leak\w*|pressuri[sz]ed|under pressure|burst|blown|ruptured|energi[sz]ed|hot|smoking|overheat\w*|exposed|spill\w*|damaged|broken|cracked|frayed|stuck|jammed)\b/;
+var SIL_P16_FAULT = /^ (?:with|after|while|during|for) .*\b(?:leak\w*|pressuri[sz]ed|under pressure|burst|blown|ruptured|energi[sz]ed|hot|smoking|overheat\w*|exposed|spill\w*|damaged|broken|cracked|frayed|stuck|jammed)\b/;
 function silP16Bare(raw){ return (' ' + raw).replace(SIL_P16_COND, function(x){ return SIL_P16_CNOT.test(x) && !SIL_P16_BESIDE.test(x) && !SIL_P16_FAULT.test(x) ? x : ''; }).trim(); }
 /* a load somebody else has in the air beside the step */
 var SIL_P16_ALOFT = /\b(?:suspended|hanging|hoisted|lifted|raised|swinging|overhead|crane|moving) (?:loads?|picks?|lifts?)\b|\b(?:loads?|picks?|lifts?) (?:overhead|above)\b|\b(?:near|around|under|below|beside|by|next to|adjacent to) (?:the |other |active )*(?:steel erection|(?:lifting|hoisting) (?:operations?|work|activit\w+))\b/;
@@ -10055,6 +10060,7 @@ function silP16Core(text){
 function silP16Ctl(line, f, text){
   var n = silNorm(line), out = [], got = false, name = silP16Name(line), theirs = {};
   f.jobs.forEach(function(j){
+    if(j.leak && n === 'eye injury from pressure spray'){ got = true; out = out.concat(silP16Bring('Spray', j)); } /* the older name of the spray line */
     var s = j.show[n]; if(!s) return; if(s === 'as' || j.as && silP16Has(j.asH, line)){ var a = silP16OldC(line, j.as); if(a.length){ got = true; out = out.concat(a); } if(s === 'as' && a.length) return; }
     if(s && s !== 'as'){ got = true; out = out.concat(silP16Bring(s, j)); if(j.J.both && !silP16Has(j.gone, line) && silP16Has(silP16OldH(j.raw), line)) out = out.concat(silP16OldC(line, j.raw)); }
   });
@@ -10067,7 +10073,7 @@ function silP16Ctl(line, f, text){
   if(!got) f.jobs.forEach(function(j){ if(silP16Has(j.left, line)){ var c = silP16OldC(line, j.raw); if(c.length) got = true; out = out.concat(c); } });
   if(!got && !f.rest.length && SIL_P16_KEPT[line]) f.jobs.forEach(function(j){ SIL_P16_KEPT[line].split(' ').forEach(function(k){ out = out.concat(silP16Bring(k, j)); }); got = true; });
   if(!got && name && name !== 'Raised' && !silP16Has(silP16OldH(text), line)) f.jobs.forEach(function(j){ out = out.concat(silP16Bring(name, j)); });
-  if(!out.length) out = silP16OldC(line, text); return out;
+  if(!out.length) out = silP16OldC(line, text); if(!out.length && name === 'Pressure') out = silP16Bring('Pressure', f.jobs[0]); /* never an empty pressure line */ return out;
 }
 /* ---------- power lines and places (§6) ---------- */
 var SIL_P16_PWR = (function(){
@@ -10098,9 +10104,11 @@ function silP16Touch(plain, base){
 }
 /* electrical work, for E-15: what the step works on, not what stands beside it. Handling goods or driving a machine is not electrical work, whatever the goods are, and neither is running or moving a generator or a light tower */
 var SIL_P16_GEN = /^ (?:set(?:ting)? up|start(?:ing)?(?: up)?|shut(?:ting)? (?:down|off)|[\w-]+) (?:(?:the|an?|up|down|portable|mobile|diesel|gas|towable|temporary|small|large) )*(?:generators?|gen ?sets?|light (?:towers?|plants?))(?! (?:\w+ )?(?:cables?|leads?|wir\w+|panels?|breakers?))\b/, SIL_P16_WIRED = /^ (?:install|connect|disconnect|wir|hook|tie|ground|bond|terminat|repair|service|servic|maintain|troubleshoot|test|lock|tag|replac|inspect|commission|energi[sz]|de-?energi[sz])/;
+/* moving a transformer or switchgear as goods, where the plain step shows no shock line today. Moving a circuit, wiring or an outlet is electrical work */
+var SIL_P16_MOVED = /^ (?:mov|relocat|shift|re-?load|load(?! (?:test|bank|cent))|lift(?! station)|hoist|lower|pick|rig|skid|slid|roll|push|drag|wheel|cart|plac|set(?! up))\w* (?:[\w-]+ )*?(?:transformers?|switch ?gear|switch ?boards?|conduits?|panel ?boards?|cable trays?|light fixtures?|(?:wire|cable) (?:spools?|reels?))\b/;
 function silP16Works(plain){
   var t = ' ' + silP16Low(plain).replace(/\bwire (?=(?:mesh|remesh|ropes?|brush|fenc|lath))/g, '') + ' ', far = silP16Far(t), f; if(!silP16Elec(t) && !silP16Has(silP16OldH(plain), 'Electrical shock')) return false;
-  if(SIL_P16_GEN.test(far) && !SIL_P16_WIRED.test(far) || /^ (?:unload|offload|deliver|haul|stack|carry|stage|staging|transport|receiv|store|storing|bring)\w* /.test(far)) return false; f = silP16Read(plain); if(f.jobs.length && !f.rest.length) return false;
+  if(SIL_P16_GEN.test(far) && !SIL_P16_WIRED.test(far) || /^ (?:unload|offload|deliver|haul|stack|carry|stage|staging|transport|receiv|store|storing|bring)\w* /.test(far) || SIL_P16_MOVED.test(far) && !silP16Has(silP16OldH(plain), 'Electrical shock')) return false; f = silP16Read(plain); if(f.jobs.length && !f.rest.length) return false;
   return far.trim() === t.trim() || silP16Elec(far) || silP16Has(silP16OldH(far), 'Electrical shock');
 }
 /* electrical work and other work in one step near live wires: the electrical work keeps its lines, and the other work gets what E-15 gives it alone */
@@ -10211,7 +10219,10 @@ function silP16TipOnly(text){
   var w = silP16Which(t.slice(m.index + m[0].length)); if(!w) return null; var lift = /\b(?:lift|hoist|pick|set|rais|install|hang|erect|plac|land|fly|mount|remov)\w*\b/.test(t), forks = /\bforks\b|\bpallets?\b/.test(silP16Far(t)), hook = silP16Hooked(t), fork = /[FTO]/.test(w);
   return {k: 'run', J: SIL_P16_JOB.run, T: t, m: w, th: '', how: hook ? 'hook' : fork ? (lift && !forks ? 'ns' : 'forks') : forks && w === 'L' ? 'forks' : lift && /[XL]/.test(w) ? 'hook' : ''};
 }
+/* "Inspect leaking hydraulic hose on loader" is inspecting the loader with a leak */
+var SIL_P16_ONMACH = new RegExp('^( *(?:inspect|check|look at)) ((?:(?:the|an?) )?(?=[^,]*\\bhydraulic)(?=[^,]*\\bleak)(?:[\\w-]+ ){1,4}?)(?:on|of|under) (?:the |an? )?(' + SIL_P16_M.any + ')(?= |,|$)', 'i');
 function silP16All(text){
+  var on = SIL_P16_ONMACH.exec(text || ''); if(on) return silP16All(on[1] + ' ' + on[3] + ' with ' + on[2].trim() + text.slice(on[0].length));
   var k = '$' + text, m = SIL_P16_MEMO; if(m.all[k] !== undefined) return m.all[k]; if(++m.n > 300){ m.all = {}; m.n = 0; }
   m.all[k] = null; return m.all[k] = (text || '').trim() ? silP16Power(text) || silP16Place(text) || silP16Beside(text) || silP16Core(text) || silP16Each(text) || silP16Place(text, true) : null;
 }

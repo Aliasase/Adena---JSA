@@ -296,6 +296,34 @@ check('"Inspect loader with leaking hydraulic coupler" shows the stored pressure
   check('"' + t + '" shows one overhead line', F.filter(x => h.includes(x)).length === 1);
   check('"' + t + '" brings C-000706 on it', ct(t, E.SIL_HZ['H-FP-019'].t).includes(E.SIL_DATA.controls['C-000706']));
 })();
+/* a hydraulic leak named on a machine: the four lines of §4 are definite and each brings its §4 controls picked alone (Architect review of e1f4959, finding 1) */
+(function(){
+  const C = E.SIL_DATA.controls, ID = {P: 'Stored pressure release injury', H: E.SIL_HZ['H-BT-025'].t, I: E.SIL_HZ['H-BT-023'].t, S: E.SIL_HZ['H-BT-024'].t}, WANT = {P: '736 734 695 060', H: '063 231', I: '736 695 060 058 059 061 062', S: '736 695 060 063 331 065 066'}, RUN = {P: '736', H: '063 231', I: '736 058 059 061 062', S: '736 063 331 065 066'}, ct = (t, h) => E.getSuggestions('control', h, {task: t}), ids = s => s.split(' ').map(x => C['C-000' + x]);
+  const look = (t, W, run) => { const h = E.getSuggestions('hazard', t, {}), n = E.silP16ConfirmNotes(t);
+    Object.keys(W).forEach(k => { const c = ct(t, ID[k]); check('"' + t + '" shows "' + ID[k].slice(0, 40) + '" as definite', h.includes(ID[k]) && !n[ID[k]]); check('"' + t + '", "' + ID[k].slice(0, 40) + '" alone: its §4 controls first and in order', ids(W[k]).every((x, i) => c[i] === x), c.slice(0, 5).map(x => x.slice(0, 40)).join(' | ')); });
+    check('"' + t + '" has no pressure, hose or spray line without a control', Object.values(ID).concat('Eye injury from pressure spray', 'Struck-by from sudden release').every(l => !h.includes(l) || ct(t, l).length));
+    if(run) check('"' + t + '" brings no bleed-down control while the machine runs', ['P', 'H', 'S'].every(k => !ct(t, ID[k]).some(c => c === C['C-000695'] || c === C['C-000734'] || c === C['C-000060']))); else check('"' + t + '" says to support the part before pressure is let off', ['P', 'I', 'S'].every(k => ct(t, ID[k])[0] === C['C-000736'])); };
+  ['Inspect loader', 'Inspect excavator', 'Inspect forklift', 'Check telehandler', 'Park loader', 'Refuel excavator'].forEach(a => ['with leaking hydraulic hose', 'with leaking hydraulic coupler', 'with leaking hydraulic fitting', 'with leaking hydraulic line', 'with hydraulic leak', 'with leaking boom cylinder', 'with burst hydraulic hose'].forEach(l => look(a + ' ' + l, WANT)));
+  ['Inspect loader for hydraulic leaks', 'Inspect loader for leaking hydraulic coupler', 'Inspect leaking hydraulic hose on loader', 'Check leaking hydraulic fitting on excavator', 'Change bucket with leaking hydraulic coupler'].forEach(t => look(t, WANT));
+  ['Operate excavator with leaking hydraulic hose', 'Drive forklift with leaking hydraulic line', 'Move pallets with forklift with leaking hydraulic hose'].forEach(t => look(t, RUN, true));
+  ['Inspect loader', 'Inspect forklift', 'Inspect loader for damage', 'Park loader'].forEach(t => { const h = E.getSuggestions('hazard', t, {}); check('"' + t + '" shows no pressure, injection or spray line', Object.values(ID).every(l => !h.includes(l))); });
+  ['Inspect loader with damaged hydraulic hose', 'Inspect loader with pressurized hydraulic hose'].forEach(t => check('"' + t + '" has controls on the pressure line', ids(WANT.P).every((x, i) => ct(t, ID.P)[i] === x)));
+  { const t = 'Test run excavator with leaking hydraulic hose'; check('"' + t + '" stays the test run it was', E.getSuggestions('hazard', t, {}).join() === E.silHazards15(t).join()); }
+})();
+/* moving a transformer or switchgear is moving goods, not electrical work (Architect review of e1f4959, finding 2) */
+(function(){
+  const C = E.SIL_DATA.controls, F = ['H-RH-044', 'H-DR-003', 'H-SW-004', 'H-FP-019'].map(i => E.SIL_HZ[i].t), SH = 'Electrical shock', ct = (t, h) => E.getSuggestions('control', h, {task: t});
+  ['Move', 'Relocate', 'Unload', 'Load'].forEach(v => { ['transformer', 'switchgear'].forEach(g => ['near live wires', 'near electrical lines', 'near energized wires'].forEach(w => ['', ' with forklift'].forEach(by => { const t = v + ' ' + g + by + ' ' + w, p = v + ' ' + g + by, h = E.getSuggestions('hazard', t, {}), n = E.silP16ConfirmNotes(t), l = F.filter(x => h.includes(x)), c = ct(t, SH), low = by || v === 'Load' ? null : 'C-000585';
+    check('"' + t + '" shows one overhead line, Confirm first (overhead)', l.length === 1 && /overhead/.test(n[l[0]] || ''), l.join());
+    check('"' + t + '" shows "Electrical shock" as definite', h.includes(SH) && !n[SH]);
+    check('"' + t + '", "Electrical shock" alone: the clearance controls and no panel ones', c.includes(C['C-000478']) && c.includes(C['C-000480']) && (c.includes(C['C-000585']) || c.includes(C['C-000706'])) && c.length === 3 && (!low || c.includes(C[low])), c.map(x => x.slice(0, 30)).join(' | '));
+    check('"' + t + '", the overhead line alone brings the clearance controls', ['C-000478', 'C-000480'].every(x => ct(t, l[0]).includes(C[x])));
+    check('"' + t + '" keeps the lines of "' + p + '"', E.getSuggestions('hazard', p, {}).every(x => h.includes(x)));
+    check('"' + t + '" shows no arc flash or panel line', !h.some(x => /arc flash|grounding|electrical fault|Unexpected energization$/i.test(x))); }))); });
+  ['Install transformer near live wires', 'Set transformer near live wires', 'Wire transformer near live wires', 'Connect transformer near live wires', 'Repair transformer near electrical lines', 'Move electrical panel near live wires', 'Move breaker near live wires', 'Move outlet near electrical lines'].forEach(t => { const o = E.silHazards15(t); check('"' + t + '" stays the electrical work it was', o.join() === E.getSuggestions('hazard', t, {}).join() && o.every(l => ct(t, l).join() === E.silControls15(l, t).join())); });
+  ['Lift switchgear', 'Roll transformer', 'Set wire spool', 'Place wire spool', 'Lower transformer'].forEach(p => { const t = p + ' near live wires', h = E.getSuggestions('hazard', t, {}), n = E.silP16ConfirmNotes(t), l = F.filter(x => h.includes(x)); check('"' + t + '" reads as moving goods', l.length === 1 && /overhead/.test(n[l[0]] || '') && h.includes(SH) && ct(t, SH).includes(C['C-000478'])); });
+  check('"Move transformer" by itself stays as it was', E.getSuggestions('hazard', 'Move transformer', {}).join() === E.silHazards15('Move transformer').join());
+})();
 /* a crane working beside the step, goods rolled out, and wire pulled stay as they were */
 ['Park backhoe next to crane', 'Operate forklift near crane', 'Roll out carpet', 'Pull wire rope', 'Install duct with duct lift'].forEach(kept);
 /* other work joined to a step of this package keeps its own place lines */
