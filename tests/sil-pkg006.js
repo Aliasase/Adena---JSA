@@ -121,8 +121,8 @@ E.SIL_DATA.hazards.filter(h => /^H-RB-/.test(h.id)).forEach(h => { const got = E
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const C = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000631' && k <= 'C-000644'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-RB-/.test(h.id));
-check('205 hazards with Package 015, 6 of them H-RB', E.SIL_DATA.hazards.length === 205 && NEWH.length === 6);
-check('741 controls with Package 015, 14 of them Package 006', Object.keys(E.SIL_DATA.controls).length === 741 && NEWC.length === 14);
+check('209 hazards with Package 016, 6 of them H-RB', E.SIL_DATA.hazards.length === 209 && NEWH.length === 6);
+check('752 controls with Package 016, 14 of them Package 006', Object.keys(E.SIL_DATA.controls).length === 752 && NEWC.length === 14);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-006-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));
   NEWH.forEach(h => { const row = (spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || '').replace('only if slings', 'if slings').replace(', its approved scope', '');

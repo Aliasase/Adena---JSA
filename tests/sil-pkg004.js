@@ -9,6 +9,8 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const code = html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2);
 const E = {}; vm.createContext(E); vm.runInContext(code, E);
+/* Package 016 rewrites these equipment and material handling steps. This suite checks the layers under them, and sil-pkg016.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
+const P16 = /^(?:Work from forklift-mounted work platform)$/i, was16 = t => P16.test(t || ''); { const g16 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was16(t) ? g16(kind, text, o) : kind === 'hazard' ? E.silHazards15(t) : E.silControls15(text, t); }; }
 /* Package 015 rewrites these demolition and removal steps. This suite checks the layers under them, and sil-pkg015.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
 const P15 = /^(?:Demolish roof slab and remove debris with crane|Remove roof decking and lift debris with crane)$/i, was15 = t => !P15.off && P15.test(t || ''); { const g15 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was15(t) ? g15(kind, text, o) : kind === 'hazard' ? E.silHazards14(t) : E.silControls14(text, t); }; }
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();

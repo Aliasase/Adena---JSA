@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 016, Heavy Equipment and Material Handling, r3. Engineer reconciliation of the Architect candidate (`SIL-PKG-016.md`) with the app (v1.5.3-p1) and the registries. **Proposed, not approved.** It needs the Architect's review at an exact commit, then the Product Owner's own OK to merge. Nothing here is in the app.
+> **Repository Record (AD-008 §6):** Package 016, Heavy Equipment and Material Handling, r3. Engineer reconciliation of the Architect candidate (`SIL-PKG-016.md`) with the app (v1.5.3-p1) and the registries. **Approved:** Architect review of `32d9448`: APPROVE; merged by the PO as `1598420`, December 29, 2026. Implemented in build v1.5.4-p1 (`SIL-ENGINE-v1.5.4.md`). The text below is the approved r3.
 
 # SIL Package 016 — Heavy Equipment and Material Handling: Reconciled, r3
 
