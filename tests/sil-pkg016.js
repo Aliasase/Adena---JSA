@@ -286,6 +286,16 @@ check('"Drag hose and work near heavy equipment" keeps "Struck-by from equipment
   check('"' + t + '" keeps what the fault adds today', add.every(h => x.h.includes(h)), add.filter(h => !x.h.includes(h)).join(' | '));
   check('"' + t + '" keeps the controls of those lines', add.every(h => before(t, h).every(q => alone(t, h).some(z => z === q || E.SIL_CTRL_EQ[z] && E.SIL_CTRL_EQ[z] === E.SIL_CTRL_EQ[q])))); }));
 check('"Inspect loader with leaking hydraulic coupler" shows the stored pressure and spray lines', get('Inspect loader with leaking hydraulic coupler').h.filter(h => /pressure|inject|whip|spray/i.test(h)).length >= 3);
+/* two jobs in one step near power lines: the overhead line of the step brings what each job's own line brings (Codex on a452504) */
+(function(){
+  const F = ['H-RH-044', 'H-DR-003', 'H-SW-004', 'H-FP-019'].map(i => E.SIL_HZ[i].t), same = (a, b) => a === b || E.SIL_CTRL_EQ[a] && E.SIL_CTRL_EQ[a] === E.SIL_CTRL_EQ[b], ct = (t, h) => E.getSuggestions('control', h, {task: t}), sure = t => { const h = E.getSuggestions('hazard', t, {}), n = E.silP16ConfirmNotes(t), r = F.filter(x => h.includes(x)), d = r.filter(x => !n[x]); return d.length ? d : r; };
+  const J = ['Use man basket on telehandler', 'Unload truck with forklift', 'Set pipe with excavator', 'Paint wall', 'Erect steel with crane', 'Dig trench', 'Erect scaffold', 'Install roofing', 'Operate boom lift', 'Unload pipe with boom truck'];
+  J.forEach((a, i) => J.forEach((b, j) => { if(i === j) return; const w = (i + j) % 2 ? ' under power lines' : ' near overhead power lines', t = a + ' and ' + b[0].toLowerCase() + b.slice(1) + w, h = E.getSuggestions('hazard', t, {}), all = [].concat(...F.filter(x => h.includes(x)).map(x => ct(t, x)));
+    [a, b].forEach(s => check('"' + t + '" keeps the overhead line controls of "' + s + '"', sure(s + w).every(x => ct(s + w, x).every(c => all.some(y => same(y, c)))), sure(s + w).map(x => ct(s + w, x).filter(c => !all.some(y => same(y, c))).map(c => c.slice(0, 50)).join('; ')).join(' | '))); }));
+  const t = 'Use man basket on telehandler and unload truck with forklift near overhead power lines', h = E.getSuggestions('hazard', t, {});
+  check('"' + t + '" shows one overhead line', F.filter(x => h.includes(x)).length === 1);
+  check('"' + t + '" brings C-000706 on it', ct(t, E.SIL_HZ['H-FP-019'].t).includes(E.SIL_DATA.controls['C-000706']));
+})();
 /* a crane working beside the step, goods rolled out, and wire pulled stay as they were */
 ['Park backhoe next to crane', 'Operate forklift near crane', 'Roll out carpet', 'Pull wire rope', 'Install duct with duct lift'].forEach(kept);
 /* other work joined to a step of this package keeps its own place lines */

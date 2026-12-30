@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 41,860 pass, 0 fail |
+| `tests/sil-pkg016.js` (new) — every step of §5 and every wording under it, with every line, every note, definite lines first and nothing extra; every line of §4 picked alone, with its controls in order, for forks, for a hook and for a lift that doesn't say; the pairs of §8; 91 kinds of steps near overhead power lines; places; conditions named in the step; two jobs in one step; the steps §7 says don't change, with lines, notes and controls compared with the layer under this one; the app's words compared with the approved file. The step names, lines, notes and controls are read from the approved file, not from the app | 42,042 pass, 0 fail |
 | `tests/sil-regression.js` | 447 pass, 0 fail (unchanged) |
 | `tests/sil-next-cycle.js` | 2,051 pass, 0 fail (unchanged) |
 | `tests/sil-pkg003.js`, `sil-pkg005.js`, `sil-pkg006.js`, `sil-pkg007.js`, `sil-pkg010.js` | 1,174, 4,958, 515, 1,610 and 3,181 pass, 0 fail — two library counts each |
@@ -112,6 +112,7 @@
 | ED-P16-50 | Rigging named with a vacuum lifter is how it hangs, on a forklift or telehandler too: "Use vacuum lifter on forklift using slings" is a rigged lift. With no rigging named, a forklift or telehandler gets both methods, the hanging one as Confirm first | §4, §6; ED-P16-31 and ED-P16-32; Codex on `c79e45d` |
 | ED-P16-51 | Electrical work and other work in one step near live wires are read apart. The electrical work keeps its lines, and the other work gets the overhead line and the wire clearance controls it gets alone: "Install conduit and unload truck with forklift near live wires" | E-15; ED-P16-45; Codex on `cdac1aa` |
 | ED-P16-52 | A part of a parked machine that is leaking, pressurized, burst, hot, energized, damaged or stuck is a stated exposure, whatever the part is called. What it adds in v1.5.3 stays, with its controls: "Inspect loader with leaking hydraulic coupler" | §7, parked machines; Codex on `2d2df56` |
+| ED-P16-53 | Two or more jobs in one step near overhead power lines: the overhead line the step shows brings the controls each job's own overhead line brings alone, still as one line where one shows. "Use man basket on telehandler and unload truck with forklift near overhead power lines" shows `H-FP-019` with `C-000706` added. Looking at something on foot adds nothing | §6, one overhead line; §5, rule 7; Codex on `a452504` |
 
 ## 5. Still open
 

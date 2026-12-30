@@ -10131,9 +10131,18 @@ function silP16Power(text){
   if(def && near && !elec) R.put('Electrical shock', true);
   if(R.at[silNorm(SIL_P16_FOUR[0])] && !silP16Has(was, 'Power line contact')) R.del('Power line contact'); /* H-RH-044 stands in for the older line */
   /* nothing to change: the answer of the older packages goes out as it is */
-  var end = R.done(); if(def && !base.jobs && !(hung && hung.how === 'hook' && R.at[silNorm(SIL_P16_FOUR[0])]) && end.length === was.length && end.every(function(x, i){ return x.text === was[i] && x.note === (wn[was[i]] || ''); })) return null;
+  var end = R.done(); if(def && !base.jobs && !(hung && hung.how === 'hook' && R.at[silNorm(SIL_P16_FOUR[0])]) && end.length === was.length && end.every(function(x, i){ return x.text === was[i] && x.note === (wn[was[i]] || ''); }) && !each(1).some(function(c){ return !SIL_P16_FOUR.some(function(h){ return silP16Has(was, h) && silP16OldC(h, text).some(function(d){ return (SIL_CTRL_EQ[d] || d) === (SIL_CTRL_EQ[c] || c); }); }); })) return null;
   var j0 = base.jobs && base.jobs[0] || {k: 'hand', J: {}, T: ' ' + silP16Low(plain) + ' ', m: touch === SIL_P16_FOUR[3] ? null : 'G', how: '', th: '', noload: /^(?:move|drive|walk|track|travel|relocate|back|mobili)/.test(silP16Low(plain))};
-  return {rows: R.done(), jobs: base.jobs, f: base.f, ctl: function(line){
+  /* two jobs in the step: one overhead line shows (§6), and it brings what each job needs near the wire */
+  function each(own){ /* own: only a definite line, and not a look on foot, which raises nothing */
+    var S = silP16Parts(plain).filter(function(q){ return !q.shared && !q.tool; }).map(function(q){ return q.src || q.raw; }), out = []; if(S.length < 2) return out; var words = ' ' + (def || near).join(' ').replace(/ +/g, ' ').trim();
+    S.forEach(function(x){ if(silNorm(x) === silNorm(plain)) return; var v = silP16View(x + words), r = v.rows.filter(function(w){ return silP16Has(SIL_P16_FOUR, w.text); }), sure = r.filter(function(w){ return w.e; }); (own ? /^(?:inspect|check|survey|observe|watch|look)/i.test(silNorm(x)) && !v.jobs ? [] : sure : sure.length ? sure : r).forEach(function(w){ out = out.concat(v.ctl(w.text)); }); }); return out;
+  }
+  return {rows: R.done(), jobs: base.jobs, f: base.f, ctl: function(line){ var i = SIL_P16_FOUR.map(silNorm).indexOf(silNorm(line)), out = one(line); return i !== -1 && R.at[silNorm(line)] && (!def || R.at[silNorm(line)].e !== false) ? out.concat(left()) : out; }};
+  function left(){ /* what no overhead line of the step brings yet */
+    var have = {}; SIL_P16_FOUR.forEach(function(h){ if(R.at[silNorm(h)]) one(h).forEach(function(c){ have[SIL_CTRL_EQ[c] || c] = true; }); }); return each().filter(function(c){ return !have[SIL_CTRL_EQ[c] || c]; });
+  }
+  function one(line){
     var n = silNorm(line), i = SIL_P16_FOUR.map(silNorm).indexOf(n), had = silP16Has(pl, line), out = [];
     if(n === 'electrical shock' && (!had || !def)) return (had ? base.ctl(line) : []).concat((ours ? base.jobs : [j0]).reduce(function(a, j){ return a.concat(silP16Bring('NearWire', j)); }, []));
     if(i === 0 && hung && R.at[n] && (/[XL]/.test(hung.m) || !base.jobs && (hung.how === 'hook' || !silP16Has(was, line)))) return silP16Bring('PowerL', hung); /* the load hangs from the machine: §6's own row, with no crane control on an excavator or loader */
@@ -10141,7 +10150,7 @@ function silP16Power(text){
     if(!def && i === 0 && (!base.jobs || base.f.rest.length)) out = out.concat(silP16OldC(line, canon));
     if(i !== -1 && R.at[n]){ if(base.jobs) base.jobs.forEach(function(j){ if(j.show[n] || !had) out = out.concat(silP16Bring(['PowerL', '', 'PowerM', 'PowerH'][i] || 'PowerM', j)); }); else if(!src){ if(i === 2) out = out.concat(silP16Bring('PowerM', j0)); if(i === 3) out = silP16Bring('PowerH', j0).concat(out); if(!out.length) out = silP16OldC(line, canon); } }
     return out.length ? out : base.ctl(line);
-  }};
+  }
 }
 /* a place named with a step of §5 or of Package 012: [name, words, the words today's app knows it by] */
 var SIL_P16_PLACE = (function(){
