@@ -22,12 +22,13 @@
 | E-3 | When the step names a ladder, scaffold or aerial lift, that access method's own fall lines show, with the Product Owner's lift rule, and the general Confirm first fall line doesn't | The candidate keeps access-specific controls. Two fall lines would say the same thing twice |
 | E-4 | "Hang speakers" and "Mount speakers" show dropped speaker, tools and hardware as definite. "Install speakers" shows it as Confirm first | Row 10 of the candidate: Confirm first unless hanging or mounting is named |
 | E-5 | "Unstable or wet substrate" also brings C-000236, stop work if the structure moves unexpectedly | It is the approved control closest to the candidate's "stop on unstable substrate until sound" |
-| E-6 | **Proposed addition.** "Remove rebar", "Remove plywood" and other plain "Remove" steps show three old demolition lines that bring nothing: hidden utilities, unstable structure, and lead or asbestos. They now bring the controls Package 015 approved for the same three lines. No line is added and none comes off. The question of which "Remove" steps should show those lines at all stays logged (P17-U2) | They are the largest group of empty lines left, on plain steps, and the controls are already approved. Take it out if you want §5 held to the 46 steps |
+| E-6 | **Proposed addition.** "Remove rebar", "Remove plywood" and other plain "Remove" steps show three old demolition lines that bring nothing: hidden utilities, unstable structure, and lead or asbestos. "Demo conveyor" also shows them a second time, in slightly different words. They now bring the controls Package 015 approved for these lines. No line is added and none comes off. The question of which "Remove" steps should show those lines at all stays logged (P17-U2) | They are the largest group of empty lines left, on plain steps, and the controls are already approved. Take it out if you want §5 held to the 46 steps |
 | E-7 | "Heat exchanger": "Heat stress and heat illness" and "Dehydration from heat exposure" both become Confirm first | T-4 of the candidate names heat stress. The dehydration line comes from the same misread word |
 | E-8 | C-000529 shows on the plain step only when a crane, or a forklift or telehandler with a hook, jib or winch, is named. Steps with a crane already show their own power line from Package 005, unchanged | Part B of the candidate |
 | E-9 | "Stored pressure release injury" brings C-000736 only when the step names a truck, lift, hydraulics or mobile equipment. C-000601 comes with lightning only where the step has work at height | Part C of the candidate |
 | E-10 | "Tension cables": the temporary-support control is C-000472. C-000723 comes only when guys or bracing are named | Row 13 of the candidate asks for approved stability controls |
 | E-11 | "Tarp load" shows H-FP-019, for tarping by hand. There is no separate wording for tarping with a machine | Nobody writes the machine method as a step |
+| E-12 | When a step joins one of these jobs with other work, and both bring the same line, the line brings the controls of both and is definite if it is definite for either: "Carve rockwork and frame walls". What the other work showed comes first, unchanged | Two jobs in one step both count |
 
 ## 2. New hazards
 
@@ -329,7 +330,7 @@ Each table is what the step shows, in order. A line in quotation marks is an exi
 
 ### Part B — overhead power lines on the plain step
 
-One line per step. A step that shows one of H-SW-004, H-RH-044, H-FP-019 or H-DR-003 today keeps it unchanged, definite or not, and gets no second one. Parking, fueling, inspecting or repairing a machine, and digging or unloading by hand, don't gain the line. Two jobs in one step still show one line, with the controls of each. A large piece set with a forklift or telehandler, with no hook, jib or winch named, reads as carried on the forks and shows H-SW-004.
+One line per step. A step that shows one of H-SW-004, H-RH-044, H-FP-019 or H-DR-003 today keeps it unchanged, definite or not, and gets no second one. Parking, fueling, inspecting or repairing a machine, and digging or unloading by hand, don't gain the line. Two jobs in one step still show one line, with the controls of each. A large piece set with a forklift or telehandler, with no hook, jib or winch named, reads as carried on the forks and shows H-SW-004. Long material handled with a named machine or crane shows that machine's line, with C-000585 added.
 
 | Line | When | Controls, picked alone | Steps that gain it |
 |---|---|---|---|
@@ -342,7 +343,7 @@ One line per step. A step that shows one of H-SW-004, H-RH-044, H-FP-019 or H-DR
 
 ### Part C — lines that brought nothing
 
-Controls are added only where the line shows on the step and brings nothing today. A line that brings controls today keeps exactly those. There is no fallback for any other line. The steps are the everyday ones; the same line on another step brings the same controls. The last three rows are E-6, with six of the steps as examples.
+Controls are added only where the line shows on the step and brings nothing today. A line that brings controls today keeps exactly those. There is no fallback for any other line. The steps are the everyday ones; the same line on another step brings the same controls. The last six rows are E-6, with some of the steps as examples.
 
 | Line | Controls, picked alone | Steps |
 |---|---|---|
@@ -390,9 +391,12 @@ Controls are added only where the line shows on the step and brings nothing toda
 | "Poor body mechanics" | C-000697; C-000655 | Work on dragline |
 | "Heavy component handling strain" | C-000697; C-000655 | Work on dragline |
 | "Unexpected bucket or boom movement" | "Coordinate with dragline operator and apply LOTO before approaching bucket"; "Block and support bucket fully on stable ground before working on or under it"; C-000733 | Work on dragline |
-| "Hidden utilities in walls and floors" | C-000747; C-000301; C-000302; C-000304; C-000305 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box |
-| "Unstable structure during phased demo" | C-000742; C-000234; C-000235; C-000236 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box |
-| "Lead or asbestos in older structures" | C-000322; C-000323; C-000324 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box |
+| "Hidden utilities in walls and floors" | C-000747; C-000301; C-000302; C-000304; C-000305 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box; Demo conveyor |
+| "Unstable structure during phased demo" | C-000742; C-000234; C-000235; C-000236 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box; Demo conveyor |
+| "Lead or asbestos in older structures" | C-000322; C-000323; C-000324 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box; Demo conveyor |
+| "Hidden utilities in walls and slabs" | C-000747; C-000301; C-000302; C-000304; C-000305 | Demo conveyor |
+| "Unstable structure during phased demolition" | C-000742; C-000234; C-000235; C-000236 | Demo conveyor |
+| "Lead or asbestos exposure in older structures" | C-000322; C-000323; C-000324 | Demo conveyor |
 
 ## 6. Take-offs — all six accepted by the Architect
 

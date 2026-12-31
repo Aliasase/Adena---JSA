@@ -10334,11 +10334,15 @@ var SIL_P17_HOIST = [silP17Rx('erect|erecting|set|setting|hoist|hoisting|fly|fly
 var SIL_P17_BYHAND = [/\b(?:work|working|climb|climbing|set up|setting up|move|moving|use|using)\s+(?:from\s+|on\s+|off\s+)?(?:an?\s+|the\s+)?(?:extension\s+|portable\s+)?ladders?\b/i, /\b(?:work|working)\s+(?:from|on|off)\s+(?:an?\s+|the\s+)?(?:[\w-]+\s+)?scaffold(?:s|ing)?\b/i, /\b(?:move|moving)\s+(?:[\w-]+\s+)?scaffold(?:s|ing)?\b/i,
   silP17Rx('install|installing|remove|removing|tear off|repair|replace', 'roofing|roof'), silP17Rx('install|installing', 'flashing|signs?|signage|solar panels?|metal decking|metal deck|decking'), /\bpaint(?:ing)?\s+(?:the\s+)?building exterior\b|\bpaint(?:ing)?\s+(?:the\s+)?exterior walls?\b/i, /\btarp(?:ing)?\s+(?:the\s+)?loads?\b/i];
 function silP17Any(list, t){ return list.some(function(r){ return r.test(t); }); }
-var SIL_P17_FORKS = /\b(?:with|using|by)\s+(?:the |a |an )?(?:fork ?lifts?|fork trucks?|telehandlers?|lulls?)\b/i, SIL_P17_STEEL = /\b(?:steel|columns?|beams?|joists?|trusses|deck|decking|bundles?)\b/i;
+var SIL_P17_WITH = new RegExp('\\b(?:with|using|by)\\s+(?:the |a |an )?(?:' + SIL_P17_MACH + '|telehandlers?|lulls?)\\b', 'i'), SIL_P17_FORKS = /\b(?:with|using|by)\s+(?:the |a |an )?(?:fork ?lifts?|fork trucks?|telehandlers?|lulls?)\b/i, SIL_P17_STEEL = /\b(?:steel|columns?|beams?|joists?|trusses|deck|decking|bundles?)\b/i;
 function silP17PowerOne(t){
-  if(silP17Any(SIL_P17_BYHAND, t)) return ['H-FP-019', 'lines', '585 478 480' + (/\bladder/i.test(t) ? ' 584' : '')];
+  var slung = SIL_P17_SLUNG.test(t), crane = SIL_P17_CRANE.test(t), jib = SIL_P17_JIB.test(t);
+  /* long material, a ladder or a scaffold. A machine named with it brings its own line, with both sets of controls */
+  if(silP17Any(SIL_P17_BYHAND, t)){ var hand = '585 478 480' + (/\bladder/i.test(t) ? ' 584' : '');
+    if(crane || jib) return ['H-RH-044', 'lines', '476 477 529 478 479 480 516 ' + hand.replace(' 478 480', '')];
+    if(SIL_P17_WITH.test(t)) return ['H-SW-004', 'lines', '706 478 480 ' + hand.replace(' 478 480', '')]; return ['H-FP-019', 'lines', hand]; }
   if(SIL_P17_SERVICE.test(t) || /\bhand[- ]dig|\bby hand\b/i.test(t)) return null;
-  var slung = SIL_P17_SLUNG.test(t), crane = SIL_P17_CRANE.test(t), jib = SIL_P17_JIB.test(t), carried = SIL_P17_FORKS.test(t) && !crane && !jib && !SIL_P17_STEEL.test(t);
+  var carried = SIL_P17_FORKS.test(t) && !crane && !jib && !SIL_P17_STEEL.test(t);
   if(slung || !carried && silP17Any(SIL_P17_HOIST, t)) return ['H-RH-044', slung || crane ? 'lines' : 'hung', '476 477 ' + (!slung && (crane || jib) ? '529 ' : '') + '478 479 480 516' + (slung ? ' 706' : '')];
   if(carried && silP17Any(SIL_P17_HOIST, t) || silP17Any(SIL_P17_REACHUP, t) || SIL_P17_TRANSFORMER.test(t)) return ['H-SW-004', 'lines', '706 478 480' + (silP17Any(SIL_P17_TRAVEL, t) ? ' 530' : '')];
   return null;
@@ -10394,7 +10398,7 @@ function silP17Ctl(codes){ return codes.split(' ').filter(Boolean).map(function(
 var SIL_P17_MEMO = {n: 0, all: {}};
 function silP17All(text){
   var t = (text || '').trim(), k = '$' + t, m = SIL_P17_MEMO; if(!t) return null; if(m.all[k] !== undefined) return m.all[k]; if(++m.n > 300){ m.all = {}; m.n = 0; }
-  var fams = [], add = [], mine = {}, was = silHazards16(t), at = {}, notes = silP17OldNotes(t), low = silNorm(t);
+  var fams = [], add = [], mine = {}, more = {}, was = silHazards16(t), at = {}, notes = silP17OldNotes(t), low = silNorm(t);
   SIL_P17_FAM.forEach(function(f){ if(f[1].test(low) && fams.indexOf(f[0]) === -1) fams.push(f[0]); });
   fams.forEach(function(f){ add = add.concat(SIL_P17_ROWS[f]); });
   var rows = [], cut = 0; was.forEach(function(h){ var n = silNorm(h);
@@ -10403,15 +10407,19 @@ function silP17All(text){
     if(warm) cut++; rows.push(warm ? {text: h, note: 'Confirm first: ' + SIL_P17_NOTE.hot, p17: true} : {text: h, note: notes[h] || ''}); });
   /* a ladder, scaffold or lift in the step brings its own fall lines */
   var access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(function(x){ return at[silNorm(SIL_HZ[x].t)]; });
-  function put(a){ var h = silP17Line(a[0]), n = silNorm(h); if(at[n] || access && a === SIL_P17_FALL) return; at[n] = true; var note = silP17Val(a[1], low); mine[n] = {codes: silP17Val(a[2], low)}; rows.push({text: h, note: note ? 'Confirm first: ' + SIL_P17_NOTE[note] : '', p17: true}); }
+  /* a line that is already there for other work in the step brings the controls of both, and is definite if it is definite for either */
+  function join(h, note, codes, from){ var n = silNorm(h), row = rows.filter(function(r){ return silNorm(r.text) === n; })[0], m = mine[n] || more[n] || (more[n] = {codes: ''});
+    codes.split(' ').forEach(function(c){ if(c && (' ' + m.codes + ' ').indexOf(' ' + c + ' ') === -1) m.codes = (m.codes + ' ' + c).trim(); }); if(from) m.also = from; if(!note && row.note){ row.note = ''; row.p17 = true; } }
+  function put(a){ var h = silP17Line(a[0]), n = silNorm(h); if(access && a === SIL_P17_FALL) return; var note = silP17Val(a[1], low), codes = silP17Val(a[2], low);
+    if(at[n]) return join(h, note, codes); at[n] = true; mine[n] = {codes: codes}; rows.push({text: h, note: note ? 'Confirm first: ' + SIL_P17_NOTE[note] : '', p17: true}); }
   add.forEach(function(a){ put(a); });
-  if(SIL_P17_TRANSFORMER.test(low)){ var sn = silP17OldNotes('Set equipment'); silHazards16('Set equipment').forEach(function(h){ var n = silNorm(h); if(at[n]) return; at[n] = true; mine[n] = {codes: SIL_P17_STEADY.test(h) ? '769 756' : '', from: 'Set equipment'}; rows.push({text: h, note: sn[h] || '', p17: true}); }); }
+  if(SIL_P17_TRANSFORMER.test(low)){ var sn = silP17OldNotes('Set equipment'); silHazards16('Set equipment').forEach(function(h){ var n = silNorm(h), steady = SIL_P17_STEADY.test(h) ? '769 756' : ''; if(at[n]) return join(h, sn[h] || '', steady, 'Set equipment'); at[n] = true; mine[n] = {codes: steady, from: 'Set equipment'}; rows.push({text: h, note: sn[h] || '', p17: true}); }); }
   var overhead = ['H-SW-004', 'H-RH-044', 'H-FP-019', 'H-DR-003'].some(function(x){ return at[silNorm(SIL_HZ[x].t)]; }), pw = overhead ? null : silP17Power(low);
-  if(!Object.keys(mine).length && !cut && !pw) return m.all[k] = null;
+  if(!Object.keys(mine).length && !Object.keys(more).length && !cut && !pw) return m.all[k] = null;
   /* definite lines first, then Confirm first, each in its order. The power line stays on the first page */
   rows = rows.filter(function(r){ return !r.note; }).concat(rows.filter(function(r){ return r.note; }));
   if(pw){ put(pw); var line = rows.pop(), sure = rows.filter(function(r){ return !r.note; }).length; rows.splice(Math.min(sure, 9), 0, line); }
-  return m.all[k] = {rows: rows, mine: mine};
+  return m.all[k] = {rows: rows, mine: mine, more: more};
 }
 function silP17OldNotes(x){ return Object.assign(silP16OldNotes(x), silP16ConfirmNotes(x)); }
 function silHazards(text){ var r = silP17All(text); return r ? r.rows.map(function(x){ return x.text; }) : silHazards16(text); }
@@ -10421,8 +10429,9 @@ function silControls(hazardText, taskText){
   function add(list){ list.forEach(function(s){ var k = silNorm(s); if(k && !dup[k]){ dup[k] = true; out.push(s); } }); }
   function flush(){ if(run.length) add(silControls16(run.join('\n'), taskText)); run = []; }
   function own(line){
-    var n = silNorm(line), m = r && r.mine[n], e = SIL_P17_EMPTY_BY[n], c;
-    if(m){ if(!m.from) return silP17Ctl(m.codes); return silP17Ctl(m.codes).concat(silControls16(line, m.from)); }
+    var n = silNorm(line), m = r && r.mine[n], x = r && r.more[n], e = SIL_P17_EMPTY_BY[n], c;
+    if(m) return silP17Ctl(m.codes).concat(m.from || m.also ? silControls16(line, m.from || m.also) : []);
+    if(x) return silControls16(line, taskText).concat(silP17Ctl(x.codes), x.also ? silControls16(line, x.also) : []);
     if(!e || !SIL_P17_NEW[n] && silControls16(line, taskText).length) return null; return silP17Ctl(silP17Val(e, t));
   }
   (hazardText || '').split('\n').forEach(function(line){ if(!silNorm(line)) return; var c = own(line); if(c){ flush(); add(c); } else run.push(line); }); flush();
