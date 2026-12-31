@@ -23,7 +23,7 @@
 | 4 | Rain is not heat | E-7 and T-4 |
 | 5 | The check behind the older suites accepted too much | §8. It now works out the exact answer for each step from the tables of this file |
 
-Writing out the steps for finding 5 also closed four gaps on plain steps: a telehandler named as the machine and a step ladder now bring the power line, "Pump slab" and "Pump concrete with boom pump" read as pumping concrete, and "Caulk" counts as the second job of a step.
+Writing out the steps for finding 5, and running every "Do" word with every "To" word of the lists in §4 and §5, also closed gaps on plain steps: a telehandler named as the machine and a step ladder now bring the power line, "Pump slab" and "boom pump" read as pumping concrete, "Caulk" counts as the second job of a step, "Install vinyl" reads as flooring, "Install foam insulation" as spray foam, and "Install new trench box" as installing a trench box. Solar panels, roofing or decking hung from slings on a machine now show the hung-load line.
 
 ## 1. Engineer notes for the Architect to accept or correct
 
@@ -356,12 +356,13 @@ A row covers its named steps and other plain names for the same work, and nothin
 | 4b | install, set | escalator | — |
 | 6 | install, hang | insulation | roof, pipe, duct, tank, vessel, equipment, foam, spray, blown, boiler |
 | 6 | insulate | wall, ceiling, attic, building | — |
-| 7 | spray, install, apply | spray foam, foam, foam insulation | board |
+| 7 | spray, apply | spray foam, foam, foam insulation, spray foam insulation | board, panel, sheet, pipe |
+| 7 | install | spray foam, foam insulation, spray foam insulation | board, panel, sheet, pipe |
 | 8 | install, set, hang, mount | control cabinet | — |
 | 9 | install, set, hang, mount | facade, scenery, theming, scenic facade, scenic element, scenic piece, scenic flat, scenic (last word) | — |
 | 10 | install, set | speaker, camera, projector, audio equipment | — |
 | 10b | hang, mount | speaker, camera, projector, audio equipment | — |
-| 11 | install, lay | flooring, carpet, carpet tile, vinyl, vinyl plank, vinyl tile, vct, lvt | deck, metal, raised, siding |
+| 11 | install, lay | flooring, carpet, carpet tile, vinyl (last word), vinyl plank, vinyl tile, vct, lvt | deck, metal, raised, siding |
 | 12 | install, set, hang, mount | cabinet, casework, millwork, countertop | control, electrical, fire, network, server, hose, relay, terminal, file |
 | 13 | tension | cable, wire rope | — |
 | 14 | test, program, cycle, run | animated figure, animatronic, animatronic figure, show action equipment, show set, show lift, show equipment | — |
@@ -416,18 +417,19 @@ One line per step. A step that shows one of H-SW-004, H-RH-044, H-FP-019 or H-DR
 | ground | install, set | trench box, trench shield | — |
 | ground | load or unload a truck (or a trailer, a flatbed or pipe; the load can be named) | — | — |
 | ground | load out debris, demo building, demo structure, demolish building, demolish structure | — | — |
-| ground | concrete pump, pump truck, boom pump, line pump, pump concrete, pump slab, pump footing | — | — |
+| ground | pump | concrete, slab, footing | — |
+| ground | concrete pump, pump truck, boom pump, line pump, pour concrete with a pump, place concrete with a pump | — | — |
 
 Equipment or rigging after an "and" belongs to the job before it, so "with forklift and slings" is one job.
 
-How the step is done then decides the line:
+How the step is done then decides the line. Long material that hangs also brings C-000585:
 
 | The step says | Line | Controls, picked alone |
 |---|---|---|
-| a lift or long material, with a crane, or a forklift or telehandler with a hook, jib or winch | H-RH-044 | C-000476; C-000477; C-000529; C-000478; C-000479; C-000480; C-000516 |
+| a lift or long material, with a crane, or a forklift or telehandler with a hook, jib or winch | H-RH-044 | C-000476; C-000477; C-000529; C-000478; C-000479; C-000480; C-000516, and C-000706 with a forklift or telehandler |
 | something set, lifted, lowered or unloaded with an excavator or backhoe | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
 | a lift, with a forklift, telehandler or forks | H-SW-004 | C-000706; C-000478; C-000480 |
-| a lift, with slings, chains or other rigging on a machine | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
+| a lift or long material, with slings, chains or other rigging on a machine | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
 | a lift, with no method named ("only if it is lifted or hung and overhead power lines are near") | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
 | tarping with a machine or a raised bed | H-SW-004 | C-000706; C-000478; C-000480 |
 | long material with a machine named | H-SW-004 | C-000706; C-000478; C-000480; C-000585 |
@@ -519,7 +521,7 @@ Controls are added only where the line shows on the step and brings nothing toda
 | pump | rebuild, overhaul | pump | concrete |
 | concrete pump | pump | concrete, slab, footing | — |
 | concrete pump | set up, operate, run, use | concrete pump, pump truck, boom pump | — |
-| concrete pump | pour with a pump, place with a pump | — | — |
+| concrete pump | pour concrete with a pump, place concrete with a pump | — | — |
 | pins | shoot | pin, shot, track | — |
 | pins | use, operate | powder actuated tool, powder-actuated tool, hilti gun, ramset | — |
 | traffic | traffic control, flag, flagging, work near traffic, work near live traffic, work in traffic, work next to traffic, work beside traffic | — | — |

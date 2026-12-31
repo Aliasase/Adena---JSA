@@ -10295,23 +10295,23 @@ var SIL_P17_ROWS = {
 function silP17Rx(verbs, things, not){ return new RegExp('\\b(?:' + verbs + ')\\s+(?:(?!(?:of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and|' + (not || 'in') + ')\\b)[\\w-]+\\s+){0,3}?(?:' + things + ')(?=\\W|$)', 'i'); }
 var SIL_P17_PUT = 'install|installing|set|setting|hang|hanging|mount|mounting';
 var SIL_P17_FAM = [
-  ['rock', silP17Rx('carve|carving|shape|shaping|install|installing|apply|applying|build|sculpt', 'rock ?work')],
+  ['rock', silP17Rx('carve|carving|shape|shaping|install|installing|apply|applying|build|building|sculpt|sculpting', 'rock ?work')],
   ['frame', silP17Rx('frame|framing|build|building', '(?:walls?|partitions?|soffits?)(?! (?:forms?|formwork|panels?|ties?))', 'block|brick|cmu|concrete|retaining|masonry|steel|metal|stone|precast|form|scaffold|shear')],
   ['frame', silP17Rx('install|installing|set|setting', '(?:wall |wood )?studs', 'metal|shear|steel|anchor|weld')],
-  ['caulk', /\b(?:install|apply)\w*\s+(?:[\w-]+\s+){0,2}?caulk(?:ing)?\b|(?:^|[,;&]|\band|\bthen)\s*caulk(?:ing)?\b|\bseal(?:ing)?\s+(?:(?:control|expansion|wall|window|floor)\s+)?joints\b/i],
-  ['elevator', silP17Rx('install|installing|set|setting|hang|build', 'elevators?(?! (?:shaft|pit|lobby|penthouse|machine room))')],
+  ['caulk', /\b(?:install|apply)\w*\s+(?:[\w-]+\s+){0,2}?caulk(?:ing)?\b|(?:^|[,;&]|\band|\bthen)\s*caulk(?:ing)?\b/i], ['caulk', silP17Rx('seal|sealing', 'joints')],
+  ['elevator', silP17Rx('install|installing|set|setting|hang|hanging|build|building', 'elevators?(?! (?:shaft|pit|lobby|penthouse|machine room))')],
   ['escalator', silP17Rx('install|installing|set|setting', 'escalators?')],
   ['insul', silP17Rx('install|installing|hang|hanging', 'insulation', 'roof|pipe|duct|tank|vessel|equipment|foam|spray|blown|boiler')], ['insul', silP17Rx('insulate|insulating', 'walls?|ceilings?|attics?|building')],
-  ['foam', /\bspray(?:ing)?\s+foam\b|\bspray(?:ing)?\s+(?:[\w-]+\s+)?foam insulation\b/i],
+  ['foam', silP17Rx('spray|spraying|apply|applying', '(?:spray )?foam(?: insulation)?', 'board|panels?|sheets?|pipe')], ['foam', silP17Rx('install|installing', 'spray foam|foam insulation(?! (?:board|panels?|sheets?))', 'board|panels?|sheets?|pipe')],
   ['cabinet', silP17Rx(SIL_P17_PUT, 'control cabinets?')],
   ['scenic', silP17Rx(SIL_P17_PUT, 'facades?|scenery|theming|scenic(?= *(?:$|,)| (?:facades?|elements?|pieces?|flats?))')],
   ['speaker', silP17Rx(SIL_P17_PUT, 'speakers?|cameras?|projectors?|audio equipment')],
-  ['floor', silP17Rx('install|installing|lay|laying', 'flooring|carpet(?! tiles?)|carpet tiles?|vinyl(?: planks?| tiles?)|vct|lvt', 'deck|metal|raised|siding')],
+  ['floor', silP17Rx('install|installing|lay|laying', 'flooring|carpet(?! tiles?)|carpet tiles?|vinyl(?= *(?:$|[,;&]|and\\b|then\\b)| planks?\\b| tiles?\\b)|vct|lvt', 'deck|metal|raised|siding')],
   ['millwork', silP17Rx(SIL_P17_PUT, 'cabinets?|casework|millwork|countertops?', 'control|electrical|fire|network|server|hose|relay|terminal|file')],
   ['tension', silP17Rx('tension|tensioning', 'cables?|wire ropes?')],
-  ['showtest', silP17Rx('test|testing|program|programming|cycle|run', 'animated figures?|animatronics?|animatronic figures?|show action equipment|show sets?|show lifts?|show equipment')],
+  ['showtest', silP17Rx('test|testing|program|programming|cycle|cycling|run|running', 'animated figures?|animatronics?|animatronic figures?|show action equipment|show sets?|show lifts?|show equipment')],
   ['turntable', silP17Rx('test|testing|program|programming|cycle|cycling|run|running', 'turntables?')],
-  ['tile', silP17Rx('install|installing|lay|laying|set|setting', '(?:floor |wall )?tiles?', 'ceiling|acoustical|acoustic|roof|drain|grid|carpet')], ['tile', /\b(?:tile|tiling)\s+(?:the\s+)?(?:(?!(?:on|in|to|from|at|near|for|and)\b)[\w-]+\s+)?(?:floors?|walls?|showers?|bathrooms?|restrooms?)\b/i],
+  ['tile', silP17Rx('install|installing|lay|laying|set|setting', '(?:floor |wall )?tiles?', 'ceiling|acoustical|acoustic|roof|drain|grid|carpet|vinyl')], ['tile', /\b(?:tile|tiling)\s+(?:the\s+)?(?:(?!(?:on|in|to|from|at|near|for|and)\b)[\w-]+\s+)?(?:floors?|walls?|showers?|bathrooms?|restrooms?)\b/i],
   ['walltile', silP17Rx('install|installing|set|setting', '(?:wall|shower|backsplash) tiles?')], ['walltile', /\b(?:tile|tiling)\s+(?:the\s+)?(?:(?!(?:on|in|to|from|at|near|for|and)\b)[\w-]+\s+)?(?:walls?|showers?)\b/i],
   ['fireproof', silP17Rx('install|installing|apply|applying|spray|spraying|patch|patching', 'fire ?proofing|fire-proofing')],
   ['vibe', /\b(?:cut|cutting|saw ?cut|saw ?cutting|vibrate|vibrating)\s+(?:[\w-]+\s+)?(?:concrete|slabs?)\b/i]
@@ -10323,16 +10323,16 @@ var SIL_P17_SERVICE = /^\s*(?:pre-?|daily )?(?:park|refuel|fuel|charge|inspect|c
 var SIL_P17_MACH = '(?:mini |mini-|track |wheel |front end |front-end |skid steer |compact |motor |smooth drum |vibratory )?(?:excavators?|track ?hoes?|back ?hoes?|loaders?|skid ?steers?|bobcats?|fork ?lifts?|fork trucks?|hoe ?rams?|(?:bull)?dozers?|graders?|rollers?|telehandlers?|lulls?)';
 var SIL_P17_TRAVEL = [new RegExp('\\b(?:operat|us|run|runn|driv)(?:e|ing)?\\s+(?:the |a |an )?' + SIL_P17_MACH + '\\b', 'i'), /^\s*(?:operat|run|runn)(?:e|ing)?\s+(?:the )?(?:heavy |mobile )?equipment\s*$/i];
 var SIL_P17_REACHUP = SIL_P17_TRAVEL.concat([new RegExp('\\b(?:with|using|by)\\s+(?:the |a |an )?' + SIL_P17_MACH + '\\b', 'i'),
-  /(?:^|[,;&]|\band|\bthen)\s*(?:dig|digging|excavate|excavating|trenching|backfill|backfilling|mass excavation)\b/i, /\b(?:install|set)\w*\s+trench (?:box|shield)/i, /(?:^|[,;&]|\band|\bthen)\s*(?:compact(?:ing)?\s+(?:the\s+)?(?:soil|dirt|subgrade|backfill|base)|(?:rough |fine )?grad(?:e|ing)\s+(?:the\s+)?(?:sites?|pads?|dirt|roads?|subgrade|areas?)|(?:rough|fine) grad(?:e|ing))\b/i,
+  /(?:^|[,;&]|\band|\bthen)\s*(?:dig|digging|excavate|excavating|trenching|backfill|backfilling|mass excavation)\b/i, silP17Rx('install|installing|set|setting', 'trench (?:box(?:es)?|shields?)'), silP17Do('compact|compacting', 'soil|dirt|subgrade|backfill|base'), silP17Do('(?:rough |fine )?(?:grade|grading)', 'sites?|pads?|dirt|roads?|subgrade|areas?'), silP17Do('(?:rough|fine) (?:grade|grading)'),
   /\b(?:load|loading|unload|unloading|offload|offloading)\s+(?:[\w-]+\s+){0,2}?(?:trucks?|trailers?|flatbeds?|pipe)\b/i, /\bload(?:ing)? out\b.*\bdebris\b/i,
-  /\bdemo(?:lish|lition)?\w*\s+(?:of\s+)?(?:the\s+)?(?:building|structure)\b/i, /\bconcrete pump(?:s|ing)?\b|\bpump(?:ing)?\s+(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b/i
+  /\bdemo(?:lish|lition)?\w*\s+(?:of\s+)?(?:the\s+)?(?:buildings?|structures?)\b/i, /\bconcrete pump(?:s|ing)?\b|\bpump(?:ing)?\s+(?:(?:the|new)\s+)?(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b|\b(?:concrete|slabs?|footings?|walls?) with (?:a |the )?pump\b/i
 ]);
 /* a machine that digs, used as a crane */
 var SIL_P17_SLUNG = /\b(?:set|setting|lift|lifting|lower|lowering|hoist|hoisting|unload|unloading|install|installing|place|placing)\s+(?:[\w-]+\s+){1,4}?(?:with|using|by)\s+(?:the |a |an )?(?:mini |track )?(?:excavators?|track ?hoes?|back ?hoes?)\b/i;
 var SIL_P17_CRANE = /\bcranes?\b/i, SIL_P17_JIB = /\b(?:fork ?lift|telehandler)\b.*\b(?:hook|jib|winch)\b|\b(?:hook|jib|winch)\b.*\b(?:fork ?lift|telehandler)\b/i;
 var SIL_P17_HOIST = [silP17Rx('erect|erecting|set|setting|hoist|hoisting|fly|flying', 'steel(?! (?:casing|pipe|piles?|studs?|doors?|frames?|deck|plates?|forms?|posts?|stairs?|handrails?|grating|lath|angles?))|columns?(?! (?:forms?|formwork|clamps?|ties?|cages?))|beams?(?! (?:clamps?|forms?|formwork))|joists?|truss(?:es)?|precast(?: \\w+)?|tilt.?up(?: \\w+)?|hvac(?: \\w+)?|rtus?|rooftop units?|equipment|generators?', 'up|lighting|stage|door|anchor|reinforcing|rebar|form'), silP17Rx('land|landing', 'deck|decking|bundles?'), silP17Rx('unload|unloading|offload|offloading', 'steel'), silP17Rx('install|installing', 'generators?')];
 var SIL_P17_BYHAND = [/\b(?:work|working|climb|climbing|set up|setting up|move|moving|use|using)\s+(?:from\s+|on\s+|off\s+)?(?:an?\s+|the\s+)?(?:(?:extension|portable|step|straight|a-frame|fiberglass)\s+)?ladders?\b/i, /\b(?:work|working)\s+(?:from|on|off)\s+(?:an?\s+|the\s+)?(?:[\w-]+\s+)?scaffold(?:s|ing)?\b/i, /\b(?:move|moving)\s+(?:[\w-]+\s+)?scaffold(?:s|ing)?\b/i,
-  silP17Rx('install|installing|remove|removing|tear off|repair|replace', 'roofing|roof'), silP17Rx('install|installing', 'flashing|signs?|signage|solar panels?|metal decking|metal deck|decking'), /\bpaint(?:ing)?\s+(?:the\s+)?building exterior\b|\bpaint(?:ing)?\s+(?:the\s+)?exterior walls?\b/i, /\btarp(?:ing)?\s+(?:the\s+)?loads?\b/i];
+  silP17Rx('install|installing|remove|removing|tear off|tearing off|repair|repairing|replace|replacing', 'roofing|roof'), silP17Rx('install|installing', 'flashing|signs?|signage|solar panels?|metal decking|metal deck|decking'), /\bpaint(?:ing)?\s+(?:the\s+)?building exterior\b|\bpaint(?:ing)?\s+(?:the\s+)?exterior walls?\b/i, /\btarp(?:ing)?\s+(?:the\s+)?loads?\b/i];
 function silP17Any(list, t){ return list.some(function(r){ return r.test(t); }); }
 var SIL_P17_WITH = new RegExp('\\b(?:with|using|by|use|operate|run)\\s+(?:the |a |an )?(?:' + SIL_P17_MACH + ')\\b', 'i'), SIL_P17_FORKS = /\b(?:with|using|by|use|operate|run|on)\s+(?:the |a |an )?(?:fork ?lifts?|fork trucks?|telehandlers?|lulls?|(?:pallet )?forks)\b/i;
 var SIL_P17_RIGGED = /\b(?:slings?|chains?|chokers?|shackles?|spreader|lifting (?:eyes?|beams?|lugs?)|suspended|hanging|hung)\b/i, SIL_P17_BED = /\brais\w+\b.*\b(?:bed|trailer|truck)\b|\b(?:bed|trailer)\s+(?:up|raised)\b|\b(?:tarp(?:ing)?|tarper)\s+(?:machine|system|rack|arm)\b|\b(?:automatic|mechanical|powered)\b/i;
@@ -10340,7 +10340,8 @@ function silP17PowerOne(t){
   var slung = SIL_P17_SLUNG.test(t), crane = SIL_P17_CRANE.test(t), jib = SIL_P17_JIB.test(t), machine = SIL_P17_WITH.test(t);
   /* long material, a ladder or a scaffold. A machine named with it brings its own line, with both sets of controls. Tarping with a machine or a raised bed is the machine's line alone */
   if(silP17Any(SIL_P17_BYHAND, t)){ var hand = '585 478 480' + (/\bladder/i.test(t) ? ' 584' : ''), tarp = /\btarp/i.test(t);
-    if(crane || jib) return ['H-RH-044', 'lines', '476 477 529 478 479 480 516 ' + hand.replace(' 478 480', '')];
+    if(crane || jib) return ['H-RH-044', 'lines', '476 477 529 478 479 480 516 ' + (machine && !crane ? '706 ' : '') + hand.replace(' 478 480', '')];
+    if(slung || (machine || SIL_P17_FORKS.test(t)) && SIL_P17_RIGGED.test(t)) return ['H-RH-044', 'lines', '476 477 478 479 480 516 706 ' + hand.replace(' 478 480', '')];
     if(tarp && (machine || SIL_P17_BED.test(t))) return ['H-SW-004', 'lines', '706 478 480'];
     if(machine) return ['H-SW-004', 'lines', '706 478 480 ' + hand.replace(' 478 480', '')]; return ['H-FP-019', 'lines', hand]; }
   if(SIL_P17_SERVICE.test(t) || /\bhand[- ]dig|\bby hand\b/i.test(t)) return null;
@@ -10363,10 +10364,10 @@ function silP17Power(t){
 }
 /* the only lines that come off (SIL-PKG-017-RECONCILED.md §6). A misread word is taken out of the step and the step is read again: a line that still shows was not from that word, and stays */
 var SIL_P17_BREAKER = /remov|jack ?hammer|breaker|break|chip|hoe ?ram|hammer|rivet|demo|bust|scarif|scabbl/i;
-var SIL_P17_PUMPED = /\bconcrete pump|\bpump(?:ing)?\s+(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b/i, SIL_P17_FIXPUMP = /\b(?:repair|rebuild|replace|service|maintain|overhaul|troubleshoot|disassemble|tear ?down)/i;
+var SIL_P17_PUMPED = /\bconcrete pump|\bpump(?:ing)?\s+(?:(?:the|new)\s+)?(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b|\b(?:concrete|slabs?|footings?|walls?) with (?:a |the )?pump\b/i, SIL_P17_FIXPUMP = /\b(?:repair|rebuild|replace|service|maintain|overhaul|troubleshoot|disassemble|tear ?down)/i;
 var SIL_P17_OFF = [
   [['Vibration exposure from jackhammer'], function(t){ return !SIL_P17_BREAKER.test(t); }],
-  [['Stored pressure and process fluid release during disassembly', 'Chemical exposure from process fluid residue', 'Chemical burns from acid or slurry residue', 'Heat from pump motor and bearings', 'Ergonomic strain from heavy pump components'], function(t, line){ return SIL_P17_PUMPED.test(t) && !SIL_P17_FIXPUMP.test(t) && !silP17Reads(t.replace(/\bconcrete pump(?:s|ing)?\b|\bpump(?:ing)?\s+(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b/gi, 'concrete'), line); }],
+  [['Stored pressure and process fluid release during disassembly', 'Chemical exposure from process fluid residue', 'Chemical burns from acid or slurry residue', 'Heat from pump motor and bearings', 'Ergonomic strain from heavy pump components'], function(t, line){ return SIL_P17_PUMPED.test(t) && !SIL_P17_FIXPUMP.test(t) && !silP17Reads(t.replace(/\bconcrete pump(?:s|ing)?\b|\bpump(?:ing)?\s+(?:(?:the|new)\s+)?(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b|\b(?:concrete|slabs?|footings?|walls?) with (?:a |the )?pump\b/gi, 'concrete'), line); }],
   [['H-FP-002', 'H-HW-021', 'Slips on membrane or wet surface', 'Unstable or wet substrate'], function(t, line){ return /fire[ -]?proofing/i.test(t) && !/\broof/i.test(t) && !silP17Reads(t.replace(/fire[ -]?proofing/gi, 'material'), line); }],
   [['H-RH-048', 'Reduced visibility from weather', 'Cold stress and hypothermia', 'Wind-blown materials and debris', 'Slippery surfaces from rain or ice', 'Sun exposure and UV damage'], function(t, line){ return /heat exchanger/i.test(t) && !silP17Reads(t.replace(/heat (?=exchanger)/gi, ''), line); }],
   [['Glare from reflective panels'], function(t, line){ return /\brack(?:ing|s)?\b/i.test(t) && !/panel|module|solar/i.test(t) && !silP17Reads(t.replace(/\brack(?:ing|s)?\b/gi, 'shelf'), line); }],
@@ -10399,8 +10400,8 @@ var SIL_P17_EMPTY = {
 function silP17Do(verbs, things, not){ return new RegExp('(?:^|[,;&]|\\band|\\bthen)\\s*' + (things ? silP17Rx(verbs, things, not).source.slice(2) : '(?:' + verbs + ')(?=\\W|$)'), 'i'); }
 var SIL_P17_CONC = 'concrete|slabs?|footings?|footers?', SIL_P17_SHOW = 'animatronics?|animatronic figures?|animated figures?|show (?:sets?|props|action equipment|equipment|lighting|lights|lifts?)|(?:theatrical|stage) (?:lighting|lights)';
 var SIL_P17_JOB = {
-  coat: [silP17Do('(?:spray |brush |touch.?up )?paint(?:ing)?'), silP17Do('apply|applying|spray|spraying', 'epoxy|coatings?|paint|primer'), silP17Do('coat|coating|prime|priming', 'steel|walls?|floors?|concrete|pipe')],
-  mix: [silP17Do('mix|mixing', 'chemicals?')], acid: [silP17Do('repair|repairing|replace|replacing', 'acid (?:lines?|pipe|piping)')], blast: [silP17Do('blast|blasting', 'rock')],
+  coat: [silP17Do('(?:spray |brush |touch.?up )?paint(?:ing)?'), silP17Do('apply|applying|spray|spraying', 'epoxy|coatings?|paint|primers?'), silP17Do('coat|coating|prime|priming', 'steel|walls?|floors?|concrete|pipe')],
+  mix: [silP17Do('mix|mixing', 'chemicals?')], acid: [silP17Do('repair|repairing|replace|replacing', 'acid (?:lines?|pipes?|piping)')], blast: [silP17Do('blast|blasting', 'rock')],
   tidy: [silP17Do('clean(?:ing)?[ -]?up|housekeeping'), silP17Do('clean|cleaning', 'areas?|sites?')],
   core: [silP17Do('core[ -]?(?:drill|drilling|bore)|core holes?|drill(?:ing)? cores?')],
   crete: [silP17Do('cut|cutting|saw[ -]?cut|saw[ -]?cutting|finish|finishing|pour|pouring|place|placing|pump|pumping|vibrate|vibrating|screed|screeding', SIL_P17_CONC), silP17Do('dig|digging|hand[ -]dig|hand[ -]digging|excavate|excavating', 'footings?|footers?|foundations?'),
@@ -10414,7 +10415,7 @@ var SIL_P17_JOB = {
   exchanger: [silP17Do('install|installing|set|setting|replace|replacing', 'heat exchangers?')], solar: [silP17Do('install|installing|set|setting|mount|mounting', '(?:solar|pv) (?:panels?|modules?)')],
   above: [silP17Do('install|installing|set|setting', 'ride track'), silP17Do('paint|painting|spray paint|spray painting', 'steel'), silP17Do('weld|welding', 'connections?|beams?|columns?|steel')],
   pump: [silP17Do('rebuild|rebuilding|overhaul|overhauling', 'pumps?', 'concrete')],
-  concretepump: [silP17Do('pump|pumping', 'concrete|slabs?|footings?'), silP17Do('set up|setting up|operate|operating|run|running|use|using', 'concrete pump|pump truck|boom pump'), /\b(?:pour|pouring|place|placing)\b.*\bwith\b.*\bpump\b/i],
+  concretepump: [silP17Do('pump|pumping', 'concrete|slabs?|footings?'), silP17Do('set up|setting up|operate|operating|run|running|use|using', 'concrete pumps?|pump trucks?|boom pumps?'), /\b(?:pour|pouring|place|placing)\b.*\bwith\b.*\bpump\b/i],
   pins: [silP17Do('shoot|shooting', 'pins?|shots?|track'), silP17Do('use|using|operate|operating', 'powder[ -]actuated tool|hilti gun|ramset(?: gun)?')],
   traffic: [silP17Do('traffic control|flag|flagging|flag traffic'), silP17Do('set up|setting up|set|setting|place|placing|direct|directing', 'traffic control|traffic|cones|lane closure'), silP17Do('(?:work|working) (?:near|in|next to|beside) (?:[\\w-]+ )?traffic')],
   saw: [silP17Do('use|using|operate|operating|run|running', 'saw'), silP17Do('saw[ -]?cut|saw[ -]?cutting'), /\b(?:cut|cutting)\b.*\bwith\b.*\bsaw\b/i], dragline: [silP17Do('(?:work|working) on (?:the )?dragline')]
