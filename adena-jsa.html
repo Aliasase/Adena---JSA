@@ -10324,32 +10324,35 @@ var SIL_P17_MACH = '(?:mini |mini-|track |wheel |front end |front-end |skid stee
 var SIL_P17_TRAVEL = [new RegExp('\\b(?:operat|us|run|runn|driv)(?:e|ing)?\\s+(?:the |a |an )?' + SIL_P17_MACH + '\\b', 'i'), /^\s*(?:operat|run|runn)(?:e|ing)?\s+(?:the )?(?:heavy |mobile )?equipment\s*$/i];
 var SIL_P17_REACHUP = SIL_P17_TRAVEL.concat([new RegExp('\\b(?:with|using|by)\\s+(?:the |a |an )?' + SIL_P17_MACH + '\\b', 'i'),
   /(?:^|[,;&]|\band|\bthen)\s*(?:dig|digging|excavate|excavating|trenching|backfill|backfilling|mass excavation)\b/i, silP17Rx('install|installing|set|setting', 'trench (?:box(?:es)?|shields?)'), silP17Do('compact|compacting', 'soil|dirt|subgrade|backfill|base'), silP17Do('(?:rough |fine )?(?:grade|grading)', 'sites?|pads?|dirt|roads?|subgrade|areas?'), silP17Do('(?:rough|fine) (?:grade|grading)'),
-  /\b(?:load|loading|unload|unloading|offload|offloading)\s+(?:[\w-]+\s+){0,2}?(?:trucks?|trailers?|flatbeds?|pipe)\b/i, /\bload(?:ing)? out\b.*\bdebris\b/i,
+  /\b(?:load|loading|unload|unloading|offload|offloading)\s+(?:[\w-]+\s+){0,2}?(?:trucks?|trailers?|flatbeds?|pipe)\b/i, /\bload(?:ing)? out\b.*\bdebris\b/i, /\b(?:with|using|by|on)\s+(?:the )?(?:pallet )?forks\b/i,
   /\bdemo(?:lish|lition)?\w*\s+(?:of\s+)?(?:the\s+)?(?:buildings?|structures?)\b/i, /\bconcrete pump(?:s|ing)?\b|\bpump(?:ing)?\s+(?:(?:the|new)\s+)?(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b|\b(?:concrete|slabs?|footings?|walls?) with (?:a |the )?pump\b/i
 ]);
 /* a machine that digs, used as a crane */
 var SIL_P17_SLUNG = /\b(?:set|setting|lift|lifting|lower|lowering|hoist|hoisting|unload|unloading|install|installing|place|placing)\s+(?:[\w-]+\s+){1,4}?(?:with|using|by)\s+(?:the |a |an )?(?:mini |track )?(?:excavators?|track ?hoes?|back ?hoes?)\b/i;
-var SIL_P17_CRANE = /\bcranes?\b/i, SIL_P17_JIB = /\b(?:fork ?lift|telehandler)\b.*\b(?:hook|jib|winch)\b|\b(?:hook|jib|winch)\b.*\b(?:fork ?lift|telehandler)\b/i;
+var SIL_P17_CRANE = /\b(?:cranes?|boom trucks?)\b/i, SIL_P17_JIB = /\b(?:fork ?lift|telehandler)\b.*\b(?:hook|jib|winch)\b|\b(?:hook|jib|winch)\b.*\b(?:fork ?lift|telehandler)\b/i;
 var SIL_P17_HOIST = [silP17Rx('erect|erecting|set|setting|hoist|hoisting|fly|flying', 'steel(?! (?:casing|pipe|piles?|studs?|doors?|frames?|deck|plates?|forms?|posts?|stairs?|handrails?|grating|lath|angles?))|columns?(?! (?:forms?|formwork|clamps?|ties?|cages?))|beams?(?! (?:clamps?|forms?|formwork))|joists?|truss(?:es)?|precast(?: \\w+)?|tilt.?up(?: \\w+)?|hvac(?: \\w+)?|rtus?|rooftop units?|equipment|generators?', 'up|lighting|stage|door|anchor|reinforcing|rebar|form'), silP17Rx('land|landing', 'deck|decking|bundles?'), silP17Rx('unload|unloading|offload|offloading', 'steel'), silP17Rx('install|installing', 'generators?')];
 var SIL_P17_BYHAND = [/\b(?:work|working|climb|climbing|set up|setting up|move|moving|use|using)\s+(?:from\s+|on\s+|off\s+)?(?:an?\s+|the\s+)?(?:(?:extension|portable|step|straight|a-frame|fiberglass)\s+)?ladders?\b/i, /\b(?:work|working)\s+(?:from|on|off)\s+(?:an?\s+|the\s+)?(?:[\w-]+\s+)?scaffold(?:s|ing)?\b/i, /\b(?:move|moving)\s+(?:[\w-]+\s+)?scaffold(?:s|ing)?\b/i,
   silP17Rx('install|installing|remove|removing|tear off|tearing off|repair|repairing|replace|replacing', 'roofing|roof'), silP17Rx('install|installing', 'flashing|signs?|signage|solar panels?|metal decking|metal deck|decking'), /\bpaint(?:ing)?\s+(?:the\s+)?building exterior\b|\bpaint(?:ing)?\s+(?:the\s+)?exterior walls?\b/i, /\btarp(?:ing)?\s+(?:the\s+)?loads?\b/i];
 function silP17Any(list, t){ return list.some(function(r){ return r.test(t); }); }
-var SIL_P17_WITH = new RegExp('\\b(?:with|using|by|use|operate|run)\\s+(?:the |a |an )?(?:' + SIL_P17_MACH + ')\\b', 'i'), SIL_P17_FORKS = /\b(?:with|using|by|use|operate|run|on)\s+(?:the |a |an )?(?:fork ?lifts?|fork trucks?|telehandlers?|lulls?|(?:pallet )?forks)\b/i;
+var SIL_P17_WITH = new RegExp('\\b(?:with|using|by|use|operate|run|and)\\s+(?:the |a |an )?(?:' + SIL_P17_MACH + ')\\b', 'i'), SIL_P17_FORKS = /\b(?:with|using|by|use|operate|run|on|and)\s+(?:the |a |an )?(?:fork ?lifts?|fork trucks?|telehandlers?|lulls?|(?:pallet )?forks)\b/i;
+/* rigging named as the way it is done, and rigging named at all */
+var SIL_P17_RIGBY = /\b(?:with|using|by|and|on|from)\s+(?:[\w-]+\s+){0,2}?(?:slings?|chains?(?![ -]?(?:saws?|link))|chokers?|shackles?|rigging|spreaders?|lifting (?:eyes?|beams?|lugs?))\b/i;
 var SIL_P17_RIGGED = /\b(?:slings?|chains?|chokers?|shackles?|spreader|lifting (?:eyes?|beams?|lugs?)|suspended|hanging|hung)\b/i, SIL_P17_BED = /\brais\w+\b.*\b(?:bed|trailer|truck)\b|\b(?:bed|trailer)\s+(?:up|raised)\b|\b(?:tarp(?:ing)?|tarper)\s+(?:machine|system|rack|arm)\b|\b(?:automatic|mechanical|powered)\b/i;
 function silP17PowerOne(t){
-  var slung = SIL_P17_SLUNG.test(t), crane = SIL_P17_CRANE.test(t), jib = SIL_P17_JIB.test(t), machine = SIL_P17_WITH.test(t);
+  var slung = SIL_P17_SLUNG.test(t), crane = SIL_P17_CRANE.test(t), jib = SIL_P17_JIB.test(t), forks = SIL_P17_FORKS.test(t), machine = forks || SIL_P17_WITH.test(t), rigby = SIL_P17_RIGBY.test(t), moved = SIL_P17_TRANSFORMER.test(t);
+  /* a load that hangs: from a crane, a hook, jib or winch, slings or a bucket */
+  function hung(note, more){ return ['H-RH-044', note, '476 477 ' + (crane || jib ? '529 ' : '') + '478 479 480 516' + (slung && !crane || machine && !crane ? ' 706' : '') + more]; }
   /* long material, a ladder or a scaffold. A machine named with it brings its own line, with both sets of controls. Tarping with a machine or a raised bed is the machine's line alone */
-  if(silP17Any(SIL_P17_BYHAND, t)){ var hand = '585 478 480' + (/\bladder/i.test(t) ? ' 584' : ''), tarp = /\btarp/i.test(t);
-    if(crane || jib) return ['H-RH-044', 'lines', '476 477 529 478 479 480 516 ' + (machine && !crane ? '706 ' : '') + hand.replace(' 478 480', '')];
-    if(slung || (machine || SIL_P17_FORKS.test(t)) && SIL_P17_RIGGED.test(t)) return ['H-RH-044', 'lines', '476 477 478 479 480 516 706 ' + hand.replace(' 478 480', '')];
-    if(tarp && (machine || SIL_P17_BED.test(t))) return ['H-SW-004', 'lines', '706 478 480'];
-    if(machine) return ['H-SW-004', 'lines', '706 478 480 ' + hand.replace(' 478 480', '')]; return ['H-FP-019', 'lines', hand]; }
+  if(silP17Any(SIL_P17_BYHAND, t)){ var more = ' 585' + (/\bladder/i.test(t) ? ' 584' : '');
+    if(crane || jib || slung || rigby || machine && SIL_P17_RIGGED.test(t)) return hung('lines', more);
+    if(/\btarp/i.test(t) && (machine || SIL_P17_BED.test(t))) return ['H-SW-004', 'lines', '706 478 480'];
+    return machine ? ['H-SW-004', 'lines', '706 478 480' + more] : ['H-FP-019', 'lines', '585 478 480' + more.slice(4)]; }
   if(SIL_P17_SERVICE.test(t) || /\bhand[- ]dig|\bby hand\b/i.test(t)) return null;
   /* a large piece: a crane, a hook, jib, winch or slings hangs it. Forks carry it. A step that doesn't say asks first */
-  if(silP17Any(SIL_P17_HOIST, t) || slung){ var rigged = slung || (machine || SIL_P17_FORKS.test(t)) && SIL_P17_RIGGED.test(t);
-    if(!crane && !jib && !rigged && SIL_P17_FORKS.test(t)) return ['H-SW-004', 'lines', '706 478 480'];
-    return ['H-RH-044', rigged || crane || jib ? 'lines' : 'hung', '476 477 ' + (!slung && (crane || jib) ? '529 ' : '') + '478 479 480 516' + (rigged || machine && !crane ? ' 706' : '')]; }
-  if(silP17Any(SIL_P17_REACHUP, t) || SIL_P17_TRANSFORMER.test(t)) return ['H-SW-004', 'lines', '706 478 480' + (silP17Any(SIL_P17_TRAVEL, t) ? ' 530' : '')];
+  if(silP17Any(SIL_P17_HOIST, t)){ var how = slung || crane || jib || rigby || machine && SIL_P17_RIGGED.test(t);
+    return !how && forks ? ['H-SW-004', 'lines', '706 478 480'] : hung(how ? 'lines' : 'hung', ''); }
+  if(slung || jib || machine && rigby || moved && (crane || rigby)) return hung('lines', '');
+  if(machine || moved || silP17Any(SIL_P17_REACHUP, t)) return ['H-SW-004', 'lines', '706 478 480' + (silP17Any(SIL_P17_TRAVEL, t) ? ' 530' : '')];
   return null;
 }
 /* equipment or rigging after an "and" belongs to the job before it: "with forklift and slings" is one job */

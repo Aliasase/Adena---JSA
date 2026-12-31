@@ -23,7 +23,7 @@
 | 4 | Rain is not heat | E-7 and T-4 |
 | 5 | The check behind the older suites accepted too much | §8. It now works out the exact answer for each step from the tables of this file |
 
-Writing out the steps for finding 5, and running every "Do" word with every "To" word of the lists in §4 and §5, also closed gaps on plain steps: a telehandler named as the machine and a step ladder now bring the power line, "Pump slab" and "boom pump" read as pumping concrete, "Caulk" counts as the second job of a step, "Install vinyl" reads as flooring, "Install foam insulation" as spray foam, and "Install new trench box" as installing a trench box. Solar panels, roofing or decking hung from slings on a machine now show the hung-load line.
+Writing out the steps for finding 5, and running every "Do" word with every "To" word of the lists in §4 and §5, also closed gaps on plain steps: a telehandler named as the machine and a step ladder now bring the power line, "Pump slab" and "boom pump" read as pumping concrete, "Caulk" counts as the second job of a step, "Install vinyl" reads as flooring, "Install foam insulation" as spray foam, and "Install new trench box" as installing a trench box. The named method now decides the power line the same way for every job in Part B: a crane or boom truck, a jib or hook, slings or a bucket hang the load, and forks carry it.
 
 ## 1. Engineer notes for the Architect to accept or correct
 
@@ -426,15 +426,16 @@ How the step is done then decides the line. Long material that hangs also brings
 
 | The step says | Line | Controls, picked alone |
 |---|---|---|
-| a lift or long material, with a crane, or a forklift or telehandler with a hook, jib or winch | H-RH-044 | C-000476; C-000477; C-000529; C-000478; C-000479; C-000480; C-000516, and C-000706 with a forklift or telehandler |
-| something set, lifted, lowered or unloaded with an excavator or backhoe | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
+| a lift or long material, with a crane or boom truck, or any of these jobs with a hook, jib or winch on a forklift or telehandler | H-RH-044 | C-000476; C-000477; C-000529; C-000478; C-000479; C-000480; C-000516, and C-000706 with a forklift or telehandler |
+| something set, lifted, lowered, unloaded or installed with an excavator or backhoe | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
+| any of these jobs, with slings, chains or other rigging on a machine | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
+| a lift, long material or a transformer, with slings, chains or other rigging and no machine named | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
 | a lift, with a forklift, telehandler or forks | H-SW-004 | C-000706; C-000478; C-000480 |
-| a lift or long material, with slings, chains or other rigging on a machine | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
-| a lift, with no method named ("only if it is lifted or hung and overhead power lines are near") | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| a lift, with no method named ("only if it is lifted or hung and overhead power lines are near"), and C-000706 with another machine named | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
 | tarping with a machine or a raised bed | H-SW-004 | C-000706; C-000478; C-000480 |
-| long material with a machine named | H-SW-004 | C-000706; C-000478; C-000480; C-000585 |
+| long material with a machine or forks named | H-SW-004 | C-000706; C-000478; C-000480; C-000585 |
 | long material, a ladder or a scaffold | H-FP-019 | C-000585; C-000478; C-000480, and C-000584 with a ladder |
-| a machine, digging, loading, demolition or concrete pumping | H-SW-004 | C-000706; C-000478; C-000480, and C-000530 when the machine is what is operated |
+| a machine, digging, loading, demolition, concrete pumping or moving a transformer | H-SW-004 | C-000706; C-000478; C-000480, and C-000530 when the machine is what is operated |
 
 ### Part C — lines that brought nothing
 

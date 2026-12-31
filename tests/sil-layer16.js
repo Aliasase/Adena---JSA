@@ -34,9 +34,9 @@ const any = (list, t) => list.some(r => r.test(t));
 /* ---------- the power line of Part B ---------- */
 const MACHINE = '(?:mini[ -]|track |wheel |front[ -]end |skid steer |compact |motor |smooth drum |vibratory )?(?:excavator|track ?hoe|back ?hoe|loader|skid ?steer|bobcat|fork ?lift|fork truck|hoe ?ram|dozer|bulldozer|grader|roller|telehandler|lull)s?', ART = '(?:the |a |an )?';
 const B = {
-  service: re('^\\s*(?:pre-?|daily )?(?:park|refuel|fuel|charge|inspect|check|grease|lubricate|lube|repair|service|maintain|wash|clean|change|replace|lock ?out|troubleshoot|warm)'), hand: /\bhand[- ]dig|\bby hand\b/i, crane: /\bcranes?\b/i,
-  jib: t => /\b(?:fork ?lift|telehandler)\b/i.test(t) && /\b(?:hook|jib|winch)\b/i.test(t), forks: re('\\b(?:with|using|by|use|operate|run|on) ' + ART + '(?:fork ?lift|fork truck|telehandler|lull|(?:pallet )?fork)s?\\b'),
-  machine: re('\\b(?:with|using|by|use|operate|run) ' + ART + '(?:' + MACHINE + ')\\b'), drive: re('\\b(?:operat|us|run|runn|driv)(?:e|ing)? ' + ART + MACHINE + '\\b|^\\s*(?:operat|run|runn)(?:e|ing)? (?:the )?(?:heavy |mobile )?equipment\\s*$')};
+  service: re('^\\s*(?:pre-?|daily )?(?:park|refuel|fuel|charge|inspect|check|grease|lubricate|lube|repair|service|maintain|wash|clean|change|replace|lock ?out|troubleshoot|warm)'), hand: /\bhand[- ]dig|\bby hand\b/i, crane: /\b(?:cranes?|boom trucks?)\b/i,
+  jib: t => /\b(?:fork ?lift|telehandler)\b/i.test(t) && /\b(?:hook|jib|winch)\b/i.test(t), forks: re('\\b(?:with|using|by|use|operate|run|on|and) ' + ART + '(?:fork ?lift|fork truck|telehandler|lull|(?:pallet )?fork)s?\\b'),
+  machine: re('\\b(?:with|using|by|use|operate|run|and) ' + ART + MACHINE + '\\b'), drive: re('\\b(?:operat|us|run|runn|driv)(?:e|ing)? ' + ART + MACHINE + '\\b|^\\s*(?:operat|run|runn)(?:e|ing)? (?:the )?(?:heavy |mobile )?equipment\\s*$')};
 module.exports = function(E, quiet){
   /* The tables, with the app's own words for each ID */
   const name = x => { const m = x.match(/^(H-[A-Z]+-\d{3})/); return m ? E.SIL_HZ[m[1]].t : x.replace(/^"|"$/g, ''); }, ctl = x => x.split('; ').map(c => c[0] === '"' ? c.slice(1, -1) : E.SIL_DATA.controls[c]), cf = x => x === 'Definite' ? '' : 'Confirm first: ' + x;
@@ -67,10 +67,14 @@ module.exports = function(E, quiet){
   const HOW = table(sec('How the step is done then decides the line.', '### Part C'), 3).filter(r => !/^(?:The step says|---)$/.test(r[0])).map(r => ({h: name(r[1]), c: ctl(r[2].split(', and ')[0])})), LINES = 'Confirm first: only if overhead power lines are near the work or the route', HUNG = 'Confirm first: only if it is lifted or hung and overhead power lines are near';
   const kind = (k, t) => WORKB.some(w => w.k === k && any(w.rx, t)), RIG = /\b(?:slings?|chains?|chokers?|shackles?|spreader|lifting (?:eyes?|beams?|lugs?)|suspended|hanging|hung)\b/i, BED = /\brais\w+\b.*\b(?:bed|trailer|truck)\b|\b(?:bed|trailer) (?:up|raised)\b|\b(?:tarp(?:ing)?|tarper) (?:machine|system|rack|arm)\b|\b(?:automatic|mechanical|powered)\b/i;
   const BUCKET = /\b(?:set|lift|lower|hoist|unload|install|plac)(?:e|t?ing)?\s+(?:[\w-]+\s+){1,4}?(?:with|using|by)\s+(?:the |a |an )?(?:mini |track )?(?:excavator|track ?hoe|back ?hoe)s?\b/i;
-  function how(t){ const row = (i, more, note) => ({h: HOW[i].h, c: HOW[i].c.concat(more ? C(more) : []), note: note || LINES}), crane = B.crane.test(t), jib = B.jib(t), slung = BUCKET.test(t), ladder = /\bladder/i.test(t) ? ' 584' : '';
-    if(kind('long', t)){ if(crane || jib) return row(0, (B.machine.test(t) && !crane ? '706 ' : '') + '585' + ladder); if(slung || (B.machine.test(t) || B.forks.test(t)) && RIG.test(t)) return row(slung ? 1 : 3, '585' + ladder); if(/\btarp/i.test(t) && (B.machine.test(t) || BED.test(t))) return row(5); if(B.machine.test(t)) return row(6, ladder.trim()); return row(7, ladder.trim()); }
-    if(B.service.test(t) || B.hand.test(t)) return null; if(slung) return row(1); if(kind('lift', t)){ const m = B.machine.test(t), rigged = (m || B.forks.test(t)) && RIG.test(t); if(crane || jib) return row(0, m && !crane ? '706' : ''); if(rigged) return row(3); if(B.forks.test(t)) return row(2); return row(4, m ? '706' : '', HUNG); }
-    if(kind('ground', t) || B.machine.test(t) || B.drive.test(t) || /\b(?:mov|relocat)(?:e|ing) (?:[\w-]+ ){0,3}?transformers?\b/i.test(t)) return row(8, B.drive.test(t) ? '530' : ''); return null; }
+  const RIGWAY = /\b(?:with|using|by|and|on|from) (?:[\w-]+ ){0,2}?(?:slings?|chains?(?![ -]?(?:saws?|link))|chokers?|shackles?|rigging|spreaders?|lifting (?:eyes?|beams?|lugs?))\b/i;
+  function how(t){ const says = {crane: B.crane.test(t), jib: B.jib(t), bucket: BUCKET.test(t), forks: B.forks.test(t), way: RIGWAY.test(t)}, m = says.forks || B.machine.test(t), rig = says.way || m && RIG.test(t), ladder = /\bladder/i.test(t) ? '584' : '', pick = (i, add, note) => ({h: HOW[i].h, c: HOW[i].c.concat(add ? C(add.trim()) : []), note: note || LINES});
+    const long = kind('long', t), lift = kind('lift', t), trafo = /\b(?:mov|relocat)(?:e|ing) (?:[\w-]+ ){0,3}?transformers?\b/i.test(t), end = long ? ' 585 ' + ladder : '', truck = m && !says.crane ? '706' : '';
+    if(!long && (B.service.test(t) || B.hand.test(t))) return null;
+    if((long || lift || trafo) && says.crane || says.jib) return pick(0, truck + end); if(says.bucket) return pick(1, end); if((long || lift) && rig && m || m && says.way) return pick(2, end); if((long || lift || trafo) && says.way) return pick(3, end);
+    if(long) return /\btarp/i.test(t) && (m || BED.test(t)) ? pick(6) : pick(m ? 7 : 8, ladder);
+    if(lift) return says.forks ? pick(4) : pick(5, truck, HUNG);
+    return kind('ground', t) || m || trafo || B.drive.test(t) ? pick(9, B.drive.test(t) ? '530' : '') : null; }
   /* a piece made only of gear words is part of the job before it */
   const GEAR = /^(?:the|an?|two|nylon|synthetic|web|wire|rope|polyester|lifting|rigging|spreaders?|slings?|chains?|chokers?|shackles?|straps?|bars?|eyes?|beams?|lugs?|hooks?|jibs?|winch(?:es)?|tag|(?:tag)?lines?|cranes?|forks|telehandlers?|lulls?)$/i, gear = p => p.split(/\s+/).every(w => GEAR.test(w)) || re('^' + ART + MACHINE + '$').test(p);
   const jobs = t => t.trim().split(/\s*(?:[,;&]|\band then\b|\band\b|\bthen\b)\s*/i).reduce((l, p) => { if(l.length && gear(p)) l[l.length - 1] += ' and ' + p; else l.push(p); return l; }, []);
