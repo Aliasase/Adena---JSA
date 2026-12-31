@@ -10302,7 +10302,7 @@ var SIL_P17_FAM = [
   ['elevator', silP17Rx('install|installing|set|setting|hang|hanging|build|building', 'elevators?(?! (?:shaft|pit|lobby|penthouse|machine room))')],
   ['escalator', silP17Rx('install|installing|set|setting', 'escalators?')],
   ['insul', silP17Rx('install|installing|hang|hanging', 'insulation', 'roof|pipe|duct|tank|vessel|equipment|foam|spray|blown|boiler')], ['insul', silP17Rx('insulate|insulating', 'walls?|ceilings?|attics?|building')],
-  ['foam', silP17Rx('spray|spraying|apply|applying', '(?:spray )?foam(?: insulation)?', 'board|panels?|sheets?|pipe')], ['foam', silP17Rx('install|installing', 'spray foam|foam insulation(?! (?:board|panels?|sheets?))', 'board|panels?|sheets?|pipe')],
+  ['foam', silP17Rx('spray|spraying|apply|applying', '(?:spray )?foam(?! (?:insulation )?(?:board|panels?|sheets?|pipe))(?: insulation)?', 'board|panels?|sheets?|pipe')], ['foam', silP17Rx('install|installing', 'spray foam|foam insulation(?! (?:board|panels?|sheets?))', 'board|panels?|sheets?|pipe')],
   ['cabinet', silP17Rx(SIL_P17_PUT, 'control cabinets?')],
   ['scenic', silP17Rx(SIL_P17_PUT, 'facades?|scenery|theming|scenic(?= *(?:$|,)| (?:facades?|elements?|pieces?|flats?))')],
   ['speaker', silP17Rx(SIL_P17_PUT, 'speakers?|cameras?|projectors?|audio equipment')],
@@ -10366,7 +10366,7 @@ function silP17Power(t){
   return [got[0][0], got.length > 1 ? 'lines' : got[0][1], codes.join(' ')];
 }
 /* the only lines that come off (SIL-PKG-017-RECONCILED.md §6). A misread word is taken out of the step and the step is read again: a line that still shows was not from that word, and stays */
-var SIL_P17_BREAKER = /remov|jack ?hammer|breaker|break|chip|hoe ?ram|hammer|rivet|demo|bust|scarif|scabbl/i;
+var SIL_P17_BREAKER = /remov|jack ?hammer|breaker|break|chip|hoe ?ram|hammer|rivet|demo|bust|scarif|scabbl|chisel|pneumatic|needle|\bscal(?:e|ing)\b|\bsand(?:ing)?\b|polish|\brout(?:e|er|ing)?\b|\bmill(?:ing)?\b|\bchas(?:e|ing)\b|notch|\bplan(?:e|er|ing)\b|\btamp|power|blast/i;
 var SIL_P17_PUMPED = /\bconcrete pump|\bpump(?:ing)?\s+(?:(?:the|new)\s+)?(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b|\b(?:concrete|slabs?|footings?|walls?) with (?:a |the )?pump\b/i, SIL_P17_FIXPUMP = /\b(?:repair|rebuild|replace|service|maintain|overhaul|troubleshoot|disassemble|tear ?down)/i;
 var SIL_P17_OFF = [
   [['Vibration exposure from jackhammer'], function(t){ return !SIL_P17_BREAKER.test(t); }],

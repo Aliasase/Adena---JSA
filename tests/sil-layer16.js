@@ -28,7 +28,7 @@ function matcher(doing, to, not, start){
   const first = / \(first word\)$/.test(doing), alone = words(doing.replace(/ \(first word\)$/, '')), begin = start || first ? START : '\\b', no = words(not);
   if(to === '—') return alone.map(a => SPECIAL[a] || new RegExp(begin + '(?:' + verb(a) + '|' + thing(a) + ')(?=\\W|$)', 'i'));
   const things = words(to).sort((a, b) => b.length - a.length).map(thing).join('|'), bar = no.length ? '|' + no.map(esc).join('|') : '';
-  return [new RegExp(begin + '(?:' + alone.map(verb).join('|') + ')\\s+(?:(?!(?:' + STOP + bar + ')\\b)[\\w-]+\\s+){0,3}?(?:' + things + ')' + (no.length ? '(?!\\s+(?:' + no.map(esc).join('|') + ')s?\\b)' : ''), 'i')]; }
+  return [new RegExp(begin + '(?:' + alone.map(verb).join('|') + ')\\s+(?:(?!(?:' + STOP + bar + ')\\b)[\\w-]+\\s+){0,3}?(?=(' + things + '))\\1' + (no.length ? '(?!\\s+(?:' + no.map(esc).join('|') + ')s?\\b)' : ''), 'i')]; }
 const any = (list, t) => list.some(r => r.test(t));
 
 /* ---------- the power line of Part B ---------- */
@@ -56,7 +56,7 @@ module.exports = function(E, quiet){
   /* ---------- the take-offs of §6: the line goes only if v1.5.4 doesn't read it from the rest of the step ---------- */
   const TAKE = table(sec('## 6. Take-offs', '**What "Install'), 4).filter(r => /^T-/.test(r[0])).map(r => ({id: r[0], lines: r[1].split('; ').map(name)})), PUMP = /\bconcrete pump(?:s|ing)?\b|\bpump(?:ing)?\s+(?:(?:the|new)\s+)?(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b|\b(?:concrete|slabs?|footings?|walls?) with (?:a |the )?pump\b/gi;
   const has = (rx, t) => new RegExp(rx.source, 'i').test(t), GOES = {
-    'T-1': t => !/remov|jack ?hammer|breaker|break|chip|hoe ?ram|hammer|rivet|demo|bust|scarif|scabbl/i.test(t),
+    'T-1': t => !/remov|jack ?hammer|breaker|break|chip|hoe ?ram|hammer|rivet|demo|bust|scarif|scabbl|chisel|pneumatic|needle|\bscal(?:e|ing)\b|\bsand(?:ing)?\b|polish|\brout(?:e|er|ing)?\b|\bmill(?:ing)?\b|\bchas(?:e|ing)\b|notch|\bplan(?:e|er|ing)\b|\btamp|power|blast/i.test(t),
     'T-2': (t, h) => has(PUMP, t) && !/\b(?:repair|rebuild|replace|service|maintain|overhaul|troubleshoot|disassemble|tear ?down)/i.test(t) && !reads(t.replace(PUMP, 'concrete'), h),
     'T-3': (t, h) => /fire[ -]?proofing/i.test(t) && !/\broof/i.test(t) && !reads(t.replace(/fire[ -]?proofing/gi, 'material'), h), 'T-4': (t, h) => /heat exchanger/i.test(t) && !reads(t.replace(/heat (?=exchanger)/gi, ''), h),
     'T-5': (t, h) => /\brack(?:ing|s)?\b/i.test(t) && !/panel|module|solar/i.test(t) && !reads(t.replace(/\brack(?:ing|s)?\b/gi, 'shelf'), h), 'T-6': (t, h) => /\btable saw/i.test(t) && !reads(t.replace(/\btable saws?\b/gi, 'table'), h)};
