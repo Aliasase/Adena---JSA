@@ -373,6 +373,8 @@ A row covers its named steps and other plain names for the same work, and nothin
 | 16 | tile | floor, wall, shower, bathroom, restroom | — |
 | T-3 | install, apply, spray, patch | fireproofing, fire proofing | — |
 | T-1 | cut, saw cut, vibrate | concrete, slab | — |
+| T-1 | vibrate | footing, footer, wall, column, form | — |
+| T-1 | concrete vibrator, vibrator, vibrating screed, vibratory screed | — | — |
 
 Some controls follow a word in the step. This list then replaces the one in the row:
 
@@ -577,7 +579,7 @@ Some controls follow a word in the step. This list then replaces the one in the 
 
 | # | Line | Comes off | Stays |
 |---|---|---|---|
-| T-1 | "Vibration exposure from jackhammer" | Concrete, block, brick, grout and footing steps that name no jackhammer, breaker, chipping, hammer, hoe ram, breaking, demo or removal, and no other tool or act that shakes the hands: chisel, needle gun, scaling, sanding, polishing, routing, milling, chasing, notching, planing, tamping, blasting or a power tool | Every step that names one. "Cut concrete" and "Vibrate concrete" gain H-BT-020 with C-000020; C-000050; C-000051; C-000381 |
+| T-1 | "Vibration exposure from jackhammer" | Concrete, block, brick, grout and footing steps that name no jackhammer, breaker, chipping, hammer, hoe ram, breaking, demo or removal, and no other tool or act that shakes the hands: chisel, needle gun, scaling, sanding, polishing, routing, milling, chasing, notching, planing, tamping, grooving, blasting or a power tool | Every step that names one. "Cut concrete", "Vibrate concrete" and "Use concrete vibrator" gain H-BT-020 with C-000020; C-000050; C-000051; C-000381 |
 | T-2 | "Stored pressure and process fluid release during disassembly"; "Chemical exposure from process fluid residue"; "Chemical burns from acid or slurry residue"; "Heat from pump motor and bearings"; "Ergonomic strain from heavy pump components" | "Pump concrete"; "Set up concrete pump"; "Operate concrete pump"; "Pour concrete with pump truck" | Stored pressure, hose whip, the pump hose striking someone, splash and wet cement. "Rebuild pump" and repairing a concrete pump are not affected |
 | T-3 | "Fall exposure at leading edge and roof perimeter"; "Heat stress and heat illness"; "Slips on membrane or wet surface"; "Unstable or wet substrate" | "Install fireproofing"; "Spray fireproofing" | Dropped tools and material. The step gains the lines in the table below |
 | T-4 | "Lightning strike exposure"; "Reduced visibility from weather"; "Cold stress and hypothermia"; "Wind-blown materials and debris"; "Slippery surfaces from rain or ice"; "Sun exposure and UV damage" | "Install heat exchanger"; "Repair heat exchanger" | Weather the step states. "Heat stress and heat illness" and "Dehydration from heat exposure" stay as Confirm first: only if the area or the equipment is hot. They are definite when the step says it is hot |

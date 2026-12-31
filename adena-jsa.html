@@ -10314,7 +10314,7 @@ var SIL_P17_FAM = [
   ['tile', silP17Rx('install|installing|lay|laying|set|setting', '(?:floor |wall )?tiles?', 'ceiling|acoustical|acoustic|roof|drain|grid|carpet|vinyl')], ['tile', /\b(?:tile|tiling)\s+(?:the\s+)?(?:(?!(?:on|in|to|from|at|near|for|and)\b)[\w-]+\s+)?(?:floors?|walls?|showers?|bathrooms?|restrooms?)\b/i],
   ['walltile', silP17Rx('install|installing|set|setting', '(?:wall|shower|backsplash) tiles?')], ['walltile', /\b(?:tile|tiling)\s+(?:the\s+)?(?:(?!(?:on|in|to|from|at|near|for|and)\b)[\w-]+\s+)?(?:walls?|showers?)\b/i],
   ['fireproof', silP17Rx('install|installing|apply|applying|spray|spraying|patch|patching', 'fire ?proofing|fire-proofing')],
-  ['vibe', /\b(?:cut|cutting|saw ?cut|saw ?cutting|vibrate|vibrating)\s+(?:[\w-]+\s+)?(?:concrete|slabs?)\b/i]
+  ['vibe', /\bvibrators?\b|\bvibrat(?:ing|ory) screeds?\b/i], ['vibe', silP17Rx('vibrate|vibrating', 'footings?|footers?|walls?|columns?|forms?')], ['vibe', /\b(?:cut|cutting|saw ?cut|saw ?cutting|vibrate|vibrating)\s+(?:[\w-]+\s+)?(?:concrete|slabs?)\b/i]
 ];
 var SIL_P17_STEADY = /^(?:Struck-by from shifting|Crush hazard from dropped) material$/;
 var SIL_P17_TRANSFORMER = silP17Rx('move|moving|relocate|relocating', 'transformers?');
@@ -10366,7 +10366,7 @@ function silP17Power(t){
   return [got[0][0], got.length > 1 ? 'lines' : got[0][1], codes.join(' ')];
 }
 /* the only lines that come off (SIL-PKG-017-RECONCILED.md §6). A misread word is taken out of the step and the step is read again: a line that still shows was not from that word, and stays */
-var SIL_P17_BREAKER = /remov|jack ?hammer|breaker|break|chip|hoe ?ram|hammer|rivet|demo|bust|scarif|scabbl|chisel|pneumatic|needle|\bscal(?:e|ing)\b|\bsand(?:ing)?\b|polish|\brout(?:e|er|ing)?\b|\bmill(?:ing)?\b|\bchas(?:e|ing)\b|notch|\bplan(?:e|er|ing)\b|\btamp|power|blast/i;
+var SIL_P17_BREAKER = /remov|jack ?hammer|breaker|break|chip|hoe ?ram|hammer|rivet|demo|bust|scarif|scabbl|chisel|pneumatic|needle|\bscal(?:e|ing)\b|\bsand(?:ing)?\b|polish|\brout(?:e|er|ing)?\b|\bmill(?:ing)?\b|\bchas(?:e|ing)\b|notch|\bplan(?:e|er|ing)\b|\btamp|groov|power|blast/i;
 var SIL_P17_PUMPED = /\bconcrete pump|\bpump(?:ing)?\s+(?:(?:the|new)\s+)?(?:concrete|slabs?|footings?)\b|\b(?:pump truck|boom pump|line pump)\b|\b(?:concrete|slabs?|footings?|walls?) with (?:a |the )?pump\b/i, SIL_P17_FIXPUMP = /\b(?:repair|rebuild|replace|service|maintain|overhaul|troubleshoot|disassemble|tear ?down)/i;
 var SIL_P17_OFF = [
   [['Vibration exposure from jackhammer'], function(t){ return !SIL_P17_BREAKER.test(t); }],
