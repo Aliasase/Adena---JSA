@@ -10351,9 +10351,12 @@ function silP17PowerOne(t){
   if(silP17Any(SIL_P17_REACHUP, t) || SIL_P17_TRANSFORMER.test(t)) return ['H-SW-004', 'lines', '706 478 480' + (silP17Any(SIL_P17_TRAVEL, t) ? ' 530' : '')];
   return null;
 }
+/* equipment or rigging after an "and" belongs to the job before it: "with forklift and slings" is one job */
+var SIL_P17_GEAR = new RegExp('^(?:(?:the|a|an|two|nylon|synthetic|web|wire|rope|polyester|lifting|rigging|spreader)\\s+){0,3}(?:slings?|chains?|chokers?|shackles?|straps?|rigging|spreaders?|bars?|eyes?|beams?|lugs?|hooks?|jibs?|winch(?:es)?|tag ?lines?|cranes?|forks|' + SIL_P17_MACH + ')$', 'i');
+function silP17Jobs(t){ var jobs = []; t.trim().split(/\s*(?:[,;&]|\band then\b|\band\b|\bthen\b)\s*/i).forEach(function(p){ if(jobs.length && SIL_P17_GEAR.test(p)) jobs[jobs.length - 1] += ' and ' + p; else jobs.push(p); }); return jobs; }
 /* two jobs in one step: one line, the lift first, then the machine, then the ladder, with the controls of each */
 function silP17Power(t){
-  var got = t.split(/\s*(?:[,;&]|\band then\b|\band\b|\bthen\b)\s*/i).map(silP17PowerOne).filter(Boolean), order = ['H-RH-044', 'H-SW-004', 'H-FP-019'], whole = silP17PowerOne(t);
+  var got = silP17Jobs(t).map(silP17PowerOne).filter(Boolean), order = ['H-RH-044', 'H-SW-004', 'H-FP-019'], whole = silP17PowerOne(t);
   if(!got.length) return whole; got.sort(function(a, b){ return order.indexOf(a[0]) - order.indexOf(b[0]); });
   var codes = []; got.forEach(function(g){ g[2].split(' ').forEach(function(c){ if(codes.indexOf(c) === -1) codes.push(c); }); });
   return [got[0][0], got.length > 1 ? 'lines' : got[0][1], codes.join(' ')];

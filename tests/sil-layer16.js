@@ -71,7 +71,10 @@ module.exports = function(E, quiet){
     if(kind('long', t)){ if(crane || jib) return row(0, '585' + ladder); if(/\btarp/i.test(t) && (B.machine.test(t) || BED.test(t))) return row(5); if(B.machine.test(t)) return row(6, ladder.trim()); return row(7, ladder.trim()); }
     if(B.service.test(t) || B.hand.test(t)) return null; if(slung) return row(1); if(kind('lift', t)){ const m = B.machine.test(t), rigged = (m || B.forks.test(t)) && RIG.test(t); if(crane || jib) return row(0, rigged ? '706' : ''); if(rigged) return row(3); if(B.forks.test(t)) return row(2); return row(4, m ? '706' : '', HUNG); }
     if(kind('ground', t) || B.machine.test(t) || B.drive.test(t) || /\b(?:mov|relocat)(?:e|ing) (?:[\w-]+ ){0,3}?transformers?\b/i.test(t)) return row(8, B.drive.test(t) ? '530' : ''); return null; }
-  function power(t){ const got = t.split(/\s*(?:[,;&]|\band then\b|\band\b|\bthen\b)\s*/i).map(how).filter(Boolean), first = ['H-RH-044', 'H-SW-004', 'H-FP-019'].map(H); if(got.length < 2) return got[0] || how(t);
+  /* a piece made only of gear words is part of the job before it */
+  const GEAR = /^(?:the|an?|two|nylon|synthetic|web|wire|rope|polyester|lifting|rigging|spreaders?|slings?|chains?|chokers?|shackles?|straps?|bars?|eyes?|beams?|lugs?|hooks?|jibs?|winch(?:es)?|tag|(?:tag)?lines?|cranes?|forks|telehandlers?|lulls?)$/i, gear = p => p.split(/\s+/).every(w => GEAR.test(w)) || re('^' + ART + MACHINE + '$').test(p);
+  const jobs = t => t.trim().split(/\s*(?:[,;&]|\band then\b|\band\b|\bthen\b)\s*/i).reduce((l, p) => { if(l.length && gear(p)) l[l.length - 1] += ' and ' + p; else l.push(p); return l; }, []);
+  function power(t){ const got = jobs(t).map(how).filter(Boolean), first = ['H-RH-044', 'H-SW-004', 'H-FP-019'].map(H); if(got.length < 2) return got[0] || how(t);
     got.sort((a, b) => first.indexOf(a.h) - first.indexOf(b.h)); return {h: got[0].h, note: LINES, c: [...new Set([].concat(...got.map(g => g.c)))]}; }
 
   /* ---------- what the finished app has to show for a step ---------- */

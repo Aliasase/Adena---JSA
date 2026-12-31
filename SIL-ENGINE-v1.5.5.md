@@ -32,7 +32,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg017.js` (new) — every table of the package, read from the approved file: each step with its lines in order, each note, each line picked alone; the 192 everyday steps and "Move transformer"; the power line on every plain step of Part B, and the same step with the line named, where nothing changes; the six take-offs and the steps that keep those lines; the candidate's pairs; two jobs in one step; quoted steps of Packages 004 to 016 compared with v1.5.4-p1; the Architect's five findings; the check behind the older suites, on the 193 steps, on other plain names for them and on 24 made-up faults | 6,060 pass, 0 fail |
+| `tests/sil-pkg017.js` (new) — every table of the package, read from the approved file: each step with its lines in order, each note, each line picked alone; the 192 everyday steps and "Move transformer"; the power line on every plain step of Part B, and the same step with the line named, where nothing changes; the six take-offs and the steps that keep those lines; the candidate's pairs; two jobs in one step; quoted steps of Packages 004 to 016 compared with v1.5.4-p1; the Architect's five findings; the check behind the older suites, on the 193 steps, on other plain names for them and on 24 made-up faults | 6,081 pass, 0 fail |
 | `tests/sil-regression.js`, `sil-next-cycle.js`, `sil-pkg004.js` | 447, 2,051 and 1,411 pass, 0 fail — unchanged, on the finished app |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` to `sil-pkg010.js` | 1,174, 4,958, 515, 1,610, 3,896, 7,238, 3,181 pass, 0 fail |
 | `tests/sil-pkg011.js` to `sil-pkg016.js` | 8,163, 4,834, 6,327, 22,399, 20,472, 42,851 pass, 0 fail |
@@ -55,6 +55,7 @@
 | ED-P17-6 | "Set RTU" and "Set rooftop unit" read as "Set HVAC unit", and "Test show lift" as testing show equipment | Ordinary names for the listed steps |
 | ED-P17-7 | H-EL-001 and H-SH-001 bring their own controls on any step a foreman adds them to | They are new, so no older list may answer for them |
 | ED-P17-8 | The machine list of Part B includes telehandlers and lulls, a step ladder counts as a ladder, and "Pump slab" and "boom pump" count as pumping concrete | Found while writing out the steps in r2. They are ordinary names for the listed work |
+| ED-P17-9 | Equipment or rigging after an "and" belongs to the job before it: "Install generator with forklift and slings" is one hung load, not two jobs | Found by the automatic review of `8496f3a`. Splitting it lost the clearance for the load and rigging |
 
 ## 5. Still open
 

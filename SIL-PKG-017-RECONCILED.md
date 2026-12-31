@@ -418,6 +418,8 @@ One line per step. A step that shows one of H-SW-004, H-RH-044, H-FP-019 or H-DR
 | ground | load out debris, demo building, demo structure, demolish building, demolish structure | — | — |
 | ground | concrete pump, pump truck, boom pump, line pump, pump concrete, pump slab, pump footing | — | — |
 
+Equipment or rigging after an "and" belongs to the job before it, so "with forklift and slings" is one job.
+
 How the step is done then decides the line:
 
 | The step says | Line | Controls, picked alone |
