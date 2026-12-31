@@ -9,6 +9,7 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const code = html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2);
 const E = {}; vm.createContext(E); vm.runInContext(code, E);
+require('./sil-layer16.js')(E); /* the layer Package 017 sits on, compared with the finished app as it goes */
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase();
 const hzId = {}; E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; });
 const ctlId = {}; Object.keys(E.SIL_DATA.controls).forEach(k => { ctlId[norm(E.SIL_DATA.controls[k])] = k; });
@@ -44,8 +45,8 @@ CASES.forEach(scenario);
 const C = id => E.SIL_DATA.controls[id] || '', H = id => E.SIL_HZ[id];
 const NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000551' && k <= 'C-000630');
 const NEWH = E.SIL_DATA.hazards.filter(h => /^H-FP-/.test(h.id));
-check('209 hazards with Package 016, 24 of them H-FP', E.SIL_DATA.hazards.length === 209 && NEWH.length === 24);
-check('752 controls with Package 016, 80 of them Package 005', Object.keys(E.SIL_DATA.controls).length === 752 && NEWC.length === 80);
+check('211 hazards with Package 017, 24 of them H-FP', E.SIL_DATA.hazards.length === 211 && NEWH.length === 24);
+check('759 controls with Package 017, 80 of them Package 005', Object.keys(E.SIL_DATA.controls).length === 759 && NEWC.length === 80);
 /* the app's words, records and conditions are the approved ones (SIL-PKG-005.md §3, §4) */
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-005.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + C(k) + ' |')));

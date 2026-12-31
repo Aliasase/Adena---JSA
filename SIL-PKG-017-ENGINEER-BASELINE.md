@@ -16,10 +16,10 @@ This is a scope decision. It does not authorize a merge, a release or a deploy.
 
 **His direction for the step (11:14 UTC):** "excavator near power lines isn't a step using the excavator is a step the power lines is a hazard", "step and hazard should be separate items not in the same sentence under step", and "We don't need to get into nuanced wording that nobody will use".
 
-What that means for this package, for the proposal, the build, the tests and every review of it:
+What that means for this package:
 
 1. A step is plain work a foreman writes: a verb and a thing. The hazard is a separate line the app offers under it.
-2. No test, finding or example puts a hazard inside the step, or joins several jobs into one step.
+2. The package's own steps, examples and new tests are plain steps. It adds no wordings that put the hazard inside the step. The review rules in `AGENTS.md` are unchanged: a work condition a foreman states ("weld the steel curb with no ventilation"), an exposure next to the work, and a regression on a supported step stay in review and can block approval, and the suites that cover them still run.
 3. One round of odd-wording fixes. After that, odd wordings are logged in `SIL-UNRESOLVED-REGISTER.md`. A plain step that misses a hazard, or a hazard that brings no controls, still gets fixed.
 4. The rules in `AGENTS.md` still apply: field level, no regulation citations in crew wording, approved records first, and unclear wording keeps its hazards (decision of December 19, 2026).
 
