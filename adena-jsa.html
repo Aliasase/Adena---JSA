@@ -10337,9 +10337,11 @@ function silP17Any(list, t){ return list.some(function(r){ return r.test(t); });
 var SIL_P17_WITH = new RegExp('\\b(?:with|using|by|use|operate|run|and)\\s+(?:the |a |an )?(?:' + SIL_P17_MACH + ')\\b', 'i'), SIL_P17_FORKS = /\b(?:with|using|by|use|operate|run|on|and)\s+(?:the |a |an )?(?:fork ?lifts?|fork trucks?|telehandlers?|lulls?|(?:pallet )?forks)\b/i;
 /* rigging named as the way it is done, and rigging named at all */
 var SIL_P17_RIGBY = /\b(?:with|using|by|and|on|from)\s+(?:[\w-]+\s+){0,2}?(?:slings?|chains?(?![ -]?(?:saws?|link))|chokers?|shackles?|rigging|spreaders?|lifting (?:eyes?|beams?|lugs?))\b/i;
+/* straps hang a load only when a machine is named: by hand they tie it down */
+var SIL_P17_STRAPS = /\b(?:with|using|by|and)\s+(?:[\w-]+\s+){0,2}?(?:straps?|wire ropes?|chain ?falls?|eye ?bolts?|tag ?lines?)\b/i;
 var SIL_P17_RIGGED = /\b(?:slings?|chains?|chokers?|shackles?|spreader|lifting (?:eyes?|beams?|lugs?)|suspended|hanging|hung)\b/i, SIL_P17_BED = /\brais\w+\b.*\b(?:bed|trailer|truck)\b|\b(?:bed|trailer)\s+(?:up|raised)\b|\b(?:tarp(?:ing)?|tarper)\s+(?:machine|system|rack|arm)\b|\b(?:automatic|mechanical|powered)\b/i;
 function silP17PowerOne(t){
-  var slung = SIL_P17_SLUNG.test(t), crane = SIL_P17_CRANE.test(t), jib = SIL_P17_JIB.test(t), forks = SIL_P17_FORKS.test(t), machine = forks || SIL_P17_WITH.test(t), rigby = SIL_P17_RIGBY.test(t), moved = SIL_P17_TRANSFORMER.test(t);
+  var slung = SIL_P17_SLUNG.test(t), crane = SIL_P17_CRANE.test(t), jib = SIL_P17_JIB.test(t), forks = SIL_P17_FORKS.test(t), machine = forks || SIL_P17_WITH.test(t), rigby = SIL_P17_RIGBY.test(t) || machine && SIL_P17_STRAPS.test(t) && !/\btarp/i.test(t), moved = SIL_P17_TRANSFORMER.test(t);
   /* a load that hangs: from a crane, a hook, jib or winch, slings or a bucket */
   function hung(note, more){ return ['H-RH-044', note, '476 477 ' + (crane || jib ? '529 ' : '') + '478 479 480 516' + (slung && !crane || machine && !crane ? ' 706' : '') + more]; }
   /* long material, a ladder or a scaffold. A machine named with it brings its own line, with both sets of controls. Tarping with a machine or a raised bed is the machine's line alone */
