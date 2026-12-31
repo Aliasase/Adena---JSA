@@ -1,6 +1,6 @@
-> **Repository Record (AD-008 §6):** Package 017, the final library package, r1. Engineer reconciliation of the Architect candidate (`SIL-PKG-017.md`) with the app (v1.5.4-p1) and the registries. **Not approved** until the Architect's APPROVE and the Product Owner's authorization are both on the exact commit. The same pull request carries the build, as the Architect accepted in the candidate (§8–10).
+> **Repository Record (AD-008 §6):** Package 017, the final library package, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-017.md`) with the app (v1.5.4-p1) and the registries. **Not approved** until the Architect's APPROVE and the Product Owner's authorization are both on the exact commit. The same pull request carries the build, as the Architect accepted in the candidate (§8–10).
 
-# SIL Package 017 — Final Library Package: Reconciled, r1
+# SIL Package 017 — Final Library Package: Reconciled, r2
 
 **Scope.** On December 31, 2026 (11:18 UTC) the Product Owner answered "Add the 46 steps too" to the scope question in `SIL-PKG-017-ENGINEER-BASELINE.md` §1. That covers planning and building. It does not authorize a merge, a release or a deploy.
 
@@ -13,6 +13,18 @@
 
 **Confirm first** means the app offers the line with the note in the "When" column, and the foreman decides. Every note in this file is shown as "Confirm first: " and then the words in the column.
 
+**What changed in r2.** The Architect reviewed r1 on commit `34b6a1a` and asked for five corrections (PR #67, comment 8258675675). E-1 to E-4, E-8 to E-10, E-12 and T-1 to T-6 were accepted.
+
+| # | Finding | r2 |
+|---|---|---|
+| 1 | E-6 refused; Part C must be held to the approved steps | E-6 is out. §5 lists the steps Part C covers, line by line, and the line has to show on the step |
+| 2 | The named handling method decides the power line | E-11 and the "How the step is done" table in §5 |
+| 3 | C-000236 doesn't stop anyone from stepping onto an unsound surface | E-5 and C-000770 |
+| 4 | Rain is not heat | E-7 and T-4 |
+| 5 | The check behind the older suites accepted too much | §8. It now works out the exact answer for each step from the tables of this file |
+
+Writing out the steps for finding 5 also closed four gaps on plain steps: a telehandler named as the machine and a step ladder now bring the power line, "Pump slab" and "Pump concrete with boom pump" read as pumping concrete, and "Caulk" counts as the second job of a step.
+
 ## 1. Engineer notes for the Architect to accept or correct
 
 | # | Note | Why |
@@ -21,13 +33,13 @@
 | E-2 | On flooring, one definite "Cuts and lacerations" line brings C-000654 for sharp material, and C-000112 and the old hands-clear line for the knife | The app shows a line once per step, so it can't be definite and Confirm first together. C-000112 says it is for knife work |
 | E-3 | When the step names a ladder, scaffold or aerial lift, that access method's own fall lines show, with the Product Owner's lift rule, and the general Confirm first fall line doesn't | The candidate keeps access-specific controls. Two fall lines would say the same thing twice |
 | E-4 | "Hang speakers" and "Mount speakers" show dropped speaker, tools and hardware as definite. "Install speakers" shows it as Confirm first | Row 10 of the candidate: Confirm first unless hanging or mounting is named |
-| E-5 | "Unstable or wet substrate" also brings C-000236, stop work if the structure moves unexpectedly | It is the approved control closest to the candidate's "stop on unstable substrate until sound" |
-| E-6 | **Proposed addition.** "Remove rebar", "Remove plywood" and other plain "Remove" steps show three old demolition lines that bring nothing: hidden utilities, unstable structure, and lead or asbestos. "Demo conveyor" also shows them a second time, in slightly different words. They now bring the controls Package 015 approved for these lines. No line is added and none comes off. The question of which "Remove" steps should show those lines at all stays logged (P17-U2) | They are the largest group of empty lines left, on plain steps, and the controls are already approved. Take it out if you want §5 held to the 46 steps |
-| E-7 | "Heat exchanger": "Heat stress and heat illness" and "Dehydration from heat exposure" both become Confirm first | T-4 of the candidate names heat stress. The dehydration line comes from the same misread word |
+| E-5 | **Corrected in r2.** "Unstable or wet substrate" brings C-000770, a new control: check the surface first, and stay off until it is sound. The wet-surface and weather controls stay. C-000555 and C-000556 come only when the step names a skylight, deck or grating. C-000236 is off | No approved control says it. C-000236 stops work after something has moved. C-000742 to C-000744 are about demolition, and C-000646 is about shoring |
+| E-6 | **Withdrawn in r2.** Plain "Remove" steps and "Demo conveyor" bring on the old demolition lines what they brought in v1.5.4-p1, which is nothing on three of them. P17-U2 stays open. Part C is held to the steps in §5 | The Architect refused the addition: it wasn't in the 46 steps, and giving a wrong match controls doesn't make it apply |
+| E-7 | **Corrected in r2.** "Heat exchanger": "Heat stress and heat illness" and "Dehydration from heat exposure" are both Confirm first, also when the step says rain or other weather. Both are definite when the step says it is hot. Weather the step states keeps its lines, and lightning and visibility bring their Part C controls there | Rain doesn't make the area or the equipment hot |
 | E-8 | C-000529 shows on the plain step only when a crane, or a forklift or telehandler with a hook, jib or winch, is named. Steps with a crane already show their own power line from Package 005, unchanged | Part B of the candidate |
 | E-9 | "Stored pressure release injury" brings C-000736 only when the step names a truck, lift, hydraulics or mobile equipment. C-000601 comes with lightning only where the step has work at height | Part C of the candidate |
 | E-10 | "Tension cables": the temporary-support control is C-000472. C-000723 comes only when guys or bracing are named | Row 13 of the candidate asks for approved stability controls |
-| E-11 | "Tarp load" shows H-FP-019, for tarping by hand. There is no separate wording for tarping with a machine | Nobody writes the machine method as a step |
+| E-11 | **Corrected in r2.** The named method decides the power line. A large piece carried on a forklift, telehandler or forks shows H-SW-004. With a hook, jib, winch or slings it shows H-RH-044. "Tarp load" shows H-FP-019, and tarping with a machine or on a raised bed shows H-SW-004 with C-000706, C-000478 and C-000480 | Part B of the candidate |
 | E-12 | When a step joins one of these jobs with other work, and both bring the same line, the line brings the controls of both and is definite if it is definite for either: "Carve rockwork and frame walls". What the other work showed comes first, unchanged | Two jobs in one step both count |
 
 ## 2. New hazards
@@ -39,7 +51,7 @@
 
 ## 3. New controls
 
-Word for word from the candidate §7. The basis is record metadata and is not shown to the crew.
+Word for word from the candidate §7, apart from C-000770, which r2 adds (E-5). The basis is record metadata and is not shown to the crew.
 
 | ID | Control (what the crew sees) | Basis |
 |---|---|---|
@@ -50,6 +62,7 @@ Word for word from the candidate §7. The basis is record metadata and is not sh
 | C-000767 | Stay clear of loose or unstable rock. Have the designated competent person check the face and top edge before work and after conditions change. After a blast, stay out until authorized clearance and rockfall protection are in place. Have loose rock removed or secured by the approved method; barricade and keep everyone out until the area is safe. | Best practice; OSHA requirement (construction) for excavation faces where it applies |
 | C-000768 | Wear suitable safety eyewear for bright reflected light. Keep reflective material positioned and secured to avoid glare toward other workers or operators where practical. Stop moving or lifting if glare prevents seeing the route, load or people. Resume only when visibility is safe. | Best practice |
 | C-000769 | Secure or brace upright frames, cabinets, panels and other unstable pieces until they are fastened to their approved supports. Do not let go or release a lift until the piece cannot tip, shift or fall. | Best practice. The Architect added it |
+| C-000770 | Check the roof or other surface before anyone steps on it. If it is soft, loose, cracked or sagging, stay off and keep others off until the competent person says it is sound. | Best practice. Added in r2 for the Architect's finding on E-5 |
 
 ## 4. Part A — steps that showed nothing
 
@@ -326,6 +339,49 @@ Each table is what the step shows, in order. A line in quotation marks is an exi
 
 "Install drywall", "Install roof insulation", "Insulate pipe", "Install control panel" and "Install scenic panels" already show lines, and keep them.
 
+### Steps that count as the same work
+
+A row covers its named steps and other plain names for the same work, and nothing else: one of the "Do" words, up to three describing words, then one of the "To" words. Words such as "in", "on", "near", "with" and "from" end the match, so "Install lights in elevator" is not installing an elevator. A word under "Not" makes it other work. "First word" and "last word" mean the first or last word of the step, or of one job in a joined step. The tests read these tables too.
+
+| Row | Do | To | Not |
+|---|---|---|---|
+| 1 | carve, shape, sculpt | rockwork, rock work | — |
+| 1b | install, apply, build | rockwork, rock work | — |
+| 2 | frame, build | wall, partition, soffit | block, brick, cmu, concrete, retaining, masonry, steel, metal, stone, precast, form, forms, formwork, scaffold, shear, panel, panels, tie, ties |
+| 2 | install, set | studs, wall studs, wood studs | metal, shear, steel, anchor, weld |
+| 3 | install, apply | caulk, caulking | — |
+| 3 | caulk (first word) | — | — |
+| 3 | seal | joints | — |
+| 4–5 | install, set, hang, build | elevator | shaft, pit, lobby, penthouse, machine |
+| 4b | install, set | escalator | — |
+| 6 | install, hang | insulation | roof, pipe, duct, tank, vessel, equipment, foam, spray, blown, boiler |
+| 6 | insulate | wall, ceiling, attic, building | — |
+| 7 | spray, install, apply | spray foam, foam, foam insulation | board |
+| 8 | install, set, hang, mount | control cabinet | — |
+| 9 | install, set, hang, mount | facade, scenery, theming, scenic facade, scenic element, scenic piece, scenic flat, scenic (last word) | — |
+| 10 | install, set | speaker, camera, projector, audio equipment | — |
+| 10b | hang, mount | speaker, camera, projector, audio equipment | — |
+| 11 | install, lay | flooring, carpet, carpet tile, vinyl, vinyl plank, vinyl tile, vct, lvt | deck, metal, raised, siding |
+| 12 | install, set, hang, mount | cabinet, casework, millwork, countertop | control, electrical, fire, network, server, hose, relay, terminal, file |
+| 13 | tension | cable, wire rope | — |
+| 14 | test, program, cycle, run | animated figure, animatronic, animatronic figure, show action equipment, show set, show lift, show equipment | — |
+| 15 | test, program, cycle, run | turntable | — |
+| 16b | install, set | wall tile, shower tile, backsplash tile | — |
+| 16b | tile | wall, shower | — |
+| 16 | install, lay, set | tile, floor tile, wall tile | ceiling, acoustical, acoustic, roof, drain, grid, carpet, vinyl |
+| 16 | tile | floor, wall, shower, bathroom, restroom | — |
+| T-3 | install, apply, spray, patch | fireproofing, fire proofing | — |
+| T-1 | cut, saw cut, vibrate | concrete, slab | — |
+
+Some controls follow a word in the step. This list then replaces the one in the row:
+
+| Row | Line | The step says | Controls, picked alone |
+|---|---|---|---|
+| 2 | "Cuts and lacerations" | metal, steel | C-000654; "Keep hands out of line of cut at all times"; "Use all tool guards as designed — never remove or bypass"; C-000218; C-000286 |
+| 4–5 | H-FP-022 | ladder | C-000614; C-000616; C-000039; C-000042; C-000043; C-000044 |
+| 9, 10, 10b, 12 | H-DF-024 | adhesive, epoxy | C-000338; C-000339; C-000341; C-000345; C-000398 |
+| 13 | H-BT-013 | guy, brace, bracing | C-000723; C-000031; C-000236; C-000472 |
+
 ## 5. Parts B and C
 
 ### Part B — overhead power lines on the plain step
@@ -335,15 +391,50 @@ One line per step. A step that shows one of H-SW-004, H-RH-044, H-FP-019 or H-DR
 | Line | When | Controls, picked alone | Steps that gain it |
 |---|---|---|---|
 | H-SW-004 | only if overhead power lines are near the work or the route | C-000706; C-000478; C-000480; C-000530 | Operate excavator; Operate mini excavator; Operate trackhoe; Operate backhoe; Operate loader; Operate wheel loader; Operate track loader; Operate skid steer; Operate forklift; Drive forklift; Operate dozer; Operate grader; Operate roller; Operate equipment; Use hoe ram |
-| H-SW-004 | only if overhead power lines are near the work or the route | C-000706; C-000478; C-000480 | Dig trench; Dig footings; Dig foundation; Dig hole; Excavate; Excavate trench; Dig with excavator; Dig with backhoe; Backfill trench; Backfill foundation; Compact soil; Grade site; Rough grade; Install trench box; Load truck; Load dump trucks; Load out demo debris; Unload truck; Unload truck with forklift; Unload material with forklift; Unload pipe with forklift; Break concrete with hoe ram; Demo building; Demo structure with excavator; Move transformer; Pump concrete; Set up concrete pump; Operate concrete pump |
+| H-SW-004 | only if overhead power lines are near the work or the route | C-000706; C-000478; C-000480 | Dig trench; Dig footings; Dig foundation; Dig hole; Excavate; Excavate trench; Dig with excavator; Dig with backhoe; Backfill trench; Backfill foundation; Compact soil; Grade site; Rough grade; Install trench box; Load truck; Load dump trucks; Load out demo debris; Unload truck; Unload truck with forklift; Unload material with forklift; Unload pipe with forklift; Break concrete with hoe ram; Demo building; Demo structure with excavator; Move transformer; Pump concrete; Set up concrete pump; Operate concrete pump; Set beams with forklift; Set beams with forklift using forks; Tarp load on raised truck bed |
 | H-RH-044 | only if overhead power lines are near the work or the route | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 | Set pipe with excavator; Lift pipe with excavator; Set manhole with excavator; Install trench box with excavator |
 | H-RH-044 | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 | Erect steel; Erect columns; Set beams; Set joists; Set trusses; Land deck bundles; Unload steel; Set precast panels; Set tilt up panels; Set equipment; Set HVAC unit; Install generator |
 | H-FP-019 | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480; C-000584 | Work from ladder; Climb ladder; Set up ladder; Move ladder |
 | H-FP-019 | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 | Work from scaffold; Move rolling scaffold; Install roofing; Install metal roofing; Remove roofing; Replace roofing; Repair roof; Install roof insulation; Install flashing; Install signs; Install solar panels; Paint building exterior; Install metal decking; Tarp load |
 
+**Which steps Part B covers.** The steps above and other plain names for the same work, read the same way as in §4.
+
+| Kind | Do | To | Not |
+|---|---|---|---|
+| lift | erect, set, hoist, fly | steel, column, beam, joist, truss, precast, tilt up, hvac, rtu, rooftop unit, equipment, generator | up, lighting, stage, door, doors, anchor, reinforcing, rebar, form, forms, formwork, casing, pipe, pile, piles, stud, studs, frame, frames, deck, plate, plates, post, posts, stair, stairs, handrail, handrails, grating, lath, angle, angles, clamp, clamps, tie, ties, cage, cages |
+| lift | land | deck, decking, bundle | — |
+| lift | unload, offload | steel | — |
+| lift | install | generator | — |
+| long | climb ladder, set up ladder, move ladder, use ladder, work from ladder, work from scaffold, move scaffold | — | — |
+| long | install, remove, tear off, repair, replace | roofing, roof | — |
+| long | install | flashing, sign, signage, solar panel, metal decking, metal deck, decking | — |
+| long | paint building exterior, paint exterior walls, tarp load | — | — |
+| ground | dig (first word), excavate (first word), trenching (first word), backfill (first word), mass excavation (first word) | — | — |
+| ground | compact | soil, dirt, subgrade, backfill, base | — |
+| ground | grade, rough grade, fine grade | site, pad, dirt, road, subgrade, area | — |
+| ground | rough grade, fine grade | — | — |
+| ground | install, set | trench box, trench shield | — |
+| ground | load or unload a truck (or a trailer, a flatbed or pipe; the load can be named) | — | — |
+| ground | load out debris, demo building, demo structure, demolish building, demolish structure | — | — |
+| ground | concrete pump, pump truck, boom pump, line pump, pump concrete, pump slab, pump footing | — | — |
+
+How the step is done then decides the line:
+
+| The step says | Line | Controls, picked alone |
+|---|---|---|
+| a lift or long material, with a crane, or a forklift or telehandler with a hook, jib or winch | H-RH-044 | C-000476; C-000477; C-000529; C-000478; C-000479; C-000480; C-000516 |
+| something set, lifted, lowered or unloaded with an excavator or backhoe | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
+| a lift, with a forklift, telehandler or forks | H-SW-004 | C-000706; C-000478; C-000480 |
+| a lift, with slings, chains or other rigging on a machine | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516; C-000706 |
+| a lift, with no method named ("only if it is lifted or hung and overhead power lines are near") | H-RH-044 | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| tarping with a machine or a raised bed | H-SW-004 | C-000706; C-000478; C-000480 |
+| long material with a machine named | H-SW-004 | C-000706; C-000478; C-000480; C-000585 |
+| long material, a ladder or a scaffold | H-FP-019 | C-000585; C-000478; C-000480, and C-000584 with a ladder |
+| a machine, digging, loading, demolition or concrete pumping | H-SW-004 | C-000706; C-000478; C-000480, and C-000530 when the machine is what is operated |
+
 ### Part C — lines that brought nothing
 
-Controls are added only where the line shows on the step and brings nothing today. A line that brings controls today keeps exactly those. There is no fallback for any other line. The steps are the everyday ones; the same line on another step brings the same controls. The last six rows are E-6, with some of the steps as examples.
+Controls are added only where the line shows on the step and brings nothing today. A line that brings controls today keeps exactly those. There is no fallback for any other line. The table shows the everyday steps.
 
 | Line | Controls, picked alone | Steps |
 |---|---|---|
@@ -363,7 +454,7 @@ Controls are added only where the line shows on the step and brings nothing toda
 | "Unauthorized access during live system testing" | C-000764; C-000732; C-000734; C-000733 | Hang lighting truss; Install animatronic figure; Install show set; Install theatrical lighting; Rig truss |
 | "Simultaneous operations with show systems active" | C-000764; C-000732; C-000734; C-000733 | Hang lighting truss; Install animatronic figure; Install show set; Install theatrical lighting; Rig truss |
 | "Unstable or wet substrate" | Comes off (§6) | Install fireproofing |
-| "Unstable or wet substrate" | C-000601; C-000236; "Wear proper slip-resistant footwear for conditions"; "Clean spills promptly and mark wet areas" | Install flashing; Install roof insulation; Install roofing; Lay TPO; Remove roofing |
+| "Unstable or wet substrate" | C-000770; C-000601; "Wear proper slip-resistant footwear for conditions"; "Clean spills promptly and mark wet areas" | Install flashing; Install roof insulation; Install roofing; Lay TPO; Remove roofing |
 | H-RH-048 "Lightning strike exposure" | Comes off (§6) | Install heat exchanger |
 | H-RH-048 "Lightning strike exposure" | C-000483 | Work in heat |
 | "Reduced visibility from weather" | Comes off (§6) | Install heat exchanger |
@@ -391,12 +482,91 @@ Controls are added only where the line shows on the step and brings nothing toda
 | "Poor body mechanics" | C-000697; C-000655 | Work on dragline |
 | "Heavy component handling strain" | C-000697; C-000655 | Work on dragline |
 | "Unexpected bucket or boom movement" | "Coordinate with dragline operator and apply LOTO before approaching bucket"; "Block and support bucket fully on stable ground before working on or under it"; C-000733 | Work on dragline |
-| "Hidden utilities in walls and floors" | C-000747; C-000301; C-000302; C-000304; C-000305 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box; Demo conveyor |
-| "Unstable structure during phased demo" | C-000742; C-000234; C-000235; C-000236 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box; Demo conveyor |
-| "Lead or asbestos in older structures" | C-000322; C-000323; C-000324 | Remove gutters; Remove light poles; Remove plywood; Remove rebar; Remove speakers; Remove trench box; Demo conveyor |
-| "Hidden utilities in walls and slabs" | C-000747; C-000301; C-000302; C-000304; C-000305 | Demo conveyor |
-| "Unstable structure during phased demolition" | C-000742; C-000234; C-000235; C-000236 | Demo conveyor |
-| "Lead or asbestos exposure in older structures" | C-000322; C-000323; C-000324 | Demo conveyor |
+
+**Which steps Part C covers.** The 46 everyday steps and other plain names for the same work, read the same way as in §4, and only where the line shows. On any other step the line brings what it brought before, even if that is nothing.
+
+| Work | Do | To | Not |
+|---|---|---|---|
+| paint | paint, spray paint, brush paint, touch up paint | — | — |
+| paint | apply, spray | epoxy, coating, paint, primer | — |
+| paint | coat, prime | steel, wall, floor, concrete, pipe | — |
+| chemicals | mix | chemical | — |
+| acid | repair, replace | acid line, acid pipe, acid piping | — |
+| blast | blast | rock | — |
+| cleanup | clean up, cleanup, housekeeping | — | — |
+| cleanup | clean | area, site | — |
+| core | core drill, core bore, core hole, drill core | — | — |
+| concrete | cut, saw cut, finish, pour, place, pump, vibrate, screed | concrete, slab, footing, footer | — |
+| concrete | dig, hand dig, excavate | footing, footer, foundation | — |
+| concrete | grout | base plate, baseplate, base | — |
+| concrete | install, lay, set | brick, block, cmu | — |
+| breaker | jackhammer, break, bust, chip | concrete, slab, footing, footer, asphalt | — |
+| breaker | use, operate, run | jackhammer, breaker, chipping hammer | — |
+| drywall | hang, finish, install, sand, tape, cut | drywall, sheetrock, ceiling grid, ceiling tile | — |
+| drywall | install, frame | studs, framing | — |
+| finish | finish | concrete, slab | — |
+| show | hang, fly, rig | truss | roof, steel |
+| show | hang, rig, install, set, test, program, cycle, run | animatronic, animatronic figure, animated figure, show set, show props, show action equipment, show equipment, show lighting, show lights, show lift, theatrical lighting, theatrical lights, stage lighting, stage lights | — |
+| roof | install, remove, replace, repair, patch, tear off, lay | roofing, roof, flashing, tpo, epdm | — |
+| weather | work in heat, work in cold, work in rain, work in hot weather, work in cold weather | — | — |
+| exchanger | install, set, replace | heat exchanger | — |
+| solar | install, set, mount | solar panel, solar module, pv panel, pv module | — |
+| overhead | install, set | ride track | — |
+| overhead | paint, spray paint | steel | — |
+| overhead | weld | connection, beam, column, steel | — |
+| pump | rebuild, overhaul | pump | concrete |
+| concrete pump | pump | concrete, slab, footing | — |
+| concrete pump | set up, operate, run, use | concrete pump, pump truck, boom pump | — |
+| concrete pump | pour with a pump, place with a pump | — | — |
+| pins | shoot | pin, shot, track | — |
+| pins | use, operate | powder actuated tool, powder-actuated tool, hilti gun, ramset | — |
+| traffic | traffic control, flag, flagging, work near traffic, work near live traffic, work in traffic, work next to traffic, work beside traffic | — | — |
+| traffic | set up, set, place, direct | traffic control, traffic, cones, lane closure | — |
+| saw | use, operate, run | saw | — |
+| saw | saw cut, cut with a saw | — | — |
+| dragline | work on dragline | — | — |
+
+| Line | Work |
+|---|---|
+| "Musculoskeletal strain" | core, concrete, concrete pump |
+| "Vibration exposure from jackhammer" | breaker |
+| "Fatigue from prolonged vibration" | breaker, saw |
+| "Ergonomic strain from overhead work" | finish, drywall |
+| "Ergonomic strain from awkward access positions" | pump, acid |
+| "Ergonomic strain from plant maintenance work" | exchanger, acid, pump |
+| "Ergonomic strain from heavy pump components"; "Stored pressure and process fluid release during disassembly"; "Heat from pump motor and bearings" | pump |
+| "Heavy component handling strain"; "Strains and sprains from improper lifting"; "Poor body mechanics"; "Unexpected bucket or boom movement" | dragline |
+| "Unstable or wet substrate" | roof |
+| "Unauthorized access during live system testing"; "Simultaneous operations with show systems active" | show |
+| "Skin irritation and sensitization"; "Ventilation deficiency" | paint |
+| "Inadequate ventilation during use" | paint, chemicals, acid |
+| "Overhead work exposure" | overhead |
+| "Unexpected energization during maintenance" | pump, acid |
+| "Stored pressure release injury" | pump, acid, concrete pump |
+| "Hand injury" | core, dragline |
+| "Puncture hazard" | core |
+| "Hand and foot injury" | pins |
+| "Blocked access and egress"; "Poor emergency access"; "Impalement from protruding objects" | cleanup |
+| "Lightning strike exposure"; "Reduced visibility from weather" | weather, exchanger |
+| "Poor visibility conditions" | traffic |
+| "Asphyxiation from nitrogen or inert gas purging" | exchanger |
+| "Rock face instability and rockfall" | blast |
+| "Glare from reflective panels" | solar |
+| "Reduced communication in noisy areas" | saw |
+
+Some controls follow a word in the step. This list then replaces the one in the table above it:
+
+| Line | The step says | Controls, picked alone |
+|---|---|---|
+| "Musculoskeletal strain" | shovel, hand dig, hand digging, by hand | C-000763; C-000697; C-000671 |
+| "Unstable or wet substrate" | skylight, deck, decking, grating | C-000770; C-000601; "Wear proper slip-resistant footwear for conditions"; "Clean spills promptly and mark wet areas"; C-000555; C-000556 |
+| "Unauthorized access during live system testing"; "Simultaneous operations with show systems active" | test, testing, program, programming, cycle, run, running | C-000764 |
+| "Vibration exposure from jackhammer" | jackhammer, jack hammer, break, bust, chip | C-000380; C-000050; C-000381; C-000382; C-000051 |
+| "Fatigue from prolonged vibration" | saw, jackhammer, jack hammer, break, bust, chip (a table saw doesn't show the line, T-6) | C-000020; C-000050; C-000381; C-000382 |
+| "Lightning strike exposure" | roof, steel, scaffold, lift, ladder, crane, height, beam, deck | C-000483; C-000601 |
+| "Reduced visibility from weather" | traffic, road, street | C-000712; C-000711 |
+| "Poor visibility conditions" | no traffic, road or street | C-000712 |
+| "Stored pressure release injury" | loader, excavator, dozer, backhoe, telehandler, forklift, truck, lift, hydraulic (not with a concrete pump) | C-000734; C-000695; C-000736 |
 
 ## 6. Take-offs — all six accepted by the Architect
 
@@ -405,7 +575,7 @@ Controls are added only where the line shows on the step and brings nothing toda
 | T-1 | "Vibration exposure from jackhammer" | Concrete, block, brick, grout and footing steps that name no jackhammer, breaker, chipping, hammer, hoe ram, breaking, demo or removal | Every step that names one. "Cut concrete" and "Vibrate concrete" gain H-BT-020 with C-000020; C-000050; C-000051; C-000381 |
 | T-2 | "Stored pressure and process fluid release during disassembly"; "Chemical exposure from process fluid residue"; "Chemical burns from acid or slurry residue"; "Heat from pump motor and bearings"; "Ergonomic strain from heavy pump components" | "Pump concrete"; "Set up concrete pump"; "Operate concrete pump"; "Pour concrete with pump truck" | Stored pressure, hose whip, the pump hose striking someone, splash and wet cement. "Rebuild pump" and repairing a concrete pump are not affected |
 | T-3 | "Fall exposure at leading edge and roof perimeter"; "Heat stress and heat illness"; "Slips on membrane or wet surface"; "Unstable or wet substrate" | "Install fireproofing"; "Spray fireproofing" | Dropped tools and material. The step gains the lines in the table below |
-| T-4 | "Lightning strike exposure"; "Reduced visibility from weather"; "Cold stress and hypothermia"; "Wind-blown materials and debris"; "Slippery surfaces from rain or ice"; "Sun exposure and UV damage" | "Install heat exchanger"; "Repair heat exchanger" | Weather the step states. "Heat stress and heat illness" and "Dehydration from heat exposure" stay as Confirm first: only if the area or the equipment is hot |
+| T-4 | "Lightning strike exposure"; "Reduced visibility from weather"; "Cold stress and hypothermia"; "Wind-blown materials and debris"; "Slippery surfaces from rain or ice"; "Sun exposure and UV damage" | "Install heat exchanger"; "Repair heat exchanger" | Weather the step states. "Heat stress and heat illness" and "Dehydration from heat exposure" stay as Confirm first: only if the area or the equipment is hot. They are definite when the step says it is hot |
 | T-5 | "Glare from reflective panels" | "Install racking"; "Remove racking" | "Install solar panels" and racking for solar panels |
 | T-6 | "Fatigue from prolonged vibration" | "Use table saw" | H-BT-020 and every other line of the step |
 
@@ -413,6 +583,7 @@ Controls are added only where the line shows on the step and brings nothing toda
 
 | Line | When | Controls, picked alone |
 |---|---|---|
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; "Secure tools, materials, and loads to prevent falling or shifting"; "Establish barricades and exclusion zones around equipment and work areas"; "Use spotters when equipment is operating near workers"; "Maintain clear and constant communication between operators and ground crew"; "Keep workers out of equipment swing radius at all times"; "Wear high-visibility clothing in all equipment and traffic areas"; "Never assume equipment operator can see you — make eye contact before approaching"; C-000046; C-000108; C-000609 |
 | "Dust inhalation" | Definite | C-000320; C-000321; C-000396; C-000164 |
 | H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; "Clean spills promptly and mark wet areas" |
 | H-BT-027 Trips from hoses and cords | Definite | C-000074; C-000075 |
@@ -441,18 +612,18 @@ Controls are added only where the line shows on the step and brings nothing toda
 | 14–15 Show tests | Corrected: C-000764 alone on the moving equipment and access lines; lockout on its own Confirm first line; the pit uses H-FP-003 |
 | 16 Tile | Corrected: chemical, flying particles and noise added; C-000329 off, because it is for slurry disposal; wall tile has Fall and Dropped |
 | 17 Move transformer | Accepted, with C-000769 and C-000756 on the tipping and crush lines, and the power line |
-| Part B | Corrected: dozers, graders, rollers, compacting and grading are in; the excavator used as a crane brings C-000706 and no C-000529; tarping uses H-FP-019 |
+| Part B | Corrected: dozers, graders, rollers, compacting and grading are in; the excavator used as a crane brings C-000706 and no C-000529; tarping by hand uses H-FP-019, and with a machine or a raised bed H-SW-004 |
 | Part C | Corrected line by line in §5 |
 | §6, T-1 to T-6 | Yes to all six, built with the limits the candidate gives |
-| §7 | Word for word in §2 and §3 |
+| §7 | Word for word in §2 and §3. C-000770 is added in r2 |
 
 ## 8. Tests
 
-`tests/sil-pkg017.js` reads the steps, lines, notes and controls from this file. It checks every table above on the finished app, the 192 everyday steps and "Move transformer" with every line picked alone, and the pairs the candidate names. The suites of Packages 003 to 016 keep their approved expectations on the layer under this one, and compare that layer with the finished app on every step and line they use (`tests/sil-layer16.js`). Results are in `SIL-ENGINE-v1.5.5.md` §3.
+`tests/sil-pkg017.js` reads the steps, lines, notes and controls from this file. It checks every table above on the finished app, the 192 everyday steps and "Move transformer" with every line picked alone, and the pairs the candidate and the review name. The suites of Packages 003 to 016 keep their approved expectations, and every call goes to the finished app through `tests/sil-layer16.js`. That file works out the answer from v1.5.4-p1 and the tables of this file: which steps count as the same work, each line, note, control and place in the list, also with several lines picked together. The finished app has to match it exactly. `tests/sil-pkg017.js` proves it with made-up faults, the Architect's two among them: each one has to fail before an older answer is handed on. Results are in `SIL-ENGINE-v1.5.5.md` §3.
 
 ## 9. Not covered, logged in `SIL-UNRESOLVED-REGISTER.md`
 
 - Steps outside the 192 that still show nothing: "Install light poles", "Set poles", "Install siding", "Install gutters", "Install antenna", "Install shelving", "Frame house", "Frame floor", "Grading", "Clean windows" and "Strip topsoil". "Frame roof" and "Install shingles" show one line.
-- Old lines outside the 192 that still bring nothing, such as "Power line contact" and "Ground bearing failure under outriggers".
+- Lines that still bring nothing on other steps: the old demolition lines on plain "Remove" steps (E-6), Part C lines on work Part C doesn't cover, such as carrying material by hand, and older lines such as "Power line contact" and "Ground bearing failure under outriggers".
 - Manuals and standards not read: elevator, show equipment, foam and machine manuals, ASME A17.1 and 30 CFR 56.3401. The crew wording points to the site's plan and the maker's instructions.
 - Mining and process plant extras, and the items logged before this package.
