@@ -58,7 +58,7 @@ module.exports = function(E, quiet){
   const has = (rx, t) => new RegExp(rx.source, 'i').test(t), GOES = {
     'T-1': t => !/remov|jack ?hammer|breaker|break|chip|hoe ?ram|hammer|rivet|demo|bust|scarif|scabbl|chisel|pneumatic|needle|\bscal(?:e|ing)\b|\bsand(?:ing)?\b|polish|\brout(?:e|er|ing)?\b|\bmill(?:ing)?\b|\bchas(?:e|ing)\b|notch|\bplan(?:e|er|ing)\b|\btamp|groov|power|blast/i.test(t),
     'T-2': (t, h) => has(PUMP, t) && !/\b(?:repair|rebuild|replace|service|maintain|overhaul|troubleshoot|disassemble|tear ?down)/i.test(t) && !reads(t.replace(PUMP, 'concrete'), h),
-    'T-3': (t, h) => /fire[ -]?proofing/i.test(t) && !/\broof/i.test(t) && !reads(t.replace(/fire[ -]?proofing/gi, 'material'), h), 'T-4': (t, h) => /heat exchanger/i.test(t) && !reads(t.replace(/heat (?=exchanger)/gi, ''), h),
+    'T-3': (t, h) => /fire[ -]?proofing/i.test(t) && !/\broof/i.test(t) && !reads(t.replace(/fire[ -]?proofing/gi, 'material'), h), 'T-4': (t, h) => /heat exchanger/i.test(t) && !/\b(?:sun|sunlight|sunny|outdoors?|outside|wind|winds|windy|snow|ice|icy|cold|freezing|winter|storms?|stormy|lightning|fog|foggy|weather|rain|rainy|uv)\b/i.test(t) && !reads(t.replace(/heat (?=exchanger)/gi, ''), h),
     'T-5': (t, h) => /\brack(?:ing|s)?\b/i.test(t) && !/panel|module|solar/i.test(t) && !reads(t.replace(/\brack(?:ing|s)?\b/gi, 'shelf'), h), 'T-6': (t, h) => /\btable saw/i.test(t) && !reads(t.replace(/\btable saws?\b/gi, 'table'), h)};
   const HEAT = [H('H-HW-021'), 'Dehydration from heat exposure'], HOT = 'Confirm first: only if the area or the equipment is hot', saysHot = t => /\bheat\b(?! exchangers?\b)|\bhot\b(?! (?:work|tap))|\bhigh temp|\bsummer\b|\bheat ?wave\b/i.test(t);
 
