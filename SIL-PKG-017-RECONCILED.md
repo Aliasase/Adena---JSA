@@ -422,7 +422,7 @@ One line per step. A step that shows one of H-SW-004, H-RH-044, H-FP-019 or H-DR
 | ground | pump | concrete, slab, footing | — |
 | ground | concrete pump, pump truck, boom pump, line pump, pour concrete with a pump, place concrete with a pump | — | — |
 
-Equipment or rigging after an "and" belongs to the job before it, so "with forklift and slings" is one job. Straps, wire rope, eye bolts and tag lines count as rigging when a machine is named, except on a tarp.
+Equipment or rigging after an "and" belongs to the job before it, so "with forklift and slings" is one job. Straps, wire rope, eye bolts, tag lines, a hook, a jib or a winch count as rigging when a machine is named, except on a tarp.
 
 How the step is done then decides the line. Long material that hangs also brings C-000585:
 

@@ -32,7 +32,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg017.js` (new) — every table of the package, read from the approved file: each step with its lines in order, each note, each line picked alone; the 192 everyday steps and "Move transformer"; the power line on every plain step of Part B, and the same step with the line named, where nothing changes; the six take-offs and the steps that keep those lines; the candidate's pairs; two jobs in one step; quoted steps of Packages 004 to 016 compared with v1.5.4-p1; the Architect's five findings; the check behind the older suites, on the 193 steps, on about 1,000 other plain steps made from the approved word lists, and on 24 made-up faults | 7,804 pass, 0 fail |
+| `tests/sil-pkg017.js` (new) — every table of the package, read from the approved file: each step with its lines in order, each note, each line picked alone; the 192 everyday steps and "Move transformer"; the power line on every plain step of Part B, and the same step with the line named, where nothing changes; the six take-offs and the steps that keep those lines; the candidate's pairs; two jobs in one step; quoted steps of Packages 004 to 016 compared with v1.5.4-p1; the Architect's five findings; the check behind the older suites, on the 193 steps, on about 1,000 other plain steps made from the approved word lists, and on 24 made-up faults | 7,948 pass, 0 fail |
 | `tests/sil-regression.js`, `sil-next-cycle.js`, `sil-pkg004.js` | 447, 2,051 and 1,411 pass, 0 fail — unchanged, on the finished app |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` to `sil-pkg010.js` | 1,174, 4,958, 515, 1,610, 3,896, 7,238, 3,181 pass, 0 fail |
 | `tests/sil-pkg011.js` to `sil-pkg016.js` | 8,163, 4,834, 6,327, 22,399, 20,472, 42,851 pass, 0 fail |

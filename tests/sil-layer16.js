@@ -68,7 +68,7 @@ module.exports = function(E, quiet){
   const kind = (k, t) => WORKB.some(w => w.k === k && any(w.rx, t)), RIG = /\b(?:slings?|chains?|chokers?|shackles?|spreader|lifting (?:eyes?|beams?|lugs?)|suspended|hanging|hung)\b/i, BED = /\brais\w+\b.*\b(?:bed|trailer|truck)\b|\b(?:bed|trailer) (?:up|raised)\b|\b(?:tarp(?:ing)?|tarper) (?:machine|system|rack|arm)\b|\b(?:automatic|mechanical|powered)\b/i;
   const BUCKET = /\b(?:set|lift|lower|hoist|unload|install|plac)(?:e|t?ing)?\s+(?:[\w-]+\s+){1,4}?(?:with|using|by)\s+(?:the |a |an )?(?:mini |track )?(?:excavator|track ?hoe|back ?hoe)s?\b/i;
   const RIGWAY = /\b(?:with|using|by|and|on|from) (?:[\w-]+ ){0,2}?(?:slings?|chains?(?![ -]?(?:saws?|link))|chokers?|shackles?|rigging|spreaders?|lifting (?:eyes?|beams?|lugs?))\b/i;
-  const STRAPS = /\b(?:with|using|by|and)\s+(?:[\w-]+\s+){0,2}?(?:straps?|wire ropes?|chain ?falls?|eye ?bolts?|tag ?lines?)\b/i;
+  const STRAPS = /\b(?:with|using|by|and)\s+(?:[\w-]+\s+){0,2}?(?:straps?|wire ropes?|chain ?falls?|eye ?bolts?|tag ?lines?|hooks?|jibs?|winch(?:es)?)\b/i;
   function how(t){ const says = {crane: B.crane.test(t), jib: B.jib(t), bucket: BUCKET.test(t), forks: B.forks.test(t), way: RIGWAY.test(t)}, m = says.forks || B.machine.test(t); if(m && STRAPS.test(t) && !/\btarp/i.test(t)) says.way = true; const rig = says.way || m && RIG.test(t), ladder = /\bladder/i.test(t) ? '584' : '', pick = (i, add, note) => ({h: HOW[i].h, c: HOW[i].c.concat(add ? C(add.trim()) : []), note: note || LINES});
     const long = kind('long', t), lift = kind('lift', t), trafo = /\b(?:mov|relocat)(?:e|ing) (?:[\w-]+ ){0,3}?transformers?\b/i.test(t), end = long ? ' 585 ' + ladder : '', truck = m && !says.crane ? '706' : '';
     if(!long && (B.service.test(t) || B.hand.test(t))) return null;
@@ -77,7 +77,7 @@ module.exports = function(E, quiet){
     if(lift) return says.forks ? pick(4) : pick(5, truck, HUNG);
     return kind('ground', t) || m || trafo || B.drive.test(t) ? pick(9, B.drive.test(t) ? '530' : '') : null; }
   /* a piece made only of gear words is part of the job before it */
-  const GEAR = /^(?:the|an?|two|nylon|synthetic|web|wire|rope|polyester|lifting|rigging|spreaders?|slings?|chains?|chokers?|shackles?|straps?|bars?|eyes?|beams?|lugs?|hooks?|jibs?|winch(?:es)?|tag|(?:tag)?lines?|cranes?|forks|telehandlers?|lulls?)$/i, gear = p => p.split(/\s+/).every(w => GEAR.test(w)) || re('^' + ART + MACHINE + '$').test(p);
+  const GEAR = /^(?:the|an?|two|nylon|synthetic|web|wire|rope|polyester|lifting|rigging|spreaders?|slings?|chains?|chainfalls?|falls?|ropes?|bolts?|eyebolts?|eye|chokers?|shackles?|straps?|bars?|eyes?|beams?|lugs?|hooks?|jibs?|winch(?:es)?|tag|(?:tag)?lines?|cranes?|forks|telehandlers?|lulls?)$/i, gear = p => p.split(/\s+/).every(w => GEAR.test(w)) || re('^' + ART + MACHINE + '$').test(p);
   const jobs = t => t.trim().split(/\s*(?:[,;&]|\band then\b|\band\b|\bthen\b)\s*/i).reduce((l, p) => { if(l.length && gear(p)) l[l.length - 1] += ' and ' + p; else l.push(p); return l; }, []);
   function power(t){ const got = jobs(t).map(how).filter(Boolean), first = ['H-RH-044', 'H-SW-004', 'H-FP-019'].map(H); if(got.length < 2) return got[0] || how(t);
     got.sort((a, b) => first.indexOf(a.h) - first.indexOf(b.h)); return {h: got[0].h, note: LINES, c: [...new Set([].concat(...got.map(g => g.c)))]}; }

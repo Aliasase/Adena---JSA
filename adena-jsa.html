@@ -10338,7 +10338,7 @@ var SIL_P17_WITH = new RegExp('\\b(?:with|using|by|use|operate|run|and)\\s+(?:th
 /* rigging named as the way it is done, and rigging named at all */
 var SIL_P17_RIGBY = /\b(?:with|using|by|and|on|from)\s+(?:[\w-]+\s+){0,2}?(?:slings?|chains?(?![ -]?(?:saws?|link))|chokers?|shackles?|rigging|spreaders?|lifting (?:eyes?|beams?|lugs?))\b/i;
 /* straps hang a load only when a machine is named: by hand they tie it down */
-var SIL_P17_STRAPS = /\b(?:with|using|by|and)\s+(?:[\w-]+\s+){0,2}?(?:straps?|wire ropes?|chain ?falls?|eye ?bolts?|tag ?lines?)\b/i;
+var SIL_P17_STRAPS = /\b(?:with|using|by|and)\s+(?:[\w-]+\s+){0,2}?(?:straps?|wire ropes?|chain ?falls?|eye ?bolts?|tag ?lines?|hooks?|jibs?|winch(?:es)?)\b/i;
 var SIL_P17_RIGGED = /\b(?:slings?|chains?|chokers?|shackles?|spreader|lifting (?:eyes?|beams?|lugs?)|suspended|hanging|hung)\b/i, SIL_P17_BED = /\brais\w+\b.*\b(?:bed|trailer|truck)\b|\b(?:bed|trailer)\s+(?:up|raised)\b|\b(?:tarp(?:ing)?|tarper)\s+(?:machine|system|rack|arm)\b|\b(?:automatic|mechanical|powered)\b/i;
 function silP17PowerOne(t){
   var slung = SIL_P17_SLUNG.test(t), crane = SIL_P17_CRANE.test(t), jib = SIL_P17_JIB.test(t), forks = SIL_P17_FORKS.test(t), machine = forks || SIL_P17_WITH.test(t), rigby = SIL_P17_RIGBY.test(t) || machine && SIL_P17_STRAPS.test(t) && !/\btarp/i.test(t), moved = SIL_P17_TRANSFORMER.test(t);
@@ -10358,7 +10358,7 @@ function silP17PowerOne(t){
   return null;
 }
 /* equipment or rigging after an "and" belongs to the job before it: "with forklift and slings" is one job */
-var SIL_P17_GEAR = new RegExp('^(?:(?:the|a|an|two|nylon|synthetic|web|wire|rope|polyester|lifting|rigging|spreader)\\s+){0,3}(?:slings?|chains?|chokers?|shackles?|straps?|rigging|spreaders?|bars?|eyes?|beams?|lugs?|hooks?|jibs?|winch(?:es)?|tag ?lines?|cranes?|forks|' + SIL_P17_MACH + ')$', 'i');
+var SIL_P17_GEAR = new RegExp('^(?:(?:the|a|an|two|nylon|synthetic|web|wire|rope|polyester|lifting|rigging|spreader)\\s+){0,3}(?:slings?|chains?|chain ?falls?|wire ropes?|ropes?|eye ?bolts?|chokers?|shackles?|straps?|rigging|spreaders?|bars?|eyes?|beams?|lugs?|hooks?|jibs?|winch(?:es)?|tag ?lines?|cranes?|forks|' + SIL_P17_MACH + ')$', 'i');
 function silP17Jobs(t){ var jobs = []; t.trim().split(/\s*(?:[,;&]|\band then\b|\band\b|\bthen\b)\s*/i).forEach(function(p){ if(jobs.length && SIL_P17_GEAR.test(p)) jobs[jobs.length - 1] += ' and ' + p; else jobs.push(p); }); return jobs; }
 /* two jobs in one step: one line, the lift first, then the machine, then the ladder, with the controls of each */
 function silP17Power(t){
