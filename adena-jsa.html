@@ -10605,7 +10605,7 @@ Object.assign(SIL_P18_ROWS, {
   attic: [['H-FP-003', '', SIL_P17_HOLE], ['H-PE-003', '', '701 334'], ['Ergonomic strain from awkward access positions', '', '763 697'], ['H-FW-003', '', '653 654 054'], ['Electrical shock', 'panel', SIL_P17_SHOCK]],
   nearwater: [SIL_P18_TRIP, SIL_P18_WETSLIP, SIL_P18_BITE, SIL_P18_HEAT],
   harness: [['H-FP-006', '', '044 572 573 574']],
-  pwash: [['H-HW-029', '', '054 055'], SIL_P18_WETSLIP, SIL_P17_STRAIN, ['H-BT-019', '', '049'], SIL_P18_LINES, SIL_P18_CLEANER, ['H-BT-026', 'tools', '071 072 073'], ['H-HW-041', 'engine', '@Set up generator'], SIL_P17_FALL],
+  pwash: [['H-HW-029', '', '054 055'], ['H-BT-025', '', '@Pressure wash'], SIL_P18_WETSLIP, SIL_P17_STRAIN, ['H-BT-019', '', '049'], SIL_P18_LINES, SIL_P18_CLEANER, ['H-BT-026', 'tools', '071 072 073'], ['H-HW-041', 'engine', '@Set up generator'], SIL_P17_FALL],
   snow: [['Slippery surfaces from rain or ice', '', '@Work in cold'], ['Cold stress and hypothermia', '', '@Work in cold'], SIL_P17_STRAIN, SIL_P18_NEAR, SIL_P18_ROAD, SIL_P17_FALL],
   stumps: [SIL_P17_STRAIN, SIL_P18_TRIP, ['H-HW-029', '', '054 055'], SIL_P18_BITE, [SIL_P18_UTIL, 'buried', '@Dig trench'], ['H-BT-019', 'tools', '049'], ['H-SW-002', 'chainsaw', '@Remove trees'], SIL_P18_NEAR],
   ladderfix: [['H-FP-007', '', '@Work from ladder'], SIL_P18_CUT, SIL_P18_PINCH, SIL_P17_STRAIN].concat(SIL_P18_TOOLS),
@@ -10792,7 +10792,7 @@ function silP18Is(list, n){ return list.some(function(x){ return silNorm(silP17L
 /* a plain "Remove" step with the old list and no lines of its own gets the lines approved for loose pieces */
 var SIL_P18_PLAIN = ['plainout', null, ['Remove scenery']];
 /* C: steps that only gain controls (SIL_P18_FIX). On these, and on every step above, a line that brings nothing brings the controls Package 017 approved for that line, or the ones here */
-var SIL_P18_EMPTY = {}; [['Power line contact', '476 477 478 479 480'], ['Communication failure between operator and rigger', '465 466 467 468'], ['Ground bearing failure under outriggers', '448 450 451'], ['Overhead work hazard', '047 231 108'], ['Overhead load exposure', '033 231 047'], ['Struck-by from overhead steel', '033 231 047'], ['Tip-over', '704 448']].forEach(function(x){ SIL_P18_EMPTY[silNorm(x[0])] = x[1]; });
+var SIL_P18_EMPTY = {}; [['Power line contact', '476 477 478 479 480'], ['Communication failure between operator and rigger', '465 466 467 468'], ['Ground bearing failure under outriggers', '448 450 451'], ['Overhead work hazard', '047 231 108'], ['Overhead load exposure', '033 231 047'], ['Struck-by from overhead steel', '033 231 047'], ['Tip-over', '704 448'], ['Lead or asbestos in older structures', '322 323 324']].forEach(function(x){ SIL_P18_EMPTY[silNorm(x[0])] = x[1]; });
 function silP18Bare(n, t){ var v = SIL_P17_EMPTY_BY[n] || SIL_P18_EMPTY[n]; return v ? silP17Ctl(silP17Val(v, t)) : []; }
 function silP17Notes(x){ return Object.assign(silP17OldNotes(x), silP17ConfirmNotes(x)); }
 /* the lines one row of the plan brings, in order. A line from two places is one line, definite if either is */
@@ -10824,7 +10824,7 @@ function silP18All(text){
   function still(i, n){ if(!reads[i]){ reads[i] = {}; silHazards17(SIL_P18_MIS[i][1](t)).forEach(function(h){ reads[i][silNorm(h)] = true; }); } return reads[i][n]; }
   var gone = was.filter(function(h){ var n = silNorm(h); return SIL_P18_MIS.some(function(x, i){ return x[1](t) !== t && silP18Is(x[0], n) && !still(i, n); }); });
   /* the old demolition list only as a whole: the lines Package 015 approved for a step have the same names */
-  var whole = gone.some(function(h){ return h === SIL_P18_DEMO[5]; }); gone = gone.filter(function(h){ return whole || !silP18Is(SIL_P18_DEMO, silNorm(h)); });
+  var whole = gone.some(function(h){ return h === SIL_P18_DEMO[5]; }); gone = gone.filter(function(h){ return (whole || !silP18Is(SIL_P18_DEMO, silNorm(h))) && !(h === SIL_P18_DEMO[8] && /\b(?:lead|asbestos)\b/i.test(t)); });
   function out(f){ return /remov/.test(f[1].source); } var pulls = parts.filter(function(p){ return /^remov/.test(p); });
   if(whole && (!fams.some(out) || pulls.some(function(p){ return silHazards17(p).indexOf(SIL_P18_DEMO[5]) !== -1 && !SIL_P18_FAM.some(function(f){ return out(f) && f[1].test(p); }); }))) fams.push(SIL_P18_PLAIN);
   /* two removals in one step: a line that came off stays when one of them shows it as a step of its own without the old list, with its note and controls from there */

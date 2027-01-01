@@ -49,7 +49,7 @@
 | E-13 | The same words cover close neighbors that were not in the check, such as "Hang mirrors" or "Install steel ramp" next to a named step | A word list that fits only the exact step would leave the next foreman's wording empty |
 | E-14 | "Repair" on a boiler, conveyor, elevator, pipe, leak, tank, valve or pump keeps the machine maintenance list and gains the missing controls. Every other repair in the list loses it and gets the lines of the install step. If a machine is named with the thing ("Repair loader door"), nothing comes off | Those eight hold stored energy or pressure. A fence, a wall or a stair does not. Doors, gates and lights keep electrical lines as Confirm first, and a door its stored energy line. Overhead, garage, roll-up, spring and hydraulic doors keep the whole list |
 | E-15 | "Sandblast steel" and "Install benches" lose the quarry lines, "Install radiant heat" the weather lines, "Apply sealant" the pump seal lines, "Install blocking" the masonry lines and "Install access panels" the electrical panel lines (T-3, T-5 to T-8). Each gets lines of its own | The app misread "blast", "bench", "heat", "sealant", "block" and "panel" |
-| E-16 | Seven old lines bring no controls on some steps, and Package 017 has none for them ("Power line contact", "Ground bearing failure under outriggers" and five more). They get approved controls, on the steps of this package only (§7) | Needed for "Inspect crane", "Set up crane", "Install rigging" and the like |
+| E-16 | Eight old lines bring no controls on some steps, and Package 017 has none for them ("Power line contact", "Ground bearing failure under outriggers" and six more). They get approved controls, on the steps of this package only (§7) | Needed for "Inspect crane", "Set up crane", "Install rigging" and the like |
 | E-17 | "Work alone" gets one new hazard, H-WA-001, and one new control, C-000776 | No approved record says that no one is there to help |
 | E-18 | "Repair ladder" shows the fall from a ladder. Whether a damaged ladder is repaired or thrown out is company policy, and isn't in the crew wording | The step was in the check |
 
@@ -1951,6 +1951,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | Line | When | Controls |
 |---|---|---|
 | H-HW-029 Flying particles, sparks and fragments | Definite | C-000054; C-000055 |
+| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | C-000109; C-000110; O-14; O-15; O-16; O-17; O-18; O-19 |
 | H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; O-17 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-BT-019 Noise exposure | Definite | C-000049 |
@@ -2241,7 +2242,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 
 | # | The word | Lines | On |
 |---|---|---|---|
-| T-1 | "remove" read as demolition | "Falling debris from demolition"; "Struck-by from collapsing material"; "Hidden utilities in walls and floors"; "Sharp edges and exposed rebar"; "Silica and dust exposure"; "Unstable structure during phased demo"; "Noise and vibration"; "Manual handling injuries from heavy debris"; "Lead or asbestos in older structures" | Plain "Remove" steps that show the whole list. The rows of §4 take its place |
+| T-1 | "remove" read as demolition | "Falling debris from demolition"; "Struck-by from collapsing material"; "Hidden utilities in walls and floors"; "Sharp edges and exposed rebar"; "Silica and dust exposure"; "Unstable structure during phased demo"; "Noise and vibration"; "Manual handling injuries from heavy debris"; "Lead or asbestos in older structures" | Plain "Remove" steps that show the whole list. The rows of §4 take its place. A step that names lead or asbestos keeps "Lead or asbestos in older structures" |
 | T-2 | "repair" read as machine maintenance | "Stored energy release (hydraulic, pneumatic, gravity, spring)"; "Fall if working on elevated equipment"; "Unexpected energization during maintenance"; "Pinch points from rotating or moving parts"; "Confined space conditions at maintenance location"; "Slip and trip in maintenance work areas"; "Chemical exposure from lubricants and process fluids"; "Ergonomic strain from awkward access positions"; "Fire from hot surfaces or ignition near flammable fluids" | The "repair" rows of §5, except row 84. "Repair roof" and "Repair door", not "Repair AC unit on roof" or "Repair loader door" |
 | T-3 | "storm" in "storm drain", "storm sewer", "storm pipe", "storm line" and "storm water", and "heat" in "radiant heat", read as weather | H-HW-021; "Cold stress and hypothermia"; "Dehydration from heat exposure"; H-RH-048; "Wind-blown materials and debris"; "Slippery surfaces from rain or ice"; "Reduced visibility from weather"; "Sun exposure and UV damage" | Steps that name one. "Enter storm drain in the rain" keeps its weather lines |
 | T-4 | "sealant" in "Remove sealant" read as putting on a coating and as a pump seal | "Flammable vapor and fire hazard"; "Electrical shock from pump motor"; "Chemical exposure from coating materials"; "Respiratory exposure from fumes and vapors"; "Skin irritation and sensitization"; "Eye injury from splashing"; "Ventilation deficiency"; "Slip hazard from spilled coating"; "Confined space entry for interior coating"; "Stored pressure and process fluid release during disassembly"; "Chemical exposure from process fluid residue"; "Pinch from pump coupling and rotating shaft"; "Heat from pump motor and bearings"; "Chemical burns from acid or slurry residue"; "Ergonomic strain from heavy pump components" | "Remove sealant" |
@@ -2294,6 +2295,7 @@ On every step that gets a row of §4, and on the steps in this table, a line tha
 | "Overhead load exposure" | C-000033; C-000231; C-000047 |
 | "Struck-by from overhead steel" | C-000033; C-000231; C-000047 |
 | "Tip-over" | C-000704; C-000448 |
+| "Lead or asbestos in older structures" | C-000322; C-000323; C-000324 |
 
 ## 8. Controls of the old library
 
