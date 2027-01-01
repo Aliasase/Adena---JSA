@@ -2,7 +2,7 @@
 
 # Safety Intelligence Library Engine — v1.5.6-p1
 
-**Authority:** `SIL-PKG-018-PLAN.md`, in review in the same pull request (PR #70) · PO answer of January 1, 2027 ("Fix them first." and "All 302 now")
+**Authority:** `SIL-PKG-018-PLAN.md`, in review in the same pull request (PR #70) · PO answer of January 1, 2027 ("Fix them first.", "All 302 now" and "Add the seven now")
 **Branch:** `records/pkg018-library-gaps` · **Build:** `APP_VERSION 1.5.6`, `APP_BUILD p1`, `CACHE_NAME adena-jsa-v1.5.6-p1`
 **Base:** v1.5.5-p1 (app as merged at `30ffedb`; `main` at `f762097`, plus the closing record of PR #69, `d5c5693`). The earlier engine records still apply.
 **Rollback:** branch `rollback/v1.5.5-p1` (`30ffedb`, the v1.5.5-p1 app).
@@ -30,16 +30,16 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg018.js` (new) — the new records; all 131 rows with each note and each line picked alone; all 323 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the check behind the older suites, with 14 made-up faults | 15,209 pass, 0 fail |
+| `tests/sil-pkg018.js` (new) — the new records; all 136 rows with each note and each line picked alone; all 330 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the check behind the older suites, with 14 made-up faults | 15,628 pass, 0 fail |
 | `tests/sil-regression.js`, `sil-next-cycle.js`, `sil-pkg004.js` | 447, 2,051 and 1,411 pass, 0 fail — unchanged, on the finished app |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` to `sil-pkg010.js` | 1,174, 4,958, 515, 1,610, 3,896, 7,238, 3,181 pass, 0 fail |
 | `tests/sil-pkg011.js` to `sil-pkg017.js` | 8,163, 4,834, 6,327, 22,399, 20,472, 42,851, 7,948 pass, 0 fail |
 | `tests/cf-deploy-pinned.test.sh` | 19 pass, 0 fail |
 | `tests/browser-functional.js`, `tests/browser-update-path.js` | **not run** — no browser in the Engineer's environment. The PO's check on the live app covers loading, the update from v1.5.5-p1, the "Confirm first" notes, saved JSAs and offline use |
 
-**How the older suites run.** The suites of Packages 003 and 005 to 017 keep their expectations, and every call goes to the finished app through `tests/sil-layer17.js`. Where the finished app answers as v1.5.5-p1 did, the suite checks that answer. Where it differs, the whole answer must be the one worked out from v1.5.5-p1 and the tables of `SIL-PKG-018-PLAN.md`: the exact lines, notes, controls and order. The step words are read from that file, never from the app's Package 018 code. 118,785 steps and lines went through it: 117,136 the same, 1,649 listed differences, 0 not listed. No older check was deleted or loosened. The other edits are the library counts, the drawer's list of note functions, and a version number in the Package 017 suite.
+**How the older suites run.** The suites of Packages 003 and 005 to 017 keep their expectations, and every call goes to the finished app through `tests/sil-layer17.js`. Where the finished app answers as v1.5.5-p1 did, the suite checks that answer. Where it differs, the whole answer must be the one worked out from v1.5.5-p1 and the tables of `SIL-PKG-018-PLAN.md`: the exact lines, notes, controls and order. The step words are read from that file, never from the app's Package 018 code. 118,785 steps and lines went through it: 117,086 the same, 1,699 listed differences, 0 not listed. No older check was deleted or loosened. The other edits are the library counts, the drawer's list of note functions, and a version number in the Package 017 suite.
 
-**Side by side with v1.5.5-p1.** Of Package 017's 192 everyday steps, 187 show exactly what they showed. The other five name stairs, handrails, doors or windows, which are in the approved scope. Of 688 plain foreman steps, 355 changed: the 302 by name, and 53 that are the first 21 steps and their close neighbors; 333 show exactly what they showed. None of the 355 shows a line that brings no controls, and no step of the 688 shows fewer than two hazards.
+**Side by side with v1.5.5-p1.** Of Package 017's 192 everyday steps, 181 show exactly what they showed. Five of the other eleven name stairs, handrails, doors or windows, and six are in the last seven the Product Owner added. Of 688 plain foreman steps, 355 changed: the 302 by name, and 53 that are the first 21 steps and their close neighbors; 333 show exactly what they showed. None of the 355 shows a line that brings no controls, and no step of the 688 or the 192 shows fewer than two hazards.
 
 ## 4. Engineer decisions made during implementation (for Architect validation)
 
@@ -62,6 +62,8 @@ The first commit of PR #70 (`ed0c03d`) held the first 21 steps. What changed aft
 - The fifth review, on `d9053a4`, found that "Power washing building" showed nothing. The "-ing" forms of every "Do" word were read over, and the wrong ones corrected.
 - The sixth review, on `13120cb`, found two more: "Remove lead-painted plywood" lost the lead or asbestos line, and "Power wash building" lacked the hose whip line that "Pressure wash building" shows. Both show now, with controls.
 - The seventh review, on `2eb4963`, found that "Set up lights and tents" lacked the tent's lines, because only "set" was carried over. Whole words like "set up" and "clean out" carry over now. Then 484 steps with one word and two things were compared with the two steps apart: where one still shows a line less, v1.5.5-p1 doesn't show it on that step either.
+- The eighth review, on `564c98a`: "Remove silica-contaminated plywood" keeps the silica line now.
+- The Product Owner added the last seven steps with "Add the seven now" (16:32 UTC). They have rows 131 to 135, and the washing row now takes any "Pressure wash" or "Power wash" step.
 
 ## 6. Still open
 

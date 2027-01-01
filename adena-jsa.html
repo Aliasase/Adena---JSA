@@ -10544,6 +10544,7 @@ Object.assign(SIL_P18_ROWS, {
   canopy: [SIL_P18_PIECE, SIL_P18_PINCH].concat(SIL_P18_ROWS.siding.filter(function(r){ return r !== SIL_P18_LINES && r[0] !== 'H-DF-017'; }), [SIL_P18_ANCHOR, SIL_P17_HANG, SIL_P18_HUNG]),
   stone: [SIL_P18_PIECE, SIL_P18_PINCH, SIL_P17_STRAIN, SIL_P17_FALL, SIL_P17_DROP],
   glazing: [SIL_P18_PIECE, SIL_P18_PINCH, ['Cuts and lacerations', '', '654 112'], SIL_P17_STRAIN, ['H-DM-002', 'badglass', '749 112 054 055 654'], ['H-SE-002', 'sheets', '655'], ['Chemical exposure through skin or inhalation', 'sealer', '702 334 335 336 164'], SIL_P17_HANG, SIL_P18_HUNG].concat(SIL_P18_TOOLS, [SIL_P17_FALL, SIL_P17_DROP]),
+  skylight: [SIL_P18_PIECE, SIL_P18_PINCH, ['Cuts and lacerations', '', '654 112'], SIL_P17_STRAIN, ['H-DM-002', 'badglass', '749 112 054 055 654'], ['H-SE-002', 'sheets', '655'], ['Chemical exposure through skin or inhalation', 'sealer', '702 334 335 336 164'], SIL_P17_HANG, [SIL_P18_LINES[0], SIL_P18_LINES[1], '476 477 478 479 480 516']].concat(SIL_P18_TOOLS, [SIL_P17_FALL, SIL_P17_DROP]),
   doors: SIL_P18_LIVE.concat(SIL_P18_TOOLS),
   doorfix: [['Stored energy release (hydraulic, pneumatic, gravity, spring)', 'sprung', '734 732 733 242']].concat(SIL_P18_LIVE, SIL_P18_TOOLS),
   mount: [['Electrical shock', 'wiring', SIL_P17_SHOCK]].concat(SIL_P18_TOOLS),
@@ -10600,6 +10601,7 @@ Object.assign(SIL_P18_ROWS, {
   powertools: [['Cuts and lacerations', '', '654 guards'], ['H-HW-029', '', '054 055'], ['H-BT-004', '', '@Use drill'], ['H-BT-010', '', '@Use drill'], ['H-BT-026', '', '071 072 073'], ['H-BT-027', '', '074 075'], ['H-BT-019', '', '049'], ['H-BT-020', '', '@Use drill'], ['H-HW-030', '', '@Use grinder']],
   alone: [['H-WA-001', '', '776'], ['Poor emergency access', '', '587 walk'], SIL_P18_HEAT],
   boat: [['H-FP-009', '', '@Work from ladder'], SIL_P18_WETSLIP, SIL_P17_STRAIN, ['H-RH-048', 'storm', '483 601'], SIL_P18_HEAT],
+  overwater: [['H-FP-009', '', '@Work from ladder'], SIL_P18_WETSLIP, SIL_P17_FALL, ['H-RH-048', 'storm', '483 601'], SIL_P18_HEAT],
   heights: [SIL_P17_DROP.map(function(x, i){ return i === 1 ? '' : x; }), SIL_P18_LINES, SIL_P18_OPENEDGE, ['H-FP-003', 'hole', SIL_P17_HOLE], ['H-FP-006', 'harnessed', '044 572 573 574']],
   onroof: [['H-FP-002', '', SIL_P18_EDGE], ['H-BT-018', '', '047 046 108 609'], ['H-FP-003', 'opening', '551 552 553 554 039 042 043 044'], ['H-DM-001', 'weak', '770 236'], SIL_P18_LINES, SIL_P18_HEAT, ['H-RH-048', 'storm', '483 601']],
   attic: [['H-FP-003', '', SIL_P17_HOLE], ['H-PE-003', '', '701 334'], ['Ergonomic strain from awkward access positions', '', '763 697'], ['H-FW-003', '', '653 654 054'], ['Electrical shock', 'panel', SIL_P17_SHOCK]],
@@ -10751,7 +10753,7 @@ var SIL_P18_FAM = [
   ['handtools', silP17Rx('use|using', '(?:hand[ -]?tools?)')],
   ['powertools', silP17Rx('use|using', '(?:power[ -]?tools?)')],
   ['alone', silP17Do('work alone|working alone')],
-  ['boat', silP17Do('work from boat|working from boat|work from barge|working from barge'), ['Work over water']],
+  ['boat', silP17Do('work from boat|working from boat|work from barge|working from barge|work on barge|working on barge'), ['Work over water']],
   ['heights', silP17Do('work at heights|work at height|working at heights|working at height')],
   ['onroof', silP17Do('work on roof|working on roof')],
   ['onroof', silP17Rx('inspect|inspecting', '(?:roofs?(?= *(?:$|[,;&]|and\\b|then\\b)))')],
@@ -10766,7 +10768,13 @@ var SIL_P18_FAM = [
   ['scaffoldfix', silP17Rx('repair|repairing', '(?:scaffolds?|scaffoldings?)(?= *(?:$|[,;&]|(?:and|then)\\b|(?:on|in|at|near|by|along|around|inside)\\b(?![^,;&]*\\b(?:loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric|closer|spring|operator|opener|jack|scrubber|saw|press|brake|valve|mixer|vibrator|grinder|mill|fan|unit|air conditioner)s?\\b)))', 'loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric'), ['Erect scaffold']],
   ['ladderfix', silP17Rx('repair|repairing', '(?:ladders?)(?= *(?:$|[,;&]|(?:and|then)\\b|(?:on|in|at|near|by|along|around|inside)\\b(?![^,;&]*\\b(?:loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric|closer|spring|operator|opener|jack|scrubber|saw|press|brake|valve|mixer|vibrator|grinder|mill|fan|unit|air conditioner)s?\\b)))', 'loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric')],
   ['sandblast', silP17Rx('sandblast|sandblasting', '(?:steels?|beams?|columns?)')],
-  ['blocking', silP17Rx('install|installing', '(?:blockings?)')]
+  ['blocking', silP17Rx('install|installing', '(?:blockings?)')],
+  ['skylight', silP17Rx('install|installing|set|setting|replace|replacing', '(?:skylights?)'), ['Install roof hatch']],
+  ['pwash', silP17Do('pressure wash|pressure washing|power wash|power washing')],
+  ['oldequip', silP17Rx('remove|removing', '(?:old[ -]?equipments?|existing[ -]?equipments?)'), ['Remove equipment']],
+  ['elevshaft', silP17Do('work in elevator shaft|working in elevator shaft|work in hoistway|working in hoistway'), ['Install elevator'], ['H-BT-001', 'Strains and sprains from improper lifting', 'H-BT-014']],
+  ['overwater', silP17Do('work over water|working over water|work over river|working over river|work on dock|working on dock'), ['Work over water']],
+  ['pothole', silP17Do('potholing|daylight utilities|daylighting utilities'), ['Pothole utilities']]
 ];
 /* the lines that come off. The misread word is taken out of the step and the step is read again: a line that still shows was not from that word, and stays */
 var SIL_P18_DEMO = ['Falling debris from demolition', 'Struck-by from collapsing material', 'Hidden utilities in walls and floors', 'Sharp edges and exposed rebar', 'Silica and dust exposure', 'Unstable structure during phased demo', 'Noise and vibration', 'Manual handling injuries from heavy debris', 'Lead or asbestos in older structures'];
@@ -10824,7 +10832,7 @@ function silP18All(text){
   function still(i, n){ if(!reads[i]){ reads[i] = {}; silHazards17(SIL_P18_MIS[i][1](t)).forEach(function(h){ reads[i][silNorm(h)] = true; }); } return reads[i][n]; }
   var gone = was.filter(function(h){ var n = silNorm(h); return SIL_P18_MIS.some(function(x, i){ return x[1](t) !== t && silP18Is(x[0], n) && !still(i, n); }); });
   /* the old demolition list only as a whole: the lines Package 015 approved for a step have the same names */
-  var whole = gone.some(function(h){ return h === SIL_P18_DEMO[5]; }); gone = gone.filter(function(h){ return (whole || !silP18Is(SIL_P18_DEMO, silNorm(h))) && !(h === SIL_P18_DEMO[8] && /\b(?:lead|asbestos)\b/i.test(t)); });
+  var whole = gone.some(function(h){ return h === SIL_P18_DEMO[5]; }); gone = gone.filter(function(h){ return (whole || !silP18Is(SIL_P18_DEMO, silNorm(h))) && !(h === SIL_P18_DEMO[8] && /\b(?:lead|asbestos)\b/i.test(t)) && !(h === SIL_P18_DEMO[4] && /\bsilica\b/i.test(t)); });
   function out(f){ return /remov/.test(f[1].source); } var pulls = parts.filter(function(p){ return /^remov/.test(p); });
   if(whole && (!fams.some(out) || pulls.some(function(p){ return silHazards17(p).indexOf(SIL_P18_DEMO[5]) !== -1 && !SIL_P18_FAM.some(function(f){ return out(f) && f[1].test(p); }); }))) fams.push(SIL_P18_PLAIN);
   /* two removals in one step: a line that came off stays when one of them shows it as a step of its own without the old list, with its note and controls from there */

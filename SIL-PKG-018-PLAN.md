@@ -21,6 +21,13 @@
 | The machine maintenance list, with hazards that bring no controls (29) | Repair asphalt; Repair boiler; Repair brick; Repair ceiling; Repair concrete; Repair conveyor; Repair door; Repair drywall; Repair duct; Repair elevator; Repair fence; Repair floor; Repair gate; Repair gutters; Repair handrail; Repair ladder; Repair leak; Repair light pole; Repair lights; Repair pipe; Repair road; Repair scaffold; Repair siding; Repair stairs; Repair steel; Repair tank; Repair valve; Repair weld; Repair window |
 | One or more hazards that bring no controls (66) | Apply plaster; Apply sealant; Apply waterproofing; Build block wall; Clean brick; Cure concrete; Drill holes; Drill steel; Epoxy floor; Fuel truck; Grind concrete; Grout block; Grout tile; Inspect crane; Inspect rigging; Install acoustical ceiling; Install anchor points; Install blocking; Install chain hoist; Install floor joists; Install fog machine; Install membrane; Install overhead door; Install pump; Install pumps; Install rigging; Install storm drain; Install waterproofing; Mix concrete; Mix grout; Mix mortar; Mud drywall; Patch concrete; Plaster pool; Plaster walls; Point brick; Polish concrete; Pour columns; Pump out tank; Pump out trench; Pump water; Roll paint; Run cords; Sandblast steel; Seal concrete; Set up crane; Stock drywall; Store chemicals; Stripe parking lot; Tuckpoint brick; Use chainsaw; Use drill; Use grinder; Use nail gun; Work overhead; Install epoxy flooring; Install access panels; Install sump pump; Install grease trap; Install radiant heat; Install benches; Install traffic signals; Install dewatering pumps; Remove paint; Remove rigging; Remove safety cables |
 
+**The seven last steps.** At 16:31 UTC the Product Owner was told that seven more everyday steps, outside the 302, still fell short, and that any change after the review starts would restart it. He answered "Add the seven now" (January 1, 2027, 16:32 UTC). Row 123 and rows 131 to 135 are for them and for other names of the same work, such as "Replace skylight" and "Power wash".
+
+| What they show on v1.5.5-p1 | Steps |
+|---|---|
+| One hazard | Install skylight; Pressure wash; Pressure wash equipment; Remove old equipment; Work in elevator shaft; Work over water |
+| Nothing | Potholing utilities |
+
 **The rule.**
 
 1. A step is plain work: a verb and a thing. The hazard is a separate line under it.
@@ -39,7 +46,7 @@
 | E-3 | "Frame floor" shows the open edge and floor openings as definite, and "Frame roof" the roof edge and the collapse of a roof that isn't braced yet | The edge and the openings are part of the work |
 | E-4 | "Enter storm drain" shows the confined space lines of "Enter manhole" as definite. Today they are Confirm first | Going into a storm drain is going into a confined space. Once the weather lines are off, nothing definite would be left |
 | E-5 | "Clean storm drain" and "Install storm drain" are in, because they show the same eight weather lines for the same reason | The word is "storm drain". Without them the same misreading would stay on two plain steps |
-| E-6 | The old demolition list comes off every plain "Remove" step that Package 015 doesn't cover, not only the two named. Steps with their own row get it. Any other gets row 131, which is what Package 015 approved for "Remove scenery", plus two Confirm first electrical lines | In Package 017 the review said that giving a false match controls doesn't make it applicable. Here the list goes, and approved removal lines take its place. "Demo" steps are not touched |
+| E-6 | The old demolition list comes off every plain "Remove" step that Package 015 doesn't cover, not only the two named. Steps with their own row get it. Any other gets row 136, which is what Package 015 approved for "Remove scenery", plus two Confirm first electrical lines | In Package 017 the review said that giving a false match controls doesn't make it applicable. Here the list goes, and approved removal lines take its place. "Demo" steps are not touched |
 | E-7 | "Hidden utilities in walls and floors", "Falling debris from demolition" and "Lead or asbestos in older structures" are in the old list and in the lines Package 015 approved. Where a row has one, it shows with that package's note and controls | Same words, but the approved version has controls and says when it applies |
 | E-8 | "Repair roof" loses nine machine maintenance lines, lockout and rotating parts among them, and gains roof lines. A roof fan or hatch is not read as the roof, and a machine on a roof ("Repair AC unit on roof") keeps its maintenance lines | The app read "repair" as working on a machine |
 | E-9 | On the steps of this package, and on repairing or removing a pump, a line that brings nothing brings the controls Package 017 approved for that line in its §5, Part C. No other step changes | The Product Owner was told that these steps have hazards with no controls |
@@ -2053,7 +2060,84 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
-**Row 131. Any other plain "Remove" step that showed the old list** *(from "Remove scenery")*
+**Row 131. Install skylight** *(from "Install roof hatch")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | Definite | C-000551; C-000113; C-000552; C-000553; C-000554; C-000555; C-000615; C-000039; C-000042; C-000043; C-000044; C-000609 |
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000042; C-000043; C-000044; C-000557; C-000555; O-3; O-66 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480; C-000476; C-000477; C-000479; C-000516 |
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| "Cuts and lacerations" | Definite | C-000654; C-000112 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-DM-002 Cuts or punctures from broken or falling glass | only if glass is cracked or broken | C-000749; C-000112; C-000054; C-000055; C-000654 |
+| H-SE-002 Loose deck or sheets catching the wind, sliding or falling | only if wind can catch a loose sheet or panel | C-000655 |
+| "Chemical exposure through skin or inhalation" | only if you use adhesive, sealer or cleaner | C-000702; C-000334; C-000335; C-000336; C-000164 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 132. Remove old equipment** *(from "Remove equipment")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Unexpected energization during maintenance" | Definite | C-000732; C-000734; C-000733; C-000242 |
+| "Stored energy release (hydraulic, pneumatic, gravity, spring)" | Definite | C-000734; C-000732; C-000733; C-000242 |
+| H-RH-071 Load held or released unexpectedly by residual fasteners, connections, attachments or process lines during equipment removal | Definite | C-000501; C-000503; C-000502; C-000242 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | O-67; C-000654; C-000653; C-000006 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| "Electrical shock" | only if it is still tied to power, gas or piping | C-000628; C-000741 |
+| "Stored pressure release injury" | only if it holds pressure | C-000736; C-000695; C-000732; C-000242; C-000243 |
+| H-DM-003 Harmful or flammable contents left in a pipe, tank or equipment being removed | only if something could be left in it | C-000750; C-000242; C-000243 |
+| H-LO-001 Raised equipment or parts dropping, rolling or shifting while being worked on | only if a part is raised or you work under it | C-000736; C-000734; C-000242 |
+| "Hidden utilities in walls and floors" | only if it is still tied to power, gas or piping | C-000301; C-000302; C-000304; C-000305 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | only if it holds something up | C-000742; C-000234; C-000235; C-000236 |
+| H-BT-017 Fall from an elevated work position | only if you climb or work off the ground | C-000039; C-000042; C-000043; C-000044; O-66 |
+| "Falling debris from demolition" | only if people could be under it | C-000047; C-000231; C-000609; C-000054; C-000055; C-000111 |
+| "Lead or asbestos in older structures" | only if it is insulated and the site survey hasn't cleared it. Check before you disturb it | C-000322; C-000323; C-000324; C-000701 |
+
+**Row 133. Work in elevator shaft** *(from "Install elevator")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-022 Fall through a wall, window or door opening, or off an unguarded landing | Definite | C-000614; C-000039; C-000042; C-000043; C-000044 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | Definite | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+| H-EL-001 Struck, crushed or caught by an elevator car, counterweight or platform moving or dropping | Definite | C-000765; C-000732; C-000734; C-000733; C-000469 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000231; C-000609; C-000046 |
+| "Electrical shock" | only if you work on wiring or controls | C-000628; C-000741; C-000242 |
+
+**Row 134. Work over water** *(from "Work over water")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-021 Drowning after a fall into water while working over or near it | Definite | C-000549; C-000550 |
+| H-FP-009 Improper access / egress | Definite | C-000586; C-000587 |
+| H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; O-17 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-RH-048 Lightning strike exposure | only if a storm could move in | C-000483; C-000601 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 135. Potholing utilities** *(from "Pothole utilities")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Cave-in / trench collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Underground utility strike (gas, electric, water, communications)" | Definite | O-1; O-2 |
+| "Falls into open excavation" | Definite | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Equipment struck-by near excavation edge" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Engulfment from soil collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Hazardous atmosphere in deep excavation" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Water accumulation and hydrostatic pressure" | Definite | C-000681; O-60 |
+| "Spoil pile surcharge causing wall failure" | Definite | O-62 |
+| "Inadequate access and egress" | Definite | O-63 |
+| "Soil type misclassification" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Undermining adjacent structures" | Definite | C-000682; O-60 |
+
+**Row 136. Any other plain "Remove" step that showed the old list** *(from "Remove scenery")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -2072,7 +2156,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 ## 5. Steps that count as the same work
 
-A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 131 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
+A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 136 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
 
 **Repairs.** A "repair" row with words in its last column needs the thing to be the last word, or to be followed by a place (on, in, at, near, by, along, around, inside). It doesn't count if the place names one of the words in that column. So "Repair fence" and "Repair fence at north gate" count, and "Repair fence tensioner", "Repair door closer" and "Repair door on loader" keep the machine maintenance list.
 
@@ -2221,7 +2305,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 113 | use | hand tool | — | — |
 | 114 | use | power tool | — | — |
 | 115 | work alone, working alone (first words) | — | — | — |
-| 116 | work from boat, working from boat, work from barge, working from barge (first words) | — | — | — |
+| 116 | work from boat, working from boat, work from barge, working from barge, work on barge, working on barge (first words) | — | — | — |
 | 117 | work at heights, work at height, working at heights, working at height (first words) | — | — | — |
 | 118 | work on roof, working on roof (first words) | — | — | — |
 | 118 | inspect | roof (last word) | — | — |
@@ -2237,12 +2321,18 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 128 | repair | ladder | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
 | 129 | sandblast | steel, beam, column | — | — |
 | 130 | install | blocking | — | — |
+| 131 | install, set, replace | skylight | — | — |
+| 123 | pressure wash, pressure washing, power wash, power washing (first words) | — | — | — |
+| 132 | remove | old equipment, existing equipment | — | — |
+| 133 | work in elevator shaft, working in elevator shaft, work in hoistway, working in hoistway (first words) | — | — | — |
+| 134 | work over water, working over water, work over river, working over river, work on dock, working on dock (first words) | — | — | — |
+| 135 | potholing, daylight utilities, daylighting utilities (first words) | — | — | — |
 
 ## 6. Lines that come off
 
 | # | The word | Lines | On |
 |---|---|---|---|
-| T-1 | "remove" read as demolition | "Falling debris from demolition"; "Struck-by from collapsing material"; "Hidden utilities in walls and floors"; "Sharp edges and exposed rebar"; "Silica and dust exposure"; "Unstable structure during phased demo"; "Noise and vibration"; "Manual handling injuries from heavy debris"; "Lead or asbestos in older structures" | Plain "Remove" steps that show the whole list. The rows of §4 take its place. A step that names lead or asbestos keeps "Lead or asbestos in older structures" |
+| T-1 | "remove" read as demolition | "Falling debris from demolition"; "Struck-by from collapsing material"; "Hidden utilities in walls and floors"; "Sharp edges and exposed rebar"; "Silica and dust exposure"; "Unstable structure during phased demo"; "Noise and vibration"; "Manual handling injuries from heavy debris"; "Lead or asbestos in older structures" | Plain "Remove" steps that show the whole list. The rows of §4 take its place. A step that names lead or asbestos keeps "Lead or asbestos in older structures", and one that names silica keeps "Silica and dust exposure" |
 | T-2 | "repair" read as machine maintenance | "Stored energy release (hydraulic, pneumatic, gravity, spring)"; "Fall if working on elevated equipment"; "Unexpected energization during maintenance"; "Pinch points from rotating or moving parts"; "Confined space conditions at maintenance location"; "Slip and trip in maintenance work areas"; "Chemical exposure from lubricants and process fluids"; "Ergonomic strain from awkward access positions"; "Fire from hot surfaces or ignition near flammable fluids" | The "repair" rows of §5, except row 84. "Repair roof" and "Repair door", not "Repair AC unit on roof" or "Repair loader door" |
 | T-3 | "storm" in "storm drain", "storm sewer", "storm pipe", "storm line" and "storm water", and "heat" in "radiant heat", read as weather | H-HW-021; "Cold stress and hypothermia"; "Dehydration from heat exposure"; H-RH-048; "Wind-blown materials and debris"; "Slippery surfaces from rain or ice"; "Reduced visibility from weather"; "Sun exposure and UV damage" | Steps that name one. "Enter storm drain in the rain" keeps its weather lines |
 | T-4 | "sealant" in "Remove sealant" read as putting on a coating and as a pump seal | "Flammable vapor and fire hazard"; "Electrical shock from pump motor"; "Chemical exposure from coating materials"; "Respiratory exposure from fumes and vapors"; "Skin irritation and sensitization"; "Eye injury from splashing"; "Ventilation deficiency"; "Slip hazard from spilled coating"; "Confined space entry for interior coating"; "Stored pressure and process fluid release during disassembly"; "Chemical exposure from process fluid residue"; "Pinch from pump coupling and rotating shaft"; "Heat from pump motor and bearings"; "Chemical burns from acid or slurry residue"; "Ergonomic strain from heavy pump components" | "Remove sealant" |
@@ -2253,7 +2343,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 
 The misread word is taken out and the step is read again. A line that still shows comes from something else in the step, and stays: "Remove rebar and demo slab" keeps the demolition lines of the slab, and "Remove sealant and apply epoxy coating" keeps the coating lines.
 
-Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 131: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
+Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 136: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
 
 ## 7. Lines that brought nothing
 
@@ -2421,8 +2511,6 @@ Read January 1, 2027, most of them as stored copies through a tool that returns 
 
 ## 11. Not covered
 
-- Six steps of Package 017's list of 192 still show only one hazard: "Install skylight", "Pressure wash", "Pressure wash equipment", "Remove old equipment", "Work in elevator shaft" and "Work over water". They were not in the scope the Product Owner approved.
-- "Potholing utilities" shows nothing, in v1.5.5-p1 too, while "Pothole utilities" shows 11 hazards. Found while checking the "-ing" forms, and not in the approved scope either.
-- Plain steps outside the 688 and the 192 that were checked.
+- A third, wider check of 1,297 plain steps, on this build: 241 show nothing or one hazard, such as "Climb steel", "Erect precast" and "Work on tower", and 150 show a hazard that brings no controls. They are outside the approved scope. The Product Owner is being told.
 - Old crane lines that bring nothing ("Power line contact", "Ground bearing failure under outriggers") still do on steps outside this package.
 - Mining and process plant, and the items logged before this package.
