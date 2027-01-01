@@ -2213,7 +2213,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 
 The misread word is taken out and the step is read again. A line that still shows comes from something else in the step, and stays: "Remove rebar and demo slab" keeps the demolition lines of the slab, and "Remove sealant and apply epoxy coating" keeps the coating lines.
 
-Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 129: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall".
+Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 129: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
 
 ## 7. Lines that brought nothing
 

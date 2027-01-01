@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg018.js` (new) — the new records; all 129 rows with each note and each line picked alone; all 323 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the check behind the older suites, with 14 made-up faults | 14,681 pass, 0 fail |
+| `tests/sil-pkg018.js` (new) — the new records; all 129 rows with each note and each line picked alone; all 323 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the check behind the older suites, with 14 made-up faults | 14,756 pass, 0 fail |
 | `tests/sil-regression.js`, `sil-next-cycle.js`, `sil-pkg004.js` | 447, 2,051 and 1,411 pass, 0 fail — unchanged, on the finished app |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` to `sil-pkg010.js` | 1,174, 4,958, 515, 1,610, 3,896, 7,238, 3,181 pass, 0 fail |
 | `tests/sil-pkg011.js` to `sil-pkg017.js` | 8,163, 4,834, 6,327, 22,399, 20,472, 42,851, 7,948 pass, 0 fail |
@@ -53,10 +53,10 @@
 
 ## 5. Changes after the first push
 
-The first commit of PR #70 (`ed0c03d`) held the first 21 steps. Two things changed after it:
+The first commit of PR #70 (`ed0c03d`) held the first 21 steps. What changed after it:
 
 - The Product Owner added the 302 steps (§4, rows 37 to 128 of the plan, and §7).
-- The second reviewer found that "Remove plywood and remove drywall" lost three lines of "Remove drywall". Correct, and fixed: each removal keeps what it shows as a step of its own. The same check showed that "Remove drywall and rebar" read only the first thing, so one word now goes with both things (§5 of the plan). 462 pairs of removals were checked in two wordings each. What doesn't carry over is as on v1.5.5-p1: a scaffold brings its own fall lines in place of the general one, and a second thing with no row of its own ("Remove drywall and props") isn't read without its verb.
+- The second reviewer found that "Remove plywood and remove drywall" lost three lines of "Remove drywall". Correct, and fixed: each removal keeps what it shows as a step of its own. The same check showed that "Remove drywall and rebar" read only the first thing, so one word now goes with both things (§5 of the plan). The next review, on `551cbb0`, found the same thing for repairs: "Repair roof and roof fan" lost the fan's maintenance lines. Fixed the same way, for every misread word. Then 920 steps with two jobs were compared with v1.5.5-p1: none loses a line that one of its jobs shows alone. What doesn't carry over is as on v1.5.5-p1: a scaffold brings its own fall lines in place of the general one, and a second thing with no row of its own ("Remove drywall and props") isn't read without its verb.
 
 ## 6. Still open
 

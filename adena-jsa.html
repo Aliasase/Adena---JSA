@@ -10825,6 +10825,8 @@ function silP18All(text){
   if(whole && (!fams.some(out) || pulls.some(function(p){ return silHazards17(p).indexOf(SIL_P18_DEMO[5]) !== -1 && !SIL_P18_FAM.some(function(f){ return out(f) && f[1].test(p); }); }))) fams.push(SIL_P18_PLAIN);
   /* two removals in one step: a line that came off stays when one of them shows it as a step of its own without the old list, with its note and controls from there */
   if(whole){ var two = silP15Build(t); pulls.concat(two ? two.f.jobs.map(function(j){ return j.raw; }) : []).forEach(function(x, i, a){ if(a.indexOf(x) !== i) return; var l = silHazards17(x), xn = silP17Notes(x); if(l.indexOf(SIL_P18_DEMO[5]) === -1) gone.forEach(function(h){ if(l.indexOf(h) !== -1) add.push([h, xn[h] || '', silControls17(h, x)]); }); }); }
+  /* the other misread words: a line stays when another thing in the step brings it by itself ("Repair roof and roof fan") */
+  parts.forEach(function(p){ var l = null; gone.forEach(function(h){ var n = silNorm(h); if(!SIL_P18_MIS.some(function(x, i){ return i && silP18Is(x[0], n) && x[1](p) === p; })) return; l = l || silHazards17(p); if(l.indexOf(h) === -1) return; var c = silControls17(h, p); add.push([h, silP17Notes(p)[h] || '', c.length ? c : silP18Bare(n, p)]); }); });
   fams.forEach(function(f){ var m = silP18Merge(f); Object.keys(m).forEach(function(n){ add.push([m[n].h, m[n].note, m[n].c]); }); });
   if(gone.length === was.length && !add.length) gone = []; /* a step is never left with nothing */
   if(!add.length && !gone.length) return m.all[k] = null;
