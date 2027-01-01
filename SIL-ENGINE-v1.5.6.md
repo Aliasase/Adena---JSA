@@ -30,14 +30,14 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg018.js` (new) — the new records; all 130 rows with each note and each line picked alone; all 323 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the check behind the older suites, with 14 made-up faults | 14,795 pass, 0 fail |
+| `tests/sil-pkg018.js` (new) — the new records; all 131 rows with each note and each line picked alone; all 323 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the check behind the older suites, with 14 made-up faults | 15,133 pass, 0 fail |
 | `tests/sil-regression.js`, `sil-next-cycle.js`, `sil-pkg004.js` | 447, 2,051 and 1,411 pass, 0 fail — unchanged, on the finished app |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` to `sil-pkg010.js` | 1,174, 4,958, 515, 1,610, 3,896, 7,238, 3,181 pass, 0 fail |
 | `tests/sil-pkg011.js` to `sil-pkg017.js` | 8,163, 4,834, 6,327, 22,399, 20,472, 42,851, 7,948 pass, 0 fail |
 | `tests/cf-deploy-pinned.test.sh` | 19 pass, 0 fail |
 | `tests/browser-functional.js`, `tests/browser-update-path.js` | **not run** — no browser in the Engineer's environment. The PO's check on the live app covers loading, the update from v1.5.5-p1, the "Confirm first" notes, saved JSAs and offline use |
 
-**How the older suites run.** The suites of Packages 003 and 005 to 017 keep their expectations, and every call goes to the finished app through `tests/sil-layer17.js`. Where the finished app answers as v1.5.5-p1 did, the suite checks that answer. Where it differs, the whole answer must be the one worked out from v1.5.5-p1 and the tables of `SIL-PKG-018-PLAN.md`: the exact lines, notes, controls and order. The step words are read from that file, never from the app's Package 018 code. 118,785 steps and lines went through it: 117,137 the same, 1,648 listed differences, 0 not listed. No older check was deleted or loosened. The other edits are the library counts, the drawer's list of note functions, and a version number in the Package 017 suite.
+**How the older suites run.** The suites of Packages 003 and 005 to 017 keep their expectations, and every call goes to the finished app through `tests/sil-layer17.js`. Where the finished app answers as v1.5.5-p1 did, the suite checks that answer. Where it differs, the whole answer must be the one worked out from v1.5.5-p1 and the tables of `SIL-PKG-018-PLAN.md`: the exact lines, notes, controls and order. The step words are read from that file, never from the app's Package 018 code. 118,785 steps and lines went through it: 117,136 the same, 1,649 listed differences, 0 not listed. No older check was deleted or loosened. The other edits are the library counts, the drawer's list of note functions, and a version number in the Package 017 suite.
 
 **Side by side with v1.5.5-p1.** Of Package 017's 192 everyday steps, 187 show exactly what they showed. The other five name stairs, handrails, doors or windows, which are in the approved scope. Of 688 plain foreman steps, 355 changed: the 302 by name, and 53 that are the first 21 steps and their close neighbors; 333 show exactly what they showed. None of the 355 shows a line that brings no controls, and no step of the 688 shows fewer than two hazards.
 
@@ -55,9 +55,10 @@
 
 The first commit of PR #70 (`ed0c03d`) held the first 21 steps. What changed after it:
 
-- The Product Owner added the 302 steps (§4, rows 37 to 129 of the plan, and §7).
+- The Product Owner added the 302 steps (§4, rows 37 to 130 of the plan, and §7).
 - The second reviewer found that "Remove plywood and remove drywall" lost three lines of "Remove drywall". Correct, and fixed: each removal keeps what it shows as a step of its own. The same check showed that "Remove drywall and rebar" read only the first thing, so one word now goes with both things (§5 of the plan). The next review, on `551cbb0`, found the same thing for repairs: "Repair roof and roof fan" lost the fan's maintenance lines. Fixed the same way, for every misread word. Then 920 steps with two jobs were compared with v1.5.5-p1: none loses a line that one of its jobs shows alone. What doesn't carry over is as on v1.5.5-p1: a scaffold brings its own fall lines in place of the general one, and a second thing with no row of its own ("Remove drywall and props") isn't read without its verb.
 - The third review, on `8d2281e`, found two more. Doors with springs, closers or hydraulics lost their stored energy line: those keep the whole maintenance list now, and "Repair door" offers the line as Confirm first. And where two jobs each bring a power line, the one that shows now brings the controls of both.
+- The fourth review, on `d4607af`, found two more: "Repair fence tensioner" and "Remove plywood and load bearing wall". Instead of adding one more word, a repair step now leaves the machine maintenance list only when the thing itself is what gets repaired (plan §5, Repairs), and words like "load bearing" no longer read as a job.
 
 ## 6. Still open
 

@@ -13,14 +13,15 @@ const words = x => x === '—' ? [] : x.split(', ');
 const ING = {set: 'setting', strip: 'stripping', run: 'running', mop: 'mopping', tap: 'tapping', fit: 'fitting'}, ing = v => { const p = v.split(' '); p[0] = ING[p[0]] || (/[^aeiou]e$/.test(p[0]) ? p[0].slice(0, -1) : p[0]) + 'ing'; return p.join(' '); };
 const STOP = 'of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and';
 const thing = x => { const last = / \(last word\)$/.test(x); x = x.replace(/ \(last word\)$/, ''); const r = x === 'topsoil' ? 'top ?soil' : x === 'fireproofing' ? 'fire[ -]?proofing' : x.replace(/ /g, '[ -]?'); return r + (/(?:x|ss|sh|ch)$/.test(x) ? '(?:es)?' : 's?') + '(?=\\W|$)' + (last ? '(?=\\s*(?:$|[,;&]|and\\b|then\\b))' : ''); };
+const PLACES = words(sec('A "repair" row with words in its last column needs the thing to be the last word, or to be followed by a place (', ').'));
 function matcher(r){ const doing = words(r[1].replace(/ \(first words?\)$/, '')), before = words(r[3]), after = words(r[4]);
   if(r[2] === '—') return new RegExp('(?:^|[,;&]|\\band|\\bthen)\\s*(?:' + doing.join('|') + ')(?=\\W|$)', 'i');
-  return new RegExp('\\b(?:' + doing.concat(doing.map(ing)).join('|') + ')\\s+(?:(?!(?:' + STOP + (before.length ? '|' + before.join('|') : '') + ')\\b)[\\w-]+\\s+){0,3}?(?:' + words(r[2]).map(thing).join('|') + ')' + (after.length ? '(?!\\s(?:' + after.join('|') + ')s?\\b)' : ''), 'i'); }
+  return new RegExp('\\b(?:' + doing.concat(doing.map(ing)).join('|') + ')\\s+(?:(?!(?:' + STOP + (before.length ? '|' + before.join('|') : '') + ')\\b)[\\w-]+\\s+){0,3}?(?:' + words(r[2]).map(thing).join('|') + ')' + (after.length && r[1] === 'repair' ? '(?=\\s*(?:$|[,;&]|(?:and|then)\\b|(?:' + PLACES.join('|') + ')\\b(?![^,;&]*\\b(?:' + after.join('|') + ')s?\\b)))' : after.length ? '(?!\\s(?:' + after.join('|') + ')s?\\b)' : ''), 'i'); }
 /* one word for two things, as §5 says: the word goes with each thing, unless the next part starts a job of its own */
 const quoted = (a, b) => { const p = doc.split(a); if(p.length !== 2) throw new Error('list ' + a); return p[1].split(b)[0].trim().split(', '); };
-const JOBS = new Set(quoted('Words that start a job of their own: ', '.').flatMap(v => [v, ing(v), v + v.slice(-1) + 'ing'])), PLACE = quoted('Words that start a place or a way: ', '.');
+const JOBS = new Set(quoted('Words that start a job of their own: ', '.').flatMap(v => [v, ing(v), v + v.slice(-1) + 'ing'])), PLACE = quoted('Words that start a place or a way: ', '.'), THINGS = quoted('Words that look like a job but name a thing: ', '.');
 function split(t){ const out = []; let verb = null; for(const p of t.toLowerCase().split(/[,;&+]|\band\b|\bthen\b/).map(x => x.trim().replace(/\s+/g, ' ')).filter(Boolean)){
-  const w = p.split(' '); if(JOBS.has(w[0]) && w.length > 1){ verb = w.slice(1, -1).some(x => PLACE.includes(x)) ? null : w[0]; out.push(p); } else if(verb && w.length <= 3) out.push(verb + ' ' + p); else { verb = null; out.push(p); } }
+  const w = p.split(' '); if(JOBS.has(w[0]) && w.length > 1 && !THINGS.some(x => p.startsWith(x))){ verb = w.slice(1, -1).some(x => PLACE.includes(x)) ? null : w[0]; out.push(p); } else if(verb && w.length <= 5) out.push(verb + ' ' + p); else { verb = null; out.push(p); } }
   return out.length > 1 ? out : []; }
 module.exports = function(E, quiet){
   const H = i => { if(!E.SIL_HZ[i]) throw new Error('no hazard ' + i); return E.SIL_HZ[i].t; }, name = x => { const m = x.match(/^(H-[A-Z]+-\d{3})/); return m ? H(m[1]) : x.replace(/^"|"$/g, ''); };
