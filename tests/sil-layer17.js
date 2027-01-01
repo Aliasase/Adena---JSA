@@ -21,7 +21,7 @@ function matcher(r){ const doing = words(r[1].replace(/ \(first words?\)$/, ''))
 const quoted = (a, b) => { const p = doc.split(a); if(p.length !== 2) throw new Error('list ' + a); return p[1].split(b)[0].trim().split(', '); };
 const JOBS = new Set(quoted('Words that start a job of their own: ', '.').flatMap(v => [v, ing(v), v + v.slice(-1) + 'ing'])), PLACE = quoted('Words that start a place or a way: ', '.'), THINGS = quoted('Words that look like a job but name a thing: ', '.');
 function split(t){ const out = []; let verb = null; for(const p of t.toLowerCase().split(/[,;&+]|\band\b|\bthen\b/).map(x => x.trim().replace(/\s+/g, ' ')).filter(Boolean)){
-  const w = p.split(' '); if(JOBS.has(w[0]) && w.length > 1 && !THINGS.some(x => p.startsWith(x))){ verb = w.slice(1, -1).some(x => PLACE.includes(x)) ? null : w[0]; out.push(p); } else if(verb && w.length <= 5) out.push(verb + ' ' + p); else { verb = null; out.push(p); } }
+  const w = p.split(' '); if(JOBS.has(w[0]) && w.length > 1 && !THINGS.some(x => p.startsWith(x))){ verb = w.slice(1, -1).some(x => PLACE.includes(x)) ? null : ['up', 'out', 'down'].includes(w[1]) && w.length > 2 ? w[0] + ' ' + w[1] : w[0]; out.push(p); } else if(verb && w.length <= 5) out.push(verb + ' ' + p); else { verb = null; out.push(p); } }
   return out.length > 1 ? out : []; }
 module.exports = function(E, quiet){
   const H = i => { if(!E.SIL_HZ[i]) throw new Error('no hazard ' + i); return E.SIL_HZ[i].t; }, name = x => { const m = x.match(/^(H-[A-Z]+-\d{3})/); return m ? H(m[1]) : x.replace(/^"|"$/g, ''); };

@@ -10806,12 +10806,12 @@ var SIL_P18_NEW = {}; [['H-RF-001', '771'], ['H-RF-002', '772 133 134 270'], ['H
 /* two things after one word: "Remove drywall and rebar" is also read as "remove drywall" and "remove rebar", unless the next part starts with a word for a job of its own */
 var SIL_P18_VERB = {}; 'apply assemble backfill bolt brace build carry caulk charge check clean climb compact connect cut deliver demo demolish dig disconnect dismantle drain drill drive dump enter erect excavate fabricate fill fit flush form frame grade grind grout hang haul hoist insert inspect install insulate lay lift load lock lower measure mix mount move operate paint patch place position pour prep prime pull pump push raise rebuild recharge recover remove repair replace rig sand scrape seal secure set sort splice stack stage store strip sweep take tear terminate test tie tighten torque transport trim unbolt unload use wash weld wire work'.split(' ').forEach(function(v){ SIL_P18_VERB[v] = SIL_P18_VERB[(/[^aeiou]e$/.test(v) ? v.slice(0, -1) : v) + 'ing'] = SIL_P18_VERB[v + v.slice(-1) + 'ing'] = true; });
 /* words that look like a job but name a thing: "Remove plywood and load bearing wall" */
-var SIL_P18_THING = /^(?:load bearing|lift station|grade beam|tie beam|drain pipe|drain line|drain tile|wire mesh|wire rope|wire tray|form board|frame wall|drill pipe|weld plate|paint booth|work platform)/;
+var SIL_P18_THING = /^(?:load bearing|work areas?|work zones?|lift station|grade beam|tie beam|drain pipe|drain line|drain tile|wire mesh|wire rope|wire tray|form board|frame wall|drill pipe|weld plate|paint booth|work platform)/;
 function silP18Parts(t){
   var out = [], verb = '';
   t.toLowerCase().split(/\s*(?:[,;&+]|\b(?:and|then)\b)\s*/).forEach(function(p){
     var w = p.trim().split(/\s+/); if(!w[0]) return;
-    if(w.length > 1 && SIL_P18_VERB[w[0]] && !SIL_P18_THING.test(w.join(' '))){ verb = / (?:near|next|beside|on|in|at|with|from|to|over|under|above|below|inside|around|by|using|for|into|onto|off|against|behind|between|along|across|through|without) /.test(p) ? '' : w[0]; out.push(w.join(' ')); }
+    if(w.length > 1 && SIL_P18_VERB[w[0]] && !SIL_P18_THING.test(w.join(' '))){ verb = / (?:near|next|beside|on|in|at|with|from|to|over|under|above|below|inside|around|by|using|for|into|onto|off|against|behind|between|along|across|through|without) /.test(p) ? '' : ((/^[a-z]+ (?:up|out|down)(?= )/.exec(w.join(' ')) || [w[0]])[0]); out.push(w.join(' ')); }
     else if(verb && w.length < 6) out.push(verb + ' ' + w.join(' ')); else { verb = ''; out.push(w.join(' ')); }
   });
   return out.length > 1 ? out : [];
