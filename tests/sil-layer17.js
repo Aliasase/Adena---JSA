@@ -10,40 +10,59 @@ const doc = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-018-PLAN.md'), '
 const sec = (a, b) => { const p = doc.split(a); if(p.length !== 2) throw new Error('section ' + a); return p[1].split(b)[0]; };
 const table = (t, n, head) => t.split('\n').filter(l => /^\| /.test(l)).map(l => l.slice(2, -2).split(' | ').map(x => x.trim())).filter(r => r.length === n && r[0] !== head);
 const words = x => x === '—' ? [] : x.split(', ');
-const ING = {set: 'setting', strip: 'stripping'}, ing = v => { const p = v.split(' '); p[0] = ING[p[0]] || (/[^aeiou]e$/.test(p[0]) ? p[0].slice(0, -1) : p[0]) + 'ing'; return p.join(' '); };
+const ING = {set: 'setting', strip: 'stripping', run: 'running', mop: 'mopping', tap: 'tapping', fit: 'fitting'}, ing = v => { const p = v.split(' '); p[0] = ING[p[0]] || (/[^aeiou]e$/.test(p[0]) ? p[0].slice(0, -1) : p[0]) + 'ing'; return p.join(' '); };
 const STOP = 'of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and';
-const thing = x => { const last = / \(last word\)$/.test(x); x = x.replace(/ \(last word\)$/, ''); const r = x === 'topsoil' ? 'top ?soil' : x === 'fireproofing' ? 'fire[ -]?proofing' : x.replace(/ /g, '[ -]?'); return r + '(?:s|es)?(?=\\W|$)' + (last ? '(?=\\s*(?:$|[,;&]|and\\b|then\\b))' : ''); };
-function matcher(r){ const doing = words(r[1].replace(/ \(first word\)$/, '')), before = words(r[3]), after = words(r[4]);
+const thing = x => { const last = / \(last word\)$/.test(x); x = x.replace(/ \(last word\)$/, ''); const r = x === 'topsoil' ? 'top ?soil' : x === 'fireproofing' ? 'fire[ -]?proofing' : x.replace(/ /g, '[ -]?'); return r + (/(?:x|ss|sh|ch)$/.test(x) ? '(?:es)?' : 's?') + '(?=\\W|$)' + (last ? '(?=\\s*(?:$|[,;&]|and\\b|then\\b))' : ''); };
+function matcher(r){ const doing = words(r[1].replace(/ \(first words?\)$/, '')), before = words(r[3]), after = words(r[4]);
   if(r[2] === '—') return new RegExp('(?:^|[,;&]|\\band|\\bthen)\\s*(?:' + doing.join('|') + ')(?=\\W|$)', 'i');
   return new RegExp('\\b(?:' + doing.concat(doing.map(ing)).join('|') + ')\\s+(?:(?!(?:' + STOP + (before.length ? '|' + before.join('|') : '') + ')\\b)[\\w-]+\\s+){0,3}?(?:' + words(r[2]).map(thing).join('|') + ')' + (after.length ? '(?!\\s(?:' + after.join('|') + ')s?\\b)' : ''), 'i'); }
+/* one word for two things, as §5 says: the word goes with each thing, unless the next part starts a job of its own */
+const quoted = (a, b) => { const p = doc.split(a); if(p.length !== 2) throw new Error('list ' + a); return p[1].split(b)[0].trim().split(', '); };
+const JOBS = new Set(quoted('Words that start a job of their own: ', '.').flatMap(v => [v, ing(v), v + v.slice(-1) + 'ing'])), PLACE = quoted('Words that start a place or a way: ', '.');
+function split(t){ const out = []; let verb = null; for(const p of t.toLowerCase().split(/[,;&+]|\band\b|\bthen\b/).map(x => x.trim().replace(/\s+/g, ' ')).filter(Boolean)){
+  const w = p.split(' '); if(JOBS.has(w[0]) && w.length > 1){ verb = w.slice(1, -1).some(x => PLACE.includes(x)) ? null : w[0]; out.push(p); } else if(verb && w.length <= 3) out.push(verb + ' ' + p); else { verb = null; out.push(p); } }
+  return out.length > 1 ? out : []; }
 module.exports = function(E, quiet){
   const H = i => { if(!E.SIL_HZ[i]) throw new Error('no hazard ' + i); return E.SIL_HZ[i].t; }, name = x => { const m = x.match(/^(H-[A-Z]+-\d{3})/); return m ? H(m[1]) : x.replace(/^"|"$/g, ''); };
   const OLD = {}; table(sec('## 8. Controls of the old library', '## 9. '), 2, 'No.').forEach(r => { OLD[r[0]] = r[1]; });
   const ctl = x => x.split('; ').map(c => { const v = OLD[c] || E.SIL_DATA.controls[c]; if(!v) throw new Error('no control ' + c); return v; }), CF = 'Confirm first: ', cf = x => x === 'Definite' ? '' : CF + x;
   const ROWS = {}; sec('## 4. The lines, row by row', '## 5. ').split('**Row ').slice(1).forEach(p => { ROWS[p.split('.')[0]] = table(p, 3, 'Line').filter(r => !/^-+$/.test(r[0])).map(r => ({h: name(r[0]), note: cf(r[1]), c: ctl(r[2])})); });
-  const WORK = table(sec('## 5. Steps that count as the same work', '## 6. '), 5, 'Row').filter(r => /^\d+$/.test(r[0])).map(r => ({row: r[0], out: r[1] === 'remove', rx: matcher(r)})), PLAIN = Object.keys(ROWS).find(k => !WORK.some(w => w.row === k));
+  const WORK = table(sec('## 5. Steps that count as the same work', '## 6. '), 5, 'Row').filter(r => /^\d+$/.test(r[0])).map(r => ({row: r[0], mend: /\brepair\b/.test(r[1]) && matcher([r[0], 'repair'].concat(r.slice(2))), out: words(r[1]).includes('remove'), rx: matcher(r)})), PLAIN = Object.keys(ROWS).find(k => !WORK.some(w => w.row === k));
   const OWN = {}; table(sec('## 2. New hazards', '## 3. '), 3, 'ID').filter(r => /^H-/.test(r[0])).forEach(r => { OWN[H(r[0])] = ctl(r[2]); });
+  const FIX = table(sec('| Do (controls only) |', '| Old line with no controls'), 4, '').filter(r => !/^-/.test(r[0]) && r[0] !== 'To').map(r => matcher([''].concat(r))), BARE = {}; table(sec('| Old line with no controls in Package 017 | Controls |', '## 8. '), 2, '').filter(r => /^"/.test(r[0])).forEach(r => { BARE[E.silNorm(name(r[0]))] = ctl(r[1]); });
   const TAKE = table(sec('## 6. Lines that come off', '## 7. '), 4, '#').filter(r => /^T-/.test(r[0])).map(r => ({id: r[0], lines: r[2].split('; ').map(name)}));
   /* an older check set blanks out the notes of its own layer. The finished app is always asked with its own note functions in place */
   const NOTES = Object.keys(E).filter(k => /^sil.*Notes\d*$/.test(k) && typeof E[k] === 'function').map(k => [k, E[k]]), real = f => (...a) => { const now = NOTES.map(x => E[x[0]]); NOTES.forEach(x => { E[x[0]] = x[1]; }); try{ return f(...a); } finally{ NOTES.forEach((x, i) => { E[x[0]] = now[i]; }); } };
-  const keep = f => { const m = {}; return x => m['$' + x] || (m['$' + x] = f(x)); }, before = keep(real(E.silHazards17)), notes17 = keep(real(E.silP17Notes)), controls17 = real(E.silControls17), POWER = ['H-SW-004', 'H-RH-044', 'H-FP-019', 'H-DR-003'].map(H), FALL = H('H-BT-017');
+  const keep = f => { const m = {}; return x => m['$' + x] || (m['$' + x] = f(x)); }, before = keep(real(E.silHazards17)), notes17 = keep(real(E.silP17Notes)), controls17 = real(E.silControls17), parts = real(E.silP15Build), POWER = ['H-SW-004', 'H-RH-044', 'H-FP-019', 'H-DR-003'].map(H), FALL = H('H-BT-017');
   /* the misread word, and the same step without it */
-  const WORD = {'T-1': [/\bremov(?:e|ing)\b/gi, 'handle'], 'T-2': [/\brepair(?:ing)?(?=\s+(?:(?!(?:of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and)\b)[\w-]+\s+){0,3}?roof(?:ing)?(?:\s*(?:$|[,;&]|and\b|then\b)|\s+leaks?\b))/gi, 'patch'], 'T-3': [/\bstorm(?= ?(?:drains?|sewers?|pipes?|lines?|water)\b)/gi, ''], 'T-4': [/\b(remov(?:e|ing)\s+(?:[\w-]+\s+){0,2}?)sealants?\b/gi, '$1joint filler']};
+  const pipe = sec('The "repair" rows of §5, except row ', '. "Repair roof"'), MEND = WORK.filter(w => w.mend && w.row !== pipe).map(w => new RegExp(w.mend.source, 'gi')), near = '((?:[\\w-]+\\s+){0,2}?)';
+  const swap = (a, b) => t => t.replace(new RegExp(a, 'gi'), b), WORD = {
+    'T-1': swap('\\bremov(?:e|ing)\\b', 'handle'),
+    'T-2': t => MEND.reduce((x, rx) => x.replace(rx, m => 'patch' + m.replace(/^repair(?:ing)?/i, '')), t),
+    'T-3': t => swap('\\bradiant heat\\b', 'radiant')(swap('\\bstorm(?= ?(?:drain|sewer|pipe|line)s?\\b| ?water\\b)', '')(t)),
+    'T-4': swap('\\b(remov(?:e|ing)\\s+)' + near + 'sealants?\\b', '$1$2joint filler'),
+    'T-5': swap('\\b(appl(?:y|ying)\\s+)' + near + 'sealants?\\b', '$1$2coating'),
+    'T-6': t => swap('\\bsandblast(?:ing)?(?=\\s+(?:[\\w-]+\\s+){0,2}?(?:steel|beams?|columns?)\\b)', 'clean')(swap('\\b(install(?:ing)?\\s+)' + near + 'bench(?:es)?\\b', '$1$2seats')(t)),
+    'T-7': swap('\\b(install(?:ing)?\\s+)' + near + 'blocking\\b', '$1$2backing'),
+    'T-8': swap('\\baccess panels?\\b', 'access hatch')};
   const memo = {};
   function listed(text){ const t = (text || '').trim(); if(memo['$' + t]) return memo['$' + t]; const was = before(t), old = notes17(t);
-    let gone = []; TAKE.forEach(o => { const w = WORD[o.id], rest = t.replace(w[0], w[1]); if(rest === t) return; const still = before(rest); let g = was.filter(h => o.lines.includes(h) && !still.includes(h)); if(o.id === 'T-1' && !g.includes('Unstable structure during phased demo')) g = []; if(o.id === 'T-1' && g.length) gone.whole = true; gone.push(...g); });
-    const rows = []; WORK.forEach(w => { if(w.rx.test(t) && !rows.includes(w.row)) rows.push(w.row); }); const out18 = WORK.some(w => w.out && rows.includes(w.row)); if(gone.whole && !out18) rows.push(PLAIN);
+    let gone = []; TAKE.forEach(o => { const rest = WORD[o.id](t); if(rest === t) return; const still = before(rest); let g = was.filter(h => o.lines.includes(h) && !still.includes(h)); if(o.id === 'T-1' && !g.includes('Unstable structure during phased demo')) g = []; if(o.id === 'T-1' && g.length) gone.whole = true; gone.push(...g); });
+    const rows = [], two = split(t), pulls = two.filter(x => /^remov/.test(x)); WORK.forEach(w => { if([t].concat(two).some(x => w.rx.test(x)) && !rows.includes(w.row)) rows.push(w.row); }); const out18 = WORK.some(w => w.out && rows.includes(w.row)); if(gone.whole && (!out18 || pulls.some(x => before(x).includes('Unstable structure during phased demo') && !WORK.some(w => w.out && w.rx.test(x))))) rows.push(PLAIN);
     if(!rows.length && gone.length === was.length) gone = [];
     const list = was.filter(h => !gone.includes(h)).map(h => ({h: h, note: old[h] || ''})), fresh = {}, extra = {}; if(!rows.length && !gone.length) return memo['$' + t] = {same: true, list: list, fresh: fresh, extra: extra};
+    /* two removals in one step: what one of them shows as a step of its own, without the old list, stays, as it is there */
+    const both = []; if(gone.whole){ const p = parts(t); [...new Set(pulls.concat((p ? p.f.jobs : []).map(j => j.raw)))].forEach(x => { const l = before(x), n = notes17(x); if(!l.includes('Unstable structure during phased demo')) gone.forEach(h => { if(l.includes(h)) both.push({h: h, note: n[h] || '', c: controls17(h, x)}); }); }); }
     const access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(i => list.some(r => r.h === H(i)));
-    rows.forEach(id => ROWS[id].forEach(r => { if(access && r.h === FALL && r.note === CF + 'only if you could fall to a lower level') return; const at = list.find(x => x.h === r.h); if(!at && POWER.includes(r.h) && list.some(x => POWER.includes(x.h))) return;
+    [both].concat(rows.map(id => ROWS[id])).forEach(R => R.forEach(r => { if(access && r.h === FALL && r.note === CF + 'only if you could fall to a lower level') return; const at = list.find(x => x.h === r.h); if(!at && POWER.includes(r.h) && list.some(x => POWER.includes(x.h))) return;
       if(at){ if(!r.note) at.note = ''; } else list.push({h: r.h, note: r.note}); const c = fresh[r.h] || extra[r.h] || (at ? extra[r.h] = [] : fresh[r.h] = []); r.c.forEach(x => { if(!c.includes(x)) c.push(x); }); }));
     const sorted = list.filter(r => !r.note).concat(list.filter(r => r.note)), at = sorted.findIndex(r => r.note && fresh[r.h] && POWER.includes(r.h)); if(at >= 0){ const line = sorted.splice(at, 1)[0]; sorted.splice(Math.min(sorted.filter(r => !r.note).length, 9), 0, line); }
     return memo['$' + t] = {list: sorted, fresh: fresh, extra: extra}; }
-  const uniq = l => { const seen = {}; return l.filter(x => { const k = E.silNorm(x); return k && !seen[k] && (seen[k] = true); }); }, PUMP = /\b(?:repair|remov)(?:e|ing)?\s+(?:(?!(?:of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and|concrete)\b)[\w-]+\s+){0,3}?pumps?(?=\W|$)/i;
+  const uniq = l => { const seen = {}; return l.filter(x => { const k = E.silNorm(x); return k && !seen[k] && (seen[k] = true); }); };
+  const gains = t => [t || ''].concat(split(t || '')).some(x => FIX.some(f => f.test(x))), bare = (l, t) => { const c = E.SIL_P17_EMPTY_BY[E.silNorm(l)]; return c ? E.silP17Ctl(E.silP17Val(c, (t || '').trim())) : BARE[E.silNorm(l)] || []; };
   /* the controls of one line, or null when Package 018 adds nothing to it */
   function one(l, t){ const a = listed(t), h = Object.keys(a.fresh).concat(Object.keys(a.extra)).find(x => E.silNorm(x) === E.silNorm(l)); if(h && a.fresh[h]) return a.fresh[h]; const mine = Object.keys(OWN).find(x => E.silNorm(x) === E.silNorm(l)); if(mine) return OWN[mine]; const was = controls17(l, t); if(h) return uniq(was.concat(a.extra[h]));
-    const c = E.SIL_P17_EMPTY_BY[E.silNorm(l)]; return !was.length && c && (!a.same || PUMP.test(t || '')) && a.list.some(r => E.silNorm(r.h) === E.silNorm(l)) ? E.silP17Ctl(E.silP17Val(c, (t || '').trim())) : null; }
+    return !was.length && bare(l, t).length && (!a.same || gains(t)) && a.list.some(r => E.silNorm(r.h) === E.silNorm(l)) ? bare(l, t) : null; }
   function controls(text, t){ const out = []; let run = []; const flush = () => { if(run.length) out.push(...controls17(run.join('\n'), t)); run = []; }; (text || '').split('\n').forEach(l => { if(!E.silNorm(l)) return; const c = one(l, t); if(c){ flush(); out.push(...c); } else run.push(l); }); flush(); return uniq(out); }
   const now = real(E.getSuggestions), p18 = real(E.silP18ConfirmNotes), bad = [], seen = {}; let n = 0, equal = 0;
   const diff = (is, want, what) => { const lost = want.filter(x => !is.includes(x)), more = is.filter(x => !want.includes(x)), why = lost.map(x => 'lost ' + what + ' ' + x).concat(more.map(x => 'shows ' + what + ' ' + x + ', not listed')); if(!why.length && is.join('\n') !== want.join('\n')) why.push('shows its ' + what + 's in another order or twice'); return why; };
@@ -51,11 +70,11 @@ module.exports = function(E, quiet){
   E.getSuggestions = (kind, text, o) => { const t = (o || {}).task, k = kind + '|' + text + '|' + t; if(seen[k]) return seen[k].slice(); n++;
     const is = now(kind, text, o), was = kind === 'hazard' ? before(text || '') : (text || '').trim() ? controls17(text, t) : [], own = kind === 'hazard' ? p18(text) : {}, old = kind === 'hazard' ? notes17(text || '') : {}; let out = is;
     /* the finished app is held to the list on every call, also where it still gives the old answer */
-    const same = is.join('\n') === was.join('\n') && Object.keys(own).every(h => (own[h] || '') === (old[h] || '')), none = listed(kind === 'hazard' ? text : t).same && !Object.keys(OWN).some(h => (text || '').includes(h)) && !(kind === 'control' && PUMP.test(t || ''));
+    const same = is.join('\n') === was.join('\n') && Object.keys(own).every(h => (own[h] || '') === (old[h] || '')), none = listed(kind === 'hazard' ? text : t).same && !Object.keys(OWN).some(h => (text || '').includes(h)) && !(kind === 'control' && gains(t));
     const why = same && none ? [] : verdict(kind, text, t, is); if(why.length) bad.push((t === undefined || kind === 'hazard' ? text : t + ' > ' + text) + ' :: ' + why.join('; ')); else { if(same) equal++; out = was; }
     seen[k] = out; return out.slice(); };
   E.silP18ConfirmNotes = () => ({});
-  const plain = x => x.replace(/ \((?:first|last) word\)$/, ''), steps = () => [...new Set([].concat(...table(sec('## 5. Steps that count as the same work', '## 6. '), 5, 'Row').filter(r => /^\d+$/.test(r[0])).map(r => r[2] === '—' ? words(r[1]).map(plain) : [].concat(...words(r[1]).map(d => words(r[2]).map(x => plain(d) + ' ' + plain(x)))))).map(x => x[0].toUpperCase() + x.slice(1)))];
+  const plain = x => x.replace(/ \((?:first|last) words?\)$/, ''), steps = () => [...new Set([].concat(...table(sec('## 5. Steps that count as the same work', '## 6. '), 5, 'Row').filter(r => /^\d+$/.test(r[0])).map(r => r[2] === '—' ? words(r[1]).map(plain) : [].concat(...words(r[1]).map(d => words(r[2]).map(x => plain(d) + ' ' + plain(x)))))).map(x => x[0].toUpperCase() + x.slice(1)))];
   const api = {steps: steps, bad: bad, listed: listed, controls: controls, verdict: verdict, ROWS: ROWS, TAKE: TAKE, stats: () => ({n: n, equal: equal})}; if(quiet) return api;
   process.on('exit', () => { console.log('Package 018 against v1.5.5: ' + n + ' steps and lines, ' + equal + ' the same, ' + (n - equal - bad.length) + ' listed differences, ' + bad.length + ' not listed'); bad.slice(0, 40).forEach(x => console.log('  ✗ ' + x)); if(bad.length) process.exitCode = 1; });
   return api;
