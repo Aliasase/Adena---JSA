@@ -39,7 +39,7 @@
 | E-3 | "Frame floor" shows the open edge and floor openings as definite, and "Frame roof" the roof edge and the collapse of a roof that isn't braced yet | The edge and the openings are part of the work |
 | E-4 | "Enter storm drain" shows the confined space lines of "Enter manhole" as definite. Today they are Confirm first | Going into a storm drain is going into a confined space. Once the weather lines are off, nothing definite would be left |
 | E-5 | "Clean storm drain" and "Install storm drain" are in, because they show the same eight weather lines for the same reason | The word is "storm drain". Without them the same misreading would stay on two plain steps |
-| E-6 | The old demolition list comes off every plain "Remove" step that Package 015 doesn't cover, not only the two named. Steps with their own row get it. Any other gets row 129, which is what Package 015 approved for "Remove scenery", plus two Confirm first electrical lines | In Package 017 the review said that giving a false match controls doesn't make it applicable. Here the list goes, and approved removal lines take its place. "Demo" steps are not touched |
+| E-6 | The old demolition list comes off every plain "Remove" step that Package 015 doesn't cover, not only the two named. Steps with their own row get it. Any other gets row 130, which is what Package 015 approved for "Remove scenery", plus two Confirm first electrical lines | In Package 017 the review said that giving a false match controls doesn't make it applicable. Here the list goes, and approved removal lines take its place. "Demo" steps are not touched |
 | E-7 | "Hidden utilities in walls and floors", "Falling debris from demolition" and "Lead or asbestos in older structures" are in the old list and in the lines Package 015 approved. Where a row has one, it shows with that package's note and controls | Same words, but the approved version has controls and says when it applies |
 | E-8 | "Repair roof" loses nine machine maintenance lines, lockout and rotating parts among them, and gains roof lines. A roof fan or hatch is not read as the roof, and a machine on a roof ("Repair AC unit on roof") keeps its maintenance lines | The app read "repair" as working on a machine |
 | E-9 | On the steps of this package, and on repairing or removing a pump, a line that brings nothing brings the controls Package 017 approved for that line in its §5, Part C. No other step changes | The Product Owner was told that these steps have hazards with no controls |
@@ -47,7 +47,7 @@
 | E-11 | A step is never left empty by a take-off. "Work near storm drain" keeps its weather lines | The Product Owner's rule of December 19: when wording is ambiguous, keep the hazards |
 | E-12 | The 302 steps are grouped by kind of work, and each group borrows from the approved step most like it ("from" in §4). Own lines are added only where that step misses something, and reuse approved controls | No approved text is changed, and nearly nothing new has to be reviewed word by word |
 | E-13 | The same words cover close neighbors that were not in the check, such as "Hang mirrors" or "Install steel ramp" next to a named step | A word list that fits only the exact step would leave the next foreman's wording empty |
-| E-14 | "Repair" on a boiler, conveyor, elevator, pipe, leak, tank, valve or pump keeps the machine maintenance list and gains the missing controls. Every other repair in the list loses it and gets the lines of the install step. If a machine is named with the thing ("Repair loader door"), nothing comes off | Those eight hold stored energy or pressure. A fence, a wall or a stair does not. Doors, gates and lights keep electrical lines as Confirm first |
+| E-14 | "Repair" on a boiler, conveyor, elevator, pipe, leak, tank, valve or pump keeps the machine maintenance list and gains the missing controls. Every other repair in the list loses it and gets the lines of the install step. If a machine is named with the thing ("Repair loader door"), nothing comes off | Those eight hold stored energy or pressure. A fence, a wall or a stair does not. Doors, gates and lights keep electrical lines as Confirm first, and a door its stored energy line. Overhead, garage, roll-up, spring and hydraulic doors keep the whole list |
 | E-15 | "Sandblast steel" and "Install benches" lose the quarry lines, "Install radiant heat" the weather lines, "Apply sealant" the pump seal lines, "Install blocking" the masonry lines and "Install access panels" the electrical panel lines (T-3, T-5 to T-8). Each gets lines of its own | The app misread "blast", "bench", "heat", "sealant", "block" and "panel" |
 | E-16 | Seven old lines bring no controls on some steps, and Package 017 has none for them ("Power line contact", "Ground bearing failure under outriggers" and five more). They get approved controls, on the steps of this package only (§7) | Needed for "Inspect crane", "Set up crane", "Install rigging" and the like |
 | E-17 | "Work alone" gets one new hazard, H-WA-001, and one new control, C-000776 | No approved record says that no one is there to help |
@@ -80,7 +80,7 @@ Who may service refrigerant is a certification matter (EPA section 608) and stay
 
 ## 4. The lines, row by row
 
-Every line picked alone brings the controls in its row, in this order. O-numbers are controls of the old library, written out in §8. If the step already shows a line, it stays once, keeps its controls, and gains any that are missing; it is definite if either place says so. A step that already shows an overhead power line gets no second one. If the step names a ladder, scaffold or aerial lift that brings its own fall lines, the general "only if you could fall to a lower level" line is left out.
+Every line picked alone brings the controls in its row, in this order. O-numbers are controls of the old library, written out in §8. If the step already shows a line, it stays once, keeps its controls, and gains any that are missing; it is definite if either place says so. A step that already shows an overhead power line gets no second one, and the line that is there also brings the controls of the second. If the step names a ladder, scaffold or aerial lift that brings its own fall lines, the general "only if you could fall to a lower level" line is left out.
 
 **Row 1. Set poles**
 
@@ -759,7 +759,29 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 42. Install whiteboard** *(from "Install cabinets")*
+**Row 42. Repair door** *(from "Install cabinets")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| "Cuts and lacerations" | Definite | C-000654 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-DF-013 Contact with concealed energized conductors when drilling or fastening into walls, floors, slabs, ceilings or equipment | only if you drill or fasten into an existing wall, floor or ceiling | C-000301; C-000302; C-000303; C-000304 |
+| H-DF-014 Release of contents from concealed or adjacent piping, process lines or equipment damaged by drilling or fastening | only if you drill or fasten into an existing wall, floor or ceiling | C-000301; C-000302; C-000303; C-000304; C-000305 |
+| H-DF-024 Anchor failure or pullout from incorrect selection, installation, curing or substrate | only if it hangs from or is held by anchors | C-000338; C-000339; C-000341 |
+| H-DF-017 Respirable crystalline silica exposure | only if you cut, grind or sand concrete, stone, mortar or tile | C-000314; C-000315; C-000318; C-000319; C-000396; C-000164 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+| "Stored energy release (hydraulic, pneumatic, gravity, spring)" | only if it has a spring, a closer or a weight that holds it | C-000734; C-000732; C-000733; C-000242 |
+| "Unexpected energization" | only if it has power to it | C-000732; C-000734; C-000733; C-000242; C-000628; C-000741 |
+| "Electrical shock" | only if it has power to it | C-000628; C-000741; C-000242 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+
+**Row 43. Install whiteboard** *(from "Install cabinets")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -779,7 +801,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 43. Assemble furniture** *(from "Move furniture")*
+**Row 44. Assemble furniture** *(from "Move furniture")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -796,7 +818,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 44. Install trim** *(from "Install flooring")*
+**Row 45. Install trim** *(from "Install flooring")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -813,7 +835,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there is a floor opening | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 
-**Row 45. Install ceiling** *(from "Hang ceiling grid")*
+**Row 46. Install ceiling** *(from "Hang ceiling grid")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -826,7 +848,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
-**Row 46. Repair drywall** *(from "Hang drywall")*
+**Row 47. Repair drywall** *(from "Hang drywall")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -838,7 +860,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
 | "Ergonomic strain from overhead work" | Definite | C-000763 |
 
-**Row 47. Install firestop** *(from "Install fire caulk")*
+**Row 48. Install firestop** *(from "Install fire caulk")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -848,7 +870,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
-**Row 48. Stain wood** *(from "Apply coating")*
+**Row 49. Stain wood** *(from "Apply coating")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -860,7 +882,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Ventilation deficiency" | Definite | C-000336; C-000334; C-000164; C-000174 |
 | "Slip hazard from spilled coating" | Definite | O-52; O-53; O-54; O-55; O-56; O-57; O-58; O-59; O-14; O-15; O-16; O-17; O-18; O-19 |
 
-**Row 49. Sand wood**
+**Row 50. Sand wood**
 
 | Line | When | Controls |
 |---|---|---|
@@ -870,7 +892,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 | "Ergonomic strain from overhead work" | only if you work overhead or in an awkward position | C-000763 |
 
-**Row 50. Fabricate steel** *(from "Weld steel" and "Cut steel" and "Grind steel")*
+**Row 51. Fabricate steel** *(from "Weld steel" and "Cut steel" and "Grind steel")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -906,7 +928,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
 
-**Row 51. Fit steel**
+**Row 52. Fit steel**
 
 | Line | When | Controls |
 |---|---|---|
@@ -925,7 +947,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 
-**Row 52. Load steel** *(from "Unload steel")*
+**Row 53. Load steel** *(from "Unload steel")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -940,7 +962,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-015 Load or structural member moving, tipping or collapsing when the rigging is slackened or released | only if you hoist it | C-000472; C-000473; C-000474 |
 | "Struck-by from equipment" | only if equipment is working nearby | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 
-**Row 53. Install catwalk** *(from "Install platform")*
+**Row 54. Install catwalk** *(from "Install platform")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -956,7 +978,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if you work off the ground | C-000047; C-000108; C-000045; C-000046 |
 | H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there are openings in the deck or floor | C-000556; C-000555; C-000551; C-000552; C-000553; C-000039; C-000042; C-000043; C-000044 |
 
-**Row 54. Install angle iron** *(from "Install pipe supports")*
+**Row 55. Install angle iron** *(from "Install pipe supports")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -972,7 +994,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 55. Install handrail**
+**Row 56. Install handrail**
 
 | Line | When | Controls |
 |---|---|---|
@@ -989,7 +1011,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
-**Row 56. Remove handrail**
+**Row 57. Remove handrail**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1006,7 +1028,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 | "Lead or asbestos in older structures" | only if the site survey found it or nobody has checked. Check the survey before you disturb anything | C-000322; C-000323; C-000324 |
 
-**Row 57. Remove screws** *(from "Remove bolts")*
+**Row 58. Remove screws** *(from "Remove bolts")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1019,7 +1041,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-009 Loss of balance when a fastener breaks free or a tool slips | Definite | C-000022; O-14; O-15; O-16; O-17; O-18; O-19 |
 | H-BT-011 Bolt snapping, or a seized nut breaking loose suddenly under applied force | Definite | C-000027; C-000028; C-000022 |
 
-**Row 58. Build stairs**
+**Row 59. Build stairs**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1039,7 +1061,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 | H-FP-010 Fall on stairs, ramps or landings, or from stairs with missing rails or treads | Definite | C-000588; C-000589; C-000557; C-000587 |
 
-**Row 59. Repair concrete** *(from "Patch concrete")*
+**Row 60. Repair concrete** *(from "Patch concrete")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1052,7 +1074,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Musculoskeletal strain" | Definite | C-000763; C-000697 |
 | H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; C-000329 |
 
-**Row 60. Pour walls** *(from "Pour concrete")*
+**Row 61. Pour walls** *(from "Pour concrete")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1067,7 +1089,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Musculoskeletal strain" | Definite | C-000763; C-000697 |
 | H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; C-000329 |
 
-**Row 61. Install sidewalk** *(from "Form curb" and "Pour concrete")*
+**Row 62. Install sidewalk** *(from "Form curb" and "Pour concrete")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1088,7 +1110,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 
-**Row 62. Form sidewalk** *(from "Form curb")*
+**Row 63. Form sidewalk** *(from "Form curb")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1097,7 +1119,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FW-004 Back or shoulder strain from lifting, carrying or positioning forms and lumber | Definite | C-000655 |
 | H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000376 |
 
-**Row 63. Set embeds**
+**Row 64. Set embeds**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1110,7 +1132,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 
-**Row 64. Install car stops** *(from "Install barricades")*
+**Row 65. Install car stops** *(from "Install barricades")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1127,7 +1149,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 65. Install bollards** *(from "Install fence")*
+**Row 66. Install bollards** *(from "Install fence")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1152,7 +1174,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 66. Install culvert** *(from "Lay underground pipe")*
+**Row 67. Install culvert** *(from "Lay underground pipe")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1178,7 +1200,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 
-**Row 67. Directional drill** *(from "Auger holes")*
+**Row 68. Directional drill** *(from "Auger holes")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1197,7 +1219,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 
-**Row 68. Place riprap** *(from "Spread gravel")*
+**Row 69. Place riprap** *(from "Spread gravel")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1214,7 +1236,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Backing hazard" | only if a machine is moving or working nearby | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 | H-HW-029 Flying particles, sparks and fragments | only if you break or cut it | C-000054; C-000055 |
 
-**Row 69. Install geotextile** *(from "Spread gravel")*
+**Row 70. Install geotextile** *(from "Spread gravel")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1231,7 +1253,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Falls into open excavation" | only if you work in or next to an open excavation | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Underground utility strike (gas, electric, water, communications)" | only if you dig, or drive anything into the ground | O-1; O-2 |
 
-**Row 70. Plant trees** *(from "Spread topsoil")*
+**Row 71. Plant trees** *(from "Spread topsoil")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1248,7 +1270,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Falls into open excavation" | only if you work in or next to an open excavation | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Underground utility strike (gas, electric, water, communications)" | only if you dig, or drive anything into the ground | O-1; O-2 |
 
-**Row 71. Mill asphalt** *(from "Lay asphalt")*
+**Row 72. Mill asphalt** *(from "Lay asphalt")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1265,7 +1287,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-HW-029 Flying particles, sparks and fragments | Definite | C-000054; C-000055 |
 | "Underground utility strike (gas, electric, water, communications)" | only if buried lines could be in the area | O-1; O-2 |
 
-**Row 72. Repair road** *(from "Lay asphalt")*
+**Row 73. Repair road** *(from "Lay asphalt")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1281,7 +1303,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if you raise the bed | C-000706 |
 | H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 73. Work on road** *(from "Work near live traffic")*
+**Row 74. Work on road** *(from "Work near live traffic")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1296,7 +1318,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Dust inhalation" | only if it raises dust | C-000318; C-000164 |
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 74. Wash out truck**
+**Row 75. Wash out truck**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1309,7 +1331,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Backing hazard" | only if a machine is moving or working nearby | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 | H-FP-020 Fall from a truck bed, trailer or equipment while loading, securing, tarping or climbing | only if you climb on the truck | C-000610; C-000611; C-000612 |
 
-**Row 75. Water dust** *(from "Operate water truck")*
+**Row 76. Water dust** *(from "Operate water truck")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1321,7 +1343,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; O-17 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 
-**Row 76. Install pool**
+**Row 77. Install pool**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1336,7 +1358,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Falls into open excavation" | only if you work in or next to an open excavation | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Underground utility strike (gas, electric, water, communications)" | only if you dig, or drive anything into the ground | O-1; O-2 |
 
-**Row 77. Clean pool**
+**Row 78. Clean pool**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1346,7 +1368,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Chemical exposure through skin or inhalation" | only if you use a cleaning product | C-000702; C-000334; C-000335; C-000336 |
 | "Electrical shock" | only if it has power to it | C-000628; C-000741; C-000242 |
 
-**Row 78. Install sinks** *(from "Install plumbing")*
+**Row 79. Install sinks** *(from "Install plumbing")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1363,7 +1385,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Ergonomic strain from overhead work" | only if you work overhead or in an awkward position | C-000763 |
 | H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you solder or use a torch | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
 
-**Row 79. Install registers** *(from "Install diffusers")*
+**Row 80. Install registers** *(from "Install diffusers")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1376,7 +1398,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Unexpected energization" | only if it has power to it | C-000732; C-000734; C-000733; C-000242; C-000628; C-000741 |
 | "Electrical shock" | only if it has power to it | C-000628; C-000741; C-000242 |
 
-**Row 80. Flush pipe** *(from "Test pipe")*
+**Row 81. Flush pipe** *(from "Test pipe")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1385,7 +1407,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-025 Hose whip from pressurized hose or coupling separation | only if a hose is connected | C-000109; C-000110; O-14; O-15; O-16; O-17; O-18; O-19 |
 | H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | only if water can spill | C-000065; C-000329 |
 
-**Row 81. Unclog drain**
+**Row 82. Unclog drain**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1398,7 +1420,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | "Ergonomic strain from overhead work" | only if you work overhead or in an awkward position | C-000763 |
 
-**Row 82. Repair pipe** *(from "Install pipe")*
+**Row 83. Repair pipe** *(from "Install pipe")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1411,7 +1433,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Stored pressure release injury" | Definite | C-000695; C-000242; C-000243; C-000734 |
 | H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; O-17 |
 
-**Row 83. Install AC unit** *(from "Install HVAC")*
+**Row 84. Install AC unit** *(from "Install HVAC")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1427,7 +1449,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
 | H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
 
-**Row 84. Install meter** *(from "Install disconnect")*
+**Row 85. Install meter** *(from "Install disconnect")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1440,7 +1462,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-027 Trips from hoses and cords | Definite | C-000074; O-14; O-15; O-16; O-17; O-18; O-19 |
 | "Improper grounding" | Definite | C-000700 |
 
-**Row 85. Install fire alarm** *(from "Install data cable")*
+**Row 86. Install fire alarm** *(from "Install data cable")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1453,7 +1475,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Arc flash and arc blast" | only if parts are live or not yet proven dead | C-000054; C-000047; O-24; O-25; O-32; O-33; O-34; O-35; O-26; O-27; O-28; O-29; O-30; O-31 |
 | "Ergonomic strain from overhead work" | only if you work overhead or in an awkward position | C-000763 |
 
-**Row 86. Install ground rods** *(from "Install wire")*
+**Row 87. Install ground rods** *(from "Install wire")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1468,7 +1490,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-HW-029 Flying particles, sparks and fragments | Definite | C-000054; C-000055 |
 
-**Row 87. Install batteries** *(from "Change battery")*
+**Row 88. Install batteries** *(from "Change battery")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1479,7 +1501,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-LO-003 Battery acid or electrolyte splashing or leaking | only if it is a lead-acid battery | C-000738; C-000331; C-000334 |
 | H-DF-039 Rechargeable battery overheating, fire or thermal runaway | Definite | C-000388; C-000387; C-000384; C-000739; C-000386; C-000385 |
 
-**Row 88. Wire building** *(from "Install wire")*
+**Row 89. Wire building** *(from "Install wire")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1491,7 +1513,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if pipe, tools or material could fall on people below | C-000047; C-000046; C-000108; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
 | "Arc flash and arc blast" | only if parts are live or not yet proven dead | C-000054; C-000047; O-24; O-25; O-32; O-33; O-34; O-35; O-26; O-27; O-28; O-29; O-30; O-31 |
 
-**Row 89. Test circuits** *(from "Megger cable")*
+**Row 90. Test circuits** *(from "Megger cable")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1500,7 +1522,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Unexpected energization" | Definite | C-000242; C-000628; O-27; O-28 |
 | "Arc flash and arc blast" | only if parts are live or not yet proven dead | C-000054; C-000047; O-24; O-25; O-32; O-33; O-34; O-35; O-26; O-27; O-28; O-29; O-30; O-31 |
 
-**Row 90. Test fire alarm**
+**Row 91. Test fire alarm**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1509,7 +1531,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | "Ergonomic strain from overhead work" | only if you work overhead or in an awkward position | C-000763 |
 
-**Row 91. Set up lights** *(from "Install string lights")*
+**Row 92. Set up lights** *(from "Install string lights")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1523,7 +1545,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-027 Trips from hoses and cords | Definite | C-000074; C-000075 |
 | H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 
-**Row 92. Repair light pole** *(from "Install street lights")*
+**Row 93. Repair light pole** *(from "Install street lights")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1538,7 +1560,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 
-**Row 93. Install ride** *(from "Install ride track" and "Install ride platform")*
+**Row 94. Install ride** *(from "Install ride track" and "Install ride platform")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1565,7 +1587,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Strains and sprains from improper lifting" | Definite | C-000655 |
 | H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there are openings in the deck or floor | C-000556; C-000555; C-000551; C-000552; C-000553; C-000039; C-000042; C-000043; C-000044 |
 
-**Row 94. Inspect ride** *(from "Inspect equipment")*
+**Row 95. Inspect ride** *(from "Inspect equipment")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1583,7 +1605,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
-**Row 95. Install fireworks**
+**Row 96. Install fireworks**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1595,7 +1617,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 
-**Row 96. Install props** *(from "Install scenery")*
+**Row 97. Install props** *(from "Install scenery")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1616,7 +1638,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 97. Install water feature** *(from "Install scenery" and "Install plumbing")*
+**Row 98. Install water feature** *(from "Install scenery" and "Install plumbing")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1637,7 +1659,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Electrical shock" | only if you work on wiring or controls | C-000628; C-000741; C-000242 |
 | H-FP-021 Drowning after a fall into water while working over or near it | only if the water is deep enough to drown in | C-000549; C-000550 |
 
-**Row 98. Hang banner** *(from "Hang signs")*
+**Row 99. Hang banner** *(from "Hang signs")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1652,7 +1674,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
-**Row 99. Clean floors**
+**Row 100. Clean floors**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1662,7 +1684,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 100. Sweep floors** *(from "Housekeeping")*
+**Row 101. Sweep floors** *(from "Housekeeping")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1677,7 +1699,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Dust inhalation" | only if it raises dust | C-000318; C-000164 |
 | H-DF-017 Respirable crystalline silica exposure | only if the dust is from concrete, stone, mortar or sand | C-000315; C-000319; C-000318; C-000271; C-000164 |
 
-**Row 101. Clean tools**
+**Row 102. Clean tools**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1688,7 +1710,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-HW-027 Grinding or cut-off wheel breaking apart at speed | only if you use a grinder | C-000210; C-000211; C-000212; C-000213; C-000214; C-000215; C-000054; C-000047; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-32; O-33; O-34; O-35 |
 | H-HW-028 Cuts from contact with a spinning wheel | only if you use a grinder | C-000213; C-000216; C-000217; C-000218; C-000219; C-000220; O-67; O-8; O-9; O-68; O-69; O-70; O-71 |
 
-**Row 102. Empty dumpster** *(from "Load dumpster")*
+**Row 103. Empty dumpster** *(from "Load dumpster")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1701,7 +1723,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Struck-by from equipment" | only if you use a machine | O-5; O-6; O-11; O-12; O-7; O-13; O-10; O-23 |
 | H-FP-020 Fall from a truck bed, trailer or equipment while loading, securing, tarping or climbing | only if you climb on it | C-000610; C-000611; C-000612 |
 
-**Row 103. Demobilize** *(from "Mobilize")*
+**Row 104. Demobilize** *(from "Mobilize")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1716,7 +1738,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FP-020 Fall from a truck bed, trailer or equipment while loading, securing, tarping or climbing | only if you climb on the truck or trailer | C-000610; C-000611; C-000612 |
 | H-SW-006 Vehicle crash while driving to, from or around the site | only if you drive on public roads | C-000718 |
 
-**Row 104. Run hose**
+**Row 105. Run hose**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1726,7 +1748,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-025 Hose whip from pressurized hose or coupling separation | only if the hose is under pressure | C-000109; C-000110; O-14; O-15; O-16; O-17; O-18; O-19 |
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 
-**Row 105. Set up job trailer** *(from "Mobilize")*
+**Row 106. Set up job trailer** *(from "Mobilize")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1743,7 +1765,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Pinch points from material handling" | Definite | C-000471 |
 | "Electrical shock" | only if you work on wiring or controls | C-000628; C-000741; C-000242 |
 
-**Row 106. Set up tent**
+**Row 107. Set up tent**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1757,7 +1779,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 107. Set up work area** *(from "Inspect work")*
+**Row 108. Set up work area** *(from "Inspect work")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1771,7 +1793,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 108. Stock material** *(from "Move materials by hand")*
+**Row 109. Stock material** *(from "Move materials by hand")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1782,7 +1804,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Slip and trip from material in path" | Definite | O-15; O-19 |
 | H-HE-002 Stacked or stored material sliding, rolling or falling | only if you stack it | C-000755 |
 
-**Row 109. Take measurements** *(from "Inspect work")*
+**Row 110. Take measurements** *(from "Inspect work")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1794,7 +1816,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-SW-005 Contact with harmful plants, snakes or stinging insects | only if there is tall grass or brush | C-000715 |
 | H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 110. Take samples** *(from "Inspect work")*
+**Row 111. Take samples** *(from "Inspect work")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1808,7 +1830,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Cuts and lacerations" | Definite | C-000654 |
 | "Chemical exposure through skin or inhalation" | only if the sample could be hazardous | C-000702; C-000334; C-000335; C-000336 |
 
-**Row 111. Use hand tools**
+**Row 112. Use hand tools**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1819,7 +1841,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-HW-029 Flying particles, sparks and fragments | only if you strike, pry or chip | C-000054; C-000055 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
-**Row 112. Use power tools**
+**Row 113. Use power tools**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1833,7 +1855,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-020 Hand-arm vibration | Definite | C-000020; C-000050; C-000051; C-000380; C-000381; C-000382; C-000383 |
 | H-HW-030 Tool starting or discharging unexpectedly during an attachment change, jam clearing, adjustment or servicing | Definite | C-000224; C-000225 |
 
-**Row 113. Work alone**
+**Row 114. Work alone**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1841,7 +1863,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Poor emergency access" | Definite | C-000587; O-15 |
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 114. Work from boat** *(from "Work over water")*
+**Row 115. Work from boat** *(from "Work over water")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1852,7 +1874,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-RH-048 Lightning strike exposure | only if a storm could move in | C-000483; C-000601 |
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 115. Work at heights**
+**Row 116. Work at heights**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1862,7 +1884,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there is a floor opening | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
 | H-FP-006 Worker left hanging in the harness after a fall | only if you use a harness | C-000044; C-000572; C-000573; C-000574 |
 
-**Row 116. Work on roof**
+**Row 117. Work on roof**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1874,7 +1896,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 | H-RH-048 Lightning strike exposure | only if a storm could move in | C-000483; C-000601 |
 
-**Row 117. Work in attic**
+**Row 118. Work in attic**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1884,7 +1906,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FW-003 Cuts, punctures, eye injuries or trips from nails, splinters, stakes and form tie ends | Definite | C-000653; C-000654; C-000054 |
 | "Electrical shock" | only if electrical parts are exposed | C-000628; C-000741; C-000242 |
 
-**Row 118. Work near water**
+**Row 119. Work near water**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1893,13 +1915,13 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-SW-005 Contact with harmful plants, snakes or stinging insects | Definite | C-000715 |
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 119. Inspect harness**
+**Row 120. Inspect harness**
 
 | Line | When | Controls |
 |---|---|---|
 | H-FP-006 Worker left hanging in the harness after a fall | Definite | C-000044; C-000572; C-000573; C-000574 |
 
-**Row 120. Locate utilities** *(from "Site walk")*
+**Row 121. Locate utilities** *(from "Site walk")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1911,7 +1933,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-SW-005 Contact with harmful plants, snakes or stinging insects | only if there is tall grass or brush | C-000715 |
 | H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 121. Pressure wash building**
+**Row 122. Pressure wash building**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1925,7 +1947,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-HW-041 Carbon monoxide build-up from engines, generators or fuel-fired equipment | only if a gas engine runs indoors or close to an opening | C-000180; C-000174; C-000181; O-10; O-42; O-5; O-6; O-11; O-12; O-7; O-13 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 
-**Row 122. Remove dirt** *(from "Move dirt")*
+**Row 123. Remove dirt** *(from "Move dirt")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1936,7 +1958,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-DF-017 Respirable crystalline silica exposure | only if the material could contain silica | C-000319; C-000396; C-000164 |
 | H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
-**Row 123. Remove snow**
+**Row 124. Remove snow**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1947,7 +1969,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 
-**Row 124. Remove stumps**
+**Row 125. Remove stumps**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1960,7 +1982,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-SW-002 Chainsaw kickback or contact with moving chain | only if you use a chainsaw | C-000708; C-000054; C-000055; C-000049 |
 | "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
 
-**Row 125. Repair scaffold** *(from "Erect scaffold")*
+**Row 126. Repair scaffold** *(from "Erect scaffold")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -1971,7 +1993,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FP-013 Struck-by from scaffold components | Definite | C-000598; C-000047; C-000609; C-000002 |
 | H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | Definite | C-000585 |
 
-**Row 126. Repair ladder**
+**Row 127. Repair ladder**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1984,7 +2006,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
 
-**Row 127. Sandblast steel**
+**Row 128. Sandblast steel**
 
 | Line | When | Controls |
 |---|---|---|
@@ -1998,7 +2020,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-DF-019 Exposure to lead, asbestos or other hazardous materials disturbed by drilling, cutting or fastening into existing coatings or building materials | only if it has old paint or coating on it | C-000322; C-000323; C-000324 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 
-**Row 128. Install blocking**
+**Row 129. Install blocking**
 
 | Line | When | Controls |
 |---|---|---|
@@ -2017,7 +2039,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
-**Row 129. Any other plain "Remove" step that showed the old list** *(from "Remove scenery")*
+**Row 130. Any other plain "Remove" step that showed the old list** *(from "Remove scenery")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -2036,7 +2058,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 ## 5. Steps that count as the same work
 
-A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 129 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
+A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 130 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
 
 **One word for two things.** "Remove drywall and rebar" is read as "remove drywall" and "remove rebar", and "Install siding and gutters" as both. The word goes with the next thing after a comma, "and" or "then", if that thing is one to three words and doesn't start a job of its own. It doesn't carry over a place or a way: "Set crane near power lines and poles" doesn't set poles.
 
@@ -2081,129 +2103,129 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 33 | remove | ride track | — | — |
 | 34 | remove | fireproofing | — | — |
 | 35 | remove | rock, boulder | — | wool |
-| 36 | apply, install, repair | stucco | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 36 | apply, install, repair | stucco | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
 | 8 | build | deck | — | form, formwork |
 | 9 | install, set | rafter | steel, metal | — |
 | 37 | install, lay, hang | plywood, osb, sheathing, subfloor | — | — |
 | 2 | install, hang | fascia, soffit, shutter, house wrap, louver | — | — |
-| 2 | repair | siding | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 3 | repair | gutter, downspout | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 2 | repair | siding | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 3 | repair | gutter, downspout | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
 | 38 | install, hang, set | canopy, awning, wall panel | control | — |
 | 39 | install | stone (last word), stone veneer | — | — |
 | 40 | install, set | window, curtain wall, storefront, glass, mirror | — | blind, film, shade, treatment |
-| 40 | repair | window, glass | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 40 | repair | window, glass | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
 | 41 | install, hang, set | door | trap, access | hardware, bell, frame, casing, trim, lock |
-| 41 | repair | door | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 42 | install, hang, mount | whiteboard, blind, curtain, picture, grab bar, hand dryer, hardware (last word), toilet partition, bench, benches, access panel, screen (last word) | vibrating, crusher, show, rigging, lifting | wall |
-| 43 | assemble, install, set up | furniture | — | — |
-| 44 | install, hang, apply | trim (last word), base (last word), baseboard, rubber base, corner guard, transition strip, wallpaper, frp, backer board, underlayment, vapor barrier, vapor retarder, raised floor | road | — |
-| 44 | repair | floor, flooring | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 45 | install, hang | ceiling (last word), ceiling tile | — | — |
-| 46 | repair | drywall, ceiling | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 47 | install, apply | firestop, firestopping | — | — |
-| 48 | stain | wood, deck, trim, door, fence | — | — |
-| 48 | spray, apply | curing compound | — | — |
-| 49 | sand | wood, trim, deck | — | — |
-| 50 | fabricate | steel | — | frame, framing, assembly |
-| 50 | repair | steel, weld | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 51 | fit, fit up | steel | — | — |
-| 52 | load | steel | — | — |
-| 53 | install | catwalk, mezzanine, stage, stair | — | light, lighting, tread, nosing |
-| 54 | install | angle iron, steel angle | — | — |
-| 55 | install | guardrail, handrail, railing, netting | — | — |
-| 55 | repair | guardrail, handrail, railing | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 56 | remove | handrail, railing, guardrail | — | — |
-| 57 | remove | screw | — | gun, jack, conveyor |
-| 58 | build, frame | stair, ramp | steel, metal | — |
-| 58 | install | ramp | truck, loading | — |
-| 58 | repair | stair, ramp | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 59 | repair | concrete, brick | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 60 | pour | wall, column, curb, sidewalk | — | — |
-| 61 | install | sidewalk, curb | — | — |
-| 62 | form | sidewalk | — | — |
-| 63 | set, install | embed, screed (last word) | — | — |
-| 64 | install, set | car stop, wheel stop, bike rack, bollard cover, dock leveler | — | — |
-| 65 | install, set | bollard, gate, mailbox, mailboxes, playground equipment, billboard | — | cover, valve |
-| 65 | repair | fence, gate | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 66 | install, lay, set | culvert, catch basin, duct bank, fire hydrant | — | — |
-| 66 | tap | water main | — | — |
-| 67 | directional drill, directional drilling, bore under road, boring under road (first words) | — | — | — |
-| 67 | install | well, well point | — | — |
-| 68 | place, install | riprap, gravel | — | — |
-| 68 | place | stone | — | — |
-| 68 | install | gabion, paver, retaining wall | — | — |
-| 69 | install, lay | geotextile, erosion control, liner, sod | chute, crusher, mill, tank, pool, pond, bed | plate |
-| 70 | plant | tree, shrub, bush | — | — |
-| 70 | install | landscaping, irrigation | — | — |
-| 71 | mill | asphalt, road, pavement | — | — |
-| 72 | repair | road, asphalt, pavement | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 73 | work on road, working on road, work in road (first words) | — | — | — |
-| 73 | sweep | road, street, parking lot | — | — |
-| 74 | wash, wash out | truck | — | — |
-| 75 | water | dust, road | — | — |
-| 76 | install | pool (last word), pond liner | — | — |
-| 77 | clean, fill | pool | — | — |
-| 78 | install, set | sink, toilet, tub, shower pan, drain (last word), fixture (last word), hose bib, backflow preventer, water fountain, grease trap, radiant heat | light, lighting, storm, roof, trench, french | partition |
-| 79 | install | register, vent (last word) | — | — |
-| 79 | repair | duct, ductwork | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner, bank |
-| 80 | flush | pipe, line, main | — | — |
-| 81 | unclog, snake | drain, toilet, pipe, sink | — | — |
-| 82 | repair | pipe, leak | roof | — |
-| 83 | install, set | ac unit, condenser, boiler, cooling tower, mini split, water heater, water softener, compressor, walk in cooler, hood, appliance, kitchen equipment, pool equipment, ride seat | — | tube, door, feed |
-| 84 | install | meter (last word), ev charger | — | — |
-| 85 | install | fire alarm, security system, fiber, thermostat | — | cement, glass |
-| 86 | install, drive | ground rod, grounding | — | — |
-| 87 | install | battery, batteries | — | — |
-| 88 | wire | building, house | — | — |
-| 89 | test | circuit | — | breaker |
-| 90 | test | fire alarm, alarm | — | — |
-| 91 | set up | light | — | tower, plant |
-| 91 | repair | light (last word), light fixture | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 92 | repair | light pole | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 93 | install | ride (last word), coaster, roller coaster | — | car, train, vehicle |
-| 94 | inspect | ride (last word), coaster | — | — |
-| 95 | install, load, set up | firework, pyrotechnic | — | — |
-| 96 | install, set up | prop (last word) | — | — |
-| 97 | install | water feature | — | — |
-| 98 | hang, install | banner | — | — |
-| 99 | clean, mop, wash | floor, bathroom, restroom | — | — |
-| 100 | sweep, sweeping, vacuum, vacuuming, final clean (first words) | — | — | — |
-| 101 | clean, sharpen | tool | — | — |
-| 102 | empty, dump | dumpster | — | — |
-| 103 | demobilize, demobilizing (first words) | — | — | — |
-| 104 | run, roll out | hose | — | — |
-| 105 | set up, set | job trailer, office trailer | — | — |
-| 106 | set up, install, erect | tent (last word) | — | — |
-| 107 | set up, prepare | work area | — | — |
-| 108 | stock | material | — | — |
-| 109 | take | measurement | — | — |
-| 110 | take | sample | — | — |
-| 111 | use | hand tool | — | — |
-| 112 | use | power tool | — | — |
-| 113 | work alone, working alone (first words) | — | — | — |
-| 114 | work from boat, working from boat, work from barge (first words) | — | — | — |
-| 115 | work at heights, work at height, working at heights (first words) | — | — | — |
-| 116 | work on roof, working on roof (first words) | — | — | — |
-| 116 | inspect | roof (last word) | — | — |
-| 117 | work in attic, working in attic (first words) | — | — | — |
-| 118 | work near water, working near water (first words) | — | — | — |
-| 119 | inspect | harness, harnesses, lanyard | — | — |
-| 120 | locate, mark | utility, utilities | — | — |
-| 121 | pressure wash, power wash | building, wall, siding, house, sidewalk | — | — |
-| 122 | remove | dirt, soil, mud | — | — |
-| 123 | remove, shovel | snow, ice | — | — |
-| 124 | remove, grind | stump | — | — |
-| 125 | repair | scaffold, scaffolding | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 126 | repair | ladder | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 127 | sandblast | steel, beam, column | — | — |
-| 128 | install | blocking | — | — |
+| 42 | repair | door | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 43 | install, hang, mount | whiteboard, blind, curtain, picture, grab bar, hand dryer, hardware (last word), toilet partition, bench, benches, access panel, screen (last word) | vibrating, crusher, show, rigging, lifting | wall |
+| 44 | assemble, install, set up | furniture | — | — |
+| 45 | install, hang, apply | trim (last word), base (last word), baseboard, rubber base, corner guard, transition strip, wallpaper, frp, backer board, underlayment, vapor barrier, vapor retarder, raised floor | road | — |
+| 45 | repair | floor, flooring | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 46 | install, hang | ceiling (last word), ceiling tile | — | — |
+| 47 | repair | drywall, ceiling | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 48 | install, apply | firestop, firestopping | — | — |
+| 49 | stain | wood, deck, trim, door, fence | — | — |
+| 49 | spray, apply | curing compound | — | — |
+| 50 | sand | wood, trim, deck | — | — |
+| 51 | fabricate | steel | — | frame, framing, assembly |
+| 51 | repair | steel, weld | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 52 | fit, fit up | steel | — | — |
+| 53 | load | steel | — | — |
+| 54 | install | catwalk, mezzanine, stage, stair | — | light, lighting, tread, nosing |
+| 55 | install | angle iron, steel angle | — | — |
+| 56 | install | guardrail, handrail, railing, netting | — | — |
+| 56 | repair | guardrail, handrail, railing | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 57 | remove | handrail, railing, guardrail | — | — |
+| 58 | remove | screw | — | gun, jack, conveyor |
+| 59 | build, frame | stair, ramp | steel, metal | — |
+| 59 | install | ramp | truck, loading | — |
+| 59 | repair | stair, ramp | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 60 | repair | concrete, brick | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 61 | pour | wall, column, curb, sidewalk | — | — |
+| 62 | install | sidewalk, curb | — | — |
+| 63 | form | sidewalk | — | — |
+| 64 | set, install | embed, screed (last word) | — | — |
+| 65 | install, set | car stop, wheel stop, bike rack, bollard cover, dock leveler | — | — |
+| 66 | install, set | bollard, gate, mailbox, mailboxes, playground equipment, billboard | — | cover, valve |
+| 66 | repair | fence, gate | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 67 | install, lay, set | culvert, catch basin, duct bank, fire hydrant | — | — |
+| 67 | tap | water main | — | — |
+| 68 | directional drill, directional drilling, bore under road, boring under road (first words) | — | — | — |
+| 68 | install | well, well point | — | — |
+| 69 | place, install | riprap, gravel | — | — |
+| 69 | place | stone | — | — |
+| 69 | install | gabion, paver, retaining wall | — | — |
+| 70 | install, lay | geotextile, erosion control, liner, sod | chute, crusher, mill, tank, pool, pond, bed | plate |
+| 71 | plant | tree, shrub, bush | — | — |
+| 71 | install | landscaping, irrigation | — | — |
+| 72 | mill | asphalt, road, pavement | — | — |
+| 73 | repair | road, asphalt, pavement | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 74 | work on road, working on road, work in road (first words) | — | — | — |
+| 74 | sweep | road, street, parking lot | — | — |
+| 75 | wash, wash out | truck | — | — |
+| 76 | water | dust, road | — | — |
+| 77 | install | pool (last word), pond liner | — | — |
+| 78 | clean, fill | pool | — | — |
+| 79 | install, set | sink, toilet, tub, shower pan, drain (last word), fixture (last word), hose bib, backflow preventer, water fountain, grease trap, radiant heat | light, lighting, storm, roof, trench, french | partition |
+| 80 | install | register, vent (last word) | — | — |
+| 80 | repair | duct, ductwork | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner, bank |
+| 81 | flush | pipe, line, main | — | — |
+| 82 | unclog, snake | drain, toilet, pipe, sink | — | — |
+| 83 | repair | pipe, leak | roof | — |
+| 84 | install, set | ac unit, condenser, boiler, cooling tower, mini split, water heater, water softener, compressor, walk in cooler, hood, appliance, kitchen equipment, pool equipment, ride seat | — | tube, door, feed |
+| 85 | install | meter (last word), ev charger | — | — |
+| 86 | install | fire alarm, security system, fiber, thermostat | — | cement, glass |
+| 87 | install, drive | ground rod, grounding | — | — |
+| 88 | install | battery, batteries | — | — |
+| 89 | wire | building, house | — | — |
+| 90 | test | circuit | — | breaker |
+| 91 | test | fire alarm, alarm | — | — |
+| 92 | set up | light | — | tower, plant |
+| 92 | repair | light (last word), light fixture | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 93 | repair | light pole | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 94 | install | ride (last word), coaster, roller coaster | — | car, train, vehicle |
+| 95 | inspect | ride (last word), coaster | — | — |
+| 96 | install, load, set up | firework, pyrotechnic | — | — |
+| 97 | install, set up | prop (last word) | — | — |
+| 98 | install | water feature | — | — |
+| 99 | hang, install | banner | — | — |
+| 100 | clean, mop, wash | floor, bathroom, restroom | — | — |
+| 101 | sweep, sweeping, vacuum, vacuuming, final clean (first words) | — | — | — |
+| 102 | clean, sharpen | tool | — | — |
+| 103 | empty, dump | dumpster | — | — |
+| 104 | demobilize, demobilizing (first words) | — | — | — |
+| 105 | run, roll out | hose | — | — |
+| 106 | set up, set | job trailer, office trailer | — | — |
+| 107 | set up, install, erect | tent (last word) | — | — |
+| 108 | set up, prepare | work area | — | — |
+| 109 | stock | material | — | — |
+| 110 | take | measurement | — | — |
+| 111 | take | sample | — | — |
+| 112 | use | hand tool | — | — |
+| 113 | use | power tool | — | — |
+| 114 | work alone, working alone (first words) | — | — | — |
+| 115 | work from boat, working from boat, work from barge (first words) | — | — | — |
+| 116 | work at heights, work at height, working at heights (first words) | — | — | — |
+| 117 | work on roof, working on roof (first words) | — | — | — |
+| 117 | inspect | roof (last word) | — | — |
+| 118 | work in attic, working in attic (first words) | — | — | — |
+| 119 | work near water, working near water (first words) | — | — | — |
+| 120 | inspect | harness, harnesses, lanyard | — | — |
+| 121 | locate, mark | utility, utilities | — | — |
+| 122 | pressure wash, power wash | building, wall, siding, house, sidewalk | — | — |
+| 123 | remove | dirt, soil, mud | — | — |
+| 124 | remove, shovel | snow, ice | — | — |
+| 125 | remove, grind | stump | — | — |
+| 126 | repair | scaffold, scaffolding | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 127 | repair | ladder | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
+| 128 | sandblast | steel, beam, column | — | — |
+| 129 | install | blocking | — | — |
 
 ## 6. Lines that come off
 
 | # | The word | Lines | On |
 |---|---|---|---|
 | T-1 | "remove" read as demolition | "Falling debris from demolition"; "Struck-by from collapsing material"; "Hidden utilities in walls and floors"; "Sharp edges and exposed rebar"; "Silica and dust exposure"; "Unstable structure during phased demo"; "Noise and vibration"; "Manual handling injuries from heavy debris"; "Lead or asbestos in older structures" | Plain "Remove" steps that show the whole list. The rows of §4 take its place |
-| T-2 | "repair" read as machine maintenance | "Stored energy release (hydraulic, pneumatic, gravity, spring)"; "Fall if working on elevated equipment"; "Unexpected energization during maintenance"; "Pinch points from rotating or moving parts"; "Confined space conditions at maintenance location"; "Slip and trip in maintenance work areas"; "Chemical exposure from lubricants and process fluids"; "Ergonomic strain from awkward access positions"; "Fire from hot surfaces or ignition near flammable fluids" | The "repair" rows of §5, except row 82. "Repair roof" and "Repair door", not "Repair AC unit on roof" or "Repair loader door" |
+| T-2 | "repair" read as machine maintenance | "Stored energy release (hydraulic, pneumatic, gravity, spring)"; "Fall if working on elevated equipment"; "Unexpected energization during maintenance"; "Pinch points from rotating or moving parts"; "Confined space conditions at maintenance location"; "Slip and trip in maintenance work areas"; "Chemical exposure from lubricants and process fluids"; "Ergonomic strain from awkward access positions"; "Fire from hot surfaces or ignition near flammable fluids" | The "repair" rows of §5, except row 83. "Repair roof" and "Repair door", not "Repair AC unit on roof" or "Repair loader door" |
 | T-3 | "storm" in "storm drain", "storm sewer", "storm pipe", "storm line" and "storm water", and "heat" in "radiant heat", read as weather | H-HW-021; "Cold stress and hypothermia"; "Dehydration from heat exposure"; H-RH-048; "Wind-blown materials and debris"; "Slippery surfaces from rain or ice"; "Reduced visibility from weather"; "Sun exposure and UV damage" | Steps that name one. "Enter storm drain in the rain" keeps its weather lines |
 | T-4 | "sealant" in "Remove sealant" read as putting on a coating and as a pump seal | "Flammable vapor and fire hazard"; "Electrical shock from pump motor"; "Chemical exposure from coating materials"; "Respiratory exposure from fumes and vapors"; "Skin irritation and sensitization"; "Eye injury from splashing"; "Ventilation deficiency"; "Slip hazard from spilled coating"; "Confined space entry for interior coating"; "Stored pressure and process fluid release during disassembly"; "Chemical exposure from process fluid residue"; "Pinch from pump coupling and rotating shaft"; "Heat from pump motor and bearings"; "Chemical burns from acid or slurry residue"; "Ergonomic strain from heavy pump components" | "Remove sealant" |
 | T-5 | "sealant" in "Apply sealant" read as a pump seal | "Stored pressure and process fluid release during disassembly"; "Chemical exposure from process fluid residue"; "Pinch from pump coupling and rotating shaft"; "Heat from pump motor and bearings"; "Chemical burns from acid or slurry residue"; "Ergonomic strain from heavy pump components"; "Electrical shock from pump motor" | "Apply sealant", which keeps its coating lines |
@@ -2213,7 +2235,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 
 The misread word is taken out and the step is read again. A line that still shows comes from something else in the step, and stays: "Remove rebar and demo slab" keeps the demolition lines of the slab, and "Remove sealant and apply epoxy coating" keeps the coating lines.
 
-Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 129: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
+Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 130: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
 
 ## 7. Lines that brought nothing
 

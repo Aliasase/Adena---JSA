@@ -56,7 +56,7 @@ module.exports = function(E, quiet){
     /* the other words: what another thing in the step brings by itself stays */
     two.forEach(p => gone.forEach(h => { if(before(p).includes(h) && TAKE.some(o => o.id !== 'T-1' && o.lines.includes(h) && WORD[o.id](p) === p)){ const c = controls17(h, p); both.push({h: h, note: notes17(p)[h] || '', c: c.length ? c : bare(h, p)}); } }));
     const access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(i => list.some(r => r.h === H(i)));
-    [both].concat(rows.map(id => ROWS[id])).forEach(R => R.forEach(r => { if(access && r.h === FALL && r.note === CF + 'only if you could fall to a lower level') return; const at = list.find(x => x.h === r.h); if(!at && POWER.includes(r.h) && list.some(x => POWER.includes(x.h))) return;
+    [both].concat(rows.map(id => ROWS[id])).forEach(R => R.forEach(r => { if(access && r.h === FALL && r.note === CF + 'only if you could fall to a lower level') return; const at = list.find(x => x.h === r.h); const first = !at && POWER.includes(r.h) && POWER.find(p => list.some(x => x.h === p)); if(first){ const c = fresh[first] || extra[first] || (extra[first] = []); r.c.forEach(x => { if(!c.includes(x)) c.push(x); }); return; }
       if(at){ if(!r.note) at.note = ''; } else list.push({h: r.h, note: r.note}); const c = fresh[r.h] || extra[r.h] || (at ? extra[r.h] = [] : fresh[r.h] = []); r.c.forEach(x => { if(!c.includes(x)) c.push(x); }); }));
     const sorted = list.filter(r => !r.note).concat(list.filter(r => r.note)), at = sorted.findIndex(r => r.note && fresh[r.h] && POWER.includes(r.h)); if(at >= 0){ const line = sorted.splice(at, 1)[0]; sorted.splice(Math.min(sorted.filter(r => !r.note).length, 9), 0, line); }
     return memo['$' + t] = {list: sorted, fresh: fresh, extra: extra}; }
