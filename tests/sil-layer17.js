@@ -10,7 +10,7 @@ const doc = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-018-PLAN.md'), '
 const sec = (a, b) => { const p = doc.split(a); if(p.length !== 2) throw new Error('section ' + a); return p[1].split(b)[0]; };
 const table = (t, n, head) => t.split('\n').filter(l => /^\| /.test(l)).map(l => l.slice(2, -2).split(' | ').map(x => x.trim())).filter(r => r.length === n && r[0] !== head);
 const words = x => x === '—' ? [] : x.split(', ');
-const ING = {set: 'setting', strip: 'stripping', run: 'running', mop: 'mopping', tap: 'tapping', fit: 'fitting'}, ing = v => { const p = v.split(' '); p[0] = ING[p[0]] || (/[^aeiou]e$/.test(p[0]) ? p[0].slice(0, -1) : p[0]) + 'ing'; return p.join(' '); };
+const ING = {set:'setting',strip:'stripping',run:'running',mop:'mopping',tap:'tapping',fit:'fitting',drill:'drilling',unclog:'unclogging',mud:'mudding','pressure wash':'pressure washing','power wash':'power washing'}, ing = v => { if(ING[v]) return ING[v]; const p = v.split(' '); p[0] = ING[p[0]] || (/[^aeiou]e$/.test(p[0]) ? p[0].slice(0, -1) : p[0]) + 'ing'; return p.join(' '); };
 const STOP = 'of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and';
 const thing = x => { const last = / \(last word\)$/.test(x); x = x.replace(/ \(last word\)$/, ''); const r = x === 'topsoil' ? 'top ?soil' : x === 'fireproofing' ? 'fire[ -]?proofing' : x.replace(/ /g, '[ -]?'); return r + (/(?:x|ss|sh|ch)$/.test(x) ? '(?:es)?' : 's?') + '(?=\\W|$)' + (last ? '(?=\\s*(?:$|[,;&]|and\\b|then\\b))' : ''); };
 const PLACES = words(sec('A "repair" row with words in its last column needs the thing to be the last word, or to be followed by a place (', ').'));

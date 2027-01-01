@@ -2176,7 +2176,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 72 | install | landscaping, irrigation | — | — |
 | 73 | mill | asphalt, road, pavement | — | — |
 | 74 | repair | road, asphalt, pavement | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric | loader, excavator, truck, forklift, lift, crane, dozer, backhoe, telehandler, machine, equipment, conveyor, elevator, generator, pump, motor, compressor, boiler, crusher, trailer, vehicle, ride, panel, engine, spring, hydraulic, pneumatic, overhead, roll, rolling, garage, automatic, powered, electric, closer, spring, operator, opener, jack, scrubber, saw, press, brake, valve, mixer, vibrator, grinder, mill, fan, unit, air conditioner |
-| 75 | work on road, working on road, work in road (first words) | — | — | — |
+| 75 | work on road, working on road, work in road, working in road (first words) | — | — | — |
 | 75 | sweep | road, street, parking lot | — | — |
 | 76 | wash, wash out | truck | — | — |
 | 77 | water | dust, road | — | — |
@@ -2206,7 +2206,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 99 | install | water feature | — | — |
 | 100 | hang, install | banner | — | — |
 | 101 | clean, mop, wash | floor, bathroom, restroom | — | — |
-| 102 | sweep, sweeping, vacuum, vacuuming, final clean (first words) | — | — | — |
+| 102 | sweep, sweeping, vacuum, vacuuming, final clean, final cleaning (first words) | — | — | — |
 | 103 | clean, sharpen | tool | — | — |
 | 104 | empty, dump | dumpster | — | — |
 | 105 | demobilize, demobilizing (first words) | — | — | — |
@@ -2220,8 +2220,8 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 113 | use | hand tool | — | — |
 | 114 | use | power tool | — | — |
 | 115 | work alone, working alone (first words) | — | — | — |
-| 116 | work from boat, working from boat, work from barge (first words) | — | — | — |
-| 117 | work at heights, work at height, working at heights (first words) | — | — | — |
+| 116 | work from boat, working from boat, work from barge, working from barge (first words) | — | — | — |
+| 117 | work at heights, work at height, working at heights, working at height (first words) | — | — | — |
 | 118 | work on roof, working on roof (first words) | — | — | — |
 | 118 | inspect | roof (last word) | — | — |
 | 119 | work in attic, working in attic (first words) | — | — | — |
@@ -2420,6 +2420,7 @@ Read January 1, 2027, most of them as stored copies through a tool that returns 
 ## 11. Not covered
 
 - Six steps of Package 017's list of 192 still show only one hazard: "Install skylight", "Pressure wash", "Pressure wash equipment", "Remove old equipment", "Work in elevator shaft" and "Work over water". They were not in the scope the Product Owner approved.
+- "Potholing utilities" shows nothing, in v1.5.5-p1 too, while "Pothole utilities" shows 11 hazards. Found while checking the "-ing" forms, and not in the approved scope either.
 - Plain steps outside the 688 and the 192 that were checked.
 - Old crane lines that bring nothing ("Power line contact", "Ground bearing failure under outriggers") still do on steps outside this package.
 - Mining and process plant, and the items logged before this package.
