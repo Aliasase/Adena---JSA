@@ -22,7 +22,7 @@
 
 **Package 016 (Heavy Equipment and Material Handling, r3 — Architect review of `32d9448`: APPROVE; merged by the PO as `1598420`, December 29, 2026; implemented in build v1.5.4-p1, `SIL-ENGINE-v1.5.4.md`):** 4 identifiers H-HE-001 to H-HE-004, all **active**, all new lines. Next available: **H-HE-005**.
 
-**Package 017 (final library package, r2 — Proposed — built in v1.5.5-p1, in review (PR #67)):** 2 identifiers, H-EL-001 (elevators) and H-SH-001 (show equipment), both new lines. Next available: **H-EL-002**, **H-SH-002**.
+**Package 017 (final library package, r2 — Architect review of `f987853`: APPROVE; merged by the PO as `30ffedb`, January 1, 2027; implemented in build v1.5.5-p1, `SIL-ENGINE-v1.5.5.md`):** 2 identifiers, H-EL-001 (elevators) and H-SH-001 (show equipment), both **active**, both new lines. Next available: **H-EL-002**, **H-SH-002**.
 
 **Register status (P003 r2.1 and supplemental directive — implemented in production v1.4.1-p1, PO-009):** 123 identifiers — H-BT-001 to H-BT-036 (36), H-HW-001 to H-HW-043 (43), H-DF-001 to H-DF-044 (44). Next available: **H-HW-044**, **H-DF-045**, **H-RH-077**. H-HW-043 added by PO decision of December 20, 2026 (PR #10, build p12c; pending Architect review and PO authorization).
 - **Active:** 101 with H-HW-043 (PR #10, p12c); 100 before it = 74 in production v1.4.0-p1 + 26 Package 003 records implemented in the v1.4.1 test builds (H-DF-041 added by Architect Response 005 §9; H-DF-042 to H-DF-044 added in v1.4.1-dev4 by the Architect supplemental directive on temporary fall protection anchorage connectors). H-DF-017 has an assessment form for unconfirmed material (AD-010 §3.2).
@@ -299,5 +299,5 @@
 | H-HE-002 | Active — implemented v1.5.4-p1 | P016 | Stacked or stored material sliding, rolling or falling | approved r3 (Architect review of `32d9448`; PO merge 1598420, Dec 29 2026) |
 | H-HE-003 | Active — implemented v1.5.4-p1 | P016 | Truck or trailer moving away while equipment is loading or unloading | approved r3 (Architect review of `32d9448`; PO merge 1598420, Dec 29 2026) |
 | H-HE-004 | Active — implemented v1.5.4-p1 | P016 | Pile, hammer or clamp dropping or moving unexpectedly | approved r3 (Architect review of `32d9448`; PO merge 1598420, Dec 29 2026) |
-| H-EL-001 | Proposed — built in v1.5.5-p1 | P017 | Struck, crushed or caught by an elevator car, counterweight or platform moving or dropping | in review (PR #67); needs the Architect's APPROVE and the PO's authorization on the same commit |
-| H-SH-001 | Proposed — built in v1.5.5-p1 | P017 | Struck by or caught in moving show equipment, such as a figure, turntable or lift | in review (PR #67); needs the Architect's APPROVE and the PO's authorization on the same commit |
+| H-EL-001 | Active — implemented v1.5.5-p1 | P017 | Struck, crushed or caught by an elevator car, counterweight or platform moving or dropping | approved r2 (Architect review of `f987853`; PO merge 30ffedb, Jan 1 2027) |
+| H-SH-001 | Active — implemented v1.5.5-p1 | P017 | Struck by or caught in moving show equipment, such as a figure, turntable or lift | approved r2 (Architect review of `f987853`; PO merge 30ffedb, Jan 1 2027) |

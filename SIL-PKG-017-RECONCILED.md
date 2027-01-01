@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 017, the final library package, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-017.md`) with the app (v1.5.4-p1) and the registries. **Not approved** until the Architect's APPROVE and the Product Owner's authorization are both on the exact commit. The same pull request carries the build, as the Architect accepted in the candidate (§8–10).
+> **Repository Record (AD-008 §6):** Package 017, the final library package, r2. Engineer reconciliation of the Architect candidate (`SIL-PKG-017.md`) with the app (v1.5.4-p1) and the registries. **Approved:** Architect review of `f987853`: APPROVE; merged by the PO as `30ffedb`, January 1, 2027. Implemented in build v1.5.5-p1 (`SIL-ENGINE-v1.5.5.md`). The text below is the approved r2. The same pull request carries the build, as the Architect accepted in the candidate (§8–10).
 
 # SIL Package 017 — Final Library Package: Reconciled, r2
 

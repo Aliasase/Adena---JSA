@@ -2,7 +2,7 @@
 
 # Safety Intelligence Library Engine — v1.5.5-p1
 
-**Authority:** `SIL-PKG-017-RECONCILED.md` r2, in review in the same pull request (PR #67) · PO scope answer of December 31, 2026 ("Add the 46 steps too")
+**Authority:** `SIL-PKG-017-RECONCILED.md` r2 (Architect review of `f987853`: APPROVE; merged by the PO's authorization as `30ffedb`, January 1, 2027, PR #67) · PO scope answer of December 31, 2026 ("Add the 46 steps too")
 **Branch:** `records/pkg017-final` · **Build:** `APP_VERSION 1.5.5`, `APP_BUILD p1`, `CACHE_NAME adena-jsa-v1.5.5-p1`
 **Base:** v1.5.4-p1 (app as merged at `036586b`; `main` at `9b87def`). The earlier engine records still apply.
 **Rollback:** branch `rollback/v1.5.4-p1` (`036586b`, the v1.5.4-p1 app).
