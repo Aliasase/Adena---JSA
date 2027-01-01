@@ -10842,6 +10842,8 @@ function silP18All(text){
   fams.forEach(function(f){ var m = silP18Merge(f); Object.keys(m).forEach(function(n){ add.push([m[n].h, m[n].note, m[n].c]); }); });
   if(gone.length === was.length && !add.length) gone = []; /* a step is never left with nothing */
   if(!add.length && !gone.length) return m.all[k] = null;
+  /* the thing the word was carried to shows all it shows as a step of its own: "Remove plywood and load bearing wall" has the collapse line of "Remove load bearing wall" */
+  var said = t.toLowerCase().replace(/\s+/g, ' '); parts.forEach(function(p){ if(said.indexOf(p) !== -1) return; var o = silP17Notes(p), y = silP18ConfirmNotes(p); silHazards(p).forEach(function(h){ add.push([h, (y[h] === undefined ? o[h] : y[h]) || '', silControls(h, p)]); }); });
   was.forEach(function(h){ if(gone.indexOf(h) !== -1){ cut = true; return; } at[silNorm(h)] = true; rows.push({text: h, note: notes[h] || ''}); });
   var access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(function(x){ return at[silNorm(SIL_HZ[x].t)]; }), power = ['H-SW-004', 'H-RH-044', 'H-FP-019', 'H-DR-003'].map(function(x){ return silNorm(SIL_HZ[x].t); });
   add.forEach(function(a){
