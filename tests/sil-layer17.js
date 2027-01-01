@@ -1,0 +1,62 @@
+/* The suites of Packages 003 to 017 keep their approved expectations while Package 018 changes the app. Every call they make goes to the finished app.
+   This file works out what the finished app has to show: the answer of v1.5.5 (the layer under Package 018) plus and minus exactly what SIL-PKG-018-PLAN.md lists for that step.
+   The steps, words, lines, notes, controls and take-offs are read from the tables of that file, never from the app's own Package 018 code.
+   - The finished app gives the answer of v1.5.5: the suite gets it as it is.
+   - It differs, and every line, note, control and place in the list is the one worked out here: a listed difference. It is set aside, so the older expectation can be checked.
+   - Anything else is missing, added, moved or worded another way: the suite fails, and it sees the finished app's own answer.
+   tests/sil-pkg018.js proves with made-up faults that the check fails when it should. Load this file before sil-layer16.js. */
+const fs = require('fs'), path = require('path');
+const doc = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-018-PLAN.md'), 'utf8');
+const sec = (a, b) => { const p = doc.split(a); if(p.length !== 2) throw new Error('section ' + a); return p[1].split(b)[0]; };
+const table = (t, n, head) => t.split('\n').filter(l => /^\| /.test(l)).map(l => l.slice(2, -2).split(' | ').map(x => x.trim())).filter(r => r.length === n && r[0] !== head);
+const words = x => x === '—' ? [] : x.split(', ');
+const ING = {set: 'setting', strip: 'stripping'}, ing = v => { const p = v.split(' '); p[0] = ING[p[0]] || (/[^aeiou]e$/.test(p[0]) ? p[0].slice(0, -1) : p[0]) + 'ing'; return p.join(' '); };
+const STOP = 'of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and';
+const thing = x => { const last = / \(last word\)$/.test(x); x = x.replace(/ \(last word\)$/, ''); const r = x === 'topsoil' ? 'top ?soil' : x === 'fireproofing' ? 'fire[ -]?proofing' : x.replace(/ /g, '[ -]?'); return r + '(?:s|es)?(?=\\W|$)' + (last ? '(?=\\s*(?:$|[,;&]|and\\b|then\\b))' : ''); };
+function matcher(r){ const doing = words(r[1].replace(/ \(first word\)$/, '')), before = words(r[3]), after = words(r[4]);
+  if(r[2] === '—') return new RegExp('(?:^|[,;&]|\\band|\\bthen)\\s*(?:' + doing.join('|') + ')(?=\\W|$)', 'i');
+  return new RegExp('\\b(?:' + doing.concat(doing.map(ing)).join('|') + ')\\s+(?:(?!(?:' + STOP + (before.length ? '|' + before.join('|') : '') + ')\\b)[\\w-]+\\s+){0,3}?(?:' + words(r[2]).map(thing).join('|') + ')' + (after.length ? '(?!\\s(?:' + after.join('|') + ')s?\\b)' : ''), 'i'); }
+module.exports = function(E, quiet){
+  const H = i => { if(!E.SIL_HZ[i]) throw new Error('no hazard ' + i); return E.SIL_HZ[i].t; }, name = x => { const m = x.match(/^(H-[A-Z]+-\d{3})/); return m ? H(m[1]) : x.replace(/^"|"$/g, ''); };
+  const OLD = {}; table(sec('## 8. Controls of the old library', '## 9. '), 2, 'No.').forEach(r => { OLD[r[0]] = r[1]; });
+  const ctl = x => x.split('; ').map(c => { const v = OLD[c] || E.SIL_DATA.controls[c]; if(!v) throw new Error('no control ' + c); return v; }), CF = 'Confirm first: ', cf = x => x === 'Definite' ? '' : CF + x;
+  const ROWS = {}; sec('## 4. The lines, row by row', '## 5. ').split('**Row ').slice(1).forEach(p => { ROWS[p.split('.')[0]] = table(p, 3, 'Line').filter(r => !/^-+$/.test(r[0])).map(r => ({h: name(r[0]), note: cf(r[1]), c: ctl(r[2])})); });
+  const WORK = table(sec('## 5. Steps that count as the same work', '## 6. '), 5, 'Row').filter(r => /^\d+$/.test(r[0])).map(r => ({row: r[0], out: r[1] === 'remove', rx: matcher(r)})), PLAIN = Object.keys(ROWS).find(k => !WORK.some(w => w.row === k));
+  const OWN = {}; table(sec('## 2. New hazards', '## 3. '), 3, 'ID').filter(r => /^H-/.test(r[0])).forEach(r => { OWN[H(r[0])] = ctl(r[2]); });
+  const TAKE = table(sec('## 6. Lines that come off', '## 7. '), 4, '#').filter(r => /^T-/.test(r[0])).map(r => ({id: r[0], lines: r[2].split('; ').map(name)}));
+  /* an older check set blanks out the notes of its own layer. The finished app is always asked with its own note functions in place */
+  const NOTES = Object.keys(E).filter(k => /^sil.*Notes\d*$/.test(k) && typeof E[k] === 'function').map(k => [k, E[k]]), real = f => (...a) => { const now = NOTES.map(x => E[x[0]]); NOTES.forEach(x => { E[x[0]] = x[1]; }); try{ return f(...a); } finally{ NOTES.forEach((x, i) => { E[x[0]] = now[i]; }); } };
+  const keep = f => { const m = {}; return x => m['$' + x] || (m['$' + x] = f(x)); }, before = keep(real(E.silHazards17)), notes17 = keep(real(E.silP17Notes)), controls17 = real(E.silControls17), POWER = ['H-SW-004', 'H-RH-044', 'H-FP-019', 'H-DR-003'].map(H), FALL = H('H-BT-017');
+  /* the misread word, and the same step without it */
+  const WORD = {'T-1': [/\bremov(?:e|ing)\b/gi, 'handle'], 'T-2': [/\brepair(?:ing)?(?=\s+(?:(?!(?:of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and)\b)[\w-]+\s+){0,3}?roof(?:ing)?(?:\s*(?:$|[,;&]|and\b|then\b)|\s+leaks?\b))/gi, 'patch'], 'T-3': [/\bstorm(?= ?(?:drains?|sewers?|pipes?|lines?|water)\b)/gi, ''], 'T-4': [/\b(remov(?:e|ing)\s+(?:[\w-]+\s+){0,2}?)sealants?\b/gi, '$1joint filler']};
+  const memo = {};
+  function listed(text){ const t = (text || '').trim(); if(memo['$' + t]) return memo['$' + t]; const was = before(t), old = notes17(t);
+    let gone = []; TAKE.forEach(o => { const w = WORD[o.id], rest = t.replace(w[0], w[1]); if(rest === t) return; const still = before(rest); let g = was.filter(h => o.lines.includes(h) && !still.includes(h)); if(o.id === 'T-1' && !g.includes('Unstable structure during phased demo')) g = []; if(o.id === 'T-1' && g.length) gone.whole = true; gone.push(...g); });
+    const rows = []; WORK.forEach(w => { if(w.rx.test(t) && !rows.includes(w.row)) rows.push(w.row); }); const out18 = WORK.some(w => w.out && rows.includes(w.row)); if(gone.whole && !out18) rows.push(PLAIN);
+    if(!rows.length && gone.length === was.length) gone = [];
+    const list = was.filter(h => !gone.includes(h)).map(h => ({h: h, note: old[h] || ''})), fresh = {}, extra = {}; if(!rows.length && !gone.length) return memo['$' + t] = {same: true, list: list, fresh: fresh, extra: extra};
+    const access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(i => list.some(r => r.h === H(i)));
+    rows.forEach(id => ROWS[id].forEach(r => { if(access && r.h === FALL && r.note === CF + 'only if you could fall to a lower level') return; const at = list.find(x => x.h === r.h); if(!at && POWER.includes(r.h) && list.some(x => POWER.includes(x.h))) return;
+      if(at){ if(!r.note) at.note = ''; } else list.push({h: r.h, note: r.note}); const c = fresh[r.h] || extra[r.h] || (at ? extra[r.h] = [] : fresh[r.h] = []); r.c.forEach(x => { if(!c.includes(x)) c.push(x); }); }));
+    const sorted = list.filter(r => !r.note).concat(list.filter(r => r.note)), at = sorted.findIndex(r => r.note && fresh[r.h] && POWER.includes(r.h)); if(at >= 0){ const line = sorted.splice(at, 1)[0]; sorted.splice(Math.min(sorted.filter(r => !r.note).length, 9), 0, line); }
+    return memo['$' + t] = {list: sorted, fresh: fresh, extra: extra}; }
+  const uniq = l => { const seen = {}; return l.filter(x => { const k = E.silNorm(x); return k && !seen[k] && (seen[k] = true); }); }, PUMP = /\b(?:repair|remov)(?:e|ing)?\s+(?:(?!(?:of|in|on|at|near|by|from|to|with|for|inside|under|over|around|and|concrete)\b)[\w-]+\s+){0,3}?pumps?(?=\W|$)/i;
+  /* the controls of one line, or null when Package 018 adds nothing to it */
+  function one(l, t){ const a = listed(t), h = Object.keys(a.fresh).concat(Object.keys(a.extra)).find(x => E.silNorm(x) === E.silNorm(l)); if(h && a.fresh[h]) return a.fresh[h]; const mine = Object.keys(OWN).find(x => E.silNorm(x) === E.silNorm(l)); if(mine) return OWN[mine]; const was = controls17(l, t); if(h) return uniq(was.concat(a.extra[h]));
+    const c = E.SIL_P17_EMPTY_BY[E.silNorm(l)]; return !was.length && c && (!a.same || PUMP.test(t || '')) && a.list.some(r => E.silNorm(r.h) === E.silNorm(l)) ? E.silP17Ctl(E.silP17Val(c, (t || '').trim())) : null; }
+  function controls(text, t){ const out = []; let run = []; const flush = () => { if(run.length) out.push(...controls17(run.join('\n'), t)); run = []; }; (text || '').split('\n').forEach(l => { if(!E.silNorm(l)) return; const c = one(l, t); if(c){ flush(); out.push(...c); } else run.push(l); }); flush(); return uniq(out); }
+  const now = real(E.getSuggestions), p18 = real(E.silP18ConfirmNotes), bad = [], seen = {}; let n = 0, equal = 0;
+  const diff = (is, want, what) => { const lost = want.filter(x => !is.includes(x)), more = is.filter(x => !want.includes(x)), why = lost.map(x => 'lost ' + what + ' ' + x).concat(more.map(x => 'shows ' + what + ' ' + x + ', not listed')); if(!why.length && is.join('\n') !== want.join('\n')) why.push('shows its ' + what + 's in another order or twice'); return why; };
+  function verdict(kind, text, t, is){ if(kind !== 'hazard') return diff(is, controls(text, t), 'control'); const a = listed(text), own = p18(text), old = notes17(text || ''), why = diff(is, a.list.map(r => r.h), 'line'); a.list.forEach(r => { const has = (r.h in own ? own[r.h] : old[r.h]) || ''; if(is.includes(r.h) && has !== r.note) why.push('note on ' + r.h + ' is "' + has + '", listed "' + r.note + '"'); }); return why; }
+  E.getSuggestions = (kind, text, o) => { const t = (o || {}).task, k = kind + '|' + text + '|' + t; if(seen[k]) return seen[k].slice(); n++;
+    const is = now(kind, text, o), was = kind === 'hazard' ? before(text || '') : (text || '').trim() ? controls17(text, t) : [], own = kind === 'hazard' ? p18(text) : {}, old = kind === 'hazard' ? notes17(text || '') : {}; let out = is;
+    /* the finished app is held to the list on every call, also where it still gives the old answer */
+    const same = is.join('\n') === was.join('\n') && Object.keys(own).every(h => (own[h] || '') === (old[h] || '')), none = listed(kind === 'hazard' ? text : t).same && !Object.keys(OWN).some(h => (text || '').includes(h)) && !(kind === 'control' && PUMP.test(t || ''));
+    const why = same && none ? [] : verdict(kind, text, t, is); if(why.length) bad.push((t === undefined || kind === 'hazard' ? text : t + ' > ' + text) + ' :: ' + why.join('; ')); else { if(same) equal++; out = was; }
+    seen[k] = out; return out.slice(); };
+  E.silP18ConfirmNotes = () => ({});
+  const plain = x => x.replace(/ \((?:first|last) word\)$/, ''), steps = () => [...new Set([].concat(...table(sec('## 5. Steps that count as the same work', '## 6. '), 5, 'Row').filter(r => /^\d+$/.test(r[0])).map(r => r[2] === '—' ? words(r[1]).map(plain) : [].concat(...words(r[1]).map(d => words(r[2]).map(x => plain(d) + ' ' + plain(x)))))).map(x => x[0].toUpperCase() + x.slice(1)))];
+  const api = {steps: steps, bad: bad, listed: listed, controls: controls, verdict: verdict, ROWS: ROWS, TAKE: TAKE, stats: () => ({n: n, equal: equal})}; if(quiet) return api;
+  process.on('exit', () => { console.log('Package 018 against v1.5.5: ' + n + ' steps and lines, ' + equal + ' the same, ' + (n - equal - bad.length) + ' listed differences, ' + bad.length + ' not listed'); bad.slice(0, 40).forEach(x => console.log('  ✗ ' + x)); if(bad.length) process.exitCode = 1; });
+  return api;
+};

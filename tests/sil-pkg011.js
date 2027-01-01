@@ -8,6 +8,7 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+require('./sil-layer17.js')(E); /* the layer Package 018 sits on, compared with the finished app as it goes */
 require('./sil-layer16.js')(E); /* the layer Package 017 sits on, compared with the finished app as it goes */
 /* Package 016 rewrites these equipment and material handling steps. This suite checks the layers under them, and sil-pkg016.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
 const P16 = /^(?:Install pipe piles|Unload pipe with forklift)$/i, was16 = t => P16.test(t || ''); { const g16 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was16(t) ? g16(kind, text, o) : kind === 'hazard' ? E.silHazards15(t) : E.silControls15(text, t); }; }
@@ -255,7 +256,7 @@ check('the notes reach the drawer', html.includes('silP11ConfirmNotes(sourceText
 
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3) ---------- */
 const CT = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000693' && k <= 'C-000703'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-PE-/.test(h.id));
-check('211 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 211 && NEWH.length === 3); check('760 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 760 && NEWC.length === 11);
+check('215 hazards, 3 of them H-PE', E.SIL_DATA.hazards.length === 215 && NEWH.length === 3); check('765 controls, 11 of them new', Object.keys(E.SIL_DATA.controls).length === 765 && NEWC.length === 11);
 { const spec = fs.readFileSync(path.join(__dirname, '..', 'SIL-PKG-011-RECONCILED.md'), 'utf8');
   NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + CT(k) + ' |')));
   NEWH.forEach(h => { const row = spec.split('\n').find(l => l.startsWith('| ' + h.id + ' | ' + h.t + ' |')) || ''; check('approved record ' + h.id, row.length > 0); check('approved controls ' + h.id, (row.match(/C-\d{6}/g) || []).join() === h.c.map(r => r[0]).join(), h.c.map(r => r.join('|')).join(';')); h.c.forEach(r => check('condition ' + h.id + ' ' + r[0], /^C-0001(09|10)$/.test(r[0]) ? r[1] === 'p11:if a test hose is named' : r[1] === 'p11:', r[1])); });
