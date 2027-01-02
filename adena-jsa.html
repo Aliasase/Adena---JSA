@@ -10522,7 +10522,8 @@ var SIL_P18_ROWS = {
   refrigerant: [['H-RF-001', '', '771'], ['Stored pressure release injury', '', '774 771'], ['H-HW-022', '', '186 187 189 190 774'], SIL_P17_STRAIN, ['H-RF-002', '', '772 133 134 270'], ['H-RF-003', 'burns', '773 772'], ['Electrical shock', 'panel', SIL_P17_SHOCK], ['H-FP-002', 'roofedge', SIL_P18_EDGE], SIL_P17_FALL],
   basin: [['H-FP-003', '', SIL_P17_HOLE], SIL_P17_STRAIN, SIL_P18_PINCH, ['Cuts and lacerations', '', '654'], ['H-DF-021', '', '065 spills'], SIL_P18_NEAR, SIL_P18_ROAD],
   shingles: [['Cuts and lacerations', '', '654 112 blade'], SIL_P17_STRAIN, SIL_P18_NAIL],
-  roofrepair: [SIL_P17_STRAIN, ['Cuts and lacerations', 'knife', '112 blade'], ['Chemical exposure through skin or inhalation', 'sealer', '702 334 335 336 164'], ['H-DM-001', 'weak', '770 236'], ['H-FP-003', 'opening', '551 552 553 554 039 042 043 044'], ['H-HW-001', 'torch', '@Torch down roofing'], SIL_P18_OLD],
+  locate: [[SIL_P18_UTIL, '', '@Locate utilities']],
+  roofrepair: [['H-FP-002', '', '@Repair roof'], ['Slips on membrane or wet surface', '', '@Repair roof'], ['H-BT-018', '', '@Repair roof'], ['Unstable or wet substrate', '', '770 601'], ['H-HW-021', '', '@Repair roof'], SIL_P17_STRAIN, SIL_P18_LINES, ['Cuts and lacerations', 'knife', '112 blade'], ['Chemical exposure through skin or inhalation', 'sealer', '702 334 335 336 164'], ['H-DM-001', 'weak', '770 236'], ['H-FP-003', 'opening', '551 552 553 554 039 042 043 044'], ['H-HW-001', 'torch', '@Torch down roofing'], SIL_P18_OLD],
   rebar: [['H-RB-003', '', '634 635 643'], ['H-BT-002', '', '654 653 006'], ['H-RB-002', '', '633'], ['H-RB-006', '', '639'], ['H-RB-001', 'barends', '631 632'], SIL_P18_LOOSE, ['H-HW-029', 'cutloose', '054 055'], SIL_P17_FALL],
   lumber: [['Struck-by from shifting material', '', '655 471'], ['H-FW-003', '', '653 654 054'], SIL_P17_STRAIN, ['H-FP-003', 'cover', SIL_P17_HOLE], SIL_P18_LOOSE, ['H-HE-002', 'stack', '755 657'], ['H-SE-002', 'sheets', '655'], SIL_P17_FALL, SIL_P17_DROP],
   plates: [['Struck-by from shifting material', '', '769 471'], SIL_P18_PINCH, SIL_P17_STRAIN, ['H-FP-003', 'cover', SIL_P17_HOLE], SIL_P17_HANG, SIL_P18_HUNG, SIL_P18_NEAR, SIL_P18_ROAD, SIL_P18_LOOSE, SIL_P17_FALL],
@@ -10607,7 +10608,7 @@ Object.assign(SIL_P18_ROWS, {
   overwater: [['H-FP-009', '', '@Work from ladder'], SIL_P18_WETSLIP, SIL_P17_FALL, ['H-RH-048', 'storm', '483 601'], SIL_P18_HEAT],
   heights: [SIL_P17_DROP.map(function(x, i){ return i === 1 ? '' : x; }), SIL_P18_LINES, SIL_P18_OPENEDGE, ['H-FP-003', 'hole', SIL_P17_HOLE], ['H-FP-006', 'harnessed', '044 572 573 574']],
   onroof: [['H-FP-002', '', SIL_P18_EDGE], ['H-BT-018', '', '047 046 108 609'], ['H-FP-003', 'opening', '551 552 553 554 039 042 043 044'], ['H-DM-001', 'weak', '770 236'], SIL_P18_LINES, SIL_P18_HEAT, ['H-RH-048', 'storm', '483 601']],
-  attic: [['H-FP-003', '', SIL_P17_HOLE], ['H-PE-003', '', '701 334'], ['Ergonomic strain from awkward access positions', '', '763 697'], ['H-FW-003', '', '653 654 054'], ['Electrical shock', 'panel', SIL_P17_SHOCK]],
+  attic: [['H-HW-021', '', '@Work in attic'], ['H-FP-003', '', SIL_P17_HOLE], ['H-PE-003', '', '701 334'], ['Ergonomic strain from awkward access positions', '', '763 697'], ['H-FW-003', '', '653 654 054'], ['Electrical shock', 'panel', SIL_P17_SHOCK]],
   nearwater: [SIL_P18_TRIP, SIL_P18_WETSLIP, SIL_P18_BITE, SIL_P18_HEAT],
   harness: [['H-FP-006', '', '044 572 573 574']],
   pwash: [['H-HW-029', '', '054 055'], ['H-BT-025', '', '@Pressure wash'], SIL_P18_WETSLIP, SIL_P17_STRAIN, ['H-BT-019', '', '049'], SIL_P18_LINES, SIL_P18_CLEANER, ['H-BT-026', 'tools', '071 072 073'], ['H-HW-041', 'engine', '@Set up generator'], SIL_P17_FALL],
@@ -10736,7 +10737,7 @@ var SIL_P18_FAM = [
   ['siding', silP17Rx('install|installing|hang|hanging', '(?:fascias?|soffits?|shutters?|house[ -]?wraps?|louvers?)')],
   ['siding', silP17Rx('repair|repairing', '(?:sidings?)(?= *(?:$|[,;&]|(?:and|then)\\b|(?:on|in|at|near|by|along|around|inside)\\b(?![^,;&]*\\b(?:loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric|closer|spring|operator|opener|jack|scrubber|saw|press|brake|valve|mixer|vibrator|grinder|mill|fan|unit|air conditioner)s?\\b)))', 'loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric')],
   ['gutters', silP17Rx('repair|repairing', '(?:gutters?|downspouts?)(?= *(?:$|[,;&]|(?:and|then)\\b|(?:on|in|at|near|by|along|around|inside)\\b(?![^,;&]*\\b(?:loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric|closer|spring|operator|opener|jack|scrubber|saw|press|brake|valve|mixer|vibrator|grinder|mill|fan|unit|air conditioner)s?\\b)))', 'loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric')],
-  ['canopy', silP17Rx('install|installing|hang|hanging|set|setting', '(?:canopys?|awnings?|wall[ -]?panels?)', 'control')],
+  ['canopy', silP17Rx('install|installing|hang|hanging|set|setting', '(?:canop(?:y|ies)|awnings?|wall[ -]?panels?)', 'control')],
   ['stone', silP17Rx('install|installing', '(?:stones?(?= *(?:$|[,;&]|and\\b|then\\b))|stone[ -]?veneers?)'), ['Lay block']],
   ['glazing', silP17Rx('install|installing|set|setting', '(?:windows?|curtain[ -]?walls?|storefronts?|glass(?:es)?|mirrors?)(?! (?:blind|film|shade|treatment)s?\\b)')],
   ['glazing', silP17Rx('repair|repairing', '(?:windows?|glass(?:es)?|window[ -]?frames?|window[ -]?glass(?:es)?)(?= *(?:$|[,;&]|(?:and|then)\\b|(?:on|in|at|near|by|along|around|inside)\\b(?![^,;&]*\\b(?:loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric|closer|spring|operator|opener|jack|scrubber|saw|press|brake|valve|mixer|vibrator|grinder|mill|fan|unit|air conditioner)s?\\b)))', 'loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric')],
@@ -10775,7 +10776,7 @@ var SIL_P18_FAM = [
   ['posts', silP17Rx('repair|repairing', '(?:fences?|gates?|fence[ -]?posts?|fence[ -]?panels?)(?= *(?:$|[,;&]|(?:and|then)\\b|(?:on|in|at|near|by|along|around|inside)\\b(?![^,;&]*\\b(?:loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric|closer|spring|operator|opener|jack|scrubber|saw|press|brake|valve|mixer|vibrator|grinder|mill|fan|unit|air conditioner)s?\\b)))', 'loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric'), ['Install fence']],
   ['buried', silP17Rx('install|installing|lay|laying|set|setting', '(?:culverts?|catch[ -]?basins?|duct[ -]?banks?|fire[ -]?hydrants?)'), ['Lay underground pipe'], ['Hazardous atmosphere in deep excavation']],
   ['buried', silP17Rx('tap|tapping', '(?:water[ -]?mains?)'), ['Lay underground pipe'], ['Hazardous atmosphere in deep excavation']],
-  ['bore', silP17Do('directional drill|directional drilling|bore under road|boring under road'), ['Auger holes']],
+  ['bore', silP17Do('directional drill|directional drilling|bore under (?:the |an? )?roads?|boring under (?:the |an? )?roads?'), ['Auger holes']],
   ['bore', silP17Rx('install|installing', '(?:wells?|well[ -]?points?)'), ['Auger holes']],
   ['ground', silP17Rx('place|placing|install|installing', '(?:ripraps?|gravels?)'), ['Spread gravel']],
   ['ground', silP17Rx('place|placing', '(?:stones?)'), ['Spread gravel']],
@@ -10785,7 +10786,7 @@ var SIL_P18_FAM = [
   ['plant', silP17Rx('install|installing', '(?:landscapings?|irrigations?)'), ['Spread topsoil']],
   ['mill', silP17Rx('mill|milling', '(?:asphalts?|roads?|pavements?)'), ['Lay asphalt'], ['H-HW-008', 'Respiratory exposure from fumes and vapors']],
   ['roadfix', silP17Rx('repair|repairing', '(?:roads?|asphalts?|pavements?)(?= *(?:$|[,;&]|(?:and|then)\\b|(?:on|in|at|near|by|along|around|inside)\\b(?![^,;&]*\\b(?:loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric|closer|spring|operator|opener|jack|scrubber|saw|press|brake|valve|mixer|vibrator|grinder|mill|fan|unit|air conditioner)s?\\b)))', 'loader|excavator|truck|forklift|lift|crane|dozer|backhoe|telehandler|machine|equipment|conveyor|elevator|generator|pump|motor|compressor|boiler|crusher|trailer|vehicle|ride|panel|engine|spring|hydraulic|pneumatic|overhead|roll|rolling|garage|automatic|powered|electric'), ['Lay asphalt']],
-  ['roadwork', silP17Do('work on road|working on road|work in road|working in road'), ['Work near live traffic']],
+  ['roadwork', silP17Do('work on (?:the |an? )?roads?|working on (?:the |an? )?roads?|work in (?:the |an? )?roads?|working in (?:the |an? )?roads?'), ['Work near live traffic']],
   ['roadwork', silP17Rx('sweep|sweeping', '(?:roads?|streets?|parking[ -]?lots?)'), ['Work near live traffic']],
   ['washout', silP17Rx('wash|washing|wash out|washing out', '(?:trucks?)')],
   ['waterdust', silP17Rx('water|watering', '(?:dusts?|roads?)'), ['Operate water truck']],
@@ -10801,7 +10802,7 @@ var SIL_P18_FAM = [
   ['elec', silP17Rx('install|installing', '(?:meters?(?= *(?:$|[,;&]|and\\b|then\\b))|ev[ -]?chargers?)'), ['Install disconnect']],
   ['lowvolt', silP17Rx('install|installing', '(?:fire[ -]?alarms?|security[ -]?systems?|fibers?|thermostats?)(?! (?:cement|glass)s?\\b)'), ['Install data cable']],
   ['rods', silP17Rx('install|installing|drive|driving', '(?:ground[ -]?rods?|groundings?)'), ['Install wire']],
-  ['battery', silP17Rx('install|installing', '(?:batterys?|batteries)'), ['Change battery']],
+  ['battery', silP17Rx('install|installing', '(?:batter(?:y|ies)|batteries)'), ['Change battery']],
   ['wirebldg', silP17Rx('wire|wiring', '(?:buildings?|houses?)'), ['Install wire']],
   ['testcirc', silP17Rx('test|testing', '(?:circuits?)(?! (?:breaker)s?\\b)'), ['Megger cable']],
   ['testalarm', silP17Rx('test|testing', '(?:fire[ -]?alarms?|alarms?)')],
@@ -10829,14 +10830,14 @@ var SIL_P18_FAM = [
   ['handtools', silP17Rx('use|using', '(?:hand[ -]?tools?)')],
   ['powertools', silP17Rx('use|using', '(?:power[ -]?tools?)')],
   ['alone', silP17Do('work alone|working alone')],
-  ['boat', silP17Do('work from boat|working from boat|work from barge|working from barge|work on barge|working on barge'), ['Work over water']],
-  ['heights', silP17Do('work at heights|work at height|working at heights|working at height')],
-  ['onroof', silP17Do('work on roof|working on roof')],
+  ['boat', silP17Do('work from (?:the |an? )?boats?|working from (?:the |an? )?boats?|work from (?:the |an? )?barges?|working from (?:the |an? )?barges?|work on (?:the |an? )?barges?|working on (?:the |an? )?barges?'), ['Work over water']],
+  ['heights', silP17Do('work at (?:the |an? )?heights?|work at (?:the |an? )?heights?|working at (?:the |an? )?heights?|working at (?:the |an? )?heights?')],
+  ['onroof', silP17Do('work on (?:the |an? )?roofs?|working on (?:the |an? )?roofs?')],
   ['onroof', silP17Rx('inspect|inspecting', '(?:roofs?(?= *(?:$|[,;&]|and\\b|then\\b)))')],
-  ['attic', silP17Do('work in attic|working in attic')],
-  ['nearwater', silP17Do('work near water|working near water')],
+  ['attic', silP17Do('work in (?:the |an? )?attics?|working in (?:the |an? )?attics?')],
+  ['nearwater', silP17Do('work near (?:the |an? )?waters?|working near (?:the |an? )?waters?')],
   ['harness', silP17Rx('inspect|inspecting', '(?:harness(?:es)?|harnesses|lanyards?)')],
-  ['locate', silP17Rx('locate|locating|mark|marking', '(?:utilitys?|utilities)'), ['Site walk']],
+  ['locate', silP17Rx('locate|locating|mark|marking', '(?:utilit(?:y|ies)|utilities)'), ['Site walk']],
   ['pwash', silP17Rx('pressure wash|pressure washing|power wash|power washing', '(?:buildings?|walls?|sidings?|houses?|sidewalks?)')],
   ['dirtout', silP17Rx('remove|removing', '(?:dirts?|soils?|muds?)'), ['Move dirt']],
   ['snow', silP17Rx('remove|removing|shovel|shoveling', '(?:snows?|ices?)')],
@@ -10848,8 +10849,8 @@ var SIL_P18_FAM = [
   ['skylight', silP17Rx('install|installing|set|setting|replace|replacing', '(?:skylights?)'), ['Install roof hatch']],
   ['pwash', silP17Do('pressure wash|pressure washing|power wash|power washing')],
   ['oldequip', silP17Rx('remove|removing', '(?:old[ -]?equipments?|existing[ -]?equipments?)'), ['Remove equipment']],
-  ['elevshaft', silP17Do('work in elevator shaft|working in elevator shaft|work in hoistway|working in hoistway'), ['Install elevator'], ['H-BT-001', 'Strains and sprains from improper lifting', 'H-BT-014']],
-  ['overwater', silP17Do('work over water|working over water|work over river|working over river|work on dock|working on dock'), ['Work over water']],
+  ['elevshaft', silP17Do('work in (?:the |an? )?elevator shafts?|working in (?:the |an? )?elevator shafts?|work in (?:the |an? )?hoistways?|working in (?:the |an? )?hoistways?'), ['Install elevator'], ['H-BT-001', 'Strains and sprains from improper lifting', 'H-BT-014']],
+  ['overwater', silP17Do('work over (?:the |an? )?waters?|working over (?:the |an? )?waters?|work over (?:the |an? )?rivers?|working over (?:the |an? )?rivers?|work on (?:the |an? )?docks?|working on (?:the |an? )?docks?'), ['Work over water']],
   ['pothole', silP17Do('potholing|daylight utilities|daylighting utilities'), ['Pothole utilities'], ['Hazardous atmosphere in deep excavation']],
   ['climbsteel', silP17Rx('climb|climbing|walk|walking', '(?:steels?|irons?)'), ['Walk beams']],
   ['walkdeck', silP17Rx('walk|walking', '(?:decks?|deckings?)'), ['Work on leading edge']],
@@ -10874,7 +10875,7 @@ var SIL_P18_FAM = [
   ['tieload', silP17Rx('tie|tying|tie down|tying down', '(?:loads?)'), ['Tie down load']],
   ['guideload', silP17Rx('guide|guiding', '(?:loads?)', 'suspended'), ['Tag line load']],
   ['ride', silP17Rx('assemble|assembling|erect|erecting|build|building', '(?:rides?(?= *(?:$|[,;&]|and\\b|then\\b))|coasters?|roller[ -]?coasters?)(?! (?:car|train|vehicle)s?\\b)'), ['Install ride track', 'Install ride platform']],
-  ['workride', silP17Do('work on ride|working on ride|work on coaster|working on coaster'), ['Inspect equipment']],
+  ['workride', silP17Do('work on (?:the |an? )?rides?|working on (?:the |an? )?rides?|work on (?:the |an? )?coasters?|working on (?:the |an? )?coasters?'), ['Inspect equipment']],
   ['bearings', silP17Rx('install|installing', '(?:bearings?|couplings?|sheaves?)(?! (?:plate|pad|wall)s?\\b)', 'pipe|hose|rebar|conduit|grooved'), ['Replace bearings']],
   ['belts', silP17Rx('install|installing', '(?:belts?)(?! (?:guard|conveyor)s?\\b)', 'conveyor|seat|safety|tool'), ['Replace belt']],
   ['hoistin', silP17Rx('install|installing|set up|setting up', '(?:hoists?)', 'chain|personnel|material'), ['Install chain hoist']],
@@ -10892,35 +10893,35 @@ var SIL_P18_FAM = [
   ['boilerup', silP17Rx('start up|starting up', '(?:boilers?)'), ['Start up equipment']],
   ['boilerdown', silP17Rx('shut down|shutting down', '(?:boilers?)'), ['Shut down equipment']],
   ['liner', silP17Rx('replace|replacing', '(?:liners?|screens?)', 'window|pool|pond|door|brake')],
-  ['rotating', silP17Do('work near rotating equipment|working near rotating equipment')],
-  ['steamline', silP17Do('work near steam line|work near steam lines|working near steam line|working near steam lines')],
-  ['gasline', silP17Do('work near gas line|work near gas lines|working near gas line|working near gas lines')],
-  ['elevshaft', silP17Do('work on elevator|working on elevator'), ['Install elevator'], ['H-BT-001', 'Strains and sprains from improper lifting', 'H-BT-014']],
+  ['rotating', silP17Do('work near (?:the |an? )?rotating equipments?|working near (?:the |an? )?rotating equipments?')],
+  ['steamline', silP17Do('work near (?:the |an? )?steam lines?|work near (?:the |an? )?steam lines?|working near (?:the |an? )?steam lines?|working near (?:the |an? )?steam lines?')],
+  ['gasline', silP17Do('work near (?:the |an? )?gas lines?|work near (?:the |an? )?gas lines?|working near (?:the |an? )?gas lines?|working near (?:the |an? )?gas lines?')],
+  ['elevshaft', silP17Do('work on (?:the |an? )?elevators?|working on (?:the |an? )?elevators?'), ['Install elevator'], ['H-BT-001', 'Strains and sprains from improper lifting', 'H-BT-014']],
   ['portapower', silP17Rx('use|using', '(?:porta[ -]?powers?)'), ['Use hydraulic jack'], ['H-BT-025']],
   ['spraygun', silP17Rx('use|using', '(?:spray[ -]?guns?|paint[ -]?sprayers?)'), ['Spray paint'], ['Confined space entry for interior coating']],
-  ['putequip', silP17Rx('assemble|assembling', '(?:equipments?|machinerys?)'), ['Install motor']],
+  ['putequip', silP17Rx('assemble|assembling', '(?:equipments?|machiner(?:y|ies))'), ['Install motor']],
   ['stageequip', silP17Rx('stage|staging', '(?:equipments?)'), ['Move equipment']],
-  ['tower', silP17Do('(?:work on tower|working on tower|work on water tower|working on water tower|climb tower|climbing tower|tower work)(?! (?:crane)s?\\b)'), ['Work at heights']],
-  ['platform', silP17Do('work on platform|working on platform|work from platform|working from platform|work on catwalk|working on catwalk'), ['Work at heights']],
-  ['bridge', silP17Do('(?:work on bridge|working on bridge|bridge work)(?! (?:crane)s?\\b)'), ['Work at heights']],
-  ['onstairs', silP17Do('work on stairs|working on stairs')],
-  ['ropework', silP17Do('work from rope|working from rope|rope access|work from bosun chair|working from bosun chair'), ['Use bosun chair', 'Work at heights']],
+  ['tower', silP17Do('(?:work on (?:the |an? )?towers?|working on (?:the |an? )?towers?|work on (?:the |an? )?water towers?|working on (?:the |an? )?water towers?|climb tower|climbing tower|tower work)(?! (?:crane)s?\\b)'), ['Work at heights']],
+  ['platform', silP17Do('work on (?:the |an? )?platforms?|working on (?:the |an? )?platforms?|work from (?:the |an? )?platforms?|working from (?:the |an? )?platforms?|work on (?:the |an? )?catwalks?|working on (?:the |an? )?catwalks?'), ['Work at heights']],
+  ['bridge', silP17Do('(?:work on (?:the |an? )?bridges?|working on (?:the |an? )?bridges?|bridge work)(?! (?:crane)s?\\b)'), ['Work at heights']],
+  ['onstairs', silP17Do('work on (?:the |an? )?stairs?|working on (?:the |an? )?stairs?')],
+  ['ropework', silP17Do('work from (?:the |an? )?ropes?|working from (?:the |an? )?ropes?|rope access|work from (?:the |an? )?bosun chairs?|working from (?:the |an? )?bosun chairs?'), ['Use bosun chair', 'Work at heights']],
   ['onroof', silP17Do('roof work|walk roof|walking roof')],
   ['onroof', silP17Rx('clean|cleaning', '(?:roofs?(?= *(?:$|[,;&]|and\\b|then\\b)))')],
   ['roofseal', silP17Rx('seal|sealing', '(?:roofs?(?= *(?:$|[,;&]|and\\b|then\\b)))'), ['Apply roof coating'], ['Confined space entry for interior coating']],
   ['rooftear', silP17Rx('strip|stripping', '(?:roofs?(?= *(?:$|[,;&]|and\\b|then\\b))|roofings?)'), ['Remove roofing']],
   ['rooftarp', silP17Rx('tarp|tarping', '(?:roofs?(?= *(?:$|[,;&]|and\\b|then\\b)))'), ['Install roof tarp']],
-  ['nearedge', silP17Do('work near edge|working near edge|work at edge|working at edge'), ['Work on leading edge'], ['Struck-by from overhead steel', 'Overhead work exposure', 'H-BT-002']],
-  ['nearlines', silP17Do('work near power line|work near power lines|work near overhead power line|work near overhead power lines|working near power line|working near power lines|working near overhead power line|working near overhead power lines|work around power line|work around power lines|work around overhead power line|work around overhead power lines|working around power line|working around power lines|working around overhead power line|working around overhead power lines|work under power line|work under power lines|work under overhead power line|work under overhead power lines|working under power line|working under power lines|working under overhead power line|working under overhead power lines')],
-  ['railroad', silP17Do('work near railroad|working near railroad|work on railroad|working on railroad')],
-  ['overroad', silP17Do('work over road|working over road'), ['Work over traffic']],
-  ['overpeople', silP17Do('work over people|working over people')],
-  ['inwater', silP17Do('(?:work in water|working in water)(?! (?:treatment|tank|tower|plant)s?\\b)')],
+  ['nearedge', silP17Do('work near (?:the |an? )?edges?|working near (?:the |an? )?edges?|work at (?:the |an? )?edges?|working at (?:the |an? )?edges?'), ['Work on leading edge'], ['Struck-by from overhead steel', 'Overhead work exposure', 'H-BT-002']],
+  ['nearlines', silP17Do('work near (?:the |an? )?power lines?|work near (?:the |an? )?power lines?|work near (?:the |an? )?overhead power lines?|work near (?:the |an? )?overhead power lines?|working near (?:the |an? )?power lines?|working near (?:the |an? )?power lines?|working near (?:the |an? )?overhead power lines?|working near (?:the |an? )?overhead power lines?|work around (?:the |an? )?power lines?|work around (?:the |an? )?power lines?|work around (?:the |an? )?overhead power lines?|work around (?:the |an? )?overhead power lines?|working around (?:the |an? )?power lines?|working around (?:the |an? )?power lines?|working around (?:the |an? )?overhead power lines?|working around (?:the |an? )?overhead power lines?|work under (?:the |an? )?power lines?|work under (?:the |an? )?power lines?|work under (?:the |an? )?overhead power lines?|work under (?:the |an? )?overhead power lines?|working under (?:the |an? )?power lines?|working under (?:the |an? )?power lines?|working under (?:the |an? )?overhead power lines?|working under (?:the |an? )?overhead power lines?')],
+  ['railroad', silP17Do('work near (?:the |an? )?railroads?|working near (?:the |an? )?railroads?|work on (?:the |an? )?railroads?|working on (?:the |an? )?railroads?')],
+  ['overroad', silP17Do('work over (?:the |an? )?roads?|working over (?:the |an? )?roads?'), ['Work over traffic']],
+  ['overpeople', silP17Do('work over (?:the |an? )?peoples?|working over (?:the |an? )?peoples?')],
+  ['inwater', silP17Do('(?:work in (?:the |an? )?waters?|working in (?:the |an? )?waters?)(?! (?:treatment|tank|tower|plant)s?\\b)')],
   ['diving', silP17Do('(?:diving|dive)(?! (?:board|bell)s?\\b)')],
-  ['inplant', silP17Do('work in plant|working in plant')],
-  ['roadwork', silP17Do('work on highway|working on highway'), ['Work near live traffic']],
-  ['slope', silP17Do('work on slope|working on slope')],
-  ['swing', silP17Do('work near swing radius|working near swing radius'), ['Work near crane']],
+  ['inplant', silP17Do('work in (?:the |an? )?plants?|working in (?:the |an? )?plants?')],
+  ['roadwork', silP17Do('work on (?:the |an? )?highways?|working on (?:the |an? )?highways?'), ['Work near live traffic']],
+  ['slope', silP17Do('work on (?:the |an? )?slopes?|working on (?:the |an? )?slopes?')],
+  ['swing', silP17Do('work near (?:the |an? )?swing radius?|working near (?:the |an? )?swing radius?'), ['Work near crane']],
   ['pourdeck', silP17Rx('pour|pouring', '(?:decks?)'), ['Pour concrete deck']],
   ['pour', silP17Rx('pour|pouring', '(?:piers?|pile[ -]?caps?|stairs?)'), ['Pour concrete']],
   ['pourasphalt', silP17Rx('pour|pouring', '(?:asphalts?)'), ['Lay asphalt']],
@@ -11002,6 +11003,11 @@ function silP18Parts(t){
   });
   return out.length > 1 ? out : [];
 }
+/* two removals joined by another word, as in "Remove plywood before removing drywall": each one as a step of its own */
+function silP18Each(t, parts){
+  var all = t.match(/\bremov(?:e|ing)\b(?:(?!\bremov(?:e|ing)\b).)*/g) || []; if(all.length < 2) return [];
+  return all.map(function(x){ return x.split(/\s*(?:[,;&+]|\b(?:and|then|to|before|after|while|prior to|so|for)\b)/)[0].trim(); }).filter(function(x){ return / /.test(x) && parts.indexOf(x) === -1; });
+}
 /* one line of a row, read with the words of its own job */
 function silP18Said(key, h, note, c, t){
   if(!note) return [h, note, c];
@@ -11022,14 +11028,14 @@ function silP18All(text){
   function out(f){ return /remov/.test(f[1].source); } var pulls = parts.filter(function(p){ return /^remov/.test(p); });
   if(whole && (!fams.some(out) || pulls.some(function(p){ return silHazards17(p).indexOf(SIL_P18_DEMO[5]) !== -1 && !SIL_P18_FAM.some(function(f){ return out(f) && f[1].test(p); }); }))) fams.push(SIL_P18_PLAIN);
   /* two removals in one step: a line that came off stays when one of them shows it as a step of its own without the old list, with its note and controls from there */
-  if(whole){ var two = silP15Build(t); pulls.concat(two ? two.f.jobs.map(function(j){ return j.raw; }) : [], (low.match(/\bremov(?:e|ing)\b(?:(?!\bremov(?:e|ing)\b).)*/g) || []).filter(function(x, i, a){ return a.length > 1; })).forEach(function(x, i, a){ if(a.indexOf(x) !== i) return; var l = silHazards17(x), xn = silP17Notes(x); if(l.indexOf(SIL_P18_DEMO[5]) === -1) gone.forEach(function(h){ if(l.indexOf(h) !== -1) add.push([h, xn[h] || '', silControls17(h, x)]); }); }); }
+  if(whole){ var two = silP15Build(t); pulls.concat(two ? two.f.jobs.map(function(j){ return j.raw; }) : []).forEach(function(x, i, a){ if(a.indexOf(x) !== i) return; var l = silHazards17(x), xn = silP17Notes(x); if(l.indexOf(SIL_P18_DEMO[5]) === -1) gone.forEach(function(h){ if(l.indexOf(h) !== -1) add.push([h, xn[h] || '', silControls17(h, x)]); }); }); }
   /* the other misread words: a line stays when another thing in the step brings it by itself ("Repair roof and roof fan") */
   parts.forEach(function(p){ var l = null; gone.forEach(function(h){ var n = silNorm(h); if(!SIL_P18_MIS.some(function(x, i){ return i && silP18Is(x[0], n) && x[1](p) === p; })) return; l = l || silHazards17(p); if(l.indexOf(h) === -1) return; var c = silControls17(h, p); add.push([h, silP17Notes(p)[h] || '', c.length ? c : silP18Bare(n, p)]); }); });
   fams.forEach(function(f){ var m = silP18Merge(f), said = !f[1] || f[1].test(low) && !parts.length ? t : parts.filter(function(p){ return f[1].test(p); }).join(', ') || t; Object.keys(m).forEach(function(n){ var x = silP18Said(f[0], m[n].h, m[n].note, m[n].c, said); if(x) add.push(x); }); });
   if(gone.length === was.length && !add.length) gone = []; /* a step is never left with nothing */
   if(!add.length && !gone.length) return m.all[k] = null;
   /* the thing the word was carried to shows all it shows as a step of its own: "Remove plywood and load bearing wall" has the collapse line of "Remove load bearing wall" */
-  var said = t.toLowerCase().replace(/\s+/g, ' '); parts.forEach(function(p){ if(said.indexOf(p) !== -1) return; var o = silP17Notes(p), y = silP18ConfirmNotes(p); silHazards(p).forEach(function(h){ add.push([h, (y[h] === undefined ? o[h] : y[h]) || '', silControls(h, p)]); }); });
+  var said = t.toLowerCase().replace(/\s+/g, ' '); parts.filter(function(p){ return said.indexOf(p) === -1; }).concat(silP18Each(said, parts)).forEach(function(p){ var o = silP17Notes(p), y = silP18ConfirmNotes(p); silHazards(p).forEach(function(h){ add.push([h, (y[h] === undefined ? o[h] : y[h]) || '', silControls(h, p)]); }); });
   was.forEach(function(h){ if(gone.indexOf(h) !== -1){ cut = true; return; } at[silNorm(h)] = true; rows.push({text: h, note: notes[h] || ''}); });
   var access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(function(x){ return at[silNorm(SIL_HZ[x].t)]; }), power = ['H-SW-004', 'H-RH-044', 'H-FP-019', 'H-DR-003'].map(function(x){ return silNorm(SIL_HZ[x].t); });
   add.forEach(function(a){

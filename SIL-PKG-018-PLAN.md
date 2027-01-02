@@ -445,7 +445,13 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
+| H-FP-002 Fall exposure at leading edge and roof perimeter | Definite | C-000039; C-000557; C-000555; C-000551; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| "Slips on membrane or wet surface" | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Unstable or wet substrate" | Definite | C-000770; C-000601 |
+| H-HW-021 Heat stress and heat illness | Definite | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 | "Cuts and lacerations" | only if you use a knife | C-000112; O-8 |
 | "Chemical exposure through skin or inhalation" | only if you use adhesive, sealer or cleaner | C-000702; C-000334; C-000335; C-000336; C-000164 |
 | H-DM-001 Floor or work surface giving way under equipment, debris or workers | only if part of it is soft, damaged or weak | C-000770; C-000236 |
@@ -1945,6 +1951,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
+| H-HW-021 Heat stress and heat illness | Definite | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 | H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | Definite | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
 | H-PE-003 Insulation dust or fibers irritating eyes, skin or lungs | Definite | C-000701; C-000334 |
 | "Ergonomic strain from awkward access positions" | Definite | C-000763; C-000697 |
@@ -1977,6 +1984,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-FP-001 Fall exposure at leading edge and open sides | only if you go near an open edge or hole | C-000039; C-000557; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
 | H-SW-005 Contact with harmful plants, snakes or stinging insects | only if there is tall grass or brush | C-000715 |
 | H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+| "Underground utility strike (gas, electric, water, communications)" | Definite | O-1; O-2 |
 
 **Row 123. Pressure wash building**
 
@@ -3435,7 +3443,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 ## 5. Steps that count as the same work
 
-A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 221 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
+A "Do" word, up to three plain words, then a "To" word. Plurals ("canopies" too) and "-ing" count too. A place step counts with "the", "a" and the plural: "Work on the roof" and "Working on roofs" are "Work on roof". Row 221 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
 
 **Repairs.** A "repair" row with words in its last column needs the thing to be the last word, or to be followed by a place (on, in, at, near, by, along, around, inside). It doesn't count if the place names one of the words in that column. So "Repair fence" and "Repair fence at north gate" count, and "Repair fence tensioner", "Repair door closer" and "Repair door on loader" keep the machine maintenance list.
 
@@ -3746,7 +3754,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 
 The misread word is taken out and the step is read again. A line that still shows comes from something else in the step, and stays: "Remove rebar and demo slab" keeps the demolition lines of the slab, and "Remove sealant and apply epoxy coating" keeps the coating lines.
 
-Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 221: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". It makes no difference which word joins them: "Remove plywood before removing drywall" keeps them too. The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
+Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 221: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". Where another word joins them ("to", "before", "after", "while", "prior to", "so", "for"), each removal shows every line it shows as a step of its own, with its controls: "Remove plywood before removing load bearing wall" has the collapse and silica lines of the wall. The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
 
 ## 7. Lines that brought nothing
 
