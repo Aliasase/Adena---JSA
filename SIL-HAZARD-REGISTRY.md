@@ -303,8 +303,8 @@
 | H-HE-004 | Active — implemented v1.5.4-p1 | P016 | Pile, hammer or clamp dropping or moving unexpectedly | approved r3 (Architect review of `32d9448`; PO merge 1598420, Dec 29 2026) |
 | H-EL-001 | Active — implemented v1.5.5-p1 | P017 | Struck, crushed or caught by an elevator car, counterweight or platform moving or dropping | approved r2 (Architect review of `f987853`; PO merge 30ffedb, Jan 1 2027) |
 | H-SH-001 | Active — implemented v1.5.5-p1 | P017 | Struck by or caught in moving show equipment, such as a figure, turntable or lift | approved r2 (Architect review of `f987853`; PO merge 30ffedb, Jan 1 2027) |
-| H-RF-001 | Proposed — built in v1.5.6-p1 | P018 | Frostbite or eye injury from liquid refrigerant | in review (PR #70); needs the Architect's APPROVE and the PO's authorization on the same commit |
-| H-RF-002 | Proposed — built in v1.5.6-p1 | P018 | Leaking refrigerant pushing out the air you breathe | in review (PR #70); needs the Architect's APPROVE and the PO's authorization on the same commit |
+| H-RF-001 | Proposed — built in v1.5.6-p1 | P018 | Frostbite, chemical burns or eye injury from refrigerant | in review (PR #70); needs the Architect's APPROVE and the PO's authorization on the same commit |
+| H-RF-002 | Proposed — built in v1.5.6-p1 | P018 | Breathing leaking refrigerant, which can be toxic or push out the air | in review (PR #70); needs the Architect's APPROVE and the PO's authorization on the same commit |
 | H-RF-003 | Proposed — built in v1.5.6-p1 | P018 | Flammable refrigerant catching fire | in review (PR #70); needs the Architect's APPROVE and the PO's authorization on the same commit |
 | H-NR-001 | Proposed — built in v1.5.6-p1 | P018 | Radio frequency (RF) burns or overexposure from a transmitting antenna | in review (PR #70); needs the Architect's APPROVE and the PO's authorization on the same commit |
 | H-WA-001 | Proposed — built in v1.5.6-p1 | P018 | No one close by to help if you get hurt or sick | in review (PR #70); needs the Architect's APPROVE and the PO's authorization on the same commit |

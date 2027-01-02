@@ -50,35 +50,36 @@
 | # | Note | Why |
 |---|---|---|
 | E-1 | Plan and build come together, with no separate draft round. Corrections go in a `VERDICT: CHANGES` and are taken as the Architect's text | GOVERNANCE.md §2 moves a change by pull request, review and verdict. Nearly all the content is approved text used on more steps |
-| E-2 | "Install gutters" and "Install antenna" show the fall as definite. "Install downspouts" and the other rows show it as Confirm first | Gutters and antennas are always above the ground. The rest may not be |
-| E-3 | "Frame floor" shows the open edge and floor openings as definite, and "Frame roof" the roof edge and the collapse of a roof that isn't braced yet | The edge and the openings are part of the work |
-| E-4 | "Enter storm drain" shows the confined space lines of "Enter manhole" as definite. Today they are Confirm first | Going into a storm drain is going into a confined space. Once the weather lines are off, nothing definite would be left |
+| E-2 | "Install gutters" and "Install antenna" show the fall as Confirm first, like the other rows. It is definite when the step names a height, such as "Install antenna on roof" (§5) | Corrected in review: both can be put together on the ground |
+| E-3 | "Frame floor" shows the open edge and floor openings as Confirm first, and "Frame roof" the roof edge. They are definite when the step names a height or an opening (§5). "Frame roof" keeps the general fall line that v1.5.5-p1 shows as definite, except on the ground. The collapse of a roof that isn't braced yet stays definite | Corrected in review: framing on the ground is a real step. Taking an approved definite line off the plain "Frame roof" is not part of that |
+| E-4 | "Enter storm drain" shows the confined space lines of "Enter manhole" as definite. Today they are Confirm first. Incoming water (H-CS-001) stays Confirm first, and is definite when the step says rain or runoff (§5) | Going into a storm drain is going into a confined space. Once the weather lines are off, nothing definite would be left |
 | E-5 | "Clean storm drain" and "Install storm drain" are in, because they show the same eight weather lines for the same reason | The word is "storm drain". Without them the same misreading would stay on two plain steps |
-| E-6 | The old demolition list comes off every plain "Remove" step that Package 015 doesn't cover, not only the two named. Steps with their own row get it. Any other gets row 219, which is what Package 015 approved for "Remove scenery", plus two Confirm first electrical lines | In Package 017 the review said that giving a false match controls doesn't make it applicable. Here the list goes, and approved removal lines take its place. "Demo" steps are not touched |
+| E-6 | The old demolition list comes off every plain "Remove" step that Package 015 doesn't cover, not only the two named. Steps with their own row get it. Any other gets row 221, which is what Package 015 approved for "Remove scenery", plus two Confirm first electrical lines | In Package 017 the review said that giving a false match controls doesn't make it applicable. Here the list goes, and approved removal lines take its place. Equipment, elevators and rides have their own rows (132, 219 and 220), from the approved "Remove equipment": isolation, stored energy, and support before release, also with the power off. "Demo" steps are not touched |
 | E-7 | "Hidden utilities in walls and floors", "Falling debris from demolition" and "Lead or asbestos in older structures" are in the old list and in the lines Package 015 approved. Where a row has one, it shows with that package's note and controls | Same words, but the approved version has controls and says when it applies |
 | E-8 | "Repair roof" loses nine machine maintenance lines, lockout and rotating parts among them, and gains roof lines. A roof fan or hatch is not read as the roof, and a machine on a roof ("Repair AC unit on roof") keeps its maintenance lines | The app read "repair" as working on a machine |
-| E-9 | On every step, a line that brings nothing brings the controls Package 017 approved for that line in its §5, Part C. No line is added and no other control changes | The Product Owner was told that these steps have hazards with no controls, and added the last 150. One rule for every step is simpler than a list of steps |
-| E-10 | Refrigerant gets three new hazards and four new controls, and a transmitting antenna one of each | No approved record says frostbite, refrigerant in place of air, a refrigerant that burns, an overfilled recovery cylinder or radio frequency exposure |
+| E-9 | On every step, a line that brings nothing brings the controls Package 017 approved for that line in its §5, Part C. No line is added and no other control changes. This fills a true line. It does not make a false match right: those come off (§6) | The Product Owner was told that these steps have hazards with no controls, and added the last 150. One rule for every step is simpler than a list of steps |
+| E-10 | Refrigerant gets three new hazards and four new controls, and a transmitting antenna one of each | No approved record says frostbite, refrigerant in place of air, a refrigerant that burns, an overfilled recovery cylinder or radio frequency exposure. H-RF-001 and H-RF-002 cover refrigerants that burn skin or are toxic, such as ammonia, indoors and outdoors |
 | E-11 | A step is never left empty by a take-off. "Work near storm drain" keeps its weather lines | The Product Owner's rule of December 19: when wording is ambiguous, keep the hazards |
-| E-12 | The 302 steps are grouped by kind of work, and each group borrows from the approved step most like it ("from" in §4). Own lines are added only where that step misses something, and reuse approved controls | No approved text is changed, and nearly nothing new has to be reviewed word by word |
+| E-12 | The 302 steps are grouped by kind of work, and each group borrows from the approved step most like it ("from" in §4). A borrowed line whose controls don't fit it is left out, and the row brings it with controls that do: bad air in an excavation, hose whip, hot pipes and steam, gas lines. Own lines are added only where that step misses something, and reuse approved controls | No approved text is changed, and nearly nothing new has to be reviewed word by word |
 | E-13 | The same words cover close neighbors that were not in the check, such as "Hang mirrors" or "Install steel ramp" next to a named step | A word list that fits only the exact step would leave the next foreman's wording empty |
 | E-14 | "Repair" on a boiler, conveyor, elevator, pipe, leak, tank, valve or pump keeps the machine maintenance list and gains the missing controls. Every other repair in the list loses it and gets the lines of the install step. If a machine is named with the thing ("Repair loader door"), nothing comes off | Those eight hold stored energy or pressure. A fence, a wall or a stair does not. Doors, gates and lights keep electrical lines as Confirm first, and a door its stored energy line. Overhead, garage, roll-up, spring and hydraulic doors keep the whole list |
 | E-15 | "Sandblast steel" and "Install benches" lose the quarry lines, "Install radiant heat" the weather lines, "Apply sealant" the pump seal lines, "Install blocking" the masonry lines and "Install access panels" the electrical panel lines (T-3, T-5 to T-8). Each gets lines of its own | The app misread "blast", "bench", "heat", "sealant", "block" and "panel" |
-| E-16 | Nineteen old lines bring no controls on some steps, and Package 017 has none for them ("Power line contact", "Ground bearing failure under outriggers", "Rescue difficulty" and sixteen more). They get approved controls (§7) | Needed for "Inspect crane", "Set up crane", "Work in tunnel", "Dismantle tower" and the like |
+| E-16 | Twenty-one old lines bring no controls on some steps, and Package 017 has none for them ("Power line contact", "Ground bearing failure under outriggers", "Rescue difficulty" and eighteen more). They get approved controls (§7) | Needed for "Inspect crane", "Set up crane", "Work in tunnel", "Dismantle tower" and the like |
 | E-17 | "Work alone" gets one new hazard, H-WA-001, and one new control, C-000776 | No approved record says that no one is there to help |
-| E-18 | "Repair ladder" shows the fall from a ladder. Whether a damaged ladder is repaired or thrown out is company policy, and isn't in the crew wording | The step was in the check |
-| E-19 | "Work near railroad" gets one new hazard, H-RR-001, and one new control, C-000777. "Diving" gets two new hazards, H-DV-001 and H-DV-002, and three new controls, C-000778 to C-000780 | No approved record covers a train or a dive. Struck by a ride vehicle (H-RT-001) is written for ride testing |
+| E-18 | "Repair ladder" no longer shows the lines for working from a ladder (T-9). The fall is Confirm first, only if the work is off the ground, with controls that keep the crew off the damaged ladder (C-000575, C-000784) | Corrected in review. Whether a damaged ladder is repaired or thrown out is company policy, and isn't in the crew wording |
+| E-19 | "Work near railroad" gets one new hazard, H-RR-001, and one new control, C-000777. "Diving" gets two new hazards, H-DV-001 and H-DV-002, and four new controls, C-000778 to C-000780 and C-000782 for cold water | No approved record covers a train or a dive. Struck by a ride vehicle (H-RT-001) is written for ride testing |
 | E-20 | "Erect precast" and "Erect wall panels" borrow from "Set precast panels". "Set bridge girders", "Erect stair tower" and "Erect tower" borrow from "Erect steel", without the line on shared bolts. Plates get their own lines, and "Set road plates" adds the open hole and the traffic | The steel rule that lets connectors work under a load (C-000545) is for steel erection only, as Package 004 settled. Precast keeps the stay-clear rule of C-000457 |
-| E-21 | A place named as the step ("Work on tower", "Work on bridge", "Work in plant") shows what is always there as definite and the rest as Confirm first | The step says where, not what. The foreman confirms what applies |
+| E-21 | A place named as the step ("Work on tower", "Work on bridge", "Work in plant") shows what is always there as definite and the rest as Confirm first | The step says where, not what. The foreman confirms what applies. "Work near gas line" and "Work near steam lines" have controls for a crew that works nearby, and not for a purge or for asphalt |
 | E-22 | "Work on tower crane" is read as a crane and not as a tower, "Work in water treatment plant" not as work in water, and "Install pipe couplings" not as a shaft coupling | The same word, other work |
-| E-23 | "Dewater site" borrows from "Pump water" without the six lines on process fluid and pump repair | The crew runs a pump. It does not open one |
+| E-23 | "Dewater site" borrows from "Pump water" without the six lines on process fluid and pump repair, and with controls that fit hose whip | The crew runs a pump. It does not open one |
+| E-24 | The overhead power line goes by how the piece is moved (§5), and the controls of two lines are no longer put together on one | Corrected in review: a fork, a hook and a hand-carried pole need different controls |
 
 ## 2. New hazards
 
 | ID | Hazard | Its own controls |
 |---|---|---|
-| H-RF-001 | Frostbite or eye injury from liquid refrigerant | C-000771 |
-| H-RF-002 | Leaking refrigerant pushing out the air you breathe | C-000772; C-000133; C-000134; C-000270 |
+| H-RF-001 | Frostbite, chemical burns or eye injury from refrigerant | C-000771 |
+| H-RF-002 | Breathing leaking refrigerant, which can be toxic or push out the air | C-000772; C-000133; C-000134; C-000270 |
 | H-RF-003 | Flammable refrigerant catching fire | C-000773; C-000772 |
 | H-NR-001 | Radio frequency (RF) burns or overexposure from a transmitting antenna | C-000775 |
 | H-WA-001 | No one close by to help if you get hurt or sick | C-000776 |
@@ -92,22 +93,26 @@ The prefixes H-RF (refrigerant) and H-NR (non-ionizing radiation) are new. H-DF-
 
 | ID | Control | Basis |
 |---|---|---|
-| C-000771 | Wear goggles, plus a face shield when you connect or disconnect hoses, and insulated gloves rated for cold liquid. Close the valves before you take a hose off, open valves slowly, and keep your face and hands out of the line of the fitting. | OSHA guidance: fact sheet FS-3836 (gloves and face shields against liquid refrigerant). ASHRAE/UNEP handling sheet 1 (frostbite, blindness). Best practice for valves and body position |
-| C-000772 | Keep fresh air moving where you work, low spots included. Refrigerant is heavier than air. If it leaks, stop, get everyone out, and stay out until the space is aired out and tested. Keep flames and hot surfaces away, because heat can turn refrigerant into a toxic gas. | OSHA guidance: FS-3836 (heavier than air, pushes oxygen out, ventilate, stop hot work on a leak, test before going back). ASHRAE/UNEP sheet 1 (leave until it is ventilated) |
+| C-000771 | Wear goggles, plus a face shield when you connect or disconnect hoses, insulated gloves rated for cold liquid, and anything else the refrigerant's SDS calls for. Before you take a hose off, isolate it at both ends and recover the refrigerant trapped in it. Open valves slowly, and keep your face and hands out of the line of the fitting. | OSHA guidance: fact sheet FS-3836 (gloves and face shields against liquid refrigerant). ASHRAE/UNEP handling sheet 1 (frostbite, blindness). NIOSH Pocket Guide, ammonia (prevent skin and eye contact; skin burns, frostbite). Best practice for isolating and recovering a hose, valves and body position |
+| C-000772 | Identify the refrigerant and follow its SDS. Keep fresh air moving where vapor can collect. If refrigerant leaks, stop, clear the area, and stay out until the air is tested and cleared. Keep ignition sources away. | The Architect's text. OSHA guidance: FS-3836 (ventilate, stop hot work on a leak, test before going back). NIOSH Pocket Guide, ammonia: relative gas density 0.60, so not every refrigerant is heavier than air; harmful to breathe; should be treated as flammable. ASHRAE/UNEP sheet 1 (leave until it is ventilated) |
 | C-000773 | Read the label before you connect. If the refrigerant can burn, use only gauges, hoses, leak detectors and recovery machines rated for it. Shut off heaters, flames and anything else that can spark, and keep air moving. Never braze or cut a system that still has refrigerant in it. | Best practice: manufacturer and trade guidance on A2L refrigerants. OSHA guidance: FS-3836 (take the refrigerant out before hot work) |
-| C-000774 | Use only hoses, gauges and cylinders rated for the pressure of that refrigerant. Recover into an approved recovery cylinder, on a scale, and stop at 80 percent full. Never refill a throwaway cylinder, never heat a cylinder with a flame, and never let refrigerant out to the air. | EPA requirement: no intentional venting during service (Clean Air Act section 608). 80 percent: 40 CFR Part 82, Subpart B, Appendix C, which covers recovery equipment for vehicle air conditioning; used here as best practice for all recovery cylinders. Best practice for the rest |
-| C-000775 | Find out who runs the antennas before you go up. Follow the posted signs and limits, and stay out from in front of any antenna that could be on. If the work puts you there, have the owner turn it off and lock it out first. Treat every antenna as on until the owner confirms it is off. | OSHA requirement (construction): 1926.54(l) sets an exposure limit. Best practice for how the crew stays under it |
+| C-000774 | Use only hoses, gauges and cylinders rated for that refrigerant and its pressure. Recover into an approved recovery cylinder, on a scale, and never go past the safe fill weight for that cylinder and refrigerant. Never refill a throwaway cylinder, never heat a cylinder with a flame, and never let refrigerant out to the air. | EPA requirement: no intentional venting during service (Clean Air Act section 608). Best practice for the rest. The fill limit is the cylinder's and the refrigerant's own: the 80 percent of 40 CFR Part 82, Subpart B, Appendix C is for vehicle air conditioning recovery equipment and isn't used as a general rule |
+| C-000775 | Find out who runs the antennas before you go up. Follow the posted signs and limits, and stay out of the owner's exclusion zone around every antenna. If the work is inside that zone, have the owner turn the antenna off and lock it out, and get their OK that it is off before you go in. Treat every antenna as on until then. | OSHA requirement (construction): 1926.54(l) sets an exposure limit. Best practice for how the crew stays under it: the exclusion zone is the one the antenna owner sets |
 | C-000776 | Tell your supervisor where you will be and when you will be done. Carry a phone or radio that works there and check in at set times. If you miss a check-in, someone comes to look for you. Don't do confined space, live electrical, lifting or other high-risk work alone. | Best practice, modeled on the OSHA shipyard rule 1915.84: account for a lone worker at regular intervals and at the end of the job, by sight or by voice. That rule does not cover construction, and no construction rule on working alone was found |
-| C-000777 | Get the railroad's OK before anyone works near the track, and work only with the railroad's flagger or other protection in place. Keep people, tools, loads and booms more than 4 feet from the nearest rail unless the flagger clears you in. Expect a train at any time, on any track, from either direction. Clear the track as soon as you are told. | FRA requirement for railroad work groups: 49 CFR 214.7 counts a person or equipment within four feet of the near running rail, or close enough to be struck, as fouling the track. Railroad practice, from the New York State DOT railroad safety page: contact the railroad first, work with its flagger, treat every track as live. Best practice for a contractor crew |
+| C-000777 | Work only under the railroad's protection and instructions. Keep everyone and all equipment, including the full reach of loads and booms, outside the railroad's established safe limits. Stop until cleared under its protection. Expect a train at any time, on any track, from either direction. Clear the track as soon as you are told. | The Architect's text, with the train alert. FRA requirement for railroad work groups: 49 CFR 214.7 counts a person or equipment close enough to be struck, or within four feet of the near running rail, as fouling the track. Four feet is not a safe distance by itself, so the crew wording gives none. Railroad practice, from the New York State DOT railroad safety page: contact the railroad first, work with its flagger, treat every track as live. Best practice for a contractor crew |
 | C-000778 | Only trained commercial divers dive, under the diving contractor's plan, with their person in charge at the dive site. Keep a standby diver ready the whole time anyone is in the water, and keep each diver on a tended line or as the dive plan says. End the dive if the diver asks, doesn't answer signals or loses contact. | OSHA requirement: 1910.410 (trained dive team, designated person in charge at the dive location), 1910.420 and .421 (safe practices manual, planning), 1910.422 and .424 (two-way communication, ending the dive, standby diver, line-tended or buddy). 29 CFR 1926 Subpart Y is the diving subpart for construction |
 | C-000779 | Before anyone goes in, shut off and lock out pumps, intakes, gates and boats that could pull in or hit the diver. Keep cranes, loads and other work away from the dive. Keep a ladder or other way out that reaches below the water, and a way to lift out an injured diver. | OSHA requirement: 1910.421 (coordinate nearby activities, check equipment) and 1910.422 (a way in and out that reaches below the water, a way to help an injured diver out). Best practice for locking out pumps, intakes and gates |
 | C-000780 | Follow the dive plan for depth, time and coming up. Keep the numbers for the decompression chamber, hospital, doctor, transport and Coast Guard at the dive site. Report any pain, numbness, dizziness or trouble breathing right away, also after the dive. | OSHA requirement: 1910.421 (emergency numbers at the dive location) and 1910.423 (instruct the diver to report symptoms after the dive). Best practice for the wording |
+| C-000781 | Keep clear of hot pipes, valves and escaping steam. A steam leak can be hard to see, so never feel for one with your hand. If the work opens a steam system, have it shut off, locked out, drained and bled down first. | Best practice. No source was read for it; "Lay asphalt" controls were shown here by mistake and are gone |
+| C-000782 | Use the thermal protection the dive contractor approved for this water. Watch the diver for cold stress, such as shivering, slow answers or confusion. End the dive if it shows, and get the diver dry and warm. | Best practice. NOAA paper "Thermal Stress and the Diver" (thermal protection, shivering, confusion, ending the dive when shivering can't be controlled, warming up dry) |
+| C-000783 | Keep flames, sparks and running engines away from the line. If you smell gas, hear a hiss or damage the line, stop, leave on foot and upwind, keep everyone out, and report it from a safe spot: 911 and the gas company. Don't touch switches or valves, and stay out until they clear it. | PHMSA guidance for the public, "Pipeline Leak Recognition and What to Do" (signs of a leak, leave on foot and upwind, no flames, switches or engines, no valves, call 911 and the pipeline company from a safe place) |
+| C-000784 | Keep the damaged ladder tagged and out of service until it is repaired back to its original design and checked. Never climb it to fix it. If the work is off the ground, use another sound ladder, a scaffold or a lift. | OSHA requirement: 1926.1053(b)(16) to (18) (tag a defective ladder and take it out of service, repair restores the original design criteria). Best practice for the other way up |
 
 Who may service refrigerant is a certification matter (EPA section 608) and stays out of the crew wording, under the owner's depth rule in `AGENTS.md`.
 
 ## 4. The lines, row by row
 
-Every line picked alone brings the controls in its row, in this order. O-numbers are controls of the old library, written out in §8. If the step already shows a line, it stays once, keeps its controls, and gains any that are missing; it is definite if either place says so. A step that already shows an overhead power line gets no second one, and the line that is there also brings the controls of the second. If the step names a ladder, scaffold or aerial lift that brings its own fall lines, the general "only if you could fall to a lower level" line is left out.
+Every line picked alone brings the controls in its row, in this order. O-numbers are controls of the old library, written out in §8. If the step already shows a line, it stays once, keeps its controls, and gains any that are missing; it is definite if either place says so. A step with one job shows one overhead power line. If it already shows one, that line stays with its own controls and no second is added. A step with two jobs can show one for each job, each with its own controls. If the step names a ladder, scaffold or aerial lift that brings its own fall lines, the general "only if you could fall to a lower level" line is left out.
 
 **Row 1. Set poles**
 
@@ -117,7 +122,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Pinch points from material handling" | Definite | C-000471 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
-| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 | "Underground utility strike (gas, electric, water, communications)" | only if a pole or an anchor goes in the ground | O-1; O-2 |
 | "Falls into open excavation" | only if you leave a hole open | O-3; O-4 |
 | "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
@@ -149,7 +154,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
-| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | "Cuts and lacerations" | Definite | C-000654; C-000286 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
@@ -178,7 +183,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
-| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 | H-NR-001 Radio frequency (RF) burns or overexposure from a transmitting antenna | only if transmitting antennas are on or near the structure | C-000775 |
@@ -248,8 +253,8 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-DF-014 Release of contents from concealed or adjacent piping, process lines or equipment damaged by drilling or fastening | only if you drill or fasten into an existing wall, floor or ceiling | C-000301; C-000302; C-000303; C-000304; C-000305 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
-| H-FP-001 Fall exposure at leading edge and open sides | Definite | C-000557; C-000039; C-000042; C-000043; C-000044; C-000609 |
-| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | Definite | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000557; C-000039; C-000042; C-000043; C-000044; C-000609 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there is a floor opening | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
 | H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 
@@ -270,7 +275,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-DF-014 Release of contents from concealed or adjacent piping, process lines or equipment damaged by drilling or fastening | only if you drill or fasten into an existing wall, floor or ceiling | C-000301; C-000302; C-000303; C-000304; C-000305 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
-| H-FP-002 Fall exposure at leading edge and roof perimeter | Definite | C-000557; C-000039; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| H-FP-002 Fall exposure at leading edge and roof perimeter | only if you work on a roof or near its edge | C-000557; C-000039; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
 | H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000769; C-000031; C-000236 |
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
 | H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
@@ -341,11 +346,11 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
-| H-RF-001 Frostbite or eye injury from liquid refrigerant | Definite | C-000771 |
+| H-RF-001 Frostbite, chemical burns or eye injury from refrigerant | Definite | C-000771 |
 | "Stored pressure release injury" | Definite | C-000774; C-000771 |
 | H-HW-022 Cylinder rupture or valve break-off turning the cylinder into a projectile | Definite | C-000186; C-000187; C-000189; C-000190; C-000774 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
-| H-RF-002 Leaking refrigerant pushing out the air you breathe | only if you work indoors or in a closed-in space | C-000772; C-000133; C-000134; C-000270 |
+| H-RF-002 Breathing leaking refrigerant, which can be toxic or push out the air | Definite | C-000772; C-000133; C-000134; C-000270 |
 | H-RF-003 Flammable refrigerant catching fire | only if the label or data sheet says the refrigerant can burn | C-000773; C-000772 |
 | "Electrical shock" | only if electrical parts are exposed | C-000628; C-000741; C-000242 |
 | H-FP-002 Fall exposure at leading edge and roof perimeter | only if you work on a roof or near its edge | C-000557; C-000039; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
@@ -408,7 +413,6 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Falls into open excavation" | Definite | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Equipment struck-by near excavation edge" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Engulfment from soil collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
-| "Hazardous atmosphere in deep excavation" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Water accumulation and hydrostatic pressure" | Definite | C-000681; O-60 |
 | "Spoil pile surcharge causing wall failure" | Definite | O-62 |
 | "Inadequate access and egress" | Definite | O-63 |
@@ -421,6 +425,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if pipe, tools or material could fall on people below | C-000047; C-000046; C-000108; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
 | "Stored pressure release injury" | only if it ties into an existing line | C-000695; C-000242; C-000243 |
+| "Hazardous atmosphere in deep excavation" | only if bad air could collect in it, such as near a landfill, a fuel or chemical spill, or running engines | C-000133; C-000691; C-000134; C-000270 |
 
 **Row 19. Install shingles** *(from "Install roofing")*
 
@@ -500,7 +505,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Pinch points from material handling" | Definite | C-000471 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
-| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 | "Falls into open excavation" | only if you leave a hole open | O-3; O-4 |
 | "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
 | "Tip-over" | only if a machine is moving or working nearby | C-000704; C-000448 |
@@ -726,6 +731,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Pinch points from material handling" | Definite | C-000471 |
 | "Cuts and lacerations" | Definite | C-000654; C-000286; C-000112; O-8 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 | H-SE-002 Loose deck or sheets catching the wind, sliding or falling | only if wind can catch a loose sheet or panel | C-000655 |
 | H-DF-032 Unintended discharge of a nail or staple from a powered nailer or stapler | only if you use a nail gun | C-000405; C-000371; C-000355; C-000351; C-000352; C-000224; C-000360; C-000363 |
 | H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
@@ -738,7 +744,6 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 | H-DF-024 Anchor failure or pullout from incorrect selection, installation, curing or substrate | only if it hangs from or is held by anchors | C-000338; C-000339; C-000341 |
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
-| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
 
 **Row 40. Install stone** *(from "Lay block")*
 
@@ -1223,7 +1228,6 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Falls into open excavation" | Definite | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Equipment struck-by near excavation edge" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Engulfment from soil collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
-| "Hazardous atmosphere in deep excavation" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Water accumulation and hydrostatic pressure" | Definite | C-000681; O-60 |
 | "Spoil pile surcharge causing wall failure" | Definite | O-62 |
 | "Inadequate access and egress" | Definite | O-63 |
@@ -1236,6 +1240,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66 |
 | H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if pipe, tools or material could fall on people below | C-000047; C-000046; C-000108; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
 | "Stored pressure release injury" | only if it ties into an existing line | C-000695; C-000242; C-000243 |
+| "Hazardous atmosphere in deep excavation" | only if bad air could collect in it, such as near a landfill, a fuel or chemical spill, or running engines | C-000133; C-000691; C-000134; C-000270 |
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
 | H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
@@ -2038,7 +2043,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
-| H-FP-007 Fall from ladder | Definite | C-000575; C-000579; C-000580; C-000582; C-000039 |
+| H-FP-007 Fall from ladder | only if the work is off the ground | C-000575; C-000784 |
 | "Cuts and lacerations" | Definite | C-000654 |
 | "Pinch points from material handling" | Definite | C-000471 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
@@ -2046,6 +2051,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-BT-019 Noise exposure | only if you use power tools | C-000049 |
 | H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
 | H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
 
 **Row 129. Sandblast steel**
 
@@ -2086,7 +2092,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 |---|---|---|
 | H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | Definite | C-000551; C-000113; C-000552; C-000553; C-000554; C-000555; C-000615; C-000039; C-000042; C-000043; C-000044; C-000609 |
 | H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000042; C-000043; C-000044; C-000557; C-000555; O-3; O-66 |
-| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480; C-000476; C-000477; C-000479; C-000516 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
 | "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
 | "Pinch points from material handling" | Definite | C-000471 |
 | "Cuts and lacerations" | Definite | C-000654; C-000112 |
@@ -2150,12 +2156,12 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Falls into open excavation" | Definite | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Equipment struck-by near excavation edge" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Engulfment from soil collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
-| "Hazardous atmosphere in deep excavation" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Water accumulation and hydrostatic pressure" | Definite | C-000681; O-60 |
 | "Spoil pile surcharge causing wall failure" | Definite | O-62 |
 | "Inadequate access and egress" | Definite | O-63 |
 | "Soil type misclassification" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Undermining adjacent structures" | Definite | C-000682; O-60 |
+| "Hazardous atmosphere in deep excavation" | only if bad air could collect in it, such as near a landfill, a fuel or chemical spill, or running engines | C-000133; C-000691; C-000134; C-000270 |
 
 **Row 136. Climb steel** *(from "Walk beams")*
 
@@ -2660,7 +2666,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Unexpected energization during maintenance" | only if someone has to reach in or adjust it | C-000242; C-000698; O-38; O-39; O-40 |
 | "Electrical shock" | only if electrical parts are exposed | C-000628; O-24; O-25; O-26; O-27; O-28; O-29; O-30; O-31 |
 | "Stored pressure release injury" | only if it holds pressure | C-000695; C-000242; C-000243 |
-| H-HW-008 Burns from touching recently heated material | Definite | C-000710; C-000147 |
+| H-HW-008 Burns from touching recently heated material | Definite | C-000147; C-000781 |
 | H-PE-002 Fire or explosion from fuel gas leaking or collecting during line testing or purging | only if it burns gas | C-000699; C-000198; C-000242 |
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
@@ -2675,7 +2681,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Arc flash and arc blast" | only if you throw a breaker or disconnect | O-24; O-25; O-34 |
 | "Stored pressure release injury" | only if it holds pressure | C-000736; C-000734; C-000695; C-000243; C-000242 |
 | H-LO-001 Raised equipment or parts dropping, rolling or shifting while being worked on | only if a part is raised or you work under it | C-000736; C-000734; C-000242 |
-| H-HW-008 Burns from touching recently heated material | Definite | C-000710; C-000147 |
+| H-HW-008 Burns from touching recently heated material | Definite | C-000147; C-000781 |
 | H-PE-002 Fire or explosion from fuel gas leaking or collecting during line testing or purging | only if it burns gas | C-000699; C-000198; C-000242 |
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
@@ -2708,7 +2714,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
-| H-HW-008 Burns from touching recently heated material | Definite | C-000710; C-000147 |
+| H-HW-008 Burns from touching recently heated material | Definite | C-000781; C-000147 |
 | "Stored pressure release injury" | Definite | C-000734; C-000695 |
 | H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
 
@@ -2716,7 +2722,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
-| H-PE-002 Fire or explosion from fuel gas leaking or collecting during line testing or purging | Definite | C-000699; C-000198; C-000242 |
+| H-PE-002 Fire or explosion from fuel gas leaking or collecting during line testing or purging | Definite | C-000783 |
 | "Underground utility strike (gas, electric, water, communications)" | only if you dig, or drive anything into the ground | O-1; O-2 |
 | H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
 
@@ -2726,10 +2732,10 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 |---|---|---|
 | "Struck-by from sudden release" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
 | "Stored pressure release injury" | Definite | C-000734; C-000695; C-000736 |
-| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
 | H-BT-023 High-pressure hydraulic fluid injection | Definite | C-000058; C-000059; C-000060; C-000061; C-000062; O-36; O-37; O-38; O-39; O-40; O-41 |
 | H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
 | "Eye injury from pressure spray" | Definite | C-000054; C-000047; O-32; O-33; O-34; O-35 |
+| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | C-000109; C-000110; C-000695; C-000734; C-000736 |
 | "Pinch points from material handling" | Definite | C-000471 |
 | "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
 
@@ -2961,7 +2967,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 |---|---|---|
 | H-DV-001 Drowning or getting trapped underwater while diving | Definite | C-000778; C-000779 |
 | H-DV-002 Decompression sickness (the bends) or pressure injury from diving | Definite | C-000780; C-000778 |
-| "Cold stress and hypothermia" | only if the water is cold | O-105; O-106; O-107; O-108; O-109 |
+| "Cold stress and hypothermia" | only if the water is cold | C-000782 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 
 **Row 195. Work in plant**
@@ -2991,7 +2997,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | Line | When | Controls |
 |---|---|---|
 | "Suspended load / struck-by" | Definite | C-000035; O-86; O-10; O-87; O-88; O-89; O-90; O-91; O-92; O-5; O-6; O-11; O-12; O-7; O-13 |
-| "Equipment tip-over from overload or soft ground" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Equipment tip-over from overload or soft ground" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; C-000448; C-000450; C-000451 |
 | "Dropped load" | Definite | C-000035; O-86; O-87; O-88; O-89; O-90; O-91; O-92 |
 | "Crushed-by from crane movement" | Definite | C-000035; C-000037; O-86; O-93; O-94; O-87; O-88; O-89; O-90; O-91; O-92; O-95; O-96; O-97 |
 | "Crane swing radius exposure" | Definite | C-000035; O-86; O-10; O-87; O-88; O-89; O-90; O-91; O-92; O-5; O-6; O-11; O-12; O-7; O-13 |
@@ -3059,12 +3065,12 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Falls into open excavation" | Definite | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Equipment struck-by near excavation edge" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Engulfment from soil collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
-| "Hazardous atmosphere in deep excavation" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Water accumulation and hydrostatic pressure" | Definite | C-000681; O-60 |
 | "Spoil pile surcharge causing wall failure" | Definite | O-62 |
 | "Inadequate access and egress" | Definite | O-63 |
 | "Soil type misclassification" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Undermining adjacent structures" | Definite | C-000682; O-60 |
+| "Hazardous atmosphere in deep excavation" | only if bad air could collect in it, such as near a landfill, a fuel or chemical spill, or running engines | C-000133; C-000691; C-000134; C-000270 |
 | H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | C-000109; C-000110; O-14; O-15; O-16; O-17; O-18; O-19 |
 | H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if overhead power lines are near the work or the route | C-000706; C-000478; C-000480 |
 | H-BT-019 Noise exposure | Definite | C-000049 |
@@ -3123,12 +3129,12 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Cave-in / trench collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Equipment struck-by near excavation edge" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Engulfment from soil collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
-| "Hazardous atmosphere in deep excavation" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Water accumulation and hydrostatic pressure" | Definite | C-000681; O-60 |
 | "Spoil pile surcharge causing wall failure" | Definite | O-62 |
 | "Inadequate access and egress" | Definite | O-63 |
 | "Soil type misclassification" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Undermining adjacent structures" | Definite | C-000682; O-60 |
+| "Hazardous atmosphere in deep excavation" | only if bad air could collect in it, such as near a landfill, a fuel or chemical spill, or running engines | C-000133; C-000691; C-000134; C-000270 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
@@ -3197,8 +3203,8 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Struck-by from sudden release" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
 | "Electrical shock from pump motor" | Definite | O-24; O-25; O-26; O-27; O-28; O-29; O-30; O-31 |
 | "Stored pressure release injury" | Definite | C-000734; C-000695 |
-| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
 | H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | C-000109; C-000110; C-000695; C-000734 |
 | "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
 | H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; O-17 |
 | "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
@@ -3362,7 +3368,54 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if overhead power lines are near the work or the route | C-000706; C-000478; C-000480 |
 | "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
 
-**Row 219. Any other plain "Remove" step that showed the old list** *(from "Remove scenery")*
+**Row 219. Remove elevator** *(from "Remove equipment")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Unexpected energization during maintenance" | Definite | C-000732; C-000734; C-000733; C-000242 |
+| "Stored energy release (hydraulic, pneumatic, gravity, spring)" | Definite | C-000734; C-000732; C-000733; C-000242 |
+| H-RH-071 Load held or released unexpectedly by residual fasteners, connections, attachments or process lines during equipment removal | Definite | C-000501; C-000503; C-000502; C-000242 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | O-67; C-000654; C-000653; C-000006 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| "Electrical shock" | only if it is still tied to power, gas or piping | C-000628; C-000741 |
+| "Stored pressure release injury" | only if it holds pressure | C-000736; C-000695; C-000732; C-000242; C-000243 |
+| H-DM-003 Harmful or flammable contents left in a pipe, tank or equipment being removed | only if something could be left in it | C-000750; C-000242; C-000243 |
+| H-LO-001 Raised equipment or parts dropping, rolling or shifting while being worked on | only if a part is raised or you work under it | C-000736; C-000734; C-000242 |
+| "Hidden utilities in walls and floors" | only if it is still tied to power, gas or piping | C-000301; C-000302; C-000304; C-000305 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | only if it holds something up | C-000742; C-000234; C-000235; C-000236 |
+| H-BT-017 Fall from an elevated work position | only if you climb or work off the ground | C-000039; C-000042; C-000043; C-000044; O-66 |
+| "Falling debris from demolition" | only if people could be under it | C-000047; C-000231; C-000609; C-000054; C-000055; C-000111 |
+| "Lead or asbestos in older structures" | only if it is insulated and the site survey hasn't cleared it. Check before you disturb it | C-000322; C-000323; C-000324; C-000701 |
+| H-EL-001 Struck, crushed or caught by an elevator car, counterweight or platform moving or dropping | Definite | C-000765; C-000732; C-000734; C-000733; C-000469 |
+| H-FP-022 Fall through a wall, window or door opening, or off an unguarded landing | Definite | C-000614; C-000039; C-000042; C-000043; C-000044 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | Definite | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+
+**Row 220. Remove ride** *(from "Remove equipment")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Unexpected energization during maintenance" | Definite | C-000732; C-000734; C-000733; C-000242 |
+| "Stored energy release (hydraulic, pneumatic, gravity, spring)" | Definite | C-000734; C-000732; C-000733; C-000242 |
+| H-RH-071 Load held or released unexpectedly by residual fasteners, connections, attachments or process lines during equipment removal | Definite | C-000501; C-000503; C-000502; C-000242 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | O-67; C-000654; C-000653; C-000006 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| "Electrical shock" | only if it is still tied to power, gas or piping | C-000628; C-000741 |
+| "Stored pressure release injury" | only if it holds pressure | C-000736; C-000695; C-000732; C-000242; C-000243 |
+| H-DM-003 Harmful or flammable contents left in a pipe, tank or equipment being removed | only if something could be left in it | C-000750; C-000242; C-000243 |
+| H-LO-001 Raised equipment or parts dropping, rolling or shifting while being worked on | only if a part is raised or you work under it | C-000736; C-000734; C-000242 |
+| "Hidden utilities in walls and floors" | only if it is still tied to power, gas or piping | C-000301; C-000302; C-000304; C-000305 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000742; C-000234; C-000235; C-000236; C-000031 |
+| H-BT-017 Fall from an elevated work position | only if you climb or work off the ground | C-000039; C-000042; C-000043; C-000044; O-66 |
+| "Falling debris from demolition" | only if people could be under it | C-000047; C-000231; C-000609; C-000054; C-000055; C-000111 |
+| "Lead or asbestos in older structures" | only if it is insulated and the site survey hasn't cleared it. Check before you disturb it | C-000322; C-000323; C-000324; C-000701 |
+| H-RT-003 Caught between the vehicle, track, structure or moving ride parts | Definite | C-000674; C-000675; C-000677 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
+
+**Row 221. Any other plain "Remove" step that showed the old list** *(from "Remove scenery")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -3381,7 +3434,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 ## 5. Steps that count as the same work
 
-A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 219 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
+A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 221 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
 
 **Repairs.** A "repair" row with words in its last column needs the thing to be the last word, or to be followed by a place (on, in, at, near, by, along, around, inside). It doesn't count if the place names one of the words in that column. So "Repair fence" and "Repair fence at north gate" count, and "Repair fence tensioner", "Repair door closer" and "Repair door on loader" keep the machine maintenance list.
 
@@ -3390,6 +3443,34 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 - Words that start a job of their own: apply, assemble, backfill, bolt, brace, build, carry, caulk, charge, check, clean, climb, compact, connect, cut, deliver, demo, demolish, dig, disconnect, dismantle, drain, drill, drive, dump, enter, erect, excavate, fabricate, fill, fit, flush, form, frame, grade, grind, grout, hang, haul, hoist, insert, inspect, install, insulate, lay, lift, load, lock, lower, measure, mix, mount, move, operate, paint, patch, place, position, pour, prep, prime, pull, pump, push, raise, rebuild, recharge, recover, remove, repair, replace, rig, sand, scrape, seal, secure, set, sort, splice, stack, stage, store, strip, sweep, take, tear, terminate, test, tie, tighten, torque, transport, trim, unbolt, unload, use, walk, wash, weld, wire, work.
 - Words that look like a job but name a thing: load bearing, work area, work zone, lift station, grade beam, tie beam, drain pipe, drain line, drain tile, wire mesh, wire rope, wire tray, form board, frame wall, drill pipe, weld plate, paint booth, work platform, walk behind, walk door, walk in.
 - Words that start a place or a way: near, next, beside, on, in, at, with, from, to, over, under, above, below, inside, around, by, using, for, into, onto, off, against, behind, between, along, across, through, without.
+
+**Lines that go by what the step says.** These are Confirm first on the plain step, because the plain step doesn't say. They are definite when the step does. In a step with two jobs, only the words of that job count.
+
+| Row | Lines | Definite when the step names |
+|---|---|---|
+| 8 | H-BT-017; H-FP-001; H-FP-003 | height |
+| 8 | H-FP-003 | opening |
+| 9 | H-BT-017; H-FP-002 | height |
+| 3 | H-BT-017 | height |
+| 3 | H-FP-002 | roof |
+| 5 | H-BT-017 | height |
+| 5 | H-FP-002 | roof |
+| 17 | H-CS-001 | rain |
+| 194 | "Cold stress and hypothermia" | cold |
+
+- height: roof, rooftop, mezzanine, tower, platform, catwalk, height, or a second, third, fourth, fifth, upper or top floor, story or level, after on, at, from, to, near, along or over. "Frame floor on second floor"
+- roof: roof or rooftop, after one of those words. "Install antenna on roof"
+- opening: opening, hole, shaft or stairwell
+- rain: rain, runoff, flood, downpour, thunderstorm or storm, but not the storm in "storm drain". "Enter storm drain during heavy rain"
+- cold: cold. "Diving in cold water"
+
+**On the ground.** A step with one job that says on the ground, on grade, at ground level or at grade, and names no height, shows H-BT-017, H-FP-001 and H-FP-002 as Confirm first, also where the row or v1.5.5-p1 has them as definite. Every other line stays: "Frame roof on the ground" keeps the bracing, cut, lifting and power line hazards.
+
+**Overhead power lines.** The line goes by how the step says the piece is moved. H-SW-004, H-RH-044 and H-FP-019 in a row are changed like this, as Confirm first:
+
+- With, using, by, from or on a crane, boom truck, derrick, hoist, chain fall, sling, hook, choker or rigging: H-RH-044 with C-000476, C-000477, C-000478, C-000479, C-000480 and C-000516.
+- With a forklift, telehandler, lull or forks, and none of those: H-SW-004 with C-000706, C-000478 and C-000480. If the step says forks, the line on a load hanging from a hook, chain or sling (H-BT-014) is left out.
+- Neither: the line of the row. Long pieces carried by hand show H-FP-019 with C-000585, C-000478 and C-000480.
 
 | Row | Do | To | Not with this word before | Not with this word after |
 |---|---|---|---|---|
@@ -3644,6 +3725,9 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 216 | replace | handrail, guardrail, railing | — | — |
 | 217 | install, set | door frame, door casing | — | — |
 | 218 | move, set | dumpster | — | — |
+| 132 | remove | conveyor, crusher, compressor, chiller, engine, turbine, fan, blower, furnace, kiln, oven, heater, gearbox, bearing, belt, roller, cylinder, spring, counterweight, mixer, hopper, chute, screen, filter press, press, dust collector, scrubber, compactor, baler, robot, animatronic, simulator, turnstile, hydraulic unit, power unit, escalator, hoist, winch, crane, monorail, lift, dock leveler, forklift, loader, welder | water, window, door, privacy, debris | guard, mat, pad, station, bucket, attachment, door, pin, brake, drive, motor, cover, panel, frame, part, support, structure, rail, track, beam, foundation |
+| 219 | remove | elevator, dumbwaiter | grain | — |
+| 220 | remove | ride (last word), coaster, carousel, ferris wheel, drop tower, zipline | — | car, train, vehicle, track, sign |
 
 ## 6. Lines that come off
 
@@ -3651,16 +3735,17 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 |---|---|---|---|
 | T-1 | "remove" read as demolition | "Falling debris from demolition"; "Struck-by from collapsing material"; "Hidden utilities in walls and floors"; "Sharp edges and exposed rebar"; "Silica and dust exposure"; "Unstable structure during phased demo"; "Noise and vibration"; "Manual handling injuries from heavy debris"; "Lead or asbestos in older structures" | Plain "Remove" steps that show the whole list. The rows of §4 take its place. A step that names lead or asbestos keeps "Lead or asbestos in older structures", and one that names silica keeps "Silica and dust exposure" |
 | T-2 | "repair" read as machine maintenance | "Stored energy release (hydraulic, pneumatic, gravity, spring)"; "Fall if working on elevated equipment"; "Unexpected energization during maintenance"; "Pinch points from rotating or moving parts"; "Confined space conditions at maintenance location"; "Slip and trip in maintenance work areas"; "Chemical exposure from lubricants and process fluids"; "Ergonomic strain from awkward access positions"; "Fire from hot surfaces or ignition near flammable fluids" | The "repair" rows of §5, except row 84. "Repair roof" and "Repair door", not "Repair AC unit on roof" or "Repair loader door" |
-| T-3 | "storm" in "storm drain", "storm sewer", "storm pipe", "storm line" and "storm water", and "heat" in "radiant heat", read as weather | H-HW-021; "Cold stress and hypothermia"; "Dehydration from heat exposure"; H-RH-048; "Wind-blown materials and debris"; "Slippery surfaces from rain or ice"; "Reduced visibility from weather"; "Sun exposure and UV damage" | Steps that name one. "Enter storm drain in the rain" keeps its weather lines |
+| T-3 | "storm" in "storm drain", "storm sewer", "storm pipe", "storm line" and "storm water", "heat" in "radiant heat", and "cold" in "Diving in cold water", read as weather | H-HW-021; "Cold stress and hypothermia"; "Dehydration from heat exposure"; H-RH-048; "Wind-blown materials and debris"; "Slippery surfaces from rain or ice"; "Reduced visibility from weather"; "Sun exposure and UV damage" | Steps that name one. "Enter storm drain in the rain" keeps its weather lines |
 | T-4 | "sealant" in "Remove sealant" read as putting on a coating and as a pump seal | "Flammable vapor and fire hazard"; "Electrical shock from pump motor"; "Chemical exposure from coating materials"; "Respiratory exposure from fumes and vapors"; "Skin irritation and sensitization"; "Eye injury from splashing"; "Ventilation deficiency"; "Slip hazard from spilled coating"; "Confined space entry for interior coating"; "Stored pressure and process fluid release during disassembly"; "Chemical exposure from process fluid residue"; "Pinch from pump coupling and rotating shaft"; "Heat from pump motor and bearings"; "Chemical burns from acid or slurry residue"; "Ergonomic strain from heavy pump components" | "Remove sealant" |
 | T-5 | "sealant" in "Apply sealant" read as a pump seal | "Stored pressure and process fluid release during disassembly"; "Chemical exposure from process fluid residue"; "Pinch from pump coupling and rotating shaft"; "Heat from pump motor and bearings"; "Chemical burns from acid or slurry residue"; "Ergonomic strain from heavy pump components"; "Electrical shock from pump motor" | "Apply sealant", which keeps its coating lines |
 | T-6 | "blast" in "Sandblast steel" and "bench" in "Install benches" read as a quarry | "Haul road struck-by from mining equipment"; "Rock face instability and rockfall"; "Noise from drilling, blasting, and crushing"; "Personnel exposure near crusher and conveyor"; "Blast flyrock exposure"; "Equipment close proximity to personnel"; "Silica and dust from drilling and blasting"; "Slip on haul roads"; "Berm failure and vehicle rollover" | "Sandblast steel" (beams, columns) and "Install benches" |
 | T-7 | "block" in "Install blocking" read as masonry | H-DF-017; "Dust inhalation"; "Eye injury from concrete splash or debris"; H-DF-022; H-BT-019; "Flying debris"; "Musculoskeletal strain"; H-DF-021 | "Install blocking" |
 | T-8 | "panel" in "access panel" read as an electrical panel | "Electrical shock"; "Arc flash and arc blast"; "Stored energy release"; "Burns from electrical contact"; "Fire from electrical fault"; "Unexpected energization"; H-BT-027; "Improper grounding" | Steps that name an access panel |
+| T-9 | "ladder" in "Repair ladder" read as work from a ladder | H-FP-007; H-FP-008; H-FP-009; H-FP-023; H-BT-018 | "Repair ladder". Row 128 brings H-FP-007 back as Confirm first, with controls for a damaged ladder |
 
 The misread word is taken out and the step is read again. A line that still shows comes from something else in the step, and stays: "Remove rebar and demo slab" keeps the demolition lines of the slab, and "Remove sealant and apply epoxy coating" keeps the coating lines.
 
-Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 219: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
+Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 221: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
 
 ## 7. Lines that brought nothing
 
@@ -3687,6 +3772,8 @@ On every step, a line that brings no controls in v1.5.5-p1 brings the controls o
 | "Limited access and egress" | C-000688; C-000684; C-000683 |
 | "Entrapment from converging walls" | C-000689; C-000686; C-000688; C-000683; C-000684 |
 | "Engulfment from bulk material" | C-000686; C-000689; C-000683; C-000684 |
+| "Heat from process material" | C-000147 |
+| "Ergonomic strain from filter pan and media handling" | C-000697; C-000763 |
 
 ## 8. Controls of the old library
 
@@ -3811,7 +3898,7 @@ On every step, a line that brings no controls in v1.5.5-p1 brings the controls o
 
 ## 9. Sources
 
-Read January 1, 2027, most of them as stored copies through a tool that returns extracts: OSHA fact sheet FS-3836 (shipyard refrigeration, 2015); OSHA's list of radio frequency standards, which names 1926.54(l) and 1910.97; EPA's page on the venting prohibition; 40 CFR Part 82, Subpart B, Appendix C (fill limit); ASHRAE/UNEP operation and maintenance sheet 1; WorkSafeBC's advisory on refrigerants and oxygen; a trade article on A2L refrigerants (ACHR News); 1915.84, working alone in shipyards; 49 CFR 214.7 (fouling a track); the New York State DOT page on railroad safety; and 29 CFR 1910.410, .420, .421, .422, .423 and .424 (commercial diving). Of 29 CFR 1926 Subpart Y, Diving, only the list of sections was read. **Not read:** ASHRAE 15 and 34, UL 60335-2-40, 49 CFR 173.304a, the full text of 1926.54, FCC exposure limits, and refrigerant, antenna, siding, gutter and pole manuals. No crew wording names a regulation.
+Read January 1, 2027, most of them as stored copies through a tool that returns extracts: OSHA fact sheet FS-3836 (shipyard refrigeration, 2015); OSHA's list of radio frequency standards, which names 1926.54(l) and 1910.97; EPA's page on the venting prohibition; 40 CFR Part 82, Subpart B, Appendix C (fill limit); ASHRAE/UNEP operation and maintenance sheet 1; WorkSafeBC's advisory on refrigerants and oxygen; a trade article on A2L refrigerants (ACHR News); 1915.84, working alone in shipyards; 49 CFR 214.7 (fouling a track); the New York State DOT page on railroad safety; and 29 CFR 1910.410, .420, .421, .422, .423 and .424 (commercial diving). Of 29 CFR 1926 Subpart Y, Diving, only the list of sections was read. For the corrections of January 2, 2027: NIOSH Pocket Guide, ammonia; 29 CFR 1926.651(g) (test the air before entry where it could be hazardous, ventilate, retest); 29 CFR 1926.1053(b)(16) to (18) (defective ladders); PHMSA, "Pipeline Leak Recognition and What to Do"; and the NOAA paper "Thermal Stress and the Diver". **Not read:** ASHRAE 15 and 34, UL 60335-2-40, 49 CFR 173.304a, the full text of 1926.54, FCC exposure limits, and refrigerant, antenna, siding, gutter and pole manuals. No crew wording names a regulation.
 
 ## 10. Tests
 
@@ -3821,4 +3908,6 @@ Read January 1, 2027, most of them as stored copies through a tool that returns 
 
 - 111 plain steps outside the Product Owner's trades still show nothing or one hazard: Adjust brakes; Adjust equipment; Apply herbicide; Apply lubricant; Calibrate scale; Calibrate sensors; Change bits; Charge fire system; Chip rust; Clean cooling tower; Clean drains; Clean duct; Clean gutters; Clean kitchen hood; Clean parts; Clean truck; Clean work area; Disconnect water line; Drive golf cart; Drive stakes; Erect sign; Fill water truck; Flush hydrant; Flush system; Inspect bridge; Inspect elevator; Inspect fire extinguishers; Inspect lift; Inspect pipe; Inspect sprinkler system; Inspect tools; Inspect tower; Install access control; Install shrink wrap; Install trees; Jump start truck; Lay hose; Lay out lines; Lay out walls; Lay out work; Lay stone; Lubricate wire rope; Mask windows; Mix thinset; Open hatch; Open road; Operate UTV; Operate boat; Operate buggy; Operate golf cart; Operate leaf blower; Operate scaler; Operate street sweeper; Patch hole; Plant sod; Pour back; Prep surface; Punch list; Remove water; Replace ceiling tile; Replace deck boards; Replace glass; Replace sign; Safety meeting; Sand floors; Seal driveway; Set up exclusion zone; Set up stage; Set up staging area; Set up tools; Site cleanup; Splice belt; Splice rope; Spray herbicide; Spray pesticide; Spray water; Spread mulch; Store flammable liquids; Strip floor wax; Take photos; Test air; Test backflow; Test elevator; Test emergency lights; Test motor; Test soil; Tie knots; Toolbox talk; Transport crew; Trim doors; Trim hedges; Use bull float; Use drone; Use fan; Use heater; Use knife; Use laser; Use power trowel; Use respirator; Warm up; Water plants; Water sod; Work in basement; Work in ceiling; Work in dark; Work in freezer; Work in mine; Work near guests; Work near public; Work on boat; Work on stilts.
 - "Use spray gun" and "Spray paint" have no line for paint injected under the skin by an airless gun. No approved record says it.
+- On v1.5.5-p1 and here, "Dig trench" still brings soil controls for bad air in an excavation, and "Pump water" and "Use hydraulic jack" housekeeping controls for hose whip. They are steps of earlier packages.
+- Six old lines still have no controls anywhere. Five are for chutes, bins and process vessels. The sixth, "Unstable temporary structure condition", is in the old steel list and didn't show on any step checked.
 - Mining and process plant, and the items logged before this package.

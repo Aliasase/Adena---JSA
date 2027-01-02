@@ -40,12 +40,19 @@ module.exports = function(E, quiet){
   const swap = (a, b) => t => t.replace(new RegExp(a, 'gi'), b), WORD = {
     'T-1': swap('\\bremov(?:e|ing)\\b', 'handle'),
     'T-2': t => MEND.reduce((x, rx) => x.replace(rx, m => 'patch' + m.replace(/^repair(?:ing)?/i, '')), t),
-    'T-3': t => swap('\\bradiant heat\\b', 'radiant')(swap('\\bstorm(?= ?(?:drain|sewer|pipe|line)s?\\b| ?water\\b)', '')(t)),
+    'T-3': t => swap('\\b(div(?:e|ing)\\s+(?:[\\w-]+\\s+){0,2}?)cold\\b', '$1')(swap('\\bradiant heat\\b', 'radiant')(swap('\\bstorm(?= ?(?:drain|sewer|pipe|line)s?\\b| ?water\\b)', '')(t))),
     'T-4': swap('\\b(remov(?:e|ing)\\s+)' + near + 'sealants?\\b', '$1$2joint filler'),
     'T-5': swap('\\b(appl(?:y|ying)\\s+)' + near + 'sealants?\\b', '$1$2coating'),
     'T-6': t => swap('\\bsandblast(?:ing)?(?=\\s+(?:[\\w-]+\\s+){0,2}?(?:steel|beams?|columns?)\\b)', 'clean')(swap('\\b(install(?:ing)?\\s+)' + near + 'bench(?:es)?\\b', '$1$2seats')(t)),
     'T-7': swap('\\b(install(?:ing)?\\s+)' + near + 'blocking\\b', '$1$2backing'),
-    'T-8': swap('\\baccess panels?\\b', 'access hatch')};
+    'T-8': swap('\\baccess panels?\\b', 'access hatch'),
+    'T-9': swap('\\b(repair(?:ing)?\\s+)' + near + 'ladders?(?= *(?:$|[,;&]|(?:and|then|on|in|at|near|by)\\b))', '$1$2rack')};
+  /* §5: lines that go by what the step says, a step put together on the ground, and the power line by how the piece is moved */
+  const PL = '\\b(?:on|at|from|to|near|along|over) (?:(?:the|an?) )?(?:[\\w-]+ )?', SAYS = {height: new RegExp(PL + '(?:(?:roof|rooftop|mezzanine|tower|platform|catwalk|height)s?|(?:second|third|fourth|fifth|upper|top|2nd|3rd|4th|5th) (?:floors?|story|level))\\b'), roof: new RegExp(PL + '(?:roof|rooftop)s?\\b'), opening: /\b(?:opening|hole|shaft|stairwell)s?\b/, rain: /\b(?:rain|rainy|raining|runoff|floods?|flooding|flooded|downpour|thunderstorms?|storms?(?! ?(?:drain|sewer|pipe|line|water)s?\b))\b/, cold: /\bcold\b/, ground: /\b(?:on|at) (?:the )?(?:ground|grade)(?: level)?\b/};
+  const WHEN = table(sec('**Lines that go by what the step says.**', '**On the ground.**'), 3, 'Row').filter(r => /^\d+$/.test(r[0])).map(r => ({row: r[0], lines: r[1].split('; ').map(name), says: SAYS[r[2]]})), flat = t => t.toLowerCase().replace(/\s+/g, ' ');
+  const WAY = '\\b(?:with|using|by|from|on) (?:(?:the|an?) )?(?:[\\w-]+ ){0,2}?', LIFT = new RegExp(WAY + '(?:(?:crane|boom truck|derrick|hoist|chain fall|sling|hook|choker)s?|rigging)\\b'), FORK = new RegExp(WAY + '(?:forklift|telehandler|lull|fork)s?\\b'), FORKS = new RegExp(WAY + 'forks?\\b'), codes = l => l.map(c => E.SIL_DATA.controls['C-000' + c]);
+  function says(id, r, text){ const t = flat(text); if(!r.note) return r; if(WHEN.some(w => w.row === id && w.lines.includes(r.h) && w.says.test(t))) return {h: r.h, note: '', c: r.c}; const lift = LIFT.test(t), fork = !lift && FORK.test(t); if(fork && FORKS.test(t) && r.h === H('H-BT-014')) return null;
+    if((lift || fork) && POWER.slice(0, 3).includes(r.h)) return lift ? {h: H('H-RH-044'), note: CF + 'only if it is lifted or hung and overhead power lines are near', c: codes(['476', '477', '478', '479', '480', '516'])} : {h: H('H-SW-004'), note: CF + 'only if overhead power lines are near the work or the route', c: codes(['706', '478', '480'])}; return r; }
   const memo = {};
   function listed(text){ const t = (text || '').trim(); if(memo['$' + t]) return memo['$' + t]; const was = before(t), old = notes17(t);
     let gone = []; TAKE.forEach(o => { const rest = WORD[o.id](t); if(rest === t) return; const still = before(rest); let g = was.filter(h => o.lines.includes(h) && !still.includes(h)); if(o.id === 'T-1' && !g.includes('Unstable structure during phased demo')) g = []; if(o.id === 'T-1' && g.length) gone.whole = true; if(o.id === 'T-1' && /\b(?:lead|asbestos)\b/i.test(t)) g = g.filter(h => h !== 'Lead or asbestos in older structures'); if(o.id === 'T-1' && /\bsilica\b/i.test(t)) g = g.filter(h => h !== 'Silica and dust exposure'); gone.push(...g); });
@@ -59,8 +66,10 @@ module.exports = function(E, quiet){
     /* the thing the word was carried to shows all it shows as a step of its own */
     const said = t.toLowerCase().replace(/\s+/g, ' '), carried = []; two.forEach(p => { if(!said.includes(p)) listed(p).list.forEach(r => carried.push({h: r.h, note: r.note, c: controls(r.h, p)})); });
     const access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(i => list.some(r => r.h === H(i)));
-    [both].concat(rows.map(id => ROWS[id]), [carried]).forEach(R => R.forEach(r => { if(access && r.h === FALL && r.note === CF + 'only if you could fall to a lower level') return; const at = list.find(x => x.h === r.h); const first = !at && POWER.includes(r.h) && POWER.find(p => list.some(x => x.h === p)); if(first){ const c = fresh[first] || extra[first] || (extra[first] = []); r.c.forEach(x => { if(!c.includes(x)) c.push(x); }); return; }
+    const job = id => { if(!two.length || id === PLAIN) return t; return two.filter(x => WORK.some(w => w.row === id && w.rx.test(x))).join(', ') || t; };
+    [both].concat(rows.map(id => ROWS[id].map(r => says(id, r, job(id))).filter(Boolean)), [carried]).forEach(R => R.forEach(r => { if(access && r.h === FALL && r.note === CF + 'only if you could fall to a lower level') return; const at = list.find(x => x.h === r.h); if(!at && !two.length && POWER.includes(r.h) && POWER.some(p => list.some(x => x.h === p))) return;
       if(at){ if(!r.note) at.note = ''; } else list.push({h: r.h, note: r.note}); const c = fresh[r.h] || extra[r.h] || (at ? extra[r.h] = [] : fresh[r.h] = []); r.c.forEach(x => { if(!c.includes(x)) c.push(x); }); }));
+    if(rows.length && !two.length && SAYS.ground.test(flat(t)) && !SAYS.height.test(flat(t))) list.forEach(r => { const k = {'H-BT-017': 'only if you could fall to a lower level', 'H-FP-001': 'only if you work near an open edge', 'H-FP-002': 'only if you work on a roof or near its edge'}; Object.keys(k).forEach(i => { if(!r.note && r.h === H(i)) r.note = CF + k[i]; }); });
     const sorted = list.filter(r => !r.note).concat(list.filter(r => r.note)), at = sorted.findIndex(r => r.note && fresh[r.h] && POWER.includes(r.h)); if(at >= 0){ const line = sorted.splice(at, 1)[0]; sorted.splice(Math.min(sorted.filter(r => !r.note).length, 9), 0, line); }
     return memo['$' + t] = {list: sorted, fresh: fresh, extra: extra}; }
   const uniq = l => { const seen = {}; return l.filter(x => { const k = E.silNorm(x); return k && !seen[k] && (seen[k] = true); }); };
