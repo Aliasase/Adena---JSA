@@ -2,7 +2,7 @@
 
 # Safety Intelligence Library Engine — v1.5.6-p1
 
-**Authority:** `SIL-PKG-018-PLAN.md`, in review in the same pull request (PR #70) · PO answer of January 1, 2027 ("Fix them first.", "All 302 now" and "Add the seven now") and January 2, 2027 ("Add them first")
+**Authority:** `SIL-PKG-018-PLAN.md` (Architect review of `9cd1eea`: APPROVE; merged by the PO's authorization as `1b99882`, January 2, 2027, PR #70) · PO answer of January 1, 2027 ("Fix them first.", "All 302 now" and "Add the seven now") and January 2, 2027 ("Add them first")
 **Branch:** `records/pkg018-library-gaps` · **Build:** `APP_VERSION 1.5.6`, `APP_BUILD p1`, `CACHE_NAME adena-jsa-v1.5.6-p1`
 **Base:** v1.5.5-p1 (app as merged at `30ffedb`; `main` at `f762097`, plus the closing record of PR #69, `d5c5693`). The earlier engine records still apply.
 **Rollback:** branch `rollback/v1.5.5-p1` (`30ffedb`, the v1.5.5-p1 app).
@@ -46,7 +46,7 @@
 | # | Decision | Why |
 |---|---|---|
 | ED-P18-1 | The version is 1.5.6 | One package, one patch number |
-| ED-P18-2 | Definite lines come first, then Confirm first. The power line stays within the first ten lines | As in Package 017 (ED-P17-2) |
+| ED-P18-2 | Definite lines come first, then Confirm first. The power line stays within the first ten lines. **Reading set by the Architect at approval (comment 8306687348, January 2, 2027):** the intended safeguard is that the line shows on the first suggestion page (15 lines). On "Install light poles with forklift using forks", the forklift's own overhead power line, kept from before and marked Confirm first, is 13th. When the step names power lines, the line is definite and within the first ten. No engine change was asked for | As in Package 017 (ED-P17-2) |
 | ED-P18-3 | The step is read as a verb and its thing, with up to three plain words between, as in Package 017. "Install pole lights", "Remove deck forms", "Remove rock wool insulation" and "Clean up broken glass" don't read as the new steps | A word that only names a place or another product is not the job |
 | ED-P18-4 | The new hazards bring their own controls on any step a foreman adds them to | They are new, so no older list may answer for them |
 | ED-P18-5 | The app builds its rows from the approved steps themselves ("from" in §4), and the plan writes the result out in full. The tests read the written tables | If an approved line changes later, the two differ and the suite fails |

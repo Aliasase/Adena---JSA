@@ -1,4 +1,4 @@
-> **Repository Record (AD-008 §6):** Package 018, library gaps before HECA. Engineer plan and the basis of the build in the same pull request. **Not approved** until the Architect's APPROVE and the Product Owner's authorization are both on the exact commit. Under AD-008 §3 the Architect leads hazard and control content: every line, note, control and new record here is a proposal to accept, correct or replace.
+> **Repository Record (AD-008 §6):** Package 018, library gaps before HECA. Engineer plan and the basis of the build in the same pull request. **Approved:** Architect review of `9cd1eea`: APPROVE; merged by the PO as `1b99882`, January 2, 2027. Implemented in build v1.5.6-p1 (`SIL-ENGINE-v1.5.6.md`), released the same day. The text below is the approved plan, unchanged, so where it speaks of a proposal it means before that approval.
 
 # SIL Package 018 — Library Gaps Before HECA: Plan
 
