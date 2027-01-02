@@ -2912,6 +2912,7 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 | Line | When | Controls |
 |---|---|---|
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | Definite | C-000585; C-000478; C-000480 |
 | "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
 | H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
 | "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
@@ -3670,12 +3671,12 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 166 | purge | pipe | — | — |
 | 167 | tie in | power | — | — |
 | 168 | gas testing, test gas, air monitoring, monitor air (first words) | — | — | line, pipe, piping, meter, system |
-| 169 | fire watch (first words) | — | — | — |
+| 169 | fire watch, firewatch (first words) | — | — | — |
 | 170 | start up | boiler | — | — |
 | 171 | shut down | boiler | — | — |
 | 172 | replace | liner, screen | window, pool, pond, door, brake | — |
 | 173 | work near rotating equipment, working near rotating equipment (first words) | — | — | — |
-| 174 | work near steam line, work near steam lines, working near steam lines (first words) | — | — | — |
+| 174 | work near steam line, work near steam lines, working near steam line, working near steam lines (first words) | — | — | — |
 | 175 | work near gas line, work near gas lines, working near gas line, working near gas lines (first words) | — | — | — |
 | 133 | work on elevator, working on elevator (first words) | — | — | — |
 | 176 | use | porta power | — | — |
@@ -3693,7 +3694,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 186 | strip | roof (last word), roofing | — | — |
 | 187 | tarp | roof (last word) | — | — |
 | 188 | work near edge, working near edge, work at edge, working at edge (first words) | — | — | — |
-| 189 | work near power lines, working near power lines, work near power line (first words) | — | — | — |
+| 189 | work near power line, work near power lines, work near overhead power line, work near overhead power lines, working near power line, working near power lines, working near overhead power line, working near overhead power lines, work around power line, work around power lines, work around overhead power line, work around overhead power lines, working around power line, working around power lines, working around overhead power line, working around overhead power lines, work under power line, work under power lines, work under overhead power line, work under overhead power lines, working under power line, working under power lines, working under overhead power line, working under overhead power lines (first words) | — | — | — |
 | 190 | work near railroad, working near railroad, work on railroad, working on railroad (first words) | — | — | — |
 | 191 | work over road, working over road (first words) | — | — | — |
 | 192 | work over people, working over people (first words) | — | — | — |
@@ -3711,7 +3712,7 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 202 | operate, move | light tower | — | crane |
 | 203 | close | road, lane, street | — | gate, permit |
 | 204 | barricade | area, edge, road | — | — |
-| 205 | jack and bore (first words) | — | — | — |
+| 205 | jack and bore, jacking and boring (first words) | — | — | — |
 | 206 | land clearing (first words) | — | — | — |
 | 207 | set up, move | lift (last word) | fork, critical, crane, pallet | — |
 | 208 | set up, build, install | containment | — | — |
@@ -3909,5 +3910,6 @@ Read January 1, 2027, most of them as stored copies through a tool that returns 
 - 111 plain steps outside the Product Owner's trades still show nothing or one hazard: Adjust brakes; Adjust equipment; Apply herbicide; Apply lubricant; Calibrate scale; Calibrate sensors; Change bits; Charge fire system; Chip rust; Clean cooling tower; Clean drains; Clean duct; Clean gutters; Clean kitchen hood; Clean parts; Clean truck; Clean work area; Disconnect water line; Drive golf cart; Drive stakes; Erect sign; Fill water truck; Flush hydrant; Flush system; Inspect bridge; Inspect elevator; Inspect fire extinguishers; Inspect lift; Inspect pipe; Inspect sprinkler system; Inspect tools; Inspect tower; Install access control; Install shrink wrap; Install trees; Jump start truck; Lay hose; Lay out lines; Lay out walls; Lay out work; Lay stone; Lubricate wire rope; Mask windows; Mix thinset; Open hatch; Open road; Operate UTV; Operate boat; Operate buggy; Operate golf cart; Operate leaf blower; Operate scaler; Operate street sweeper; Patch hole; Plant sod; Pour back; Prep surface; Punch list; Remove water; Replace ceiling tile; Replace deck boards; Replace glass; Replace sign; Safety meeting; Sand floors; Seal driveway; Set up exclusion zone; Set up stage; Set up staging area; Set up tools; Site cleanup; Splice belt; Splice rope; Spray herbicide; Spray pesticide; Spray water; Spread mulch; Store flammable liquids; Strip floor wax; Take photos; Test air; Test backflow; Test elevator; Test emergency lights; Test motor; Test soil; Tie knots; Toolbox talk; Transport crew; Trim doors; Trim hedges; Use bull float; Use drone; Use fan; Use heater; Use knife; Use laser; Use power trowel; Use respirator; Warm up; Water plants; Water sod; Work in basement; Work in ceiling; Work in dark; Work in freezer; Work in mine; Work near guests; Work near public; Work on boat; Work on stilts.
 - "Use spray gun" and "Spray paint" have no line for paint injected under the skin by an airless gun. No approved record says it.
 - On v1.5.5-p1 and here, "Dig trench" still brings soil controls for bad air in an excavation, and "Pump water" and "Use hydraulic jack" housekeeping controls for hose whip. They are steps of earlier packages.
+- On v1.5.5-p1 and here, "Dismantling" in place of "Dismantle" shows nothing for a tower, a ride, a stage or a tent, and fewer hazards for a conveyor. "Working from lift" lacks two lines of "Work from lift". Those steps belong to earlier packages.
 - Six old lines still have no controls anywhere. Five are for chutes, bins and process vessels. The sixth, "Unstable temporary structure condition", is in the old steel list and didn't show on any step checked.
 - Mining and process plant, and the items logged before this package.
