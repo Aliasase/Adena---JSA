@@ -28,6 +28,14 @@
 | One hazard | Install skylight; Pressure wash; Pressure wash equipment; Remove old equipment; Work in elevator shaft; Work over water |
 | Nothing | Potholing utilities |
 
+**The last 280 steps.** At 17:24 UTC the Product Owner was told that a check of 1,297 plain steps found 130 more in his trades that show nothing or one hazard, and 150 that show a hazard that brings no controls, and was asked whether to add them before the review. He answered "Add them first" (January 2, 2027, 00:19 UTC). Rows 136 to 218 are for the 130 and for other names of the same work. The 150 get their missing controls from §7. About 110 steps outside his trades fell short too. They are logged in §11.
+
+| What they show on v1.5.5-p1 | Steps |
+|---|---|
+| Nothing (104) | Walk deck; Erect tower; Erect wall panels; Assemble steel; Assemble tower; Brace steel; Unbolt steel; Trim steel; Clean steel; Install plates; Lay plates; Set plates; Install clips; Install shims; Store steel; Deliver steel; Transport steel; Inspect steel; Plumb walls; Install wire rope; Replace wire rope; Install chain; Tie loads; Guide load; Install expansion joint; Assemble ride; Erect ride; Work on ride; Install bearings; Install belts; Install couplings; Install sheaves; Install hoist; Install jib crane; Set up hoist; Operate hoist; Operate iron worker; Operate press brake; Lay rail; Rack pipe; Bend pipe; Purge pipe; Tie in power; Gas testing; Air monitoring; Start up boiler; Shut down boiler; Replace liner; Replace screen; Work near rotating equipment; Work near steam lines; Work near gas line; Work on elevator; Use porta power; Use spray gun; Assemble equipment; Stage equipment; Work on tower; Work on bridge; Work on platform; Work on catwalk; Work on water tower; Work from platform; Work from rope; Climb tower; Work near edge; Work near railroad; Work over road; Work over people; Work in water; Diving; Work in plant; Work on highway; Work on slope; Work near swing radius; Bridge work; Tower work; Set road plates; Install road plates; Pour deck; Pour elevated deck; Pour piers; Pour pile caps; Pour asphalt; Operate paver; Operate vac truck; Operate light tower; Close road; Close lane; Barricade edge; Barricade road; Barricade area; Jack and bore; Land clearing; Set up lift; Set up containment; Fire watch; Install tarps; Dewater site; Replace sidewalk; Replace fence; Replace siding; Move dumpster; Move lift |
+| One hazard (26) | Climb steel; Walk steel; Erect precast; Set precast; Set bridge girders; Erect stair tower; Install stair treads; Install monorail; Operate air compressor; Work on stairs; Work from bosun chair; Rope access; Roof work; Walk roof; Clean roof; Seal roof; Strip roof; Tarp roof; Work near power lines; Pour stairs; Remove tarps; Replace window; Replace door; Replace handrail; Install door frames; Set door frames |
+| One or more hazards that bring no controls (150) | Install flanges; Install grout; Remove spoils; Remove crane mats; Replace roof panel; Clean solar panels; Clean spill; Repair water line; Repair sidewalk; Repair track; Repair sprinkler; Unload trusses; Unload ride vehicles; Operate compactor; Operate grinder; Operate drill press; Operate core drill; Operate stump grinder; Operate pressure washer; Use epoxy; Use solvent; Use compressed air; Use hydraulic jack; Use air tools; Use sandblaster; Use concrete vibrator; Weld track; Cut block; Cut metal studs; Cut track; Paint track; Strip paint; Excavate pit; Drill concrete; Drill rock; Drill wells; Erect crane; Erect track; Dismantle tower; Dismantle tent; Dismantle stage; Bolt flanges; Torque track bolts; Test pump; Test crane; Connect hoses; Work in pit; Work in wind; Work on pipe rack; Work near leading edge; Work over traffic; Set up work zone; Deliver fuel; Fuel generator; Fuel lift; Flag crane; Climb column; Mix paint; Apply grease; Blast steel; Sandblast ride; Assemble crane; Adjust valve; Adjust track; Transport fuel; Unbolt track; Heat pipe; Heat bolts; Critical lift; Concrete pour; Pre-trip inspection; Track work; Pipe fitting; Install track; Install concrete barriers; Install gaskets; Install trusses; Replace gasket; Replace concrete panel; Inspect track; Inspect cords; Clean pit; Clean concrete; Clean paint brushes; Repair gas line; Repair ride; Repair sign; Move crane; Unload precast; Unload scaffold; Set pump; Set track; Set concrete barriers; Operate chainsaw; Operate concrete saw; Operate shot blaster; Use heat gun; Use adhesive; Use chemicals; Use chain fall; Use hot tar kettle; Use extension cords; Cut brick; Cut decking; Pour grout; Excavate roadway; Dig test pit; Backfill foundation; Drill anchors; Dismantle crane; Dismantle ride; Dismantle conveyor; Bolt track; Torque flanges; Test concrete; Pull permits; Pull fiber; Work in tunnel; Work on track; Work on leading edge; Work near crane; Set up saw; Set up table saw; Set up pump; Store fuel; Fuel crane; Spot crane; Mix epoxy; Apply roof coating; Apply adhesive; Lubricate track; Blast concrete; Sandblast concrete; Chip paint; Align track; Trim drywall; Patch drywall; Pump grout; Troubleshoot ride; Close valve; Open valve; Hang rigging; Shore beam; Brace trusses; Heat steel; Heat enclosure; Signal crane; Ride maintenance; Overhead work; Lead paint removal |
+
 **The rule.**
 
 1. A step is plain work: a verb and a thing. The hazard is a separate line under it.
@@ -46,19 +54,24 @@
 | E-3 | "Frame floor" shows the open edge and floor openings as definite, and "Frame roof" the roof edge and the collapse of a roof that isn't braced yet | The edge and the openings are part of the work |
 | E-4 | "Enter storm drain" shows the confined space lines of "Enter manhole" as definite. Today they are Confirm first | Going into a storm drain is going into a confined space. Once the weather lines are off, nothing definite would be left |
 | E-5 | "Clean storm drain" and "Install storm drain" are in, because they show the same eight weather lines for the same reason | The word is "storm drain". Without them the same misreading would stay on two plain steps |
-| E-6 | The old demolition list comes off every plain "Remove" step that Package 015 doesn't cover, not only the two named. Steps with their own row get it. Any other gets row 136, which is what Package 015 approved for "Remove scenery", plus two Confirm first electrical lines | In Package 017 the review said that giving a false match controls doesn't make it applicable. Here the list goes, and approved removal lines take its place. "Demo" steps are not touched |
+| E-6 | The old demolition list comes off every plain "Remove" step that Package 015 doesn't cover, not only the two named. Steps with their own row get it. Any other gets row 219, which is what Package 015 approved for "Remove scenery", plus two Confirm first electrical lines | In Package 017 the review said that giving a false match controls doesn't make it applicable. Here the list goes, and approved removal lines take its place. "Demo" steps are not touched |
 | E-7 | "Hidden utilities in walls and floors", "Falling debris from demolition" and "Lead or asbestos in older structures" are in the old list and in the lines Package 015 approved. Where a row has one, it shows with that package's note and controls | Same words, but the approved version has controls and says when it applies |
 | E-8 | "Repair roof" loses nine machine maintenance lines, lockout and rotating parts among them, and gains roof lines. A roof fan or hatch is not read as the roof, and a machine on a roof ("Repair AC unit on roof") keeps its maintenance lines | The app read "repair" as working on a machine |
-| E-9 | On the steps of this package, and on repairing or removing a pump, a line that brings nothing brings the controls Package 017 approved for that line in its §5, Part C. No other step changes | The Product Owner was told that these steps have hazards with no controls |
+| E-9 | On every step, a line that brings nothing brings the controls Package 017 approved for that line in its §5, Part C. No line is added and no other control changes | The Product Owner was told that these steps have hazards with no controls, and added the last 150. One rule for every step is simpler than a list of steps |
 | E-10 | Refrigerant gets three new hazards and four new controls, and a transmitting antenna one of each | No approved record says frostbite, refrigerant in place of air, a refrigerant that burns, an overfilled recovery cylinder or radio frequency exposure |
 | E-11 | A step is never left empty by a take-off. "Work near storm drain" keeps its weather lines | The Product Owner's rule of December 19: when wording is ambiguous, keep the hazards |
 | E-12 | The 302 steps are grouped by kind of work, and each group borrows from the approved step most like it ("from" in §4). Own lines are added only where that step misses something, and reuse approved controls | No approved text is changed, and nearly nothing new has to be reviewed word by word |
 | E-13 | The same words cover close neighbors that were not in the check, such as "Hang mirrors" or "Install steel ramp" next to a named step | A word list that fits only the exact step would leave the next foreman's wording empty |
 | E-14 | "Repair" on a boiler, conveyor, elevator, pipe, leak, tank, valve or pump keeps the machine maintenance list and gains the missing controls. Every other repair in the list loses it and gets the lines of the install step. If a machine is named with the thing ("Repair loader door"), nothing comes off | Those eight hold stored energy or pressure. A fence, a wall or a stair does not. Doors, gates and lights keep electrical lines as Confirm first, and a door its stored energy line. Overhead, garage, roll-up, spring and hydraulic doors keep the whole list |
 | E-15 | "Sandblast steel" and "Install benches" lose the quarry lines, "Install radiant heat" the weather lines, "Apply sealant" the pump seal lines, "Install blocking" the masonry lines and "Install access panels" the electrical panel lines (T-3, T-5 to T-8). Each gets lines of its own | The app misread "blast", "bench", "heat", "sealant", "block" and "panel" |
-| E-16 | Eight old lines bring no controls on some steps, and Package 017 has none for them ("Power line contact", "Ground bearing failure under outriggers" and six more). They get approved controls, on the steps of this package only (§7) | Needed for "Inspect crane", "Set up crane", "Install rigging" and the like |
+| E-16 | Nineteen old lines bring no controls on some steps, and Package 017 has none for them ("Power line contact", "Ground bearing failure under outriggers", "Rescue difficulty" and sixteen more). They get approved controls (§7) | Needed for "Inspect crane", "Set up crane", "Work in tunnel", "Dismantle tower" and the like |
 | E-17 | "Work alone" gets one new hazard, H-WA-001, and one new control, C-000776 | No approved record says that no one is there to help |
 | E-18 | "Repair ladder" shows the fall from a ladder. Whether a damaged ladder is repaired or thrown out is company policy, and isn't in the crew wording | The step was in the check |
+| E-19 | "Work near railroad" gets one new hazard, H-RR-001, and one new control, C-000777. "Diving" gets two new hazards, H-DV-001 and H-DV-002, and three new controls, C-000778 to C-000780 | No approved record covers a train or a dive. Struck by a ride vehicle (H-RT-001) is written for ride testing |
+| E-20 | "Erect precast" and "Erect wall panels" borrow from "Set precast panels". "Set bridge girders", "Erect stair tower" and "Erect tower" borrow from "Erect steel", without the line on shared bolts. Plates get their own lines, and "Set road plates" adds the open hole and the traffic | The steel rule that lets connectors work under a load (C-000545) is for steel erection only, as Package 004 settled. Precast keeps the stay-clear rule of C-000457 |
+| E-21 | A place named as the step ("Work on tower", "Work on bridge", "Work in plant") shows what is always there as definite and the rest as Confirm first | The step says where, not what. The foreman confirms what applies |
+| E-22 | "Work on tower crane" is read as a crane and not as a tower, "Work in water treatment plant" not as work in water, and "Install pipe couplings" not as a shaft coupling | The same word, other work |
+| E-23 | "Dewater site" borrows from "Pump water" without the six lines on process fluid and pump repair | The crew runs a pump. It does not open one |
 
 ## 2. New hazards
 
@@ -69,8 +82,11 @@
 | H-RF-003 | Flammable refrigerant catching fire | C-000773; C-000772 |
 | H-NR-001 | Radio frequency (RF) burns or overexposure from a transmitting antenna | C-000775 |
 | H-WA-001 | No one close by to help if you get hurt or sick | C-000776 |
+| H-RR-001 | Struck by a train or other equipment moving on the track | C-000777 |
+| H-DV-001 | Drowning or getting trapped underwater while diving | C-000778; C-000779 |
+| H-DV-002 | Decompression sickness (the bends) or pressure injury from diving | C-000780; C-000778 |
 
-The prefixes H-RF (refrigerant) and H-NR (non-ionizing radiation) are new. H-DF-041 is close to H-NR-001 but names induction heating. H-WA (working alone) is new too.
+The prefixes H-RF (refrigerant) and H-NR (non-ionizing radiation) are new. H-DF-041 is close to H-NR-001 but names induction heating. H-WA (working alone), H-RR (railroad) and H-DV (diving) are new too.
 
 ## 3. New controls
 
@@ -82,6 +98,10 @@ The prefixes H-RF (refrigerant) and H-NR (non-ionizing radiation) are new. H-DF-
 | C-000774 | Use only hoses, gauges and cylinders rated for the pressure of that refrigerant. Recover into an approved recovery cylinder, on a scale, and stop at 80 percent full. Never refill a throwaway cylinder, never heat a cylinder with a flame, and never let refrigerant out to the air. | EPA requirement: no intentional venting during service (Clean Air Act section 608). 80 percent: 40 CFR Part 82, Subpart B, Appendix C, which covers recovery equipment for vehicle air conditioning; used here as best practice for all recovery cylinders. Best practice for the rest |
 | C-000775 | Find out who runs the antennas before you go up. Follow the posted signs and limits, and stay out from in front of any antenna that could be on. If the work puts you there, have the owner turn it off and lock it out first. Treat every antenna as on until the owner confirms it is off. | OSHA requirement (construction): 1926.54(l) sets an exposure limit. Best practice for how the crew stays under it |
 | C-000776 | Tell your supervisor where you will be and when you will be done. Carry a phone or radio that works there and check in at set times. If you miss a check-in, someone comes to look for you. Don't do confined space, live electrical, lifting or other high-risk work alone. | Best practice, modeled on the OSHA shipyard rule 1915.84: account for a lone worker at regular intervals and at the end of the job, by sight or by voice. That rule does not cover construction, and no construction rule on working alone was found |
+| C-000777 | Get the railroad's OK before anyone works near the track, and work only with the railroad's flagger or other protection in place. Keep people, tools, loads and booms more than 4 feet from the nearest rail unless the flagger clears you in. Expect a train at any time, on any track, from either direction. Clear the track as soon as you are told. | FRA requirement for railroad work groups: 49 CFR 214.7 counts a person or equipment within four feet of the near running rail, or close enough to be struck, as fouling the track. Railroad practice, from the New York State DOT railroad safety page: contact the railroad first, work with its flagger, treat every track as live. Best practice for a contractor crew |
+| C-000778 | Only trained commercial divers dive, under the diving contractor's plan, with their person in charge at the dive site. Keep a standby diver ready the whole time anyone is in the water, and keep each diver on a tended line or as the dive plan says. End the dive if the diver asks, doesn't answer signals or loses contact. | OSHA requirement: 1910.410 (trained dive team, designated person in charge at the dive location), 1910.420 and .421 (safe practices manual, planning), 1910.422 and .424 (two-way communication, ending the dive, standby diver, line-tended or buddy). 29 CFR 1926 Subpart Y is the diving subpart for construction |
+| C-000779 | Before anyone goes in, shut off and lock out pumps, intakes, gates and boats that could pull in or hit the diver. Keep cranes, loads and other work away from the dive. Keep a ladder or other way out that reaches below the water, and a way to lift out an injured diver. | OSHA requirement: 1910.421 (coordinate nearby activities, check equipment) and 1910.422 (a way in and out that reaches below the water, a way to help an injured diver out). Best practice for locking out pumps, intakes and gates |
+| C-000780 | Follow the dive plan for depth, time and coming up. Keep the numbers for the decompression chamber, hospital, doctor, transport and Coast Guard at the dive site. Report any pain, numbness, dizziness or trouble breathing right away, also after the dive. | OSHA requirement: 1910.421 (emergency numbers at the dive location) and 1910.423 (instruct the diver to report symptoms after the dive). Best practice for the wording |
 
 Who may service refrigerant is a certification matter (EPA section 608) and stays out of the crew wording, under the owner's depth rule in `AGENTS.md`.
 
@@ -2137,7 +2157,1212 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 | "Soil type misclassification" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
 | "Undermining adjacent structures" | Definite | C-000682; O-60 |
 
-**Row 136. Any other plain "Remove" step that showed the old list** *(from "Remove scenery")*
+**Row 136. Climb steel** *(from "Walk beams")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000613; C-000042; C-000044; C-000043; O-4; O-3; O-66 |
+| H-FP-001 Fall exposure at leading edge and open sides | Definite | C-000039; C-000557; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| "Struck-by from overhead steel" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| "Overhead work exposure" | Definite | C-000047; C-000231; C-000609; C-000108 |
+| H-FP-009 Improper access / egress | Definite | C-000586; C-000587 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-RH-048 Lightning strike exposure | only if a storm could move in | C-000483; C-000601 |
+
+**Row 137. Walk deck** *(from "Work on leading edge")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-001 Fall exposure at leading edge and open sides | Definite | C-000039; C-000557; C-000566; C-000621; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| "Struck-by from overhead steel" | Definite | C-000033; C-000231; C-000047 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| "Overhead work exposure" | Definite | C-000047; C-000231; C-000609; C-000108 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | Definite | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+| "Slip and trip from material in path" | Definite | O-15; O-19; O-18 |
+| H-RH-048 Lightning strike exposure | only if a storm could move in | C-000483; C-000601 |
+
+**Row 138. Erect precast** *(from "Set precast panels")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-RH-010 Lifting point, lug, eye bolt or lifting insert failure from inadequate capacity, wrong loading direction or insufficient concrete strength | Definite | C-000421; C-000437; C-000440; C-000498 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | Definite | C-000033; C-000458; C-000457; C-000422; C-000469; C-000231; C-000461; C-000464 |
+| H-BT-015 Load or structural member moving, tipping or collapsing when the rigging is slackened or released | Definite | C-000472; C-000473; C-000474; C-000458; O-86; O-87; O-88; O-89; O-90; O-91; O-92 |
+| H-RH-002 Load falling from rigging, hardware or lifting-equipment failure | Definite | C-000432; C-000433; C-000434; C-000436; C-000440; C-000439; C-000419; C-000033; C-000427; C-000447 |
+| H-RH-018 Hands or feet caught between the load and its landing surface or supports | Definite | C-000471; C-000470; C-000457; C-000473 |
+| H-RH-006 Load shifting, tipping or rotating from an unknown or changing center of gravity, including during tailing, upending or turning | Definite | C-000420; C-000442; C-000455; C-000426 |
+| H-RH-003 Rigging overload from load weight, sling angle, hitch or unequal leg loading | Definite | C-000419; C-000435; C-000434; C-000420 |
+| H-RH-007 Load slipping, or rigging disengaging, as the load changes orientation, is landed or the rigging slackens | Definite | C-000443; C-000444; C-000440; C-000442 |
+| H-RH-011 Shock loading from sudden movement, snagging or abrupt release | Definite | C-000456; C-000442; C-000463 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| H-RH-016 Hands or fingers caught between rigging, hardware and the load | Definite | C-000512; C-000471 |
+| H-RH-032 Equipment overload from incorrect load weight, radius, configuration or attachment capacity | Definite | C-000419; C-000423 |
+| H-RH-042 Uncontrolled load descent or loss of load control from hoist, brake, hydraulic or power failure | Definite | C-000455; C-000457 |
+| H-RH-046 Wind or gusts moving the load or reducing crane stability and capacity | Definite | C-000481; C-000482; C-000458; C-000464 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000769; C-000031; C-000236 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 139. Erect tower** *(from "Erect steel")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-014 Struck by, or caught between, a suspended or moving load | Definite | C-000545; C-000035; C-000036; C-000464 |
+| H-BT-015 Load or structural member moving, tipping or collapsing when the rigging is slackened or released | Definite | C-000037; C-000473; C-000474 |
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000613; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000723; C-000031; C-000032 |
+| H-BT-012 Caught between or crushed by shifting steel members | Definite | C-000029; C-000030 |
+| H-RH-018 Hands or feet caught between the load and its landing surface or supports | Definite | C-000471; C-000470; C-000545; C-000473 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000108; C-000045; C-000046 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| H-RH-046 Wind or gusts moving the load or reducing crane stability and capacity | only if it is windy | C-000481; C-000482; C-000458; C-000464 |
+
+**Row 140. Assemble steel** *(from "Connect steel")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-014 Struck by, or caught between, a suspended or moving load | Definite | C-000545; C-000035; C-000036; C-000464 |
+| H-BT-015 Load or structural member moving, tipping or collapsing when the rigging is slackened or released | Definite | C-000037; C-000473; C-000474 |
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000613; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000723; C-000031; C-000032 |
+| H-BT-012 Caught between or crushed by shifting steel members | Definite | C-000029; C-000030 |
+| H-RH-018 Hands or feet caught between the load and its landing surface or supports | Definite | C-000471; C-000470; C-000545; C-000473 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000108; C-000045; C-000046 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| H-BT-031 Structural connection failure from incorrect installation, tightening or welding | Definite | C-000080; C-000028; C-000027; C-000255 |
+| H-BT-016 First member falling when shared bolts are removed to make a double connection | only if two members share the same bolts | C-000038; C-000105 |
+| H-RH-046 Wind or gusts moving the load or reducing crane stability and capacity | only if it is windy | C-000481; C-000482; C-000458; C-000464 |
+
+**Row 141. Brace steel** *(from "Plumb steel")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000723; C-000031; C-000032 |
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000613; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-012 Caught between or crushed by shifting steel members | Definite | C-000029; C-000030 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; C-000376 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| H-RH-023 Struck by tensioned rigging, rope or a pulling device releasing its energy | only if you pull a cable or come-along tight | C-000460; C-000473 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if you work off the ground | C-000047; C-000108; C-000045; C-000046 |
+
+**Row 142. Plumb walls**
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000769; C-000031; C-000236 |
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 143. Unbolt steel** *(from "Loosen bolts")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-006 Wrench, socket, extension, multiplier or tensioner component failing under load | Definite | C-000014; C-000015; C-000010; O-36; O-37; O-38; O-39; O-40; O-41 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; O-72; O-73; O-74; O-75; O-23; O-76; O-77 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| H-BT-003 Wrench or socket slipping off the fastener, striking hands against steel | Definite | C-000007; C-000008; C-000009; C-000010; O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-BT-007 Strain from applying force or from handling heavy torque, tensioning, drilling, fastening or rigging equipment | Definite | C-000017; C-000018; C-000035; O-86; O-10; O-36; O-37; O-87; O-88; O-89; O-90; O-91; O-92; O-5; O-6; O-11; O-12; O-7; O-13; O-38; O-39; O-40; O-41 |
+| H-BT-008 Repetitive hand and wrist strain | Definite | C-000020; C-000021 |
+| H-BT-009 Loss of balance when a fastener breaks free or a tool slips | Definite | C-000022; O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-BT-011 Bolt snapping, or a seized nut breaking loose suddenly under applied force | Definite | C-000027; C-000028; C-000022 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000742; C-000234; C-000235; C-000236; C-000031 |
+| H-RH-071 Load held or released unexpectedly by residual fasteners, connections, attachments or process lines during equipment removal | Definite | C-000501; C-000503; C-000502 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 144. Trim steel** *(from "Cut steel")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-HW-032 Cut-free material falling, swinging or springing | Definite | C-000230; C-000231; C-000232; C-000039; C-000042; C-000044; C-000043; O-36; O-37; O-4; O-3; O-66; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-38; O-39; O-40; O-41 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; C-000140; O-67; O-8; O-9; O-68; O-69; O-70; O-71 |
+| H-BT-012 Caught between or crushed by shifting steel members | Definite | C-000029; C-000030; C-000037; O-93; O-94; O-95; O-96; O-97 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000234; C-000235; C-000236; C-000031 |
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | Definite | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+| H-HW-043 Flammable or combustible materials near the hot work | Definite | C-000114; C-000116; C-000115; C-000118; C-000121; C-000119; C-000117; C-000120 |
+| H-HW-003 Delayed ignition or smoldering fire after hot work | Definite | C-000115; C-000117; C-000125; C-000126; C-000116; C-000114; C-000118; C-000119; C-000120 |
+| H-HW-006 Burns from sparks, molten metal and slag | Definite | C-000140; C-000141; C-000142; C-000143; C-000144; C-000116; C-000114; C-000118; C-000115; C-000119; C-000117; C-000120 |
+| H-HW-021 Heat stress and heat illness | Definite | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+| H-HW-031 Workpiece moving, rotating, rolling or binding during drilling, cutting or grinding | Definite | C-000218; C-000217; C-000226; C-000054; C-000047; O-72; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-32; O-33; O-34; O-35; O-73; O-74; O-75; O-23; O-76; O-77 |
+| H-HW-038 Clothing or protective equipment catching fire | Definite | C-000141; C-000249; C-000143; C-000250; C-000116; C-000114; C-000118; C-000115; C-000119; C-000117; C-000120; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+
+**Row 145. Clean steel**
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000654; C-000653; C-000006 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Chemical exposure through skin or inhalation" | only if you use a cleaning product | C-000702; C-000334; C-000335; C-000336 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-DF-019 Exposure to lead, asbestos or other hazardous materials disturbed by drilling, cutting or fastening into existing coatings or building materials | only if it has old paint or coating on it | C-000322; C-000323; C-000324 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 146. Install plates**
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000654; C-000653; C-000006 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if it covers a hole or an opening | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 147. Set road plates**
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000654; C-000653; C-000006 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if it covers a hole or an opening | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| "Falls into open excavation" | only if you work in or next to an open excavation | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+
+**Row 148. Install clips**
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000376; C-000002; C-000003 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000654; C-000653; C-000006 |
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 149. Store steel** *(from "Move steel")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-SE-001 Steel rolling, tipping, shifting or springing when it is stacked, moved or unbanded | Definite | C-000726; C-000634; C-000470; C-000471 |
+| H-BT-012 Caught between or crushed by shifting steel members | Definite | C-000726; O-93 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| "Slip and trip from material in path" | Definite | O-15; O-19; O-18 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if you hoist it | C-000033; C-000458; C-000464 |
+| H-BT-015 Load or structural member moving, tipping or collapsing when the rigging is slackened or released | only if you hoist it | C-000472; C-000473; C-000474 |
+| "Struck-by from equipment" | only if equipment is working nearby | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| H-HE-002 Stacked or stored material sliding, rolling or falling | Definite | C-000755; C-000657 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+
+**Row 150. Deliver steel** *(from "Haul equipment")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from equipment" | Definite | O-5; O-6; O-11; O-12; O-7; O-13; O-10; O-23 |
+| "Caught-between equipment and fixed object" | Definite | O-23; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| "Backing hazard" | Definite | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| "Tip-over" | Definite | C-000704 |
+| "Struck-by from shifting material" | Definite | C-000714; O-10; O-5 |
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if it passes under a power line | C-000706; C-000530 |
+| "Strains and sprains from improper lifting" | only if you move it by hand | C-000655 |
+| "Trip from grade stakes and uneven terrain" | only if you work on foot | O-15; O-19; O-18 |
+| H-SE-001 Steel rolling, tipping, shifting or springing when it is stacked, moved or unbanded | Definite | C-000726; C-000634; C-000470; C-000471 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000654; C-000653; C-000006 |
+| H-FP-020 Fall from a truck bed, trailer or equipment while loading, securing, tarping or climbing | only if you climb on the truck | C-000610; C-000611; C-000612 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+
+**Row 151. Inspect steel** *(from "Inspect beams")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-001 Fall exposure at leading edge and open sides | Definite | C-000039; C-000557; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| "Struck-by from overhead steel" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| "Overhead work exposure" | Definite | C-000047; C-000231; C-000609; C-000108 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 152. Install wire rope**
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000654; C-000653; C-000006 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Stored energy in rigging under tension" | Definite | C-000035; O-36; O-37; O-86; O-24; O-25; O-38; O-39; O-40; O-41; O-87; O-88; O-89; O-90; O-91; O-92; O-26; O-27; O-28; O-29; O-30; O-31 |
+| "Unexpected energization" | only if it has power to it | C-000732; C-000734; C-000733; C-000242 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 153. Tie loads** *(from "Tie down load")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from shifting material" | Definite | C-000714; O-10; O-5 |
+| "Struck-by from sudden release" | Definite | C-000714; O-34 |
+| "Pinch points from material handling" | Definite | O-73; O-74; O-75 |
+| "Strains and sprains from improper lifting" | only if you lift chains or straps by hand | C-000655 |
+| H-FP-020 Fall from a truck bed, trailer or equipment while loading, securing, tarping or climbing | only if you climb on the load or trailer | C-000610; C-000611; C-000612 |
+
+**Row 154. Guide load** *(from "Tag line load")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-RH-022 Entangled in, or pulled off balance by, tag lines, ropes or a moving load | Definite | C-000459; C-000520; C-000461; C-000458 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | Definite | C-000033; C-000458; C-000457; C-000422; C-000469; C-000231; C-000461; C-000464 |
+| H-RH-002 Load falling from rigging, hardware or lifting-equipment failure | Definite | C-000432; C-000433; C-000434; C-000436; C-000440; C-000439; C-000419; C-000033; C-000427; C-000447 |
+| H-RH-016 Hands or fingers caught between rigging, hardware and the load | Definite | C-000512; C-000471 |
+| H-RH-003 Rigging overload from load weight, sling angle, hitch or unequal leg loading | Definite | C-000419; C-000435; C-000434; C-000420 |
+| H-RH-006 Load shifting, tipping or rotating from an unknown or changing center of gravity, including during tailing, upending or turning | Definite | C-000420; C-000442; C-000455; C-000426 |
+| H-RH-007 Load slipping, or rigging disengaging, as the load changes orientation, is landed or the rigging slackens | Definite | C-000443; C-000444; C-000440; C-000442 |
+| H-RH-011 Shock loading from sudden movement, snagging or abrupt release | Definite | C-000456; C-000442; C-000463 |
+| H-RH-032 Equipment overload from incorrect load weight, radius, configuration or attachment capacity | Definite | C-000419; C-000423 |
+| H-RH-042 Uncontrolled load descent or loss of load control from hoist, brake, hydraulic or power failure | Definite | C-000455; C-000457 |
+
+**Row 155. Work on ride** *(from "Inspect equipment")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Slip and trip in maintenance work areas" | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
+| "Unexpected energization during maintenance" | only if someone has to reach in or adjust it | C-000732; C-000734; C-000733; C-000242; C-000698 |
+| "Pinch points from rotating or moving parts" | only if someone has to reach in or adjust it | C-000698; C-000732; C-000734; C-000733; C-000242; O-76 |
+| "Stored energy release (hydraulic, pneumatic, gravity, spring)" | only if it can hold energy after it is off | C-000734; C-000732; C-000733; C-000242; O-36 |
+| H-LO-001 Raised equipment or parts dropping, rolling or shifting while being worked on | only if a part is raised or you work under it | C-000736; C-000734; C-000242 |
+| "Fall if working on elevated equipment" | only if you climb on it or work off the ground | C-000611; C-000039; C-000042; C-000043; C-000044 |
+| "Confined space conditions at maintenance location" | only if you have to get inside it | O-43; O-44; O-45; O-46; O-47; O-48; O-49; O-50; O-51 |
+| "Chemical exposure from lubricants and process fluids" | only if you handle oil, fuel, coolant or a cleaner | C-000334; C-000335; C-000336; C-000337; C-000331 |
+| "Fire from hot surfaces or ignition near flammable fluids" | only if you handle oil, fuel, coolant or a cleaner | C-000147; C-000065; O-58; O-42 |
+| H-RT-001 Struck by a ride vehicle or train during testing | only if the ride could move | C-000672; C-000673; C-000678 |
+| H-RT-003 Caught between the vehicle, track, structure or moving ride parts | only if the ride could move | C-000677; C-000674; C-000675; C-000676 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+
+**Row 156. Install bearings** *(from "Replace bearings")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Unexpected energization during maintenance" | Definite | C-000732; C-000734; C-000733; C-000242; C-000698 |
+| "Pinch points from rotating or moving parts" | Definite | C-000698; C-000732; C-000734; C-000733; C-000242; O-76 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; O-72; O-73; O-74; O-75; O-23; O-76; O-77 |
+| "Struck-by from shifting material" | Definite | C-000696; O-10; O-5 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| H-HW-008 Burns from touching recently heated material | Definite | C-000147 |
+| "Stored energy release (hydraulic, pneumatic, gravity, spring)" | Definite | C-000734; C-000732; C-000733; C-000242; O-36 |
+| "Electrical shock" | only if you could touch wiring not yet proven dead | C-000628; C-000741 |
+| H-RH-071 Load held or released unexpectedly by residual fasteners, connections, attachments or process lines during equipment removal | only if the part is heavy or needs support | C-000501; C-000503; C-000502; C-000242 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| "Unexpected energization" | only if it has power to it | C-000732; C-000734; C-000733; C-000242 |
+
+**Row 157. Install belts** *(from "Replace belt")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Unexpected energization during maintenance" | Definite | C-000732; C-000734; C-000733; C-000242; C-000698 |
+| "Pinch points from rotating or moving parts" | Definite | C-000698; C-000732; C-000734; C-000733; C-000242; O-76 |
+| "Stored energy release (hydraulic, pneumatic, gravity, spring)" | Definite | C-000734; C-000732; C-000733; C-000242; O-36 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000376; C-000002; C-000003 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| "Electrical shock" | only if you could touch wiring not yet proven dead | C-000628; C-000741 |
+| "Conveyor starting without warning" | only if it is a conveyor belt | C-000732; C-000733; C-000734; C-000242; O-72; O-73; O-74; O-75; O-23; O-76; O-77; O-110; O-111; O-112; O-113; O-114; O-115; O-116 |
+| "Struck-by from belt snap or stored tension release" | only if it is a conveyor belt | C-000732; C-000734; C-000733; C-000242; O-10; O-36; O-37; O-5; O-38; O-39; O-40; O-41; O-110; O-111; O-112; O-113; O-114; O-115; O-116 |
+| "Fall from elevated conveyor gallery or structure" | only if it is a conveyor belt | C-000039; C-000042; C-000044; C-000043; O-72; O-4; O-3; O-66; O-73; O-74; O-75; O-23; O-76; O-77; O-110; O-111; O-112; O-113; O-114; O-115; O-116 |
+| "Unexpected energization" | only if it has power to it | C-000732; C-000734; C-000733; C-000242 |
+
+**Row 158. Install hoist** *(from "Install chain hoist")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-RH-060 Failure, displacement or unintended travel of the beam clamp, trolley, structure or anchorage supporting a hoist, winch or pulling device | Definite | C-000489; C-000437; C-000491; C-000490; C-000492; C-000493; C-000494 |
+| "Suspended load / dropped load" | Definite | C-000458; O-86; O-87; O-88; O-89; O-90; O-91; O-92 |
+| "Struck-by from swinging load" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Crushing / caught-between from load" | Definite | C-000037; O-93; O-94; O-72; O-95; O-96; O-97; O-73; O-74; O-75; O-23; O-76; O-77 |
+| "Stored energy in rigging under tension" | Definite | C-000458; O-36; O-37; O-86; O-24; O-25; O-38; O-39; O-40; O-41; O-87; O-88; O-89; O-90; O-91; O-92; O-26; O-27; O-28; O-29; O-30; O-31 |
+| "Pinch points in rigging components" | Definite | C-000458; O-86; O-72; O-87; O-88; O-89; O-90; O-91; O-92; O-73; O-74; O-75; O-23; O-76; O-77 |
+| "Rigging failure from overload or damage" | Definite | C-000458; O-86; O-87; O-88; O-89; O-90; O-91; O-92 |
+| "Line of fire during rigging operations" | Definite | C-000458; O-86; O-42; O-87; O-88; O-89; O-90; O-91; O-92 |
+| "Overhead work hazard" | Definite | C-000047; C-000231; C-000108 |
+| "Swing radius exposure" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Electrical shock" | only if you work on wiring or controls | C-000628; C-000741; C-000242 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 159. Install jib crane** *(from "Install crane rail")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-012 Caught between or crushed by shifting steel members | Definite | C-000029; C-000030 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; C-000376 |
+| H-BT-031 Structural connection failure from incorrect installation, tightening or welding | Definite | C-000080; C-000028; C-000027; C-000255 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if you hoist it | C-000545; C-000035; C-000036; C-000464 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | only if the rail isn't secured yet | C-000723; C-000031; C-000032 |
+| H-BT-015 Load or structural member moving, tipping or collapsing when the rigging is slackened or released | only if the rail isn't secured yet | C-000037; C-000473; C-000474 |
+| H-BT-017 Fall from an elevated work position | only if you work off the ground | C-000039; C-000613; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if you work off the ground | C-000047; C-000108; C-000045; C-000046 |
+| "Electrical shock" | only if you work on wiring or controls | C-000628; C-000741; C-000242 |
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+
+**Row 160. Lay rail** *(from "Install crane rail")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-012 Caught between or crushed by shifting steel members | Definite | C-000029; C-000030 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; C-000376 |
+| H-BT-031 Structural connection failure from incorrect installation, tightening or welding | Definite | C-000080; C-000028; C-000027; C-000255 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if you hoist it | C-000545; C-000035; C-000036; C-000464 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | only if the rail isn't secured yet | C-000723; C-000031; C-000032 |
+| H-BT-015 Load or structural member moving, tipping or collapsing when the rigging is slackened or released | only if the rail isn't secured yet | C-000037; C-000473; C-000474 |
+| H-BT-017 Fall from an elevated work position | only if you work off the ground | C-000039; C-000613; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if you work off the ground | C-000047; C-000108; C-000045; C-000046 |
+| "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
+
+**Row 161. Operate hoist** *(from "Operate overhead crane")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-014 Struck by, or caught between, a suspended or moving load | Definite | C-000033; C-000458; C-000457; C-000422; C-000469; C-000231; C-000461; C-000464 |
+| H-RH-002 Load falling from rigging, hardware or lifting-equipment failure | Definite | C-000432; C-000433; C-000434; C-000436; C-000440; C-000439; C-000419; C-000423; C-000535; C-000033; C-000427; C-000447 |
+| H-RH-041 Two-blocking — the load block contacting the boom tip or upper boom components | Definite | C-000539 |
+| H-RH-042 Uncontrolled load descent or loss of load control from hoist, brake, hydraulic or power failure | Definite | C-000455; C-000535; C-000457 |
+| H-RH-003 Rigging overload from load weight, sling angle, hitch or unequal leg loading | Definite | C-000419; C-000435; C-000434; C-000420 |
+| H-RH-006 Load shifting, tipping or rotating from an unknown or changing center of gravity, including during tailing, upending or turning | Definite | C-000420; C-000442; C-000455; C-000426 |
+| H-RH-007 Load slipping, or rigging disengaging, as the load changes orientation, is landed or the rigging slackens | Definite | C-000443; C-000444; C-000440; C-000442 |
+| H-RH-011 Shock loading from sudden movement, snagging or abrupt release | Definite | C-000456; C-000442; C-000463 |
+| H-RH-016 Hands or fingers caught between rigging, hardware and the load | Definite | C-000512; C-000471 |
+| H-RH-032 Equipment overload from incorrect load weight, radius, configuration or attachment capacity | Definite | C-000419; C-000423 |
+| H-RH-035 Side loading of the boom, hook, hoist or lifting hardware | Definite | C-000437; C-000537; C-000462 |
+
+**Row 162. Operate iron worker**
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; O-73 |
+| "Cuts and lacerations" | Definite | C-000654; O-9 |
+| H-HW-031 Workpiece moving, rotating, rolling or binding during drilling, cutting or grinding | Definite | C-000218; C-000287; C-000054; C-000047; O-72; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-32; O-33; O-34; O-35; O-73; O-74; O-75; O-23; O-76; O-77 |
+| H-HW-029 Flying particles, sparks and fragments | Definite | C-000054; C-000055 |
+| H-BT-019 Noise exposure | Definite | C-000049 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Unexpected energization" | only if you set it up, adjust it or work on it | C-000732; C-000734; C-000733 |
+
+**Row 163. Operate air compressor**
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | C-000109; C-000110; O-14; O-15; O-16; O-17; O-18; O-19 |
+| "Stored pressure release injury" | Definite | C-000734; C-000695 |
+| H-HW-029 Flying particles, sparks and fragments | Definite | C-000054; C-000055 |
+| H-BT-019 Noise exposure | Definite | C-000049 |
+| H-HW-041 Carbon monoxide build-up from engines, generators or fuel-fired equipment | only if a gas engine runs indoors or close to an opening | C-000180; C-000174; C-000181; O-10; O-42; O-5; O-6; O-11; O-12; O-7; O-13 |
+
+**Row 164. Rack pipe** *(from "Move pipe")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from shifting material" | Definite | C-000755; C-000696; C-000471 |
+| "Crush hazard from dropped material" | Definite | C-000696; C-000697; C-000471; O-73 |
+| "Pinch points from material handling" | Definite | C-000471; O-73 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Slip and trip from material in path" | Definite | O-15; O-19 |
+| H-HE-002 Stacked or stored material sliding, rolling or falling | only if you stack it | C-000755; C-000696 |
+| "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
+
+**Row 165. Bend pipe** *(from "Bend conduit")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; O-72; O-73; O-74; O-75; O-23; O-76; O-77 |
+| "Struck-by from shifting material" | Definite | C-000696; O-10; O-5 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+
+**Row 166. Purge pipe**
+
+| Line | When | Controls |
+|---|---|---|
+| "Stored pressure release injury" | Definite | C-000734; C-000695 |
+| H-PE-002 Fire or explosion from fuel gas leaking or collecting during line testing or purging | only if the line holds or held fuel gas | C-000699; C-000198; C-000242 |
+| "Oxygen deficiency or enrichment" | only if you purge with nitrogen or another inert gas | C-000685; C-000691; C-000270; O-43; O-44; O-45; O-46; O-47; O-48; O-49; O-50; O-51 |
+| H-BT-019 Noise exposure | Definite | C-000049 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 167. Tie in power** *(from "Connect power")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Electrical shock" | Definite | C-000628; O-24; O-25; O-26; O-27; O-28; O-29; O-30; O-31 |
+| "Unexpected energization" | Definite | C-000242; C-000628; O-27; O-28 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; O-72; O-73; O-74; O-75; O-23; O-76; O-77 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000004; C-000005; C-000006; O-67 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if pipe, tools or material could fall on people below | C-000047; C-000046; C-000108; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Arc flash and arc blast" | only if parts are live or not yet proven dead | C-000054; C-000047; O-24; O-25; O-32; O-33; O-34; O-35; O-26; O-27; O-28; O-29; O-30; O-31 |
+
+**Row 168. Gas testing**
+
+| Line | When | Controls |
+|---|---|---|
+| "Toxic / hazardous atmosphere (H2S, CO, VOCs)" | Definite | O-52; O-53; O-54; O-55; O-56; O-57; O-58; O-59 |
+| "Oxygen deficiency or enrichment" | Definite | C-000685; C-000691; C-000270; O-43; O-44; O-45; O-46; O-47; O-48; O-49; O-50; O-51 |
+| "Flammable atmosphere / ignition risk" | Definite | O-44; C-000690; C-000691; C-000685; O-42 |
+
+**Row 169. Fire watch** *(from "Hot work")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | Definite | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+| H-HW-043 Flammable or combustible materials near the hot work | Definite | C-000114; C-000116; C-000115; C-000118; C-000121; C-000119; C-000117; C-000120 |
+| H-HW-003 Delayed ignition or smoldering fire after hot work | Definite | C-000115; C-000117; C-000125; C-000126; C-000116; C-000114; C-000118; C-000119; C-000120 |
+| H-HW-021 Heat stress and heat illness | Definite | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+
+**Row 170. Start up boiler** *(from "Start up equipment")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Pinch points from rotating or moving parts" | Definite | C-000698; O-72; O-73; O-74; O-75; O-23; O-76; O-77 |
+| "Unexpected energization during maintenance" | only if someone has to reach in or adjust it | C-000242; C-000698; O-38; O-39; O-40 |
+| "Electrical shock" | only if electrical parts are exposed | C-000628; O-24; O-25; O-26; O-27; O-28; O-29; O-30; O-31 |
+| "Stored pressure release injury" | only if it holds pressure | C-000695; C-000242; C-000243 |
+| H-HW-008 Burns from touching recently heated material | Definite | C-000710; C-000147 |
+| H-PE-002 Fire or explosion from fuel gas leaking or collecting during line testing or purging | only if it burns gas | C-000699; C-000198; C-000242 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 171. Shut down boiler** *(from "Shut down equipment")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Pinch points from rotating or moving parts" | Definite | C-000698; C-000732; C-000734; C-000733; C-000242; O-76 |
+| "Unexpected energization" | only if someone will work on it | C-000732; C-000734; C-000733; C-000242; C-000698; O-36 |
+| "Stored energy release" | only if it can hold energy after it is off | C-000734; C-000732; C-000733; C-000242; O-36 |
+| "Electrical shock" | only if you could touch wiring not yet proven dead | C-000628; C-000741 |
+| "Arc flash and arc blast" | only if you throw a breaker or disconnect | O-24; O-25; O-34 |
+| "Stored pressure release injury" | only if it holds pressure | C-000736; C-000734; C-000695; C-000243; C-000242 |
+| H-LO-001 Raised equipment or parts dropping, rolling or shifting while being worked on | only if a part is raised or you work under it | C-000736; C-000734; C-000242 |
+| H-HW-008 Burns from touching recently heated material | Definite | C-000710; C-000147 |
+| H-PE-002 Fire or explosion from fuel gas leaking or collecting during line testing or purging | only if it burns gas | C-000699; C-000198; C-000242 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 172. Replace liner**
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| "Cuts and lacerations" | Definite | C-000654 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Unexpected energization" | only if it has power to it | C-000732; C-000734; C-000733; C-000242 |
+| H-HW-032 Cut-free material falling, swinging or springing | only if you cut or pry it loose | C-000230; C-000231; C-000232 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 173. Work near rotating equipment**
+
+| Line | When | Controls |
+|---|---|---|
+| "Pinch points from rotating or moving parts" | Definite | C-000698; O-72; O-73; O-74; O-75; O-23; O-76; O-77 |
+| H-BT-019 Noise exposure | Definite | C-000049 |
+| "Unexpected energization" | only if you set it up, adjust it or work on it | C-000732; C-000734; C-000733 |
+
+**Row 174. Work near steam lines**
+
+| Line | When | Controls |
+|---|---|---|
+| H-HW-008 Burns from touching recently heated material | Definite | C-000710; C-000147 |
+| "Stored pressure release injury" | Definite | C-000734; C-000695 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 175. Work near gas line**
+
+| Line | When | Controls |
+|---|---|---|
+| H-PE-002 Fire or explosion from fuel gas leaking or collecting during line testing or purging | Definite | C-000699; C-000198; C-000242 |
+| "Underground utility strike (gas, electric, water, communications)" | only if you dig, or drive anything into the ground | O-1; O-2 |
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+
+**Row 176. Use porta power** *(from "Use hydraulic jack")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from sudden release" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Stored pressure release injury" | Definite | C-000734; C-000695; C-000736 |
+| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-BT-023 High-pressure hydraulic fluid injection | Definite | C-000058; C-000059; C-000060; C-000061; C-000062; O-36; O-37; O-38; O-39; O-40; O-41 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| "Eye injury from pressure spray" | Definite | C-000054; C-000047; O-32; O-33; O-34; O-35 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+
+**Row 177. Use spray gun** *(from "Spray paint")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Flammable vapor and fire hazard" | Definite | O-52; O-42; O-53; O-54; O-55; O-56; O-57; O-58; O-59 |
+| "Chemical exposure from coating materials" | Definite | O-52; O-53; O-54; O-55; O-56; O-57; O-58; O-59 |
+| "Respiratory exposure from fumes and vapors" | Definite | O-52; O-53; O-54; O-55; O-56; O-57; O-58; O-59 |
+| "Skin irritation and sensitization" | Definite | C-000335; C-000334; C-000337 |
+| "Eye injury from splashing" | Definite | C-000054; C-000047; O-32; O-33; O-34; O-35 |
+| "Ventilation deficiency" | Definite | C-000336; C-000334; C-000164; C-000174 |
+| "Slip hazard from spilled coating" | Definite | O-52; O-53; O-54; O-55; O-56; O-57; O-58; O-59; O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 178. Assemble equipment** *(from "Install motor")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from shifting material" | Definite | C-000696; O-10; O-5 |
+| "Crush hazard from dropped material" | Definite | C-000696; C-000037; O-93; O-94; O-95; O-96; O-97 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; O-72; O-73; O-74; O-75; O-23; O-76; O-77 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| "Electrical shock" | only if you could touch wiring not yet proven dead | C-000628; O-24; O-25; O-26; O-27; O-28; O-29; O-30; O-31 |
+| "Unexpected energization during maintenance" | only if power is connected | C-000242; C-000698; O-38; O-39; O-40 |
+| "Improper grounding" | only if power is connected | C-000700 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 179. Stage equipment** *(from "Move equipment")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from equipment" | only if a machine is moving or working nearby | O-5; O-6; O-11; O-12; O-7; O-13; O-10; O-23 |
+| "Caught-between equipment and fixed object" | only if you drive it or haul it | O-23; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| "Backing hazard" | only if you drive it or haul it | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| "Tip-over" | only if you drive it or haul it | C-000704 |
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if it passes under a power line | C-000706; C-000530 |
+| "Struck-by from shifting material" | only if you haul it on a trailer | C-000714; O-10; O-5 |
+| "Strains and sprains from improper lifting" | only if you move it by hand | C-000655 |
+| "Trip from grade stakes and uneven terrain" | only if you work on foot | O-15; O-19; O-18 |
+
+**Row 180. Work on tower** *(from "Work at heights")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609 |
+| H-FP-007 Fall from ladder | Definite | C-000575; C-000579; C-000580; C-000582; C-000039 |
+| H-FP-006 Worker left hanging in the harness after a fall | only if you use a harness | C-000044; C-000572; C-000573; C-000574 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-NR-001 Radio frequency (RF) burns or overexposure from a transmitting antenna | only if transmitting antennas are on or near the structure | C-000775 |
+| H-RH-048 Lightning strike exposure | only if a storm could move in | C-000483; C-000601 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 181. Work on platform** *(from "Work at heights")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609 |
+| H-FP-009 Improper access / egress | Definite | C-000586; C-000587 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there is a floor opening | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+
+**Row 182. Work on bridge** *(from "Work at heights")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| H-FP-021 Drowning after a fall into water while working over or near it | only if you work over or next to water | C-000549; C-000550 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-RH-048 Lightning strike exposure | only if a storm could move in | C-000483; C-000601 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 183. Work on stairs**
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-010 Fall on stairs, ramps or landings, or from stairs with missing rails or treads | Definite | C-000588; C-000589; C-000557; C-000587 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 184. Work from rope** *(from "Use bosun chair" and "Work at heights")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-DF-026 Failure of an anchor used for fall protection, suspended access or lifting | Definite | C-000346; C-000403; C-000404 |
+| H-BT-017 Fall from an elevated work position | Definite | C-000039; C-000042; C-000043; C-000044; O-4; O-3; O-66 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609 |
+| H-FP-006 Worker left hanging in the harness after a fall | Definite | C-000044; C-000572; C-000573; C-000574 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-RH-048 Lightning strike exposure | only if a storm could move in | C-000483; C-000601 |
+
+**Row 185. Seal roof** *(from "Apply roof coating")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-002 Fall exposure at leading edge and roof perimeter | Definite | C-000039; C-000557; C-000555; C-000551; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| "Flammable vapor and fire hazard" | Definite | O-52; O-42; O-53; O-54; O-55; O-56; O-57; O-58; O-59 |
+| "Chemical exposure from coating materials" | Definite | O-52; O-53; O-54; O-55; O-56; O-57; O-58; O-59 |
+| "Respiratory exposure from fumes and vapors" | Definite | O-52; O-53; O-54; O-55; O-56; O-57; O-58; O-59 |
+| "Skin irritation and sensitization" | Definite | C-000335; C-000334; C-000337 |
+| "Eye injury from splashing" | Definite | C-000054; C-000047; O-32; O-33; O-34; O-35 |
+| "Ventilation deficiency" | Definite | C-000336; C-000334; C-000164; C-000174 |
+| "Slip hazard from spilled coating" | Definite | O-52; O-53; O-54; O-55; O-56; O-57; O-58; O-59; O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-HW-021 Heat stress and heat illness | Definite | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+| "Slips on membrane or wet surface" | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Unstable or wet substrate" | Definite | C-000770; C-000601; O-19; O-17 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there is a skylight, hatch or opening, or you open up the roof | C-000551; C-000552; C-000553; C-000554; C-000039; C-000042; C-000043; C-000044 |
+
+**Row 186. Strip roof** *(from "Remove roofing")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-HW-032 Cut-free material falling, swinging or springing | Definite | C-000230; C-000231; C-000232; O-73 |
+| "Falling debris from demolition" | Definite | C-000047; C-000231; C-000609; C-000054; C-000055; C-000111 |
+| "Hidden utilities in walls and floors" | Definite | C-000747; C-000301; C-000302; C-000304; C-000305 |
+| "Cuts and lacerations" | Definite | C-000112; C-000654; C-000653 |
+| "Dust inhalation" | Definite | C-000318; C-000164 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| H-FP-002 Fall exposure at leading edge and roof perimeter | Definite | C-000744; C-000039; C-000557; C-000555; C-000551; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| H-HW-021 Heat stress and heat illness | Definite | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+| "Slips on membrane or wet surface" | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Unstable or wet substrate" | Definite | C-000770; C-000601; O-19; O-17 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | only if part of it is damaged, weak or already cut | C-000742; C-000234; C-000235; C-000236 |
+| H-DM-001 Floor or work surface giving way under equipment, debris or workers | only if part of it is damaged, weak or already cut | C-000743; C-000742 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if you open up a floor or roof | C-000744; C-000551; C-000552; C-000553; C-000554; C-000039; C-000042; C-000043; C-000044 |
+| "Lead or asbestos in older structures" | only if the site survey found it or nobody has checked. Check the survey before you disturb anything | C-000322; C-000323; C-000324 |
+| H-BT-019 Noise exposure | only if you use a power tool | C-000049; O-78 |
+
+**Row 187. Tarp roof** *(from "Install roof tarp")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-002 Fall exposure at leading edge and roof perimeter | Definite | C-000039; C-000557; C-000555; C-000551; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| H-HW-021 Heat stress and heat illness | Definite | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+| "Slips on membrane or wet surface" | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609; O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Unstable or wet substrate" | Definite | C-000770; C-000601; O-19; O-17 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-SE-002 Loose deck or sheets catching the wind, sliding or falling | Definite | C-000655 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there is a skylight, hatch or opening, or you open up the roof | C-000551; C-000552; C-000553; C-000554; C-000039; C-000042; C-000043; C-000044 |
+| H-DM-001 Floor or work surface giving way under equipment, debris or workers | only if part of it is soft, damaged or weak | C-000770; C-000236 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+
+**Row 188. Work near edge** *(from "Work on leading edge")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-001 Fall exposure at leading edge and open sides | Definite | C-000039; C-000557; C-000566; C-000621; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there is a floor opening | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+
+**Row 189. Work near power lines**
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+
+**Row 190. Work near railroad**
+
+| Line | When | Controls |
+|---|---|---|
+| H-RR-001 Struck by a train or other equipment moving on the track | Definite | C-000777 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| H-BT-019 Noise exposure | Definite | C-000049 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 191. Work over road** *(from "Work over traffic")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from vehicle" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Backing hazard in work zones" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Blind spots of large vehicles" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Pedestrian exposure in vehicle areas" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Poor visibility conditions" | Definite | C-000712; C-000711 |
+| "Traffic control failure" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 192. Work over people**
+
+| Line | When | Controls |
+|---|---|---|
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108; C-000609 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 193. Work in water**
+
+| Line | When | Controls |
+|---|---|---|
+| H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; O-17 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| H-FP-021 Drowning after a fall into water while working over or near it | only if water could come in fast or the bottom drops off | C-000549; C-000550 |
+| "Cold stress and hypothermia" | only if the water is cold | O-105; O-106; O-107; O-108; O-109 |
+| "Electrical shock" | only if it has power to it | C-000628; C-000741; C-000242 |
+| H-SW-005 Contact with harmful plants, snakes or stinging insects | Definite | C-000715 |
+
+**Row 194. Diving**
+
+| Line | When | Controls |
+|---|---|---|
+| H-DV-001 Drowning or getting trapped underwater while diving | Definite | C-000778; C-000779 |
+| H-DV-002 Decompression sickness (the bends) or pressure injury from diving | Definite | C-000780; C-000778 |
+| "Cold stress and hypothermia" | only if the water is cold | O-105; O-106; O-107; O-108; O-109 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+
+**Row 195. Work in plant**
+
+| Line | When | Controls |
+|---|---|---|
+| "Pinch points from rotating or moving parts" | only if you work near moving parts | C-000698; O-72; O-73; O-74; O-75; O-23; O-76; O-77 |
+| "Struck-by from equipment" | only if a machine is moving or working nearby | C-000753; C-000469; O-5; O-6; O-7 |
+| "Chemical exposure through skin or inhalation" | only if you work near process lines, tanks or vents | C-000702; C-000334; C-000335; C-000336 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+
+**Row 196. Work on slope**
+
+| Line | When | Controls |
+|---|---|---|
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Tip-over" | only if a machine is moving or working nearby | C-000704; C-000448 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-SW-005 Contact with harmful plants, snakes or stinging insects | Definite | C-000715 |
+| H-HW-021 Heat stress and heat illness | only if the area or the equipment is hot | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 197. Work near swing radius** *(from "Work near crane")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Suspended load / struck-by" | Definite | C-000035; O-86; O-10; O-87; O-88; O-89; O-90; O-91; O-92; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Equipment tip-over from overload or soft ground" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Dropped load" | Definite | C-000035; O-86; O-87; O-88; O-89; O-90; O-91; O-92 |
+| "Crushed-by from crane movement" | Definite | C-000035; C-000037; O-86; O-93; O-94; O-87; O-88; O-89; O-90; O-91; O-92; O-95; O-96; O-97 |
+| "Crane swing radius exposure" | Definite | C-000035; O-86; O-10; O-87; O-88; O-89; O-90; O-91; O-92; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Power line contact" | Definite | C-000476; C-000477; C-000478; C-000479; C-000480 |
+| "Rigging failure" | Definite | C-000035; O-86; O-87; O-88; O-89; O-90; O-91; O-92 |
+| "Communication failure between operator and rigger" | Definite | C-000465; C-000466; C-000467; C-000468 |
+| "Ground bearing failure under outriggers" | Definite | C-000448; C-000450; C-000451 |
+
+**Row 198. Pour deck** *(from "Pour concrete deck")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from concrete pump hose" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-14; O-15; O-16; O-17; O-18; O-19 |
+| "Fall into form or excavation" | Definite | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| H-DF-017 Respirable crystalline silica exposure | Definite | C-000314; C-000315; C-000316; C-000396; C-000318; C-000319; C-000271; C-000164 |
+| "Dust inhalation" | Definite | C-000164; C-000271; C-000319; C-000318; O-79; O-80; O-81; O-82 |
+| "Eye injury from concrete splash or debris" | Definite | C-000054; C-000047; O-32; O-33; O-34; O-35; O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-DF-022 Skin and eye burns from wet cement, concrete slurry or other alkaline material | Definite | C-000330; C-000331; C-000332; C-000333 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| "Flying debris" | Definite | C-000054; C-000055; C-000120; C-000047; O-32; O-33; O-34; O-35; O-14; O-15; O-16; O-17; O-18; O-19 |
+| "Musculoskeletal strain" | Definite | C-000763; C-000697 |
+| H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; C-000329 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
+| H-FP-003 Fall through a floor, roof, skylight, grating or shaft opening, or a cover that moves or breaks | only if there is a floor opening | C-000551; C-000113; C-000039; C-000042; C-000043; C-000044 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | Definite | C-000236; C-000231 |
+
+**Row 199. Pour asphalt** *(from "Lay asphalt")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-HW-008 Burns from touching recently heated material | Definite | C-000710; C-000147 |
+| "Respiratory exposure from fumes and vapors" | Definite | C-000710; C-000334; C-000164 |
+| "Struck-by from equipment" | Definite | O-5; O-6; O-11; O-12; O-7; O-13; O-10; O-23 |
+| "Caught-between equipment and fixed object" | Definite | O-23; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| "Backing hazard" | Definite | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if you raise the bed | C-000706 |
+| H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 200. Operate paver** *(from "Pave road")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from vehicle" | Definite | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| "Struck-by from equipment" | Definite | O-5; O-6; O-11; O-12; O-7; O-13; O-10; O-23 |
+| "Caught-between equipment and fixed object" | Definite | O-23; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| "Backing hazard" | Definite | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| H-HW-008 Burns from touching recently heated material | only if you use hot asphalt | C-000710; C-000147 |
+| "Respiratory exposure from fumes and vapors" | only if you use hot asphalt | C-000710; C-000334; C-000164 |
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if you raise the bed | C-000706 |
+| H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 201. Operate vac truck** *(from "Hydro excavate")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Cave-in / trench collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Underground utility strike (gas, electric, water, communications)" | Definite | O-1; O-2 |
+| "Falls into open excavation" | Definite | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Equipment struck-by near excavation edge" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Engulfment from soil collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Hazardous atmosphere in deep excavation" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Water accumulation and hydrostatic pressure" | Definite | C-000681; O-60 |
+| "Spoil pile surcharge causing wall failure" | Definite | O-62 |
+| "Inadequate access and egress" | Definite | O-63 |
+| "Soil type misclassification" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Undermining adjacent structures" | Definite | C-000682; O-60 |
+| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | C-000109; C-000110; O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if overhead power lines are near the work or the route | C-000706; C-000478; C-000480 |
+| H-BT-019 Noise exposure | Definite | C-000049 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+
+**Row 202. Operate light tower** *(from "Set up light tower")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | Definite | C-000706 |
+| "Tip-over" | Definite | C-000720 |
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| "Pinch points from material handling" | Definite | O-73; O-74; O-75 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| "Poor visibility conditions" | only if it is dark while you set up | C-000712 |
+| "Electrical shock" | only if you plug in or wire it | C-000628; O-30 |
+
+**Row 203. Close road** *(from "Set up traffic control")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from vehicle" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Backing hazard in work zones" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Blind spots of large vehicles" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Pedestrian exposure in vehicle areas" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Poor visibility conditions" | Definite | C-000712; C-000711 |
+| "Traffic control failure" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Pinch points from material handling" | Definite | C-000471 |
+
+**Row 204. Barricade area** *(from "Install barricades")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| "Pinch points from material handling" | Definite | O-73; O-74; O-75 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| "Struck-by from equipment" | only if equipment is working nearby | O-5; O-6; O-11; O-12; O-7; O-13; O-10; O-23 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
+
+**Row 205. Jack and bore** *(from "Auger holes" and "Dig trench")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-DR-001 Caught in a turning auger, drill rod or drive head | Definite | C-000658; C-000659; C-000660; C-000026; C-000275 |
+| H-DR-002 Drill rig tipping or rolling over during travel, setup or drilling | Definite | C-000664; C-000448; C-000449; C-000450 |
+| H-DR-005 Struck by soil or rock thrown or falling from the auger or drill | Definite | C-000667; C-000054; C-000055 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| "Underground utility strike (gas, electric, water, communications)" | Definite | C-000669; O-1; O-2 |
+| "Falls into open excavation" | Definite | C-000666; C-000113; C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| H-DF-017 Respirable crystalline silica exposure | only if drilling in rock or concrete, or it raises silica dust | C-000668; C-000316 |
+| H-DR-003 Drill mast, rods or rig contacting overhead power lines | only if power lines are near | C-000665; C-000478; C-000480 |
+| "Caught-between equipment and fixed object" | only if the rig swings or moves near people | C-000469; O-6; O-12; O-7 |
+| "Cave-in / trench collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Equipment struck-by near excavation edge" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-67; O-8; O-9; O-68; O-69; O-70; O-71; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Engulfment from soil collapse" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Hazardous atmosphere in deep excavation" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Water accumulation and hydrostatic pressure" | Definite | C-000681; O-60 |
+| "Spoil pile surcharge causing wall failure" | Definite | O-62 |
+| "Inadequate access and egress" | Definite | O-63 |
+| "Soil type misclassification" | Definite | O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Undermining adjacent structures" | Definite | C-000682; O-60 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+
+**Row 206. Land clearing** *(from "Clear trees" and "Operate dozer")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-SW-001 Tree, limb or hung-up trunk falling or springing into the work area | Definite | C-000707; C-000047 |
+| H-SW-005 Contact with harmful plants, snakes or stinging insects | Definite | C-000715 |
+| H-HW-029 Flying particles, sparks and fragments | Definite | C-000054; C-000055; O-34 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| H-SW-002 Chainsaw kickback or contact with moving chain | only if you use a chainsaw | C-000708; C-000054; C-000055; C-000049 |
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if a power line is close | C-000706; C-000478; C-000480; C-000530 |
+| "Struck-by from equipment" | Definite | O-5; O-6; O-11; O-12; O-7; O-13; O-10; O-23; C-000753; C-000469 |
+| H-BT-017 Fall from an elevated work position | only if you leave the ground | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; C-000582 |
+| H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+| "Tip-over" | Definite | C-000704; C-000448 |
+| "Backing hazard" | Definite | C-000753; C-000469; O-6; O-7 |
+| "Caught-between equipment and fixed object" | Definite | C-000753; C-000469; O-23 |
+| "Dust inhalation" | only if it is dry and dusty | C-000320; C-000396; C-000164 |
+| H-DF-017 Respirable crystalline silica exposure | only if the material could contain silica | C-000319; C-000396; C-000164 |
+
+**Row 207. Set up lift** *(from "Set up scissor lift")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-015 Fall from aerial lift platform | Definite | C-000040; C-000041; C-000602; C-000622; C-000604; C-000043; C-000044; C-000039 |
+| H-FP-016 Tip-over on uneven or soft ground | Definite | C-000605; C-000606; C-000604; C-000601 |
+| H-FP-017 Crushing / caught-between at overhead obstructions | Definite | C-000607; C-000604 |
+| H-FP-018 Struck-by from lift movement | Definite | C-000608; C-000607; C-000047 |
+| "Electrical contact from boom" | Definite | C-000585 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | Definite | C-000047; C-000046; C-000108 |
+
+**Row 208. Set up containment**
+
+| Line | When | Controls |
+|---|---|---|
+| "Cuts and lacerations" | Definite | C-000654 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Lead or asbestos in older structures" | only if the site survey found it or nobody has checked. Check the survey before you disturb anything | C-000322; C-000323; C-000324 |
+| "Ergonomic strain from overhead work" | only if you work overhead or in an awkward position | C-000763 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+
+**Row 209. Install tarps**
+
+| Line | When | Controls |
+|---|---|---|
+| H-SE-002 Loose deck or sheets catching the wind, sliding or falling | Definite | C-000655 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Cuts and lacerations" | Definite | C-000654 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-FP-002 Fall exposure at leading edge and roof perimeter | only if you work on a roof or near its edge | C-000557; C-000039; C-000042; C-000043; C-000044; C-000108; C-000609; C-000601 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 210. Dewater site** *(from "Pump water")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from sudden release" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13 |
+| "Electrical shock from pump motor" | Definite | O-24; O-25; O-26; O-27; O-28; O-29; O-30; O-31 |
+| "Stored pressure release injury" | Definite | C-000734; C-000695 |
+| H-BT-025 Hose whip from pressurized hose or coupling separation | Definite | O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; O-17 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| "Falls into open excavation" | only if you work in or next to an open excavation | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+
+**Row 211. Replace sidewalk** *(from "Remove sidewalk" and "Pour concrete")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Underground utility strike (gas, electric, water, communications)" | Definite | O-1; O-2; C-000304; C-000305; C-000747 |
+| "Sharp edges and exposed rebar" | Definite | C-000112; C-000654; C-000653 |
+| H-HW-029 Flying particles, sparks and fragments | Definite | C-000054; C-000055; C-000111 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| "Trips from debris and cords" | Definite | C-000653; C-000074; O-15 |
+| H-DF-017 Respirable crystalline silica exposure | Definite | C-000315; C-000319; C-000318; C-000271; C-000164; C-000314; C-000316; C-000396 |
+| H-BT-019 Noise exposure | Definite | C-000049; O-78; O-83; O-84; O-85 |
+| H-BT-020 Hand-arm vibration | only if you use a breaker or chipping hammer | C-000380; C-000050; C-000381; C-000382; C-000051 |
+| "Struck-by from equipment" | only if a machine is working nearby | C-000469; O-5; O-6; O-13 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000469; C-000718; O-6; C-000711; O-5; O-11; O-12; O-7; O-13; O-10 |
+| "Struck-by from concrete pump hose" | Definite | O-10; O-5; O-6; O-11; O-12; O-7; O-13; O-14; O-15; O-16; O-17; O-18; O-19 |
+| "Fall into form or excavation" | Definite | C-000039; C-000042; C-000044; C-000043; O-4; O-3; O-66; O-60; O-61; O-62; O-63; O-64; O-1; O-2; O-65 |
+| "Dust inhalation" | Definite | C-000164; C-000271; C-000319; C-000318; O-79; O-80; O-81; O-82 |
+| "Eye injury from concrete splash or debris" | Definite | C-000054; C-000047; O-32; O-33; O-34; O-35; O-14; O-15; O-16; O-17; O-18; O-19 |
+| H-DF-022 Skin and eye burns from wet cement, concrete slurry or other alkaline material | Definite | C-000330; C-000331; C-000332; C-000333 |
+| "Flying debris" | Definite | C-000054; C-000055; C-000120; C-000047; O-32; O-33; O-34; O-35; O-14; O-15; O-16; O-17; O-18; O-19 |
+| "Musculoskeletal strain" | Definite | C-000763; C-000697 |
+| H-DF-021 Slips on water, slurry or other wet material on walking and working surfaces | Definite | C-000065; C-000329 |
+
+**Row 212. Replace fence** *(from "Remove fence" and "Install fence")*
+
+| Line | When | Controls |
+|---|---|---|
+| "Cuts and lacerations" | Definite | C-000654; O-67; O-8 |
+| "Strains and sprains from improper lifting" | Definite | C-000655 |
+| "Pinch points from material handling" | Definite | O-73; O-74; O-75 |
+| "Trip from grade stakes and uneven terrain" | Definite | O-15; O-19; O-18 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | only if you handle metal | C-000654; C-000006; O-67 |
+| "Underground utility strike (gas, electric, water, communications)" | only if posts or stakes go in the ground | O-1; O-2 |
+| "Falls into open excavation" | only if you leave post holes open | O-3; O-4 |
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if you use a post driver or long posts near a line | C-000706 |
+| "Struck-by from equipment" | only if you use a machine | O-5; O-6; O-11; O-12; O-7; O-13; O-10; O-23 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| H-HW-021 Heat stress and heat illness | only if it is hot out | C-000264; C-000262; C-000182; C-000183; C-000263; C-000184; C-000185; O-20; O-21; O-22 |
+
+**Row 213. Replace siding** *(from "Remove siding")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-HW-032 Cut-free material falling, swinging or springing | Definite | C-000230; C-000231; C-000232; O-73 |
+| "Hidden utilities in walls and floors" | Definite | C-000747; C-000301; C-000302; C-000304; C-000305 |
+| "Cuts and lacerations" | Definite | C-000112; C-000654; C-000653; C-000286; O-8 |
+| H-HW-029 Flying particles, sparks and fragments | Definite | C-000054; C-000055; C-000111 |
+| "Dust inhalation" | Definite | C-000318; C-000164 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Falling debris from demolition" | Definite | C-000047; C-000231; C-000609; C-000054; C-000055; C-000111 |
+| H-BT-013 Structural instability or collapse during erection, modification or removal | only if it holds something up | C-000742; C-000234; C-000235; C-000236 |
+| "Lead or asbestos in older structures" | only if the site survey found it or nobody has checked. Check the survey before you disturb anything | C-000322; C-000323; C-000324 |
+| H-DF-017 Respirable crystalline silica exposure | only if it has concrete, block, brick, mortar or other cement in it | C-000315; C-000319; C-000318; C-000271; C-000164; C-000314; C-000396 |
+| H-DM-001 Floor or work surface giving way under equipment, debris or workers | only if you are on a floor, roof or deck above ground | C-000743; C-000742 |
+| H-BT-017 Fall from an elevated work position | only if you climb or work off the ground | C-000039; C-000042; C-000043; C-000044; O-66 |
+| H-BT-019 Noise exposure | only if you use a power tool | C-000049; O-78 |
+| H-FP-019 Contact with overhead power lines from a ladder, scaffold, lift or long material | only if overhead power lines are near the work or the route | C-000585; C-000478; C-000480 |
+| H-SE-002 Loose deck or sheets catching the wind, sliding or falling | only if wind can catch a loose sheet or panel | C-000655 |
+| H-DF-032 Unintended discharge of a nail or staple from a powered nailer or stapler | only if you use a nail gun | C-000405; C-000371; C-000355; C-000351; C-000352; C-000224; C-000360; C-000363 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-DF-013 Contact with concealed energized conductors when drilling or fastening into walls, floors, slabs, ceilings or equipment | only if you drill or fasten into an existing wall, floor or ceiling | C-000301; C-000302; C-000303; C-000304 |
+| H-DF-014 Release of contents from concealed or adjacent piping, process lines or equipment damaged by drilling or fastening | only if you drill or fasten into an existing wall, floor or ceiling | C-000301; C-000302; C-000303; C-000304; C-000305 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 214. Replace window** *(from "Remove window")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-022 Fall through a wall, window or door opening, or off an unguarded landing | Definite | C-000744; C-000614; C-000039; C-000042; C-000043; C-000044; C-000609; C-000047 |
+| H-DM-002 Cuts or punctures from broken or falling glass | Definite | C-000749; C-000112; C-000054; C-000055; C-000654 |
+| H-HW-032 Cut-free material falling, swinging or springing | Definite | C-000230; C-000231; C-000232; O-73 |
+| "Cuts and lacerations" | Definite | C-000112; C-000654; C-000653 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| "Lead or asbestos in older structures" | only if the site survey found it or nobody has checked. Check the survey before you disturb anything | C-000322; C-000323; C-000324 |
+| "Falling debris from demolition" | only if people could be under it | C-000047; C-000231; C-000609; C-000054; C-000055; C-000111 |
+| "Hidden utilities in walls and floors" | only if pipe or wire could be in it or behind it | C-000747; C-000301; C-000302; C-000304; C-000305 |
+| H-BT-017 Fall from an elevated work position | only if you climb or work off the ground | C-000039; C-000042; C-000043; C-000044; O-66 |
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| H-SE-002 Loose deck or sheets catching the wind, sliding or falling | only if wind can catch a loose sheet or panel | C-000655 |
+| "Chemical exposure through skin or inhalation" | only if you use adhesive, sealer or cleaner | C-000702; C-000334; C-000335; C-000336; C-000164 |
+| H-BT-014 Struck by, or caught between, a suspended or moving load | only if the load hangs from a hook, chain or sling | C-000033; C-000469; C-000035 |
+| H-RH-044 Electrical contact or arcing from overhead power lines to the crane, load, rigging or tag lines | only if it is lifted or hung and overhead power lines are near | C-000476; C-000477; C-000478; C-000479; C-000480; C-000516 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+
+**Row 215. Replace door** *(from "Remove door")*
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-022 Fall through a wall, window or door opening, or off an unguarded landing | Definite | C-000744; C-000614; C-000039; C-000042; C-000043; C-000044; C-000609; C-000047 |
+| H-HW-032 Cut-free material falling, swinging or springing | Definite | C-000230; C-000231; C-000232; O-73 |
+| "Cuts and lacerations" | Definite | C-000112; C-000654; C-000653 |
+| "Strains and sprains from improper lifting" | Definite | C-000697 |
+| H-DM-002 Cuts or punctures from broken or falling glass | only if there is glass in it | C-000749; C-000112; C-000054; C-000055; C-000654 |
+| "Lead or asbestos in older structures" | only if the site survey found it or nobody has checked. Check the survey before you disturb anything | C-000322; C-000323; C-000324 |
+| "Falling debris from demolition" | only if people could be under it | C-000047; C-000231; C-000609; C-000054; C-000055; C-000111 |
+| "Hidden utilities in walls and floors" | only if pipe or wire could be in it or behind it | C-000747; C-000301; C-000302; C-000304; C-000305 |
+| H-BT-017 Fall from an elevated work position | only if you climb or work off the ground | C-000039; C-000042; C-000043; C-000044; O-66 |
+| "Unexpected energization" | only if it has power to it | C-000732; C-000734; C-000733; C-000242; C-000628; C-000741 |
+| "Electrical shock" | only if it has power to it | C-000628; C-000741; C-000242 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+
+**Row 216. Replace handrail**
+
+| Line | When | Controls |
+|---|---|---|
+| H-FP-004 Fall while guardrails, covers, safety cable or nets are being installed, opened or removed | Definite | C-000559; C-000039; C-000558; C-000561; C-000042; C-000043; C-000044; C-000047 |
+| H-BT-001 Pinch points while fitting, bolting, anchoring or fastening | Definite | C-000002; C-000003; C-000376 |
+| H-BT-002 Cuts and punctures from sharp metal surfaces, burrs, swarf, broken wire-rope strands, pipe ends and flanges | Definite | C-000654; C-000653; C-000006 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-HW-001 Fire from hot work sparks, slag, flame or heat | only if you weld, cut or grind | C-000114; C-000115; C-000116; C-000118; C-000119; C-000120; C-000121; C-000126; C-000128; C-000129; C-000130; C-000131; C-000117 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-DF-024 Anchor failure or pullout from incorrect selection, installation, curing or substrate | only if it hangs from or is held by anchors | C-000338; C-000339; C-000341 |
+| H-FP-001 Fall exposure at leading edge and open sides | only if you work near an open edge | C-000039; C-000042; C-000043; C-000044; C-000609 |
+| H-BT-018 Dropped tools, equipment, hardware or materials striking personnel below | only if tools or material could fall on people below | C-000047; C-000046; C-000108; C-000609 |
+| H-HW-032 Cut-free material falling, swinging or springing | Definite | C-000230; C-000231; C-000232 |
+| "Lead or asbestos in older structures" | only if the site survey found it or nobody has checked. Check the survey before you disturb anything | C-000322; C-000323; C-000324 |
+
+**Row 217. Install door frames**
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from shifting material" | Definite | C-000769; C-000655; C-000471 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| "Cuts and lacerations" | Definite | C-000654 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-DF-013 Contact with concealed energized conductors when drilling or fastening into walls, floors, slabs, ceilings or equipment | only if you drill or fasten into an existing wall, floor or ceiling | C-000301; C-000302; C-000303; C-000304 |
+| H-DF-014 Release of contents from concealed or adjacent piping, process lines or equipment damaged by drilling or fastening | only if you drill or fasten into an existing wall, floor or ceiling | C-000301; C-000302; C-000303; C-000304; C-000305 |
+| H-HW-029 Flying particles, sparks and fragments | only if you use power tools | C-000054; C-000055 |
+| H-BT-019 Noise exposure | only if you use power tools | C-000049 |
+| H-BT-026 Electrical shock from powered tools and equipment | only if you use power tools | C-000071; C-000072; C-000073 |
+| H-BT-027 Trips from hoses and cords | only if you use power tools | C-000074; C-000075 |
+| H-BT-017 Fall from an elevated work position | only if you could fall to a lower level | C-000039; C-000042; C-000043; C-000044 |
+
+**Row 218. Move dumpster**
+
+| Line | When | Controls |
+|---|---|---|
+| "Struck-by from equipment" | Definite | C-000753; C-000469; O-5; O-6; O-7 |
+| "Backing hazard" | Definite | O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+| "Pinch points from material handling" | Definite | C-000471 |
+| "Strains and sprains from improper lifting" | Definite | C-000697; C-000655 |
+| H-SW-004 Contact with overhead power lines from site equipment, raised bed, mast or tree limbs | only if overhead power lines are near the work or the route | C-000706; C-000478; C-000480 |
+| "Struck-by from vehicle" | only if you work near public traffic | C-000711; O-5; O-6; O-11; O-12; O-7; O-13; O-10 |
+
+**Row 219. Any other plain "Remove" step that showed the old list** *(from "Remove scenery")*
 
 | Line | When | Controls |
 |---|---|---|
@@ -2156,14 +3381,14 @@ Every line picked alone brings the controls in its row, in this order. O-numbers
 
 ## 5. Steps that count as the same work
 
-A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 136 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
+A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count too. Row 219 has no words: it is for a plain "Remove" step that shows the old list and is in no other row.
 
 **Repairs.** A "repair" row with words in its last column needs the thing to be the last word, or to be followed by a place (on, in, at, near, by, along, around, inside). It doesn't count if the place names one of the words in that column. So "Repair fence" and "Repair fence at north gate" count, and "Repair fence tensioner", "Repair door closer" and "Repair door on loader" keep the machine maintenance list.
 
 **One word for two things.** "Remove drywall and rebar" is read as "remove drywall" and "remove rebar", and "Install siding and gutters" as both. On a step this package changes, the thing the word was carried to shows every line it shows as a step of its own. "Up", "out" and "down" go with the word: "Set up lights and tents" is also "set up tents". The word goes with the next thing after a comma, "and" or "then", if that thing is one to five words and doesn't start a job of its own. It doesn't carry over a place or a way: "Set crane near power lines and poles" doesn't set poles.
 
-- Words that start a job of their own: apply, assemble, backfill, bolt, brace, build, carry, caulk, charge, check, clean, climb, compact, connect, cut, deliver, demo, demolish, dig, disconnect, dismantle, drain, drill, drive, dump, enter, erect, excavate, fabricate, fill, fit, flush, form, frame, grade, grind, grout, hang, haul, hoist, insert, inspect, install, insulate, lay, lift, load, lock, lower, measure, mix, mount, move, operate, paint, patch, place, position, pour, prep, prime, pull, pump, push, raise, rebuild, recharge, recover, remove, repair, replace, rig, sand, scrape, seal, secure, set, sort, splice, stack, stage, store, strip, sweep, take, tear, terminate, test, tie, tighten, torque, transport, trim, unbolt, unload, use, wash, weld, wire, work.
-- Words that look like a job but name a thing: load bearing, work area, work zone, lift station, grade beam, tie beam, drain pipe, drain line, drain tile, wire mesh, wire rope, wire tray, form board, frame wall, drill pipe, weld plate, paint booth, work platform.
+- Words that start a job of their own: apply, assemble, backfill, bolt, brace, build, carry, caulk, charge, check, clean, climb, compact, connect, cut, deliver, demo, demolish, dig, disconnect, dismantle, drain, drill, drive, dump, enter, erect, excavate, fabricate, fill, fit, flush, form, frame, grade, grind, grout, hang, haul, hoist, insert, inspect, install, insulate, lay, lift, load, lock, lower, measure, mix, mount, move, operate, paint, patch, place, position, pour, prep, prime, pull, pump, push, raise, rebuild, recharge, recover, remove, repair, replace, rig, sand, scrape, seal, secure, set, sort, splice, stack, stage, store, strip, sweep, take, tear, terminate, test, tie, tighten, torque, transport, trim, unbolt, unload, use, walk, wash, weld, wire, work.
+- Words that look like a job but name a thing: load bearing, work area, work zone, lift station, grade beam, tie beam, drain pipe, drain line, drain tile, wire mesh, wire rope, wire tray, form board, frame wall, drill pipe, weld plate, paint booth, work platform, walk behind, walk door, walk in.
 - Words that start a place or a way: near, next, beside, on, in, at, with, from, to, over, under, above, below, inside, around, by, using, for, into, onto, off, against, behind, between, along, across, through, without.
 
 | Row | Do | To | Not with this word before | Not with this word after |
@@ -2327,6 +3552,98 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 | 133 | work in elevator shaft, working in elevator shaft, work in hoistway, working in hoistway (first words) | — | — | — |
 | 134 | work over water, working over water, work over river, working over river, work on dock, working on dock (first words) | — | — | — |
 | 135 | potholing, daylight utilities, daylighting utilities (first words) | — | — | — |
+| 136 | climb, walk | steel, iron | — | — |
+| 137 | walk | deck, decking | — | — |
+| 138 | erect, set | precast, tilt panel | — | — |
+| 138 | erect | wall panel | — | — |
+| 139 | erect, set | bridge girder, stair tower | — | — |
+| 139 | erect, assemble | tower | scaffold, light | crane, light |
+| 140 | assemble | steel | — | — |
+| 141 | brace | steel | — | — |
+| 142 | plumb | wall | — | hung, mounted |
+| 143 | unbolt | steel, beam, column | — | — |
+| 144 | trim, cope | steel | — | — |
+| 145 | clean | steel | — | — |
+| 146 | install, lay, set | plate, expansion joint | road, trench, base, name, switch, cover, license | glass, girder, compactor, tamper |
+| 147 | install, set, lay, place | road plate, trench plate | — | — |
+| 148 | install | clip, shim | — | — |
+| 55 | install | stair tread | — | nosing |
+| 149 | store | steel | — | — |
+| 150 | deliver, transport, haul | steel | — | — |
+| 151 | inspect | steel | — | — |
+| 152 | install, replace | wire rope, chain | — | hoist, saw, link, conveyor, fall |
+| 153 | tie, tie down | load | — | — |
+| 154 | guide | load | suspended | — |
+| 95 | assemble, erect, build | ride (last word), coaster, roller coaster | — | car, train, vehicle |
+| 155 | work on ride, working on ride, work on coaster, working on coaster (first words) | — | — | — |
+| 156 | install | bearing, coupling, sheave | pipe, hose, rebar, conduit, grooved | plate, pad, wall |
+| 157 | install | belt | conveyor, seat, safety, tool | guard, conveyor |
+| 158 | install, set up | hoist | chain, personnel, material | — |
+| 159 | install | jib crane, monorail | — | — |
+| 160 | lay | rail | hand, guard | — |
+| 161 | operate | hoist | personnel, material | — |
+| 162 | operate, use | iron worker, ironworker, press brake | — | — |
+| 163 | operate, use, set up | air compressor | — | — |
+| 164 | rack | pipe | — | — |
+| 165 | bend | pipe, tubing | — | — |
+| 166 | purge | pipe | — | — |
+| 167 | tie in | power | — | — |
+| 168 | gas testing, test gas, air monitoring, monitor air (first words) | — | — | line, pipe, piping, meter, system |
+| 169 | fire watch (first words) | — | — | — |
+| 170 | start up | boiler | — | — |
+| 171 | shut down | boiler | — | — |
+| 172 | replace | liner, screen | window, pool, pond, door, brake | — |
+| 173 | work near rotating equipment, working near rotating equipment (first words) | — | — | — |
+| 174 | work near steam line, work near steam lines, working near steam lines (first words) | — | — | — |
+| 175 | work near gas line, work near gas lines, working near gas line, working near gas lines (first words) | — | — | — |
+| 133 | work on elevator, working on elevator (first words) | — | — | — |
+| 176 | use | porta power | — | — |
+| 177 | use | spray gun, paint sprayer | — | — |
+| 178 | assemble | equipment, machinery | — | — |
+| 179 | stage | equipment | — | — |
+| 180 | work on tower, working on tower, work on water tower, working on water tower, climb tower, climbing tower, tower work (first words) | — | — | crane |
+| 181 | work on platform, working on platform, work from platform, working from platform, work on catwalk, working on catwalk (first words) | — | — | — |
+| 182 | work on bridge, working on bridge, bridge work (first words) | — | — | crane |
+| 183 | work on stairs, working on stairs (first words) | — | — | — |
+| 184 | work from rope, working from rope, rope access, work from bosun chair, working from bosun chair (first words) | — | — | — |
+| 118 | roof work, walk roof, walking roof (first words) | — | — | — |
+| 118 | clean | roof (last word) | — | — |
+| 185 | seal | roof (last word) | — | — |
+| 186 | strip | roof (last word), roofing | — | — |
+| 187 | tarp | roof (last word) | — | — |
+| 188 | work near edge, working near edge, work at edge, working at edge (first words) | — | — | — |
+| 189 | work near power lines, working near power lines, work near power line (first words) | — | — | — |
+| 190 | work near railroad, working near railroad, work on railroad, working on railroad (first words) | — | — | — |
+| 191 | work over road, working over road (first words) | — | — | — |
+| 192 | work over people, working over people (first words) | — | — | — |
+| 193 | work in water, working in water (first words) | — | — | treatment, tank, tower, plant |
+| 194 | diving, dive (first words) | — | — | board, bell |
+| 195 | work in plant, working in plant (first words) | — | — | — |
+| 75 | work on highway, working on highway (first words) | — | — | — |
+| 196 | work on slope, working on slope (first words) | — | — | — |
+| 197 | work near swing radius, working near swing radius (first words) | — | — | — |
+| 198 | pour | deck | — | — |
+| 62 | pour | pier, pile cap, stair | — | — |
+| 199 | pour | asphalt | — | — |
+| 200 | operate | paver | — | compactor |
+| 201 | operate | vac truck, vacuum truck | — | — |
+| 202 | operate, move | light tower | — | crane |
+| 203 | close | road, lane, street | — | gate, permit |
+| 204 | barricade | area, edge, road | — | — |
+| 205 | jack and bore (first words) | — | — | — |
+| 206 | land clearing (first words) | — | — | — |
+| 207 | set up, move | lift (last word) | fork, critical, crane, pallet | — |
+| 208 | set up, build, install | containment | — | — |
+| 209 | install, remove | tarp | roof | — |
+| 210 | dewater | site | — | — |
+| 211 | replace | sidewalk, curb | — | — |
+| 212 | replace | fence | — | — |
+| 213 | replace | siding | — | — |
+| 214 | replace | window | truck, loader, vehicle | film, blind, screen, ac, air, unit |
+| 215 | replace | door | trap, access, overhead, cabinet, truck, loader, vehicle | hardware, lock |
+| 216 | replace | handrail, guardrail, railing | — | — |
+| 217 | install, set | door frame, door casing | — | — |
+| 218 | move, set | dumpster | — | — |
 
 ## 6. Lines that come off
 
@@ -2343,38 +3660,11 @@ A "Do" word, up to three plain words, then a "To" word. Plurals and "-ing" count
 
 The misread word is taken out and the step is read again. A line that still shows comes from something else in the step, and stays: "Remove rebar and demo slab" keeps the demolition lines of the slab, and "Remove sealant and apply epoxy coating" keeps the coating lines.
 
-Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 136: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
+Where a step names two removals, a line that one of them shows as a step of its own, without the old list, stays, with the note and controls it has there. A removal with no row gets row 219: "Remove plywood and remove drywall" keeps the hidden utilities, falling debris and lead or asbestos lines of "Remove drywall". The other words work the same way: "Repair roof and roof fan" keeps the maintenance lines of the fan.
 
 ## 7. Lines that brought nothing
 
-On every step that gets a row of §4, and on the steps in this table, a line that brings no controls in v1.5.5-p1 brings the controls of `SIL-PKG-017-RECONCILED.md` §5, Part C for that line, or the ones in the second table. Nothing else on those steps changes. "Repair pump" had six such lines: stored pressure, process fluid release, heat from the motor and bearings, strain from heavy parts, strain from awkward positions, and unexpected energization, the start-up one. All its other lines stay. Whether plain pump repair needs every process line is a question for the mining and process plant package.
-
-| Do (controls only) | To | Not with this word before | Not with this word after |
-|---|---|---|---|
-| mix | concrete, grout, mortar | — | — |
-| patch, seal, cure, grind, polish | concrete | — | — |
-| grout | block, tile | — | — |
-| build | block wall | — | — |
-| clean, point, tuckpoint | brick | — | — |
-| apply | plaster, sealant, waterproofing | — | — |
-| plaster | pool, wall | — | — |
-| install | waterproofing, membrane, acoustical ceiling, anchor point, chain hoist, rigging, floor joist, fog machine, overhead door, pump, grease trap, epoxy flooring, traffic signal | concrete | — |
-| mud, stock | drywall | — | — |
-| drill | hole, steel | — | — |
-| use | drill, grinder, chainsaw, nail gun | — | — |
-| epoxy | floor | — | — |
-| fuel | truck | — | — |
-| inspect | crane, rigging | — | — |
-| set up | crane | — | — |
-| pump, pump out | tank, trench, water | — | — |
-| roll | paint | — | — |
-| run | cord | — | — |
-| store | chemical | — | — |
-| stripe | parking lot | — | — |
-| work overhead, working overhead (first words) | — | — | — |
-| remove | paint, rigging, safety cable | — | — |
-| repair | pump, boiler, conveyor, elevator, valve, tank | concrete | — |
-| remove | pump | concrete | — |
+On every step, a line that brings no controls in v1.5.5-p1 brings the controls of `SIL-PKG-017-RECONCILED.md` §5, Part C for that line, or the ones in this table. A line that already brings controls keeps exactly those. "Repair pump" had six such lines: stored pressure, process fluid release, heat from the motor and bearings, strain from heavy parts, strain from awkward positions, and unexpected energization, the start-up one. All its other lines stay. Whether plain pump repair needs every process line is a question for the mining and process plant package.
 
 | Old line with no controls in Package 017 | Controls |
 |---|---|
@@ -2386,6 +3676,17 @@ On every step that gets a row of §4, and on the steps in this table, a line tha
 | "Struck-by from overhead steel" | C-000033; C-000231; C-000047 |
 | "Tip-over" | C-000704; C-000448 |
 | "Lead or asbestos in older structures" | C-000322; C-000323; C-000324 |
+| "Unstable structure during phased demo" | C-000742; C-000234; C-000235; C-000236; C-000031 |
+| "Hidden utilities in walls and floors" | C-000747; C-000301; C-000302; C-000304; C-000305 |
+| "Unexpected energization" | C-000732; C-000734; C-000733; C-000242 |
+| "Improper grounding" | C-000628; C-000242 |
+| "Hidden utilities in walls and slabs" | C-000747; C-000301; C-000302; C-000304; C-000305 |
+| "Unstable structure during phased demolition" | C-000742; C-000234; C-000235; C-000236; C-000031 |
+| "Lead or asbestos exposure in older structures" | C-000322; C-000323; C-000324 |
+| "Rescue difficulty" | C-000683; C-000684; C-000692; C-000688 |
+| "Limited access and egress" | C-000688; C-000684; C-000683 |
+| "Entrapment from converging walls" | C-000689; C-000686; C-000688; C-000683; C-000684 |
+| "Engulfment from bulk material" | C-000686; C-000689; C-000683; C-000684 |
 
 ## 8. Controls of the old library
 
@@ -2500,10 +3801,17 @@ On every step that gets a row of §4, and on the steps in this table, a line tha
 | O-107 | Monitor workers for signs of cold stress (shivering, slurred speech, confusion) |
 | O-108 | Keep walking surfaces free of ice and slip hazards |
 | O-109 | Use buddy system in cold conditions |
+| O-110 | LOTO conveyor system completely before any contact with belt, rollers, or structure |
+| O-111 | Verify zero energy state including any stored belt tension |
+| O-112 | Block and support conveyor components before working under them |
+| O-113 | Never attempt to clear a jam or walk a belt without full LOTO |
+| O-114 | Use guarding for all nip points and pinch points — never operate unguarded |
+| O-115 | Coordinate with operations before shutdown and restart |
+| O-116 | Never ride or step over a running conveyor |
 
 ## 9. Sources
 
-Read January 1, 2027, most of them as stored copies through a tool that returns extracts: OSHA fact sheet FS-3836 (shipyard refrigeration, 2015); OSHA's list of radio frequency standards, which names 1926.54(l) and 1910.97; EPA's page on the venting prohibition; 40 CFR Part 82, Subpart B, Appendix C (fill limit); ASHRAE/UNEP operation and maintenance sheet 1; WorkSafeBC's advisory on refrigerants and oxygen; a trade article on A2L refrigerants (ACHR News); and 1915.84, working alone in shipyards. **Not read:** ASHRAE 15 and 34, UL 60335-2-40, 49 CFR 173.304a, the full text of 1926.54, FCC exposure limits, and refrigerant, antenna, siding, gutter and pole manuals. No crew wording names a regulation.
+Read January 1, 2027, most of them as stored copies through a tool that returns extracts: OSHA fact sheet FS-3836 (shipyard refrigeration, 2015); OSHA's list of radio frequency standards, which names 1926.54(l) and 1910.97; EPA's page on the venting prohibition; 40 CFR Part 82, Subpart B, Appendix C (fill limit); ASHRAE/UNEP operation and maintenance sheet 1; WorkSafeBC's advisory on refrigerants and oxygen; a trade article on A2L refrigerants (ACHR News); 1915.84, working alone in shipyards; 49 CFR 214.7 (fouling a track); the New York State DOT page on railroad safety; and 29 CFR 1910.410, .420, .421, .422, .423 and .424 (commercial diving). Of 29 CFR 1926 Subpart Y, Diving, only the list of sections was read. **Not read:** ASHRAE 15 and 34, UL 60335-2-40, 49 CFR 173.304a, the full text of 1926.54, FCC exposure limits, and refrigerant, antenna, siding, gutter and pole manuals. No crew wording names a regulation.
 
 ## 10. Tests
 
@@ -2511,6 +3819,6 @@ Read January 1, 2027, most of them as stored copies through a tool that returns 
 
 ## 11. Not covered
 
-- A third, wider check of 1,297 plain steps, on this build: 241 show nothing or one hazard, such as "Climb steel", "Erect precast" and "Work on tower", and 150 show a hazard that brings no controls. They are outside the approved scope. The Product Owner is being told.
-- Old crane lines that bring nothing ("Power line contact", "Ground bearing failure under outriggers") still do on steps outside this package.
+- 111 plain steps outside the Product Owner's trades still show nothing or one hazard: Adjust brakes; Adjust equipment; Apply herbicide; Apply lubricant; Calibrate scale; Calibrate sensors; Change bits; Charge fire system; Chip rust; Clean cooling tower; Clean drains; Clean duct; Clean gutters; Clean kitchen hood; Clean parts; Clean truck; Clean work area; Disconnect water line; Drive golf cart; Drive stakes; Erect sign; Fill water truck; Flush hydrant; Flush system; Inspect bridge; Inspect elevator; Inspect fire extinguishers; Inspect lift; Inspect pipe; Inspect sprinkler system; Inspect tools; Inspect tower; Install access control; Install shrink wrap; Install trees; Jump start truck; Lay hose; Lay out lines; Lay out walls; Lay out work; Lay stone; Lubricate wire rope; Mask windows; Mix thinset; Open hatch; Open road; Operate UTV; Operate boat; Operate buggy; Operate golf cart; Operate leaf blower; Operate scaler; Operate street sweeper; Patch hole; Plant sod; Pour back; Prep surface; Punch list; Remove water; Replace ceiling tile; Replace deck boards; Replace glass; Replace sign; Safety meeting; Sand floors; Seal driveway; Set up exclusion zone; Set up stage; Set up staging area; Set up tools; Site cleanup; Splice belt; Splice rope; Spray herbicide; Spray pesticide; Spray water; Spread mulch; Store flammable liquids; Strip floor wax; Take photos; Test air; Test backflow; Test elevator; Test emergency lights; Test motor; Test soil; Tie knots; Toolbox talk; Transport crew; Trim doors; Trim hedges; Use bull float; Use drone; Use fan; Use heater; Use knife; Use laser; Use power trowel; Use respirator; Warm up; Water plants; Water sod; Work in basement; Work in ceiling; Work in dark; Work in freezer; Work in mine; Work near guests; Work near public; Work on boat; Work on stilts.
+- "Use spray gun" and "Spray paint" have no line for paint injected under the skin by an airless gun. No approved record says it.
 - Mining and process plant, and the items logged before this package.

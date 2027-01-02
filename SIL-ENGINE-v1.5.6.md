@@ -2,7 +2,7 @@
 
 # Safety Intelligence Library Engine — v1.5.6-p1
 
-**Authority:** `SIL-PKG-018-PLAN.md`, in review in the same pull request (PR #70) · PO answer of January 1, 2027 ("Fix them first.", "All 302 now" and "Add the seven now")
+**Authority:** `SIL-PKG-018-PLAN.md`, in review in the same pull request (PR #70) · PO answer of January 1, 2027 ("Fix them first.", "All 302 now" and "Add the seven now") and January 2, 2027 ("Add them first")
 **Branch:** `records/pkg018-library-gaps` · **Build:** `APP_VERSION 1.5.6`, `APP_BUILD p1`, `CACHE_NAME adena-jsa-v1.5.6-p1`
 **Base:** v1.5.5-p1 (app as merged at `30ffedb`; `main` at `f762097`, plus the closing record of PR #69, `d5c5693`). The earlier engine records still apply.
 **Rollback:** branch `rollback/v1.5.5-p1` (`30ffedb`, the v1.5.5-p1 app).
@@ -11,8 +11,8 @@
 
 | Area | Change |
 |---|---|
-| SIL data (`SIL_DATA`) | 5 hazards, H-RF-001 to H-RF-003, H-NR-001 and H-WA-001, and 6 controls, C-000771 to C-000776, word for word from `SIL-PKG-018-PLAN.md` §2 and §3. No existing text changed |
-| SIL engine | One new layer in front of the earlier packages (`silP18All`). It adds the rows of §4 to the steps of §5, takes off the lines of §6 where the app misread a word, and gives the controls of §7 to lines that bring none on those steps and on the steps named there. If a step needs none of this, the answer of the Package 017 layer goes out unchanged. That layer is unchanged under `silHazards17` and `silControls17` |
+| SIL data (`SIL_DATA`) | 8 hazards, H-RF-001 to H-RF-003, H-NR-001, H-WA-001, H-RR-001, H-DV-001 and H-DV-002, and 10 controls, C-000771 to C-000780, word for word from `SIL-PKG-018-PLAN.md` §2 and §3. No existing text changed |
+| SIL engine | One new layer in front of the earlier packages (`silP18All`). It adds the rows of §4 to the steps of §5, takes off the lines of §6 where the app misread a word, and on every step gives the controls of §7 to lines that bring none. If a step needs none of this, the answer of the Package 017 layer goes out unchanged. That layer is unchanged under `silHazards17` and `silControls17` |
 | Suggestion drawer | The new conditional lines carry a "Confirm first" note (`silP18ConfirmNotes`), worded as in the plan |
 | Version identifiers | Header comment, `<meta application-version>`, `APP_VERSION 1.5.6`, `APP_BUILD p1`; `sw.js` `CACHE_NAME adena-jsa-v1.5.6-p1` |
 
@@ -22,24 +22,24 @@
 
 | Item | Before | Now |
 |---|---|---|
-| Hazards in the app | 211 | 216 |
-| Controls in the app | 760 | 766 |
+| Hazards in the app | 211 | 219 |
+| Controls in the app | 760 | 770 |
 | Policies | 10 | 10 |
 
 ## 3. Tests
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg018.js` (new) — the new records; all 136 rows with each note and each line picked alone; all 330 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the check behind the older suites, with 14 made-up faults | 15,634 pass, 0 fail |
+| `tests/sil-pkg018.js` (new) — the new records; all 219 rows with each note and each line picked alone; all 610 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the check behind the older suites, with 14 made-up faults. It can run in four parts side by side (`1/4` to `4/4`) | 23,064 pass, 0 fail |
 | `tests/sil-regression.js`, `sil-next-cycle.js`, `sil-pkg004.js` | 447, 2,051 and 1,411 pass, 0 fail — unchanged, on the finished app |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` to `sil-pkg010.js` | 1,174, 4,958, 515, 1,610, 3,896, 7,238, 3,181 pass, 0 fail |
 | `tests/sil-pkg011.js` to `sil-pkg017.js` | 8,163, 4,834, 6,327, 22,399, 20,472, 42,851, 7,948 pass, 0 fail |
 | `tests/cf-deploy-pinned.test.sh` | 19 pass, 0 fail |
 | `tests/browser-functional.js`, `tests/browser-update-path.js` | **not run** — no browser in the Engineer's environment. The PO's check on the live app covers loading, the update from v1.5.5-p1, the "Confirm first" notes, saved JSAs and offline use |
 
-**How the older suites run.** The suites of Packages 003 and 005 to 017 keep their expectations, and every call goes to the finished app through `tests/sil-layer17.js`. Where the finished app answers as v1.5.5-p1 did, the suite checks that answer. Where it differs, the whole answer must be the one worked out from v1.5.5-p1 and the tables of `SIL-PKG-018-PLAN.md`: the exact lines, notes, controls and order. The step words are read from that file, never from the app's Package 018 code. 118,785 steps and lines went through it: 117,079 the same, 1,706 listed differences, 0 not listed. No older check was deleted or loosened. The other edits are the library counts, the drawer's list of note functions, and a version number in the Package 017 suite.
+**How the older suites run.** The suites of Packages 003 and 005 to 017 keep their expectations, and every call goes to the finished app through `tests/sil-layer17.js`. Where the finished app answers as v1.5.5-p1 did, the suite checks that answer. Where it differs, the whole answer must be the one worked out from v1.5.5-p1 and the tables of `SIL-PKG-018-PLAN.md`: the exact lines, notes, controls and order. The step words are read from that file, never from the app's Package 018 code. 118,785 steps and lines went through it: 113,896 the same, 4,889 listed differences, 0 not listed. No older check was deleted or loosened. The other edits are the library counts, the drawer's list of note functions, and a version number in the Package 017 suite.
 
-**Side by side with v1.5.5-p1.** Of Package 017's 192 everyday steps, 181 show exactly what they showed. Five of the other eleven name stairs, handrails, doors or windows, and six are in the last seven the Product Owner added. Of 688 plain foreman steps, 355 changed: the 302 by name, and 53 that are the first 21 steps and their close neighbors; 333 show exactly what they showed. None of the 355 shows a line that brings no controls, and no step of the 688 or the 192 shows fewer than two hazards.
+**Side by side with v1.5.5-p1.** Of Package 017's 192 everyday steps, 180 show exactly what they showed. Six of the other twelve name stairs, handrails, doors, windows or precast, and six are in the seven the Product Owner added. Of 688 plain foreman steps, 355 changed: the 302 by name, and 53 that are the first 21 steps and their close neighbors; 333 show exactly what they showed. No step of the 688 or the 192 shows fewer than two hazards, or a line that brings no controls. Of 1,297 plain steps of the third check, all 130 in the Product Owner's trades show two hazards or more, and no step shows a line that brings no controls.
 
 ## 4. Engineer decisions made during implementation (for Architect validation)
 
@@ -65,6 +65,7 @@ The first commit of PR #70 (`ed0c03d`) held the first 21 steps. What changed aft
 - The eighth review, on `564c98a`: "Remove silica-contaminated plywood" keeps the silica line now.
 - The ninth review, on `887964c`: "Remove plywood and load bearing wall" lacked the wall's collapse and silica lines. The thing a word is carried to now shows every line it shows as a step of its own, with its controls.
 - The Product Owner added the last seven steps with "Add the seven now" (16:32 UTC). They have rows 131 to 135, and the washing row now takes any "Pressure wash" or "Power wash" step.
+- The Product Owner added the last 280 steps with "Add them first" (January 2, 2027, 00:19 UTC). The 130 have rows 136 to 218. For the 150, one rule now gives the missing controls on every step, in place of a list of steps. "Hidden utilities in walls and slabs", "Unstable structure during phased demolition" and "Lead or asbestos exposure in older structures" got the controls of their twins, because "Demo conveyor" showed them empty. A check of 1,353 other steps then found no line without controls.
 
 ## 6. Still open
 

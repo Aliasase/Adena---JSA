@@ -31,7 +31,7 @@ check('two new hazards and eight new controls', NEWH.length === 2 && NEWC.length
 NEWH.forEach(r => { check(r[0] + ' is worded as approved', H(r[0]) === r[1]); check(r[0] + ' has the approved controls', E.SIL_HZ[r[0]].c.map(x => x[0]).join('; ') === r[2]); check(r[0] + ' with no step still brings its controls', alone('', r[1]).map(id).join('; ') === r[2], alone('', r[1]).map(id).join('; ')); });
 NEWC.forEach(r => { check(r[0] + ' is worded as approved', E.SIL_DATA.controls[r[0]] === r[1]); check(r[0] + ' names no regulation', !/\b19\d\d\b|OSHA|CFR|MSHA|\bfit.?test/i.test(r[1])); });
 { const cand = fs.readFileSync(path.join(root, 'SIL-PKG-017.md'), 'utf8'); NEWC.filter(r => r[0] !== 'C-000770').forEach(r => check(r[0] + ' is the candidate\'s text', cand.includes('): ' + r[1]))); NEWH.forEach(r => check(r[0] + ' is the candidate\'s text', cand.includes('**: ' + r[1] + '.'))); }
-check('library counts', E.SIL_DATA.hazards.length === 216 && Object.keys(E.SIL_DATA.controls).length === 766);
+check('library counts', E.SIL_DATA.hazards.length === 219 && Object.keys(E.SIL_DATA.controls).length === 770);
 
 /* ---------- §4, Part A: every step of every row, all its lines in order, each note, each line picked alone ---------- */
 function shows(t, want, whole){ const g = get(t), at = want.map(w => g.h.indexOf(w[0]));
