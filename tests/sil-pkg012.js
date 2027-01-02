@@ -8,6 +8,7 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+require('./sil-layer17.js')(E); /* the layer Package 018 sits on, compared with the finished app as it goes */
 require('./sil-layer16.js')(E); /* the layer Package 017 sits on, compared with the finished app as it goes */
 /* Package 016 rewrites these equipment and material handling steps. This suite checks the layers under them, and sil-pkg016.js checks the same steps in the finished app. Every other step here, mixed steps included, runs on the finished app */
 const P16 = /^(?:(?:Clear|Push over) trees(?: near power lines)? with (?:excavator|skid steer|dozer)|Haul dirt with dump truck|Refuel (?:excavator|forklift)|Fuel equipment|Mow grass near pond|Clear brush with skid steer|Site walk near open edge|Move equipment with forklift|Set up barricades in traffic|Install fence near trench|Load dumpster with loader|Operate (?:loader|forklift)|(?:Load equipment on|Unload equipment from) trailer|Move furniture|Drive piles)$/i, was16 = t => P16.test(t || ''); { const g16 = E.getSuggestions; E.getSuggestions = (kind, text, o) => { const t = kind === 'hazard' ? text : (o || {}).task; return !was16(t) ? g16(kind, text, o) : kind === 'hazard' ? E.silHazards15(t) : E.silControls15(text, t); }; }
@@ -172,7 +173,7 @@ check('the notes reach the drawer', html.includes('silP11ConfirmNotes(sourceText
   check('600 odd word orders all return suggestions once, without an error, and never change a line of today', !bad, bad); }
 /* ---------- the app's words, records and conditions are the approved ones (§2, §3, §5) ---------- */
 const CT = k => E.SIL_DATA.controls[k] || '', NEWC = Object.keys(E.SIL_DATA.controls).filter(k => k >= 'C-000704' && k <= 'C-000721'), NEWH = E.SIL_DATA.hazards.filter(h => /^H-SW-/.test(h.id));
-check('211 hazards, 6 of them H-SW', E.SIL_DATA.hazards.length === 211 && NEWH.length === 6); check('760 controls, 18 of them new', Object.keys(E.SIL_DATA.controls).length === 760 && NEWC.length === 18);
+check('219 hazards, 6 of them H-SW', E.SIL_DATA.hazards.length === 219 && NEWH.length === 6); check('774 controls, 18 of them new', Object.keys(E.SIL_DATA.controls).length === 774 && NEWC.length === 18);
 NEWC.forEach(k => check('approved wording ' + k, spec.includes('| ' + k + ' | ' + CT(k) + ' |')));
 NEWH.forEach(h => { const row = h.c.map(r => r[0] + (r[1] === 'p12:' ? '' : ' *(' + r[1].slice(4) + ')*')).join('; '); check('approved record ' + h.id, spec.includes('| ' + h.id + ' | ' + h.t + ' | ' + row + ' |'), row); });
 Object.values(E.SIL_P12_NOTE).forEach(n => check('approved note condition: ' + n, spec.includes('only if ' + n), n)); check('the suite and the app hold the same conditions', Object.keys(W).every(k => W[k] === E.SIL_P12_NOTE[k]) && Object.keys(W).length === Object.keys(E.SIL_P12_NOTE).length);

@@ -8,6 +8,7 @@ const e1 = html.indexOf('/* ====================================================
 const e2 = html.indexOf('/* Track how many suggestions are currently visible per drawer');
 const E = {}; vm.createContext(E);
 vm.runInContext(html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), E);
+require('./sil-layer17.js')(E); /* the layer Package 018 sits on, compared with the finished app as it goes */
 const norm = s => (s || '').trim().replace(/\.\s*$/, '').toLowerCase(), hzId = {}, ctlId = {};
 E.SIL_DATA.hazards.forEach(h => { hzId[norm(h.t)] = h.id; }); Object.keys(E.SIL_DATA.controls).forEach(k => { ctlId[norm(E.SIL_DATA.controls[k])] = k; });
 let pass = 0, fail = 0; const fails = [];
@@ -30,7 +31,7 @@ check('two new hazards and eight new controls', NEWH.length === 2 && NEWC.length
 NEWH.forEach(r => { check(r[0] + ' is worded as approved', H(r[0]) === r[1]); check(r[0] + ' has the approved controls', E.SIL_HZ[r[0]].c.map(x => x[0]).join('; ') === r[2]); check(r[0] + ' with no step still brings its controls', alone('', r[1]).map(id).join('; ') === r[2], alone('', r[1]).map(id).join('; ')); });
 NEWC.forEach(r => { check(r[0] + ' is worded as approved', E.SIL_DATA.controls[r[0]] === r[1]); check(r[0] + ' names no regulation', !/\b19\d\d\b|OSHA|CFR|MSHA|\bfit.?test/i.test(r[1])); });
 { const cand = fs.readFileSync(path.join(root, 'SIL-PKG-017.md'), 'utf8'); NEWC.filter(r => r[0] !== 'C-000770').forEach(r => check(r[0] + ' is the candidate\'s text', cand.includes('): ' + r[1]))); NEWH.forEach(r => check(r[0] + ' is the candidate\'s text', cand.includes('**: ' + r[1] + '.'))); }
-check('library counts', E.SIL_DATA.hazards.length === 211 && Object.keys(E.SIL_DATA.controls).length === 760);
+check('library counts', E.SIL_DATA.hazards.length === 219 && Object.keys(E.SIL_DATA.controls).length === 774);
 
 /* ---------- §4, Part A: every step of every row, all its lines in order, each note, each line picked alone ---------- */
 function shows(t, want, whole){ const g = get(t), at = want.map(w => g.h.indexOf(w[0]));
@@ -137,7 +138,7 @@ check('moving a transformer is not electrical work', !get('Move transformer').h.
   p.map(x => x[0].toUpperCase() + x.slice(1)).forEach(s => { const r = E.silP17All(s); if(r) Object.keys(r.mine).forEach(k => { const h = get(s).h.find(x => norm(x) === k); if(POWER.includes(h) || !has(t, h)) return; check('"' + t + '" keeps the controls of "' + s + '" on ' + h, alone(s, h).every(c => alone(t, h).includes(c))); check('"' + t + '" is as sure of ' + h + ' as "' + s + '"', get(s).n[h] || !get(t).n[h]); }); }); });
 
 /* ---------- the check the older suites use (sil-layer16.js): it agrees with the app on plain steps, and it fails on made-up faults ---------- */
-{ const layer = require('./sil-layer16.js'), code = html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), fresh = () => { const X = {}; vm.createContext(X); vm.runInContext(code, X); return X; };
+{ const layer = require('./sil-layer16.js'), code = html.slice(a, b).replace('const TASK', 'var TASK').replace('const HAZ', 'var HAZ') + '\n' + html.slice(e1, e2), fresh = () => { const X = {}; vm.createContext(X); vm.runInContext(code, X); require('./sil-layer17.js')(X, true); return X; };
   const same = layer(fresh(), true), said = [].concat(DAILY, `
 Apply primer; Brush paint handrail; Chip concrete; Clean up area; Clean up debris; Clean up jobsite; Clean work area; Core drill; Core drill wall; Core holes in slab; Cut concrete slab; Cut lumber with table saw; Cut slab; Dig foundation;
 Direct traffic; Drill cores; Drive lull; Erect steel with crane and forklift; Finish slab; Flag traffic; Fly truss; Grout baseplates; Grout column bases; Hang sheetrock; Hang show lighting; Hang truss; Inspect telehandler; Install EPDM;
@@ -174,7 +175,7 @@ chisel on concrete; Apply foam board; Polish concrete`.split(';').map(x => x.tri
 
 /* ---------- the drawer, the versions, saved wording ---------- */
 check('an empty step stays empty', get('').h.length === 0 && get('   ').h.length === 0);
-check('the notes reach the drawer', html.includes('silP16ConfirmNotes(sourceText), silP17ConfirmNotes(sourceText)) : {};'));
+check('the notes reach the drawer', html.includes('silP16ConfirmNotes(sourceText), silP17ConfirmNotes(sourceText), silP18ConfirmNotes(sourceText)) : {};'));
 { const t = 'Frame walls', two = get(t).h.slice(0, 2), both = alone(t, two.join('\n')); check('two lines together bring the controls of both, once', two.every(h => alone(t, h).every(c => both.includes(c))) && new Set(both).size === both.length); }
 { const v = (html.match(/var APP_VERSION = '([^']+)'/) || [])[1], bl = (html.match(/var APP_BUILD\s*= '([^']+)'/) || [])[1], sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'); check('version, meta tag and cache name agree', v && html.includes('<meta name="application-version" content="' + v + '">') && sw.includes("var CACHE_NAME = 'adena-jsa-v" + v + '-' + bl + "';")); }
 console.log(fails.slice(0, 200).join('\n')); console.log('PASS ' + pass + ' FAIL ' + fail); process.exit(fail ? 1 : 0);
