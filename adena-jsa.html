@@ -11003,10 +11003,10 @@ function silP18Parts(t){
   });
   return out.length > 1 ? out : [];
 }
-/* two removals joined by another word, as in "Remove plywood before removing drywall": each one as a step of its own */
+/* jobs joined by another word, as in "Remove plywood before taking down drywall": each one as a step of its own */
 function silP18Each(t, parts){
-  var all = t.match(/\bremov(?:e|ing)\b(?:(?!\bremov(?:e|ing)\b).)*/g) || []; if(all.length < 2) return [];
-  return all.map(function(x){ return x.split(/\s*(?:[,;&+]|\b(?:and|then|to|before|after|while|prior to|so|for)\b)/)[0].trim(); }).filter(function(x){ return / /.test(x) && parts.indexOf(x) === -1; });
+  var all = t.split(/\s*(?:[,;&+]|\b(?:and|then|to|before|after|while|prior to|for|so)\b(?:\s+(?:we|you|they) can\b)?)\s*/).filter(function(x){ var w = x.split(' '); return w.length > 1 && SIL_P18_VERB[w[0]] && !SIL_P18_THING.test(x); });
+  return all.length < 2 ? [] : all.filter(function(x, i){ return parts.indexOf(x) === -1 && all.indexOf(x) === i; });
 }
 /* one line of a row, read with the words of its own job */
 function silP18Said(key, h, note, c, t){
@@ -11035,7 +11035,7 @@ function silP18All(text){
   if(gone.length === was.length && !add.length) gone = []; /* a step is never left with nothing */
   if(!add.length && !gone.length) return m.all[k] = null;
   /* the thing the word was carried to shows all it shows as a step of its own: "Remove plywood and load bearing wall" has the collapse line of "Remove load bearing wall" */
-  var said = t.toLowerCase().replace(/\s+/g, ' '); parts.filter(function(p){ return said.indexOf(p) === -1; }).concat(silP18Each(said, parts)).forEach(function(p){ var o = silP17Notes(p), y = silP18ConfirmNotes(p); silHazards(p).forEach(function(h){ add.push([h, (y[h] === undefined ? o[h] : y[h]) || '', silControls(h, p)]); }); });
+  var said = t.toLowerCase().replace(/\s+/g, ' '); parts.filter(function(p){ return said.indexOf(p) === -1; }).concat(whole ? silP18Each(said, parts) : []).forEach(function(p){ var o = silP17Notes(p), y = silP18ConfirmNotes(p); silHazards(p).forEach(function(h){ add.push([h, (y[h] === undefined ? o[h] : y[h]) || '', silControls(h, p)]); }); });
   was.forEach(function(h){ if(gone.indexOf(h) !== -1){ cut = true; return; } at[silNorm(h)] = true; rows.push({text: h, note: notes[h] || ''}); });
   var access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(function(x){ return at[silNorm(SIL_HZ[x].t)]; }), power = ['H-SW-004', 'H-RH-044', 'H-FP-019', 'H-DR-003'].map(function(x){ return silNorm(SIL_HZ[x].t); });
   add.forEach(function(a){
