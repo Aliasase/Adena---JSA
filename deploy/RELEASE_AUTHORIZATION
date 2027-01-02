@@ -5,7 +5,7 @@
 # and Andrew's own authorization of that exact SHA, recorded in the PR (GOVERNANCE.md section 4).
 #
 # "sha=none" means no deploy is authorized.
-sha=30ffedb2e5221bffc6861b851fe10f7b55b7a561
+sha=1b99882a3a5d3f11cf145c32c6d226d884cd045e
 authorized_by=Andrew (Product Owner), recorded in the pull request that set this line
-date=2027-01-01
-record=Deploy v1.5.5-p1 (merge of PR #67; SIL Package 017 everyday steps, power lines and missing controls built into the app) to jsa.sentriqsi.com, replacing v1.5.4-p1 (036586b).
+date=2027-01-02
+record=Deploy v1.5.6-p1 (merge of PR #70; SIL Package 018 library gaps built into the app) to jsa.sentriqsi.com, replacing v1.5.5-p1 (30ffedb).
