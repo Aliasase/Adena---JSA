@@ -60,7 +60,7 @@ module.exports = function(E, quiet){
     if(!rows.length && gone.length === was.length) gone = [];
     const list = was.filter(h => !gone.includes(h)).map(h => ({h: h, note: old[h] || ''})), fresh = {}, extra = {}; if(!rows.length && !gone.length) return memo['$' + t] = {same: true, list: list, fresh: fresh, extra: extra};
     /* two removals in one step: what one of them shows as a step of its own, without the old list, stays, as it is there */
-    const both = []; if(gone.whole){ const p = parts(t); [...new Set(pulls.concat((p ? p.f.jobs : []).map(j => j.raw)))].forEach(x => { const l = before(x), n = notes17(x); if(!l.includes('Unstable structure during phased demo')) gone.forEach(h => { if(l.includes(h)) both.push({h: h, note: n[h] || '', c: controls17(h, x)}); }); }); }
+    const both = []; if(gone.whole){ const p = parts(t); [...new Set(pulls.concat((p ? p.f.jobs : []).map(j => j.raw), E.silNorm(t).split(/\bremov(?=e\b|ing\b)/).length > 2 ? E.silNorm(t).split(/\b(?=remov(?:e|ing)\b)/).filter(x => /^remov/.test(x)) : []))].forEach(x => { const l = before(x), n = notes17(x); if(!l.includes('Unstable structure during phased demo')) gone.forEach(h => { if(l.includes(h)) both.push({h: h, note: n[h] || '', c: controls17(h, x)}); }); }); }
     /* the other words: what another thing in the step brings by itself stays */
     two.forEach(p => gone.forEach(h => { if(before(p).includes(h) && TAKE.some(o => o.id !== 'T-1' && o.lines.includes(h) && WORD[o.id](p) === p)){ const c = controls17(h, p); both.push({h: h, note: notes17(p)[h] || '', c: c.length ? c : bare(h, p)}); } }));
     /* the thing the word was carried to shows all it shows as a step of its own */

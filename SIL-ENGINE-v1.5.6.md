@@ -30,7 +30,7 @@
 
 | Suite | Result |
 |---|---|
-| `tests/sil-pkg018.js` (new) — the new records; all 221 rows with each note and each line picked alone; all 610 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the corrections of the first review; the check behind the older suites, with 14 made-up faults. It can run in four parts side by side (`1/4` to `4/4`) | 24,551 pass, 0 fail |
+| `tests/sil-pkg018.js` (new) — the new records; all 221 rows with each note and each line picked alone; all 610 steps of the approved scope by name, and every "Do" word with every "To" word, with no empty step and no empty line; the take-offs, and the mixed steps that keep those lines; steps that must not change; one power line per step; two jobs in one step, with one word or two; the corrections of the first review; the check behind the older suites, with 14 made-up faults. It can run in four parts side by side (`1/4` to `4/4`) | 24,821 pass, 0 fail |
 | `tests/sil-regression.js`, `sil-next-cycle.js`, `sil-pkg004.js` | 447, 2,051 and 1,411 pass, 0 fail — unchanged, on the finished app |
 | `tests/sil-pkg003.js`, `sil-pkg005.js` to `sil-pkg010.js` | 1,174, 4,958, 515, 1,610, 3,896, 7,238, 3,181 pass, 0 fail |
 | `tests/sil-pkg011.js` to `sil-pkg017.js` | 8,163, 4,834, 6,327, 22,399, 20,472, 42,851, 7,948 pass, 0 fail |
@@ -74,6 +74,7 @@ The first commit of PR #70 (`ed0c03d`) held the first 21 steps. What changed aft
   5. Equipment, elevators and rides have their own removal rows, with isolation, stored energy and support before release.
   6. "Repair ladder", the track control and cold dives are corrected. C-000777 gives no distance now.
 - The next review by the second reviewer, on `2715333`, found that "Working near power lines" lacked the power line and "Working near steam line" showed nothing. Work near, around or under power lines, with or without "overhead", now always shows H-FP-019 with its controls, and the steam line row has the missing form. Then 900 steps were compared with their "-ing" form: "Firewatch" and "Jacking and boring" were added too. "Dismantling" belongs to earlier packages and is logged (plan §11).
+- The review after that, on `bfe0fd0`, found that "Remove plywood before removing drywall" lost three lines of "Remove drywall". Correct, and fixed for any joining word. 490 steps with two jobs joined by "to", "before", "after", "while", "for", "prior to" and "so we can" were compared with v1.5.5-p1. Four lose a line that one of their jobs shows alone: "Repair roof to remove plywood", and three with "so we can remove plywood". Nobody words a step like that, so they are logged here and not changed.
 
 ## 6. Still open
 
