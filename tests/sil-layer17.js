@@ -17,6 +17,7 @@ const PLACES = words(sec('A "repair" row with words in its last column needs the
 function matcher(r){ const doing = words(r[1].replace(/ \(first words?\)$/, '')), before = words(r[3]), after = words(r[4]);
   if(r[2] === '—') return new RegExp('(?:^|[,;&]|\\band|\\bthen)\\s*(?:' + doing.map(x => x.replace(/^(\w+ (?:on|in|near|over|from|at|around|under)) (.*?)s?$/, '$1 (?:the |an? )?$2s?')).join('|') + ')(?=\\W|$)' + (r[4] !== '—' ? '(?! (?:' + words(r[4]).join('|') + ')s?\\b)' : ''), 'i');
   return new RegExp('\\b(?:' + doing.concat(doing.map(ing)).join('|') + ')\\s+(?:(?!(?:' + STOP + (before.length ? '|' + before.join('|') : '') + ')\\b)[\\w-]+\\s+){0,3}?(?:' + words(r[2]).map(thing).join('|') + ')' + (after.length && r[1] === 'repair' ? '(?=\\s*(?:$|[,;&]|(?:and|then)\\b|(?:' + PLACES.join('|') + ')\\b(?![^,;&]*\\b(?:' + after.join('|') + ')s?\\b)))' : after.length ? '(?!\\s(?:' + after.join('|') + ')s?\\b)' : ''), 'i'); }
+const ACCESS = ['Words that can stand in front of "access panel": ', 'Places a plain access panel can be in: '].map(a => { const p = doc.split(a); if(p.length !== 2) throw new Error('list ' + a); return p[1].split('.')[0].trim().split(', '); });
 /* one word for two things, as §5 says: the word goes with each thing, unless the next part starts a job of its own */
 const quoted = (a, b) => { const p = doc.split(a); if(p.length !== 2) throw new Error('list ' + a); return p[1].split(b)[0].trim().split(', '); };
 const JOBS = new Set(quoted('Words that start a job of their own: ', '.').flatMap(v => [v, ing(v), v + v.slice(-1) + 'ing'])), PLACE = quoted('Words that start a place or a way: ', '.'), THINGS = quoted('Words that look like a job but name a thing: ', '.');
@@ -45,7 +46,10 @@ module.exports = function(E, quiet){
     'T-5': swap('\\b(appl(?:y|ying)\\s+)' + near + 'sealants?\\b', '$1$2coating'),
     'T-6': t => swap('\\bsandblast(?:ing)?(?=\\s+(?:[\\w-]+\\s+){0,2}?(?:steel|beams?|columns?)\\b)', 'clean')(swap('\\b(install(?:ing)?\\s+)' + near + 'bench(?:es)?\\b', '$1$2seats')(t)),
     'T-7': swap('\\b(install(?:ing)?\\s+)' + near + 'blocking\\b', '$1$2backing'),
-    'T-8': swap('\\baccess panels?\\b', 'access hatch'),
+    'T-8': t => t.split(/(\s*(?:[,;&]|\b(?:and|then)\b)\s*)/i).map(p => { const m = p.match(/^(\s*[a-z]+ +)((?:[\w-]+ +)*?)access panels?( +.*)?$/i); if(!m) return p;
+      const first = m[2].toLowerCase().replace(/fire rated/g, 'fire-rated').trim().split(/ +/).filter(Boolean), rest = (m[3] || '').trim().toLowerCase().split(/ +/).filter(Boolean); if(first.length > 3 || !first.every(w => ACCESS[0].includes(w))) return p;
+      if(rest.length){ if(!['in', 'on', 'at', 'to', 'for'].includes(rest.shift())) return p; if(['the', 'a', 'an'].includes(rest[0])) rest.shift(); if(!rest.length || !ACCESS[1].some(w => rest[0] === w || rest[0] === w + 's')) return p; }
+      return p.replace(/access panels?/i, 'access hatch'); }).join(''),
     'T-9': swap('\\b(repair(?:ing)?\\s+)' + near + 'ladders?(?= *(?:$|[,;&]|(?:and|then|on|in|at|near|by)\\b))', '$1$2rack')};
   /* §5: lines that go by what the step says, a step put together on the ground, and the power line by how the piece is moved */
   const PL = '\\b(?:on|at|from|to|near|along|over) (?:(?:the|an?) )?(?:[\\w-]+ )?', SAYS = {height: new RegExp(PL + '(?:(?:roof|rooftop|mezzanine|tower|platform|catwalk|height)s?|(?:second|third|fourth|fifth|upper|top|2nd|3rd|4th|5th) (?:floors?|story|level))\\b'), roof: new RegExp(PL + '(?:roof|rooftop)s?\\b'), opening: /\b(?:opening|hole|shaft|stairwell)s?\b/, rain: /\b(?:rain|rainy|raining|runoff|floods?|flooding|flooded|downpour|thunderstorms?|storms?(?! ?(?:drain|sewer|pipe|line|water)s?\b))\b/, cold: /\bcold\b/, ground: /\b(?:on|at) (?:the )?(?:ground|grade)(?: level)?\b/};
