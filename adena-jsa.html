@@ -10991,7 +10991,7 @@ var SIL_P18_WHEN = [['framefloor', ['H-BT-017', 'H-FP-001', 'H-FP-003'], 'height
 /* the overhead power line goes by how the step says the piece is moved: a hook, a fork, or neither */
 var SIL_P18_BY = '\\b(?:with|using|by|from|on)\\s+(?:the\\s+|an?\\s+)?(?:[\\w-]+\\s+){0,2}?', SIL_P18_LIFTBY = new RegExp(SIL_P18_BY + '(?:cranes?|boom trucks?|derricks?|hoists?|chain falls?|slings?|hooks?|chokers?|rigging)\\b', 'i'), SIL_P18_FORKBY = new RegExp(SIL_P18_BY + '(?:forklifts?|telehandlers?|lulls?|forks?)\\b', 'i'), SIL_P18_ONFORKS = new RegExp(SIL_P18_BY + 'forks?\\b', 'i');
 /* two things after one word: "Remove drywall and rebar" is also read as "remove drywall" and "remove rebar", unless the next part starts with a word for a job of its own */
-var SIL_P18_VERB = {}; 'apply assemble backfill bolt brace build carry caulk charge check clean climb compact connect cut deliver demo demolish dig disconnect dismantle drain drill drive dump enter erect excavate fabricate fill fit flush form frame grade grind grout hang haul hoist insert inspect install insulate lay lift load lock lower measure mix mount move operate paint patch place position pour prep prime pull pump push raise rebuild recharge recover remove repair replace rig sand scrape seal secure set sort splice stack stage store strip sweep take tear terminate test tie tighten torque transport trim unbolt unload use walk wash weld wire work'.split(' ').forEach(function(v){ SIL_P18_VERB[v] = SIL_P18_VERB[(/[^aeiou]e$/.test(v) ? v.slice(0, -1) : v) + 'ing'] = SIL_P18_VERB[v + v.slice(-1) + 'ing'] = true; });
+var SIL_P18_VERB = {}; 'adjust align apply assemble backfill barricade bend blasting bleeding bolt bore brace braze build burning calibrate carry caulk change charge check chipping clean clear climb close commission compact connect coring cut deliver demo demobilize demolish dewater dig disconnect dismantle drain drill drive dump emptying energize enter erect excavate fabricate fill finishing fit flush form frame fueling gluing grade greasing grind grout guiding hammering hang haul heating hoist hooking insert inspect install insulate isolate jacking lay lift load locate lock lower lubricate mark measure milling mix mobilize mop mount move mow mudding nailing offload oiling open operate paint patch pave place planting plastering plumb polish position pothole pour prep prime pull pump purging push racking raise reaming rebuild receive recharge reconnect recover refuel reinforce relocate remove repair replace reposition reshore restart rig rivet run sand sandblast sawing scrape screeding seal secure servicing set sharpen shore shovel shutting signaling soldering sort splice spotting spraying spreading stack stage staining start stocking stockpile store strip stripe surveying swap sweep take taping tapping tarp tear tensioning terminate test threading tie tighten tiling torching torque torquing transferring transport trenching trim troubleshoot tuckpoint unbolt unclog underpin unhook unload use vacuuming walk wash weld wire work wrapping'.split(' ').forEach(function(v){ SIL_P18_VERB[v] = SIL_P18_VERB[(/[^aeiou]e$/.test(v) ? v.slice(0, -1) : v) + 'ing'] = SIL_P18_VERB[v + v.slice(-1) + 'ing'] = true; });
 /* words that look like a job but name a thing: "Remove plywood and load bearing wall" */
 var SIL_P18_THING = /^(?:load bearing|work areas?|work zones?|lift station|grade beam|tie beam|drain pipe|drain line|drain tile|wire mesh|wire rope|wire tray|form board|frame wall|drill pipe|weld plate|paint booth|work platform|walk behind|walk door|walk in)/;
 function silP18Parts(t){
@@ -11003,10 +11003,10 @@ function silP18Parts(t){
   });
   return out.length > 1 ? out : [];
 }
-/* jobs joined by another word, as in "Remove plywood before taking down drywall": each one as a step of its own */
-function silP18Each(t, parts){
+/* two jobs in one step, joined by any word, as in "Remove plywood before taking down drywall": each one as a step of its own */
+function silP18Each(t){
   var all = t.split(/\s*(?:[,;&+]|\b(?:and|then|to|before|after|while|prior to|for|so)\b(?:\s+(?:we|you|they) can\b)?)\s*/).filter(function(x){ var w = x.split(' '); return w.length > 1 && SIL_P18_VERB[w[0]] && !SIL_P18_THING.test(x); });
-  return all.length < 2 ? [] : all.filter(function(x, i){ return parts.indexOf(x) === -1 && all.indexOf(x) === i; });
+  return all.length < 2 ? [] : all.filter(function(x, i){ return all.indexOf(x) === i; });
 }
 /* one line of a row, read with the words of its own job */
 function silP18Said(key, h, note, c, t){
@@ -11035,7 +11035,7 @@ function silP18All(text){
   if(gone.length === was.length && !add.length) gone = []; /* a step is never left with nothing */
   if(!add.length && !gone.length) return m.all[k] = null;
   /* the thing the word was carried to shows all it shows as a step of its own: "Remove plywood and load bearing wall" has the collapse line of "Remove load bearing wall" */
-  var said = t.toLowerCase().replace(/\s+/g, ' '); parts.filter(function(p){ return said.indexOf(p) === -1; }).concat(whole ? silP18Each(said, parts) : []).forEach(function(p){ var o = silP17Notes(p), y = silP18ConfirmNotes(p); silHazards(p).forEach(function(h){ add.push([h, (y[h] === undefined ? o[h] : y[h]) || '', silControls(h, p)]); }); });
+  var said = t.toLowerCase().replace(/\s+/g, ' '); parts.filter(function(p){ return said.indexOf(p) === -1; }).concat(whole ? silP18Each(said) : []).forEach(function(p){ var o = silP17Notes(p), y = silP18ConfirmNotes(p); silHazards(p).forEach(function(h){ add.push([h, (y[h] === undefined ? o[h] : y[h]) || '', silControls(h, p)]); }); });
   was.forEach(function(h){ if(gone.indexOf(h) !== -1){ cut = true; return; } at[silNorm(h)] = true; rows.push({text: h, note: notes[h] || ''}); });
   var access = ['H-FP-007', 'H-FP-011', 'H-FP-015'].some(function(x){ return at[silNorm(SIL_HZ[x].t)]; }), power = ['H-SW-004', 'H-RH-044', 'H-FP-019', 'H-DR-003'].map(function(x){ return silNorm(SIL_HZ[x].t); });
   add.forEach(function(a){
